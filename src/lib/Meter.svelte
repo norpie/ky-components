@@ -1,0 +1,25 @@
+<script lang="ts">
+	import { Meter } from 'bits-ui';
+	import { cn } from './cn.js';
+
+	interface Props {
+		value: number;
+		max?: number;
+		/** Named for assistive technology; the visible caption sits beside the track. */
+		label: string;
+		class?: string;
+	}
+
+	let { value, max = 100, label, class: className }: Props = $props();
+
+	let percent = $derived(max === 0 ? 0 : Math.min(100, Math.max(0, (value / max) * 100)));
+</script>
+
+<Meter.Root
+	{value}
+	{max}
+	aria-label={label}
+	class={cn('h-1.25 overflow-hidden rounded-soft bg-surface-strong', className)}
+>
+	<div class="h-full bg-purple" style="width: {percent}%"></div>
+</Meter.Root>

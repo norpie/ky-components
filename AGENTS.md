@@ -1,0 +1,105 @@
+# ky-components
+
+Svelte 5 runes, Tailwind CSS 4, bits-ui, packaged by `@sveltejs/package`. What the code will
+not tell you is below. [README.md](README.md) covers what the package is and how a host wires
+it up.
+
+## The palette is written once, and there is no `dark:` variant
+
+`src/lib/styles.css` defines every colour with `light-dark()`, so `--color-surface` holds
+both values and `bg-surface` is correct in either scheme. `:root` carries `color-scheme:
+light dark`; a stored choice narrows it to one value through `data-theme`, which is
+`theme.svelte.ts`'s half of the same mechanism.
+
+Do not add a `dark:` utility. A colour that is theme-aware in one place and blind in another
+is how the stylesheet this replaced ended up maintaining two copies of the dark palette, and
+they had already drifted. If something needs a dark value, it needs a token.
+
+**Every default Tailwind scale is cleared** — colours, fonts, text sizes, radii, shadows.
+`bg-slate-800` does not exist, deliberately: the audit that produced this system found raw
+hexes bypassing the tokens, and an available default palette is the same hole with a nicer
+spelling. Add a token instead.
+
+Two tokens are worth knowing about. `--color-ink-on-green` and `--color-ink-on-red` are the
+text on a filled Buy or Sell button, and they flip with the scheme because the fills do — a
+fixed near-black gave a light-mode Buy button #071b12 on #14845a.
+
+## The `@source` glob is load-bearing
+
+Tailwind's automatic source detection skips `node_modules`, so a host that imported only its
+own sources would generate none of the utilities used inside these components and the package
+would ship class names matching no rule. `styles.css` declares `@source './**/*.{svelte,js}'`
+against its own directory, which is `dist/` once packaged.
+
+The glob form is deliberate. A bare directory is filtered by the same content heuristics that
+excluded `node_modules` in the first place.
+
+## Spacing comes from the scale, and the scale is 1px
+
+`--spacing` is Tailwind's 4px and fractional multipliers are real utilities: `p-4.5` is 18px,
+`gap-1.25` is 5px, `pt-1.75` is 7px. Quarter steps put the grid at 1px, and the two
+repositories use 43 of them.
+
+This file used to claim a 2px grid and say that converting the old stylesheet had snapped
+the odd values away. It had not: 5, 7, 9, 11 and 13 are all still here, because dense
+trading chrome at 10–13px genuinely wants them and `gap-1.5` where `gap-1.25` belongs is a
+visible 1px. The rule that survives is the one that was doing the work anyway — **reach for
+the scale, not for `p-[13px]`** — so a value is a multiplier of `--spacing` and changing
+`--spacing` still moves everything at once.
+
+## Component rules
+
+- **No layout in a primitive.** No width, no margin. Button carried `margin-top: 14px` and
+  `width: 100%`, which is why two call sites existed only to undo them. The caller says
+  `class="mt-4 w-full"`.
+- **`class` always wins**, via `cn()` — `clsx` then `tailwind-merge`. Attribute order does
+  not decide a conflict between two Tailwind utilities; stylesheet order does, so a caller
+  passing `p-2` to a primitive whose base is `p-4` needs the merge to get it. `cn` is
+  exported for the same reason: a consumer composing utilities onto a primitive needs the
+  merge the primitive used.
+- **Behaviour comes from bits-ui**, not from hand-rolled state. Tabs, SegmentedControl,
+  Modal and Meter are wrappers. Roles, `aria-controls` pairing, arrow-key movement, focus
+  return and outside-click all come free, and every one of them was missing from the
+  hand-rolled versions.
+- **Alignment is a prop, not a position.** `Th`/`Td` take `align` and `numeric`. The
+  stylesheet used to right-align every third column of every table by index, which
+  right-aligned "Asset / market" on the activity screen.
+- **A flex or grid item that holds text needs `min-w-0`.** Its default `min-width: auto`
+  refuses to size below min-content, so a `whitespace-nowrap` label makes the item overhang
+  its container and the `text-ellipsis` beside it never fires. Every rail button in
+  one application used to end 13px past the rail's right border for exactly this reason, painting
+  its active background over the page.
+- **A bits-ui provider that pairs with a consumer in here gets a wrapper in here.**
+  `TooltipProvider` exists because `IconButton` renders a `Tooltip.Root`: if the host mounts
+  bits-ui's provider from its own copy of bits-ui, the context keys differ and rendering
+  fails with "Context Tooltip.Provider not found". Exporting the provider makes the pair one
+  module by construction rather than by the host's resolution happening to dedupe.
+
+## What does not belong here
+
+Anything that names a product. An application's currency format, its member shell,
+its navigation and its fixtures stay in the application, and a second K/Y application should
+not inherit them. The test is whether a component would mean anything to an application of
+another kind.
+
+## Imports are relative and carry `.js`
+
+Inside `src/lib` there is no `$lib` alias — this package has no SvelteKit. `import { cn }
+from './cn.js'`, pointing at `cn.ts`, because that is the name svelte-package emits and what
+the extension has to say for the output to resolve as ESM.
+
+## Before calling anything done
+
+```sh
+npm run check
+npm run lint
+npm run build
+```
+
+All three must be clean. Then build the consuming application too: type identity and module
+identity problems between a linked package and its host do not appear here, only over there.
+
+## The Svelte MCP server
+
+Available and worth using: `list-sections` to find documentation, `get-documentation` to
+read it, `svelte-autofixer` on any Svelte code before you hand it over.

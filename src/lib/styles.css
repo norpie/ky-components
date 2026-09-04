@@ -1,0 +1,166 @@
+/*
+ * The design tokens, and the reason this package is worth having. Every component here is
+ * written in token utilities — `bg-surface`, `text-ink-muted`, `rounded-soft` — so a copy
+ * of Button without this file renders unstyled markup. The palette travels with the
+ * components rather than being restated by each application.
+ *
+ * A host imports Tailwind itself and then this:
+ *
+ *   @import 'tailwindcss';
+ *   @import 'ky-components/styles.css';
+ *
+ * That order matters. Tailwind's `@theme` needs to have been established before this file
+ * clears and repoints it, and this file deliberately does not import Tailwind, so a host
+ * that also has its own `@theme` block still gets one Tailwind.
+ */
+
+/* The tokens below name these families, so the package carries them. A consumer that had
+   to remember to install the fonts would get a page that looks nearly right and is not. */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+/*
+ * Tailwind's automatic source detection skips `node_modules`, so without this the utilities
+ * used only inside these components are never generated and the library ships class names
+ * that match no rule. The glob form is deliberate: a bare directory would be filtered by
+ * the same content heuristics that excluded it in the first place.
+ */
+@source './**/*.{svelte,js}';
+
+/*
+ * The palette is written once and resolved by `light-dark()`, which needs `color-scheme`
+ * on an ancestor — set on :root below. A stored choice narrows that scheme to a single
+ * value through `data-theme`, which is `theme.svelte.ts`'s half of the same mechanism.
+ * There is no `dark:` variant in this codebase, so no utility can be dark-aware in one
+ * place and blind in another.
+ *
+ * Every default Tailwind scale is cleared. The audit that produced this system found raw
+ * hexes bypassing the tokens, and an available `bg-slate-800` is the same hole with a
+ * nicer spelling.
+ */
+@theme {
+	--color-*: initial;
+	--font-*: initial;
+	--text-*: initial;
+	--radius-*: initial;
+	--shadow-*: initial;
+
+	--color-transparent: transparent;
+	--color-current: currentColor;
+	--color-white: #ffffff;
+
+	--color-canvas: light-dark(#eeece8, #0c0c0d);
+	--color-surface: light-dark(#f7f5f1, #151516);
+	--color-surface-raised: light-dark(#ffffff, #1c1c1e);
+	--color-surface-strong: light-dark(#e6e3de, #242326);
+	/* The pressed segment of a control sitting on `surface-strong`. `surface-raised` was
+	   doing this job and in the dark scheme it is #1c1c1e on #242326 — darker than the
+	   track it sits in, so the selected side of the buy/sell control was invisible. */
+	--color-surface-selected: light-dark(#ffffff, #35333a);
+
+	--color-ink: light-dark(#181719, #f1eff1);
+	--color-ink-muted: light-dark(#716d70, #a19da2);
+	--color-ink-faint: light-dark(#989398, #706d72);
+
+	--color-line: light-dark(#d7d3ce, #302e32);
+	--color-line-strong: light-dark(#bdb8b4, #464249);
+
+	--color-purple: light-dark(#671070, #9d18ae);
+	--color-purple-hover: light-dark(#7a1185, #b524c6);
+	--color-green: light-dark(#14845a, #35b77e);
+	--color-red: light-dark(#bd3e50, #f06b79);
+	--color-amber: light-dark(#b68219, #d9a441);
+
+	--color-purple-soft: color-mix(in srgb, var(--color-purple) 11%, transparent);
+	--color-green-soft: color-mix(in srgb, var(--color-green) 14%, transparent);
+	--color-red-soft: color-mix(in srgb, var(--color-red) 14%, transparent);
+	--color-amber-soft: color-mix(in srgb, var(--color-amber) 16%, transparent);
+
+	/* The accent fills are dark in the light scheme and light in the dark one, so the text
+	   on top of them has to flip too. A fixed near-black gave a light-mode Buy button
+	   #071b12 on #14845a, which is unreadable. */
+	--color-ink-on-green: light-dark(#ffffff, #071b12);
+	--color-ink-on-red: light-dark(#ffffff, #24080b);
+
+	--color-shadow-tint: light-dark(rgb(37 31 36 / 5%), rgb(0 0 0 / 22%));
+	--color-scrim: rgb(0 0 0 / 56%);
+
+	--font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+	/* The scale this design actually uses. Dense trading chrome sits at 10–13px, so the
+	   familiar Tailwind names are re-pointed rather than supplemented. */
+	--text-micro: 9px;
+	--text-2xs: 10px;
+	--text-xs: 11px;
+	--text-sm: 12px;
+	--text-sm--line-height: 1.5;
+	--text-base: 13px;
+	--text-base--line-height: 1.5;
+	--text-lg: 16px;
+	--text-xl: 17px;
+	--text-2xl: 19px;
+	--text-3xl: 20px;
+	--text-4xl: 22px;
+	--text-5xl: 24px;
+
+	--radius-soft: 2px;
+
+	--shadow-panel: 0 12px 32px var(--color-shadow-tint);
+}
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+		font-family: var(--font-sans);
+		font-synthesis: none;
+		background: var(--color-canvas);
+		color: var(--color-ink);
+	}
+	:root[data-theme='light'] {
+		color-scheme: light;
+	}
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+	}
+
+	body {
+		background: var(--color-canvas);
+		color: var(--color-ink);
+	}
+
+	/* Control defaults belong with the controls. Input and Select set no font of their own,
+	   and the focus ring is the one thing every primitive here relies on and none of them
+	   draws — including `[role='tab']`, which bits-ui renders as a button in some variants
+	   and not in others. */
+	button,
+	input,
+	select {
+		font: inherit;
+	}
+	button {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible,
+	[role='tab']:focus-visible {
+		outline: 2px solid var(--color-purple);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			scroll-behavior: auto !important;
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+		}
+	}
+}
