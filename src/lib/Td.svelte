@@ -1,8 +1,16 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { HTMLTdAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 
-	interface Props {
+	/**
+	 * Extends the cell's own attributes, so `title`, `colspan` and the aria
+	 * properties pass through. A dense figures column has room for the number and
+	 * nothing else, and `title` is where the reading behind it goes — its date,
+	 * its source, the shop it came from. A `Td` that swallowed those would push
+	 * every caller into wrapping its content in a `<span>` to get one back.
+	 */
+	interface Props extends HTMLTdAttributes {
 		children?: Snippet;
 		align?: 'left' | 'right';
 		/** Amounts and quantities: monospaced, tabular figures, right-aligned so decimal
@@ -11,7 +19,7 @@
 		class?: string;
 	}
 
-	let { children, align, numeric = false, class: className }: Props = $props();
+	let { children, align, numeric = false, class: className, ...rest }: Props = $props();
 
 	let alignment = $derived((align ?? (numeric ? 'right' : 'left')) === 'right');
 </script>
@@ -23,6 +31,7 @@
 		alignment ? 'text-right' : 'text-left',
 		className
 	)}
+	{...rest}
 >
 	{#if children}{@render children()}{/if}
 </td>

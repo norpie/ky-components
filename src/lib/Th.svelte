@@ -1,8 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { HTMLThAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 
-	interface Props {
+	/** Extends the cell's own attributes, for the same reason `Td` does. */
+	interface Props extends HTMLThAttributes {
 		children?: Snippet;
 		/** Alignment is per column and stated here. The stylesheet used to right-align by
 		    column index, which right-aligned "Asset / market" on the activity table. */
@@ -10,7 +12,7 @@
 		class?: string;
 	}
 
-	let { children, align = 'left', class: className }: Props = $props();
+	let { children, align = 'left', class: className, ...rest }: Props = $props();
 
 	// Columns carry their own gutter: right-aligned figures otherwise butt straight into the
 	// next heading, which is what "Limit priceCreated" was.
@@ -23,6 +25,7 @@
 		align === 'right' ? 'text-right' : 'text-left',
 		className
 	)}
+	{...rest}
 >
 	{#if children}{@render children()}{/if}
 </th>
