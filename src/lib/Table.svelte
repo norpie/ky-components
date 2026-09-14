@@ -116,6 +116,25 @@
 		if (column.width != null) set(column, column.width);
 	}
 
+	// Both dimensions are definite, which is what keeps a body cell out of the
+	// sizing. `table-layout: fixed` is supposed to take column widths from the first
+	// row alone; Chrome still resolves `max-content` against the rows, so a nowrap
+	// owner name in the elastic column put a 284px floor under a column that was
+	// meant to give way, and widening its neighbour scrolled the table instead.
+	let fixedTotal = $derived(
+		(columns ?? []).reduce((total, column) => total + (width(column) ?? 0), 0)
+	);
+
+	let tableStyle = $derived.by(() => {
+		if (!columns) return undefined;
+
+		const held = columns.find((column) => column.key === elastic);
+		// Without an elastic column the table is exactly its columns, and may leave
+		// room to its right rather than stretch them past what they were given.
+		if (!held) return `width:${fixedTotal}px`;
+		return `width:100%;min-width:${fixedTotal + floor(held)}px`;
+	});
+
 	function ordering(column: TableColumn): 'ascending' | 'descending' | 'none' | undefined {
 		if (!column.sortable) return undefined;
 		if (sort !== column.key) return 'none';
@@ -124,12 +143,12 @@
 </script>
 
 <div class={cn('overflow-auto', className)}>
-	<!-- `w-max min-w-full` with a fixed layout is what makes a stated width the width:
-	     the table is as wide as its columns, and stretches to the container only through
-	     the one column that stated none. A table left at `w-full` distributes the surplus
-	     across every column instead, and a drag then lands somewhere other than the
-	     pointer. -->
-	<table class={cn('w-full border-collapse text-sm', columns && 'w-max min-w-full table-fixed')}>
+	<!-- A fixed layout and a definite width are what make a stated width the width. The
+	     column that stated none takes the difference, so the table is the container wide
+	     until the others are dragged past it and it scrolls. A table left to size itself
+	     spreads the surplus over every column, and a drag then lands somewhere other than
+	     the pointer. -->
+	<table class={cn('w-full border-collapse text-sm', columns && 'table-fixed')} style={tableStyle}>
 		{#if columns}
 			<colgroup>
 				{#each columns as column (column.key)}
