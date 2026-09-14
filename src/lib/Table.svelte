@@ -242,9 +242,16 @@
 									onclick={() => onsort?.(column.key)}
 								>
 									{column.label}
-									{#if sort === column.key}
-										<span aria-hidden="true">{descending ? '↓' : '↑'}</span>
-									{/if}
+									<!-- Always drawn, faint until this column is the sort, so which headers order
+									     the table is visible at rest rather than only under a pointer. The three
+									     glyphs are one width in the mono face, so the label does not shift as the
+									     sort moves. -->
+									<span
+										aria-hidden="true"
+										class="font-mono {sort === column.key ? 'text-ink' : 'text-ink-faint'}"
+									>
+										{sort === column.key ? (descending ? '↓' : '↑') : '↕'}
+									</span>
 								</button>
 							{:else}
 								{column.label}
