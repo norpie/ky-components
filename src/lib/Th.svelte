@@ -16,12 +16,16 @@
 
 	// Columns carry their own gutter: right-aligned figures otherwise butt straight into the
 	// next heading, which is what "Limit priceCreated" was.
+	//
+	// The header rule is an inset shadow rather than a border. `border-collapse: collapse`
+	// gives the border between the header and the first row to the table, which scrolls,
+	// so a sticky header drawn with one loses its underline the moment it starts sticking.
 </script>
 
 <th
 	scope="col"
 	class={cn(
-		'sticky top-0 z-1 bg-surface px-2 pb-2 text-2xs font-normal text-ink-muted first:pl-0 last:pr-0',
+		'sticky top-0 z-1 bg-surface px-2 pb-2 text-2xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-0 last:pr-0',
 		align === 'right' ? 'text-right' : 'text-left',
 		className
 	)}
