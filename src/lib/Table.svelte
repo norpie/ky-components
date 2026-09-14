@@ -24,6 +24,14 @@
 		/** Whether the header cells carry drag handles. */
 		resizable?: boolean;
 		/**
+		 * Names the scroll region. Once the table overflows, the container becomes a
+		 * focusable region so a keyboard can scroll it, and a focus stop with no name
+		 * announces as "group".
+		 */
+		label?: string;
+		/** The scroll container, for a host that needs to return it to the top. */
+		viewport?: HTMLDivElement | null;
+		/**
 		 * Applied to the scroll container, which is where a height belongs. A sticky
 		 * header sticks to this element, so it needs a height here to stick to: without
 		 * one the container never scrolls, the page scrolls instead, and the header
@@ -40,6 +48,8 @@
 		descending = false,
 		onsort,
 		resizable = true,
+		label,
+		viewport = $bindable(null),
 		class: className
 	}: Props = $props();
 
@@ -135,6 +145,31 @@
 		return `width:100%;min-width:${fixedTotal + floor(held)}px`;
 	});
 
+	// A scroll container carries no keyboard affordance of its own in Chrome, so a
+	// table wider than its panel cannot be scrolled without a pointer. Focusable only
+	// while it overflows: a table that fits would otherwise be a tab stop that does
+	// nothing. One pixel of tolerance, because both figures are rounded.
+	let overflowing = $state(false);
+
+	$effect(() => {
+		const region = viewport;
+		if (!region) return;
+
+		const measure = () => {
+			overflowing =
+				region.scrollWidth - region.clientWidth > 1 || region.scrollHeight - region.clientHeight > 1;
+		};
+
+		// The table as well as the container: a drag changes the table's width without
+		// changing the container's.
+		const observer = new ResizeObserver(measure);
+		observer.observe(region);
+		if (region.firstElementChild) observer.observe(region.firstElementChild);
+		measure();
+
+		return () => observer.disconnect();
+	});
+
 	function ordering(column: TableColumn): 'ascending' | 'descending' | 'none' | undefined {
 		if (!column.sortable) return undefined;
 		if (sort !== column.key) return 'none';
@@ -142,7 +177,14 @@
 	}
 </script>
 
-<div class={cn('overflow-auto', className)}>
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<div
+	bind:this={viewport}
+	class={cn('overflow-auto', className)}
+	role={overflowing ? 'region' : undefined}
+	tabindex={overflowing ? 0 : undefined}
+	aria-label={overflowing ? label : undefined}
+>
 	<!-- A fixed layout and a definite width are what make a stated width the width. The
 	     column that stated none takes the difference, so the table is the container wide
 	     until the others are dragged past it and it scrolls. A table left to size itself
@@ -168,10 +210,14 @@
 						>
 							{#if column.sortable}
 								<!-- Inside the cell's own padding rather than replacing it, so a header
-								     sits over its column instead of eight pixels to the side of it. -->
+								     sits over its column instead of eight pixels to the side of it.
+								     The focus ring is drawn inward because the button spans the cell and
+								     the first and last columns have no outer padding for a ring to sit
+								     in, so an outset one is clipped by the scroll container. -->
 								<button
 									type="button"
-									class="w-full hover:text-ink {column.align === 'right'
+									class="w-full hover:text-ink focus-visible:-outline-offset-2 {column.align ===
+									'right'
 										? 'text-right'
 										: 'text-left'}"
 									class:text-ink={sort === column.key}
@@ -199,7 +245,7 @@
 									aria-label="Resize {column.label}"
 									aria-valuenow={width(column) ?? undefined}
 									aria-valuemin={floor(column)}
-									class="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none before:absolute before:inset-y-1 before:right-[3px] before:w-px hover:before:bg-line-strong"
+									class="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none before:absolute before:inset-y-1 before:right-[3px] before:w-px hover:before:bg-line-strong focus-visible:-outline-offset-2"
 									class:before:bg-line-strong={dragging === column.key}
 									onpointerdown={(event) => startDrag(event, column)}
 									onpointermove={(event) => moveDrag(event, column)}
