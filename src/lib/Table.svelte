@@ -32,6 +32,12 @@
 		/** The scroll container, for a host that needs to return it to the top. */
 		viewport?: HTMLDivElement | null;
 		/**
+		 * Whether the rows on screen answer a question the host has already moved past.
+		 * A re-sort keeps the old ordering until the response lands, and an ordering that
+		 * looks settled is read as the answer.
+		 */
+		busy?: boolean;
+		/**
 		 * Applied to the scroll container, which is where a height belongs. A sticky
 		 * header sticks to this element, so it needs a height here to stick to: without
 		 * one the container never scrolls, the page scrolls instead, and the header
@@ -50,6 +56,7 @@
 		resizable = true,
 		label,
 		viewport = $bindable(null),
+		busy = false,
 		class: className
 	}: Props = $props();
 
@@ -157,7 +164,8 @@
 
 		const measure = () => {
 			overflowing =
-				region.scrollWidth - region.clientWidth > 1 || region.scrollHeight - region.clientHeight > 1;
+				region.scrollWidth - region.clientWidth > 1 ||
+				region.scrollHeight - region.clientHeight > 1;
 		};
 
 		// The table as well as the container: a drag changes the table's width without
@@ -184,13 +192,23 @@
 	role={overflowing ? 'region' : undefined}
 	tabindex={overflowing ? 0 : undefined}
 	aria-label={overflowing ? label : undefined}
+	aria-busy={busy || undefined}
 >
 	<!-- A fixed layout and a definite width are what make a stated width the width. The
 	     column that stated none takes the difference, so the table is the container wide
 	     until the others are dragged past it and it scrolls. A table left to size itself
 	     spreads the surplus over every column, and a drag then lands somewhere other than
 	     the pointer. -->
-	<table class={cn('w-full border-collapse text-sm', columns && 'table-fixed')} style={tableStyle}>
+	<!-- The body alone dims, because the header is not stale: it carries the sort the host
+	     has already moved to, over rows still ordered by the one before it. -->
+	<table
+		class={cn(
+			'w-full border-collapse text-sm [&_tbody]:transition-opacity',
+			columns && 'table-fixed',
+			busy && '[&_tbody]:opacity-40'
+		)}
+		style={tableStyle}
+	>
 		{#if columns}
 			<colgroup>
 				{#each columns as column (column.key)}
