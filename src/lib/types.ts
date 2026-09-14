@@ -44,3 +44,29 @@ export interface RecordItem {
 	value?: string;
 	entries: RecordEntry[];
 }
+
+/**
+ * One column of a `Table` that sizes its own columns.
+ *
+ * Widths are pixels because a drag is pixels. A percentage cannot be added to a
+ * pointer delta without reading the container first, and the layout that made
+ * percentages necessary (`table-layout: auto`, where a stated width is a hint the
+ * browser may discard) is what a column model replaces.
+ */
+export interface TableColumn {
+	/** Stable identity: what a sort reports, and what a stored width is filed under. */
+	key: string;
+	label: string;
+	align?: 'left' | 'right';
+	/**
+	 * Width in pixels. Leave it off exactly one column: that column takes whatever is
+	 * left, so the table fills its container and the row rules reach its right edge.
+	 */
+	width?: number;
+	/** Floor for a drag. On the column with no width, the width it will not go below. */
+	minWidth?: number;
+	/** Whether the header is a button that reports a sort. */
+	sortable?: boolean;
+	/** Long form for the header cell's `title`. */
+	title?: string;
+}

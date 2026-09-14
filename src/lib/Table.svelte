@@ -1,18 +1,201 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
+	import Th from './Th.svelte';
+	import type { TableColumn } from './types.js';
 
 	interface Props {
+		/** With `columns`, the body rows. Without it, the whole table. */
 		children: Snippet;
-		/** Applied to the scroll container, which is where a height belongs. */
+		/**
+		 * The column model. Given one, the table sizes its columns in pixels and renders
+		 * the header row itself, so the caller supplies only `<tbody>`.
+		 */
+		columns?: TableColumn[];
+		/**
+		 * Widths in pixels, by column key. Bindable, so a host that wants a width to
+		 * survive a reload has somewhere to read it from and write it back to.
+		 */
+		widths?: Record<string, number>;
+		/** The column ordering the rows. The table reports a header press and orders nothing itself. */
+		sort?: string | null;
+		descending?: boolean;
+		onsort?: (key: string) => void;
+		/** Whether the header cells carry drag handles. */
+		resizable?: boolean;
+		/**
+		 * Applied to the scroll container, which is where a height belongs. A sticky
+		 * header sticks to this element, so it needs a height here to stick to: without
+		 * one the container never scrolls, the page scrolls instead, and the header
+		 * leaves with it.
+		 */
 		class?: string;
 	}
 
-	let { children, class: className }: Props = $props();
+	let {
+		children,
+		columns,
+		widths = $bindable({}),
+		sort = null,
+		descending = false,
+		onsort,
+		resizable = true,
+		class: className
+	}: Props = $props();
+
+	// The handles position against the header cell, which needs no `relative` of its own:
+	// `Th` is sticky, and sticky is a positioned value. Passing `relative` in would take
+	// the sticky away, because `cn` resolves the two as one conflict and the caller wins.
+
+	/** Narrow enough for a count, wide enough to keep a header legible. */
+	const MIN_WIDTH = 48;
+	/** One arrow key press. */
+	const STEP = 8;
+
+	// The column that states no width takes the remainder, which is what keeps the
+	// table exactly as wide as its container. Fixed layout hands leftover space to
+	// the columns that have no width of their own, so there is nothing to compute.
+	let elastic = $derived(columns?.find((column) => column.width == null)?.key ?? null);
+
+	function width(column: TableColumn): number | null {
+		if (column.key === elastic) return null;
+		return widths[column.key] ?? column.width ?? null;
+	}
+
+	function floor(column: TableColumn): number {
+		return column.minWidth ?? MIN_WIDTH;
+	}
+
+	function set(column: TableColumn, next: number): void {
+		widths = { ...widths, [column.key]: Math.round(Math.max(floor(column), next)) };
+	}
+
+	let dragging = $state<string | null>(null);
+	let origin = 0;
+	let originWidth = 0;
+
+	// Measured rather than read from `widths`, because a column that has never been
+	// dragged has no entry there and the declared width is not necessarily what the
+	// browser gave it.
+	function startDrag(event: PointerEvent, column: TableColumn): void {
+		const handle = event.currentTarget as HTMLElement;
+		const cell = handle.closest('th');
+		if (!cell) return;
+
+		handle.setPointerCapture(event.pointerId);
+		dragging = column.key;
+		origin = event.clientX;
+		originWidth = cell.getBoundingClientRect().width;
+		event.preventDefault();
+	}
+
+	function moveDrag(event: PointerEvent, column: TableColumn): void {
+		if (dragging !== column.key) return;
+		set(column, originWidth + (event.clientX - origin));
+	}
+
+	function endDrag(event: PointerEvent): void {
+		const handle = event.currentTarget as HTMLElement;
+		if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+		dragging = null;
+	}
+
+	/** The keyboard half of the handle, without which a width is pointer-only. */
+	function nudge(event: KeyboardEvent, column: TableColumn): void {
+		const current = width(column) ?? 0;
+
+		if (event.key === 'ArrowLeft') set(column, current - STEP);
+		else if (event.key === 'ArrowRight') set(column, current + STEP);
+		else if (event.key === 'Home' && column.width != null) set(column, column.width);
+		else return;
+
+		event.preventDefault();
+	}
+
+	function reset(column: TableColumn): void {
+		if (column.width != null) set(column, column.width);
+	}
+
+	function ordering(column: TableColumn): 'ascending' | 'descending' | 'none' | undefined {
+		if (!column.sortable) return undefined;
+		if (sort !== column.key) return 'none';
+		return descending ? 'descending' : 'ascending';
+	}
 </script>
 
 <div class={cn('overflow-auto', className)}>
-	<table class="w-full border-collapse text-sm">
+	<!-- `w-max min-w-full` with a fixed layout is what makes a stated width the width:
+	     the table is as wide as its columns, and stretches to the container only through
+	     the one column that stated none. A table left at `w-full` distributes the surplus
+	     across every column instead, and a drag then lands somewhere other than the
+	     pointer. -->
+	<table class={cn('w-full border-collapse text-sm', columns && 'w-max min-w-full table-fixed')}>
+		{#if columns}
+			<colgroup>
+				{#each columns as column (column.key)}
+					{@const px = width(column)}
+					<col style={px == null ? undefined : `width:${px}px`} />
+				{/each}
+			</colgroup>
+
+			<thead>
+				<tr>
+					{#each columns as column (column.key)}
+						<Th
+							align={column.align}
+							title={column.title}
+							aria-sort={ordering(column)}
+							style={column.key === elastic ? `min-width:${floor(column)}px` : undefined}
+						>
+							{#if column.sortable}
+								<!-- Inside the cell's own padding rather than replacing it, so a header
+								     sits over its column instead of eight pixels to the side of it. -->
+								<button
+									type="button"
+									class="w-full hover:text-ink {column.align === 'right'
+										? 'text-right'
+										: 'text-left'}"
+									class:text-ink={sort === column.key}
+									onclick={() => onsort?.(column.key)}
+								>
+									{column.label}
+									{#if sort === column.key}
+										<span aria-hidden="true">{descending ? '↓' : '↑'}</span>
+									{/if}
+								</button>
+							{:else}
+								{column.label}
+							{/if}
+
+							<!-- A button carrying `role="separator"`, which is what ARIA asks a width
+							     handle to be. The element is a button so that focus, the focus ring and
+							     the tab order come from the platform rather than from a `tabindex` on a
+							     `<div>`. -->
+							{#if resizable && column.key !== elastic}
+								<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
+								<button
+									type="button"
+									role="separator"
+									aria-orientation="vertical"
+									aria-label="Resize {column.label}"
+									aria-valuenow={width(column) ?? undefined}
+									aria-valuemin={floor(column)}
+									class="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none before:absolute before:inset-y-1 before:right-[3px] before:w-px hover:before:bg-line-strong"
+									class:before:bg-line-strong={dragging === column.key}
+									onpointerdown={(event) => startDrag(event, column)}
+									onpointermove={(event) => moveDrag(event, column)}
+									onpointerup={endDrag}
+									onpointercancel={endDrag}
+									onkeydown={(event) => nudge(event, column)}
+									ondblclick={() => reset(column)}
+								></button>
+							{/if}
+						</Th>
+					{/each}
+				</tr>
+			</thead>
+		{/if}
+
 		{@render children()}
 	</table>
 </div>

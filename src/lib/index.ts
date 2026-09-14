@@ -19,7 +19,14 @@ export { default as Th } from './Th.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { iconButtonClass } from './iconButton.js';
-export type { IconProps, RecordEntry, RecordItem, SegmentedItem, TabItem } from './types.js';
+export type {
+	IconProps,
+	RecordEntry,
+	RecordItem,
+	SegmentedItem,
+	TabItem,
+	TableColumn
+} from './types.js';
 
 // `cn` is exported because a consumer composing utilities onto a primitive needs the same
 // merge the primitive used. Two copies of tailwind-merge would each be right on their own
