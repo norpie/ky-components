@@ -1,4 +1,4 @@
-import type { Component } from 'svelte';
+import type { Component, Snippet } from 'svelte';
 
 type IconWeight = 'bold' | 'duotone' | 'fill' | 'light' | 'thin' | 'regular';
 
@@ -28,7 +28,13 @@ export interface SegmentedItem {
 /** One label/value pair inside a `RecordList` card. */
 export interface RecordEntry {
 	label: string;
-	value: string;
+	/**
+	 * A snippet where the table cell this replaces held a component rather than a string,
+	 * such as a `Meter`. It takes the record, so one snippet serves every card and reads
+	 * the figures off the row it is drawing. Rendered in place of the value text, without
+	 * the truncation and the mono face, since a component sizes itself.
+	 */
+	value: string | Snippet<[RecordItem]>;
 	/** For a value that carries its own colour, such as a side. */
 	class?: string;
 }
@@ -40,6 +46,11 @@ export interface RecordEntry {
 export interface RecordItem {
 	id: string;
 	title: string;
+	/**
+	 * Where the whole card navigates. A table row can carry a click handler beside the
+	 * anchor in its name cell, but a card is one tap target, so the link is the card.
+	 */
+	href?: string;
 	/** Rendered opposite the title: the figure the row is about. */
 	value?: string;
 	entries: RecordEntry[];
