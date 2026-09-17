@@ -67,8 +67,10 @@
 	--color-line: light-dark(#d7d3ce, #302e32);
 	--color-line-strong: light-dark(#bdb8b4, #464249);
 
-	--color-purple: light-dark(#671070, #9d18ae);
-	--color-purple-hover: light-dark(#7a1185, #b524c6);
+	/* K/Y purple, oklch hue 311.39. The light pair are fills carrying white text; the dark
+	   pair also has to read as text on the canvas, which the old #9d18ae did at 2.96:1. */
+	--color-purple: light-dark(#7c16aa, #a346d4);
+	--color-purple-hover: light-dark(#8b2cbb, #b360e3);
 	--color-green: light-dark(#14845a, #35b77e);
 	--color-red: light-dark(#bd3e50, #f06b79);
 	--color-amber: light-dark(#b68219, #d9a441);
