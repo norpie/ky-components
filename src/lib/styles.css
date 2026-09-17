@@ -92,30 +92,39 @@
 	--font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-	/* The scale this design actually uses. Dense trading chrome sits at 10–13px, so the
-	   familiar Tailwind names are re-pointed rather than supplemented.
+	/* The scale this design actually uses. Dense chrome sits at 11–14px, so the familiar
+	   Tailwind names are re-pointed rather than supplemented.
 
-	   Written in rem against a 16px root, so the sizes read as 9px, 10px, 11px and so on
-	   at the browser default. A host that moves its root font-size moves the whole system
-	   with it, the way browser zoom does: Tailwind's spacing scale is already rem, and the
-	   radius and shadow below follow so the chrome does not stay put while the type grows. */
-	--text-micro: 0.5625rem;
-	--text-2xs: 0.625rem;
-	--text-xs: 0.6875rem;
-	--text-sm: 0.75rem;
+	   Written in rem against a 16px root, so the sizes read as 10px, 11px, 12px and so on
+	   at the browser default.
+
+	   Both applications used to multiply this by a root `font-size: 110%`, because the
+	   design was approved at 110% browser zoom. That is not what zoom does. Zoom scales the
+	   pixel itself, so borders, outlines and images grow with everything else, and a root
+	   font-size moves only what is written in rem. It also left media queries behind, since
+	   rem in a query resolves against the browser default, so one application needed a viewport
+	   10% wider than the layout asked for. The 10% is in the numbers here instead. */
+	--text-micro: 0.625rem;
+	--text-2xs: 0.6875rem;
+	--text-xs: 0.75rem;
+	--text-sm: 0.8125rem;
 	--text-sm--line-height: 1.5;
-	--text-base: 0.8125rem;
+	--text-base: 0.875rem;
 	--text-base--line-height: 1.5;
-	--text-lg: 1rem;
-	--text-xl: 1.0625rem;
-	--text-2xl: 1.1875rem;
-	--text-3xl: 1.25rem;
-	--text-4xl: 1.375rem;
-	--text-5xl: 1.5rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.1875rem;
+	--text-2xl: 1.3125rem;
+	--text-3xl: 1.375rem;
+	--text-4xl: 1.5rem;
+	--text-5xl: 1.625rem;
+
+	/* Tailwind's spacing step, 0.25rem by default. Padding and gaps have to grow with the
+	   type or the chrome closes in on it, and this is the one declaration that does it. */
+	--spacing: 0.275rem;
 
 	--radius-soft: 0.125rem;
 
-	--shadow-panel: 0 0.75rem 2rem var(--color-shadow-tint);
+	--shadow-panel: 0 0.8125rem 2.25rem var(--color-shadow-tint);
 }
 
 @layer base {
