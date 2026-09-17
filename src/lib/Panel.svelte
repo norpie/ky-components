@@ -1,13 +1,16 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import type { Component, Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
+	import type { IconProps } from './types.js';
 
 	interface Props {
 		children: Snippet;
 		/** Small uppercase kicker above the title. */
 		eyebrow?: string;
 		title?: string;
+		/** Drawn in the accent, on the title's own line. Needs a title to sit beside. */
+		icon?: Component<IconProps>;
 		/** Set when the panel's own aria-labelledby should point at the heading. */
 		titleId?: string;
 		as?: 'h1' | 'h2';
@@ -21,6 +24,7 @@
 		children,
 		eyebrow,
 		title,
+		icon: Icon,
 		titleId,
 		as = 'h2',
 		action,
@@ -44,14 +48,22 @@
 		     sized by it, which is how the chart panel gives its plot the height left over.
 		     `shrink-0` is there for the same reason. -->
 		<div class="mb-4 flex shrink-0 items-start justify-between gap-3.5">
-			<div>
+			<div class="min-w-0">
 				{#if eyebrow}<Eyebrow>{eyebrow}</Eyebrow>{/if}
 				{#if title}
 					<svelte:element
 						this={as}
 						id={titleId}
-						class={cn('mt-1 font-medium text-ink', as === 'h1' ? 'text-xl' : 'text-lg')}
+						class={cn(
+							'mt-1 flex items-center gap-2 font-medium text-ink',
+							as === 'h1' ? 'text-xl' : 'text-lg'
+						)}
 					>
+						<!-- Sized in em rather than the 19px the rail buttons use, so the icon grows with
+						     the heading it is set against and with a host that moves its root font size. -->
+						{#if Icon}
+							<span class="shrink-0 text-purple"><Icon size="1.15em" weight="light" /></span>
+						{/if}
 						{title}
 					</svelte:element>
 				{/if}
