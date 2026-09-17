@@ -25,6 +25,21 @@ export interface SegmentedItem {
 	tone?: 'neutral' | 'accent' | 'buy' | 'sell';
 }
 
+/**
+ * One row of a `Combobox`: what it is, and the figure beside it.
+ *
+ * `Select` takes the same three fields inline. It is spelled out here because a combobox
+ * row can be drawn by the caller's own snippet, and the snippet has to name the type it
+ * is handed.
+ */
+export interface ChoiceItem {
+	value: string;
+	label: string;
+	/** A figure at the right of the row: a count, a price. */
+	note?: string;
+	disabled?: boolean;
+}
+
 /** One label/value pair inside a `RecordList` card. */
 export interface RecordEntry {
 	label: string;

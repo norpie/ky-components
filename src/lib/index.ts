@@ -1,4 +1,5 @@
 export { default as Button } from './Button.svelte';
+export { default as Combobox } from './Combobox.svelte';
 export { default as Eyebrow } from './Eyebrow.svelte';
 export { default as Field } from './Field.svelte';
 export { default as IconButton } from './IconButton.svelte';
@@ -28,6 +29,7 @@ export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { iconButtonClass } from './iconButton.js';
 export type {
+	ChoiceItem,
 	IconProps,
 	RecordEntry,
 	RecordItem,
