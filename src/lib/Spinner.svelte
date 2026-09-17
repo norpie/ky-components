@@ -1,0 +1,24 @@
+<script lang="ts">
+	import { cn } from './cn.js';
+
+	interface Props {
+		/** What is being waited on. Announced, so a busy control is not silent. */
+		label?: string;
+		/** Sized in em, so it matches whatever text it sits beside. */
+		class?: string;
+	}
+
+	let { label, class: className }: Props = $props();
+</script>
+
+<span
+	class={cn(
+		'inline-block size-[1em] shrink-0 animate-spin rounded-full',
+		// Three sides in the track colour and one in the accent is what makes the
+		// rotation visible; a ring of one colour spins and looks still.
+		'border-2 border-line-strong border-t-purple',
+		className
+	)}
+	role="status"
+	aria-label={label}
+></span>
