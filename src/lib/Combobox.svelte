@@ -107,7 +107,7 @@
 		<Combobox.Content
 			sideOffset={5}
 			class={cn(
-				'z-50 max-h-72 w-[var(--bits-combobox-anchor-width)] min-w-48 overflow-hidden rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-50 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass
 			)}
 		>
