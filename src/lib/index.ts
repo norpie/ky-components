@@ -26,6 +26,7 @@ export { default as Td } from './Td.svelte';
 export { default as TextAction } from './TextAction.svelte';
 export { default as Th } from './Th.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
+export { default as WorldMap } from './WorldMap.svelte';
 
 export { iconButtonClass } from './iconButton.js';
 export type {
@@ -35,7 +36,14 @@ export type {
 	RecordItem,
 	SegmentedItem,
 	TabItem,
-	TableColumn
+	TableColumn,
+	WorldCamera,
+	MapColor,
+	MapFeature,
+	MapPointFeature,
+	MapLineFeature,
+	MapPolygonFeature,
+	MapLayer
 } from './types.js';
 
 // `cn` is exported because a consumer composing utilities onto a primitive needs the same
