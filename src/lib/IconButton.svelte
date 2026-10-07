@@ -47,7 +47,7 @@
 			<Tooltip.Content
 				side="right"
 				sideOffset={8}
-				class="z-50 rounded-soft border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
+				class="z-70 rounded-soft border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
 			>
 				{label}
 			</Tooltip.Content>

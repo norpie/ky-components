@@ -60,7 +60,7 @@
 		<Select.Content
 			sideOffset={5}
 			class={cn(
-				'z-50 max-h-64 min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-70 max-h-64 min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass
 			)}
 		>
