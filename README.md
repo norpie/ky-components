@@ -46,7 +46,7 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 | Structure  | `Panel`, `PageHeader`, `Eyebrow`, `Modal`, `TooltipProvider`  |
 | Navigation | `Tabs`, `TabPanel`, `SegmentedControl`                        |
 | Forms      | `Field`, `Input`, `Select`                                    |
-| Data       | `Table`, `Th`, `Td`, `Meter`, `StatusBadge`                   |
+| Data       | `Table`, `Th`, `Td`, `Meter`, `StatusBadge`, `OrderBook`      |
 | Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript` |
 
 Icons are not a dependency. `IconButton` and `SegmentedControl` take a component matching

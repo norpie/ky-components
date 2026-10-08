@@ -11,6 +11,7 @@ export { default as MenuRadioItem } from './MenuRadioItem.svelte';
 export { default as MenuSeparator } from './MenuSeparator.svelte';
 export { default as Meter } from './Meter.svelte';
 export { default as Modal } from './Modal.svelte';
+export { default as OrderBook } from './OrderBook.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as RecordList } from './RecordList.svelte';
 export { default as SegmentedControl } from './SegmentedControl.svelte';
@@ -30,6 +31,8 @@ export { default as WorldMap } from './WorldMap.svelte';
 
 export { iconButtonClass } from './iconButton.js';
 export type {
+	BookLevel,
+	BookSide,
 	ChoiceItem,
 	IconProps,
 	RecordEntry,

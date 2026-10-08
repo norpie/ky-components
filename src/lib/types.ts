@@ -79,6 +79,17 @@ export interface RecordItem {
  * percentages necessary (`table-layout: auto`, where a stated width is a hint the
  * browser may discard) is what a column model replaces.
  */
+/** One price level of an order book. `price` is whatever unit the host's formatter reads. */
+export interface BookLevel {
+	price: number;
+	amount: number;
+	/** A short marker drawn beside the price, such as who is quoting the level. */
+	tag?: string;
+}
+
+/** The side a picked level trades on: picking an ask buys. */
+export type BookSide = 'buy' | 'sell';
+
 export interface TableColumn {
 	/** Stable identity: what a sort reports, and what a stored width is filed under. */
 	key: string;
