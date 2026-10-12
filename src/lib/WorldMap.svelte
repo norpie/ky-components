@@ -43,7 +43,7 @@
 	let probe: HTMLSpanElement;
 	let width = $state(0);
 	let height = $state(0);
-	let hovered = $state<{ layer: MapLayer; feature: MapFeature } | null>(null);
+	let hovered = $state.raw<{ layer: MapLayer; feature: MapFeature } | null>(null);
 	let cursor = $state({ x: 0, y: 0 });
 	let failed = $state(false);
 
