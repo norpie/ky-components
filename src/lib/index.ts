@@ -14,6 +14,7 @@ export { default as Modal } from './Modal.svelte';
 export { default as OrderBook } from './OrderBook.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as RecordList } from './RecordList.svelte';
+export { default as ServiceSwitcher } from './ServiceSwitcher.svelte';
 export { default as SegmentedControl } from './SegmentedControl.svelte';
 export { default as Select } from './Select.svelte';
 export { default as Skeleton } from './Skeleton.svelte';
@@ -30,6 +31,7 @@ export { default as TooltipProvider } from './TooltipProvider.svelte';
 export { default as WorldMap } from './WorldMap.svelte';
 
 export { iconButtonClass } from './iconButton.js';
+export { services, serviceUrl, type KyService, type PageLocation } from './services.js';
 export type {
 	BookLevel,
 	BookSide,
