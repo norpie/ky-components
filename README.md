@@ -39,17 +39,32 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 
 ## What is in it
 
-|            |                                                               |
-| ---------- | ------------------------------------------------------------- |
-| Actions    | `Button`, `IconButton`, `TextAction`                          |
-| Structure  | `Panel`, `PageHeader`, `Eyebrow`, `Modal`, `TooltipProvider`  |
-| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`                        |
-| Forms      | `Field`, `Input`, `Select`                                    |
-| Data       | `Table`, `Th`, `Td`, `Meter`, `StatusBadge`, `OrderBook`      |
-| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript` |
+|            |                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------- |
+| Actions    | `Button`, `IconButton`, `TextAction`                                                    |
+| Structure  | `Panel`, `PageHeader`, `Eyebrow`, `Modal`, `TooltipProvider`                            |
+| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `ServiceSwitcher`                               |
+| Forms      | `Field`, `Input`, `Select`                                                              |
+| Data       | `Table`, `Th`, `Td`, `Meter`, `StatusBadge`, `OrderBook`                                |
+| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `services`, `serviceUrl` |
 
 Icons are not a dependency. `IconButton` and `SegmentedControl` take a component matching
 `IconProps`, which phosphor-svelte's icons satisfy, so a host picks its own icon set.
+
+## The service switcher
+
+`ServiceSwitcher` is the "K/Y <app>" label at the left of a console's navbar, as a menu of
+every K/Y service. A host passes its own service's id:
+
+```svelte
+<ServiceSwitcher current="bi" />
+```
+
+Each link is built by `serviceUrl` from the current page: the service's subdomain on the
+page's parent domain, with the same protocol and port, so `assets.ky.test` links to
+`https://bi.ky.test/`. A page on a host with fewer than three labels or on an IP address
+(`localhost`, `myhost.local:5173`) has no sibling services, and the menu shows them
+disabled with a note. A new service is one entry in `src/lib/services.ts`.
 
 ## The theme
 
