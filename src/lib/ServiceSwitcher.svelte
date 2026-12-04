@@ -59,9 +59,7 @@
 		<MenuItem
 			disabled={!isCurrent && !url}
 			class={cn(isCurrent && 'text-ink')}
-			onSelect={() => {
-				if (url) window.location.assign(url);
-			}}
+			href={url ?? undefined}
 		>
 			<svg
 				viewBox="0 0 12 12"
