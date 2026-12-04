@@ -6,21 +6,31 @@
 	interface Props {
 		children: Snippet;
 		onSelect?: () => void;
+		/** Renders the item as a link, so middle-click and "open in new tab" work. */
+		href?: string;
 		disabled?: boolean;
 		class?: string;
 	}
 
-	let { children, onSelect, disabled = false, class: className }: Props = $props();
+	let { children, onSelect, href, disabled = false, class: className }: Props = $props();
+
+	const itemClass = $derived(
+		cn(
+			'flex cursor-pointer items-center gap-2 rounded-soft px-2 py-1.75 text-sm text-ink-muted',
+			'data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink',
+			className
+		)
+	);
 </script>
 
-<DropdownMenu.Item
-	{disabled}
-	onSelect={() => onSelect?.()}
-	class={cn(
-		'flex cursor-pointer items-center gap-2 rounded-soft px-2 py-1.75 text-sm text-ink-muted',
-		'data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink',
-		className
-	)}
->
-	{@render children()}
-</DropdownMenu.Item>
+{#if href && !disabled}
+	<DropdownMenu.Item onSelect={() => onSelect?.()} class={itemClass}>
+		{#snippet child({ props })}
+			<a {...props} {href}>{@render children()}</a>
+		{/snippet}
+	</DropdownMenu.Item>
+{:else}
+	<DropdownMenu.Item {disabled} onSelect={() => onSelect?.()} class={itemClass}>
+		{@render children()}
+	</DropdownMenu.Item>
+{/if}
