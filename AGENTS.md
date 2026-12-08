@@ -1,8 +1,41 @@
-# ky-components
+# ky-components: working notes for agents
 
 K/Y Group's Svelte component library. Svelte 5 runes, Tailwind CSS 4, bits-ui, packaged by
 `@sveltejs/package`. What the code will not tell you is below. [README.md](README.md) covers
 what the package is and how a host wires it up.
+
+## Commands
+
+The dev shell is `flake.nix` (Node 24), loaded by direnv through `.envrc`; outside direnv,
+prefix commands with `nix develop -c`. Run them from the repository root, or the worktree's
+root.
+
+| What                             | Command          |
+| -------------------------------- | ---------------- |
+| Install dependencies             | `npm ci`         |
+| Type check (before every commit) | `npm run check`  |
+| Lint (before every commit)       | `npm run lint`   |
+| Build (before every commit)      | `npm run build`  |
+| Format                           | `npm run format` |
+
+There is no test suite; check, lint and build are the gate.
+They pass clean; any error or warning is real.
+
+They are for changes to `src/`, `package.json`, `package-lock.json`, `flake.nix`, `flake.lock`
+and the tool configs (`svelte.config.js`, `tsconfig.json`, `eslint.config.js`,
+`prettier.config.js`). A change that touches none of these (notes, scripts) skips them, except that `npm run lint` also runs Prettier over Markdown.
+
+A worktree has no `node_modules`; run `npm ci` in it first.
+
+## Before calling anything done
+
+```sh
+nix develop -c npm run check
+nix develop -c npm run lint
+nix develop -c npm run build
+```
+
+All three must be clean. Then build the consuming application too.
 
 ## The palette is written once, and there is no `dark:` variant
 
@@ -88,40 +121,7 @@ Inside `src/lib` there is no `$lib` alias — this package has no SvelteKit. `im
 from './cn.js'`, pointing at `cn.ts`, because that is the name svelte-package emits and what
 the extension has to say for the output to resolve as ESM.
 
-## Before calling anything done
-
-```sh
-nix develop -c npm run check
-nix develop -c npm run lint
-nix develop -c npm run build
-```
-
-All three must be clean. Then build the consuming application too.
-
 ## The Svelte MCP server
 
 Available and worth using: `list-sections` to find documentation, `get-documentation` to
 read it, `svelte-autofixer` on any Svelte code before you hand it over.
-
-## Commands
-
-The dev shell is `flake.nix` (Node 24), loaded by direnv through `.envrc`; outside direnv,
-prefix commands with `nix develop -c`. Run them from the repository root, or the worktree's
-root.
-
-| What                             | Command          |
-| -------------------------------- | ---------------- |
-| Install dependencies             | `npm ci`         |
-| Type check (before every commit) | `npm run check`  |
-| Lint (before every commit)       | `npm run lint`   |
-| Build (before every commit)      | `npm run build`  |
-| Format                           | `npm run format` |
-
-There is no test suite; check, lint and build are the gate.
-They pass clean; any error or warning is real.
-
-They are for changes to `src/`, `package.json`, `package-lock.json`, `flake.nix`, `flake.lock`
-and the tool configs (`svelte.config.js`, `tsconfig.json`, `eslint.config.js`,
-`prettier.config.js`). A change that touches none of these (notes, scripts) skips them, except that `npm run lint` also runs Prettier over Markdown.
-
-A worktree has no `node_modules`; run `npm ci` in it first.
