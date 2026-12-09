@@ -372,6 +372,15 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', title: 'Sizes and inside a button' }]
 	},
 	{
+		slug: 'toaster',
+		name: 'Toaster',
+		group: 'Feedback',
+		summary: 'Toasts for the result of an action: `toast.success` times out, `toast.error` stays.',
+		components: ['Toaster'],
+		api: ['toast', 'ToastOptions'],
+		examples: [{ file: 'Basic', title: 'Success and error' }]
+	},
+	{
 		slug: 'skeleton',
 		name: 'Skeleton',
 		group: 'Feedback',

@@ -300,7 +300,8 @@ export const EXPORT_FILES = [
 	'services.ts',
 	'cn.ts',
 	'iconButton.ts',
-	'theme.svelte.ts'
+	'theme.svelte.ts',
+	'toast.svelte.ts'
 ];
 
 /**

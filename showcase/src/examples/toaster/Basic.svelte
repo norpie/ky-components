@@ -1,0 +1,28 @@
+<script lang="ts">
+	import { Button, Toaster, toast } from 'ky-components';
+</script>
+
+<div class="flex flex-wrap gap-2">
+	<Button onclick={() => toast.success('Order placed')}>Order placed</Button>
+	<Button
+		onclick={() =>
+			toast.error(
+				'Insufficient balance: the order needs $1,200.00 and the account holds $940.50.',
+				{
+					title: 'Order refused'
+				}
+			)}
+	>
+		Order refused
+	</Button>
+	<Button
+		onclick={() =>
+			toast.success('The funds arrive once the bank confirms it.', {
+				title: 'Withdrawal requested'
+			})}
+	>
+		Withdrawal requested
+	</Button>
+</div>
+
+<Toaster />
