@@ -81,18 +81,16 @@ against its own directory, which is `dist/` once packaged.
 The glob form is deliberate. A bare directory is filtered by the same content heuristics that
 excluded `node_modules` in the first place.
 
-## Spacing comes from the scale, and the scale is 1px
+## Spacing comes from the scale
 
-`--spacing` is Tailwind's 4px and fractional multipliers are real utilities: `p-4.5` is 18px,
-`gap-1.25` is 5px, `pt-1.75` is 7px. Quarter steps put the grid at 1px, and the two
-repositories use 43 of them.
+`--spacing` is `0.275rem` (4.4px), not Tailwind's 4px: one change made the whole design 10%
+bigger in its own numbers rather than through a root font-size, and the type scale moved with
+it. Fractional multipliers are real utilities, so `p-4.5` is 19.8px and `gap-1.25` is 5.5px.
+There is no whole-pixel grid; values land on fractions of a pixel.
 
-This file used to claim a 2px grid and say that converting the old stylesheet had snapped
-the odd values away. It had not: 5, 7, 9, 11 and 13 are all still here, because dense
-trading chrome at 10–13px genuinely wants them and `gap-1.5` where `gap-1.25` belongs is a
-visible 1px. The rule that survives is the one that was doing the work anyway — **reach for
-the scale, not for `p-[13px]`** — so a value is a multiplier of `--spacing` and changing
-`--spacing` still moves everything at once.
+Odd steps such as `gap-1.25` and `pt-1.75` are still here because dense trading chrome wants
+them. The rule is **reach for the scale, not for `p-[13px]`**, so a value is a multiplier of
+`--spacing` and changing `--spacing` still moves everything at once.
 
 ## Component rules
 
