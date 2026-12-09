@@ -332,6 +332,26 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'pager',
+		name: 'Pager',
+		group: 'Navigation',
+		summary:
+			'First page and Next page, for a list read by cursor. A URL makes a control a link and a function makes it a button; without either it is disabled.',
+		components: ['Pager'],
+		examples: [
+			{
+				file: 'Callbacks',
+				title: 'With callbacks',
+				note: 'Both are disabled while a page loads, and keep the keyboard focus.'
+			},
+			{
+				file: 'Links',
+				title: 'With links',
+				note: 'In SvelteKit, options such as `data-sveltekit-noscroll` go on the Pager itself.'
+			}
+		]
+	},
+	{
 		slug: 'field',
 		name: 'Field',
 		group: 'Forms',

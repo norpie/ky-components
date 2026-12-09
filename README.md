@@ -39,15 +39,15 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 
 ## What is in it
 
-|            |                                                                                                                                   |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Actions    | `Button`, `IconButton`, `TextAction`                                                                                              |
-| Structure  | `Panel`, `Eyebrow`, `Modal`, `ConfirmDialog`, `TooltipProvider`                                                                   |
-| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `Menu`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuSeparator`, `ServiceSwitcher` |
-| Forms      | `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Combobox`                                                                    |
-| Data       | `Table`, `Th`, `Td`, `RecordList`, `DescriptionList`, `Meter`, `StatusBadge`, `OrderBook`                                         |
-| Feedback   | `Alert`, `Spinner`, `Skeleton`, `SkeletonRows`                                                                                    |
-| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `serviceUrl`                                  |
+|            |                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Actions    | `Button`, `IconButton`, `TextAction`                                                                                                       |
+| Structure  | `Panel`, `Eyebrow`, `Modal`, `ConfirmDialog`, `TooltipProvider`                                                                            |
+| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `Menu`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuSeparator`, `Pager`, `ServiceSwitcher` |
+| Forms      | `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Combobox`                                                                             |
+| Data       | `Table`, `Th`, `Td`, `RecordList`, `DescriptionList`, `Meter`, `StatusBadge`, `OrderBook`                                                  |
+| Feedback   | `Alert`, `Spinner`, `Skeleton`, `SkeletonRows`                                                                                             |
+| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `serviceUrl`                                           |
 
 Icons are not a dependency. `IconButton` and `SegmentedControl` take a component matching
 `IconProps`, which phosphor-svelte's icons satisfy, so a host picks its own icon set.
