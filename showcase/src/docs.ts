@@ -233,6 +233,11 @@ export const docs: Doc[] = [
 				file: 'Basic',
 				title: 'Current service',
 				note: 'On an IP address or a one-label host such as 127.0.0.1 there are no sibling services, so the links are disabled.'
+			},
+			{
+				file: 'Custom',
+				title: 'Its own list of services',
+				note: "Without `services` the menu lists K/Y's own, the exported `services`."
 			}
 		]
 	},

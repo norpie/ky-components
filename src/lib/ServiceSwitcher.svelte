@@ -2,15 +2,18 @@
 	import Menu from './Menu.svelte';
 	import MenuItem from './MenuItem.svelte';
 	import { cn } from './cn.js';
-	import { services, serviceUrl } from './services.js';
+	import * as ky from './services.js';
+	import type { KyService } from './services.js';
 
 	interface Props {
 		/** The id of the service this page belongs to, from `services`. */
 		current: string;
+		/** The services the menu lists, in order. Defaults to K/Y's own, the exported `services`. */
+		services?: readonly KyService[];
 		class?: string;
 	}
 
-	let { current, class: className }: Props = $props();
+	let { current, services = ky.services, class: className }: Props = $props();
 
 	let open = $state(false);
 	let currentService = $derived(services.find((service) => service.id === current));
@@ -20,7 +23,7 @@
 		open
 			? services.map((service) => ({
 					service,
-					url: service.id === current ? null : serviceUrl(service, window.location)
+					url: service.id === current ? null : ky.serviceUrl(service, window.location)
 				}))
 			: []
 	);

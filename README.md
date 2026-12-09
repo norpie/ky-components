@@ -65,7 +65,12 @@ Each link is built by `serviceUrl` from the current page: the service's subdomai
 page's parent domain, with the same protocol and port, so `assets.ky.test` links to
 `https://bi.ky.test/`. A page on a host with fewer than three labels or on an IP address
 (`localhost`, `myhost.local:5173`) has no sibling services, and the menu shows them
-disabled with a note. A new service is one entry in `src/lib/services.ts`.
+disabled with a note. A new K/Y service is one entry in `src/lib/services.ts`. A host with
+other services passes its own list, of the exported `KyService` type:
+
+```svelte
+<ServiceSwitcher current="docs" services={[{ id: 'docs', name: 'Docs', subdomain: 'docs' }]} />
+```
 
 ## The theme
 
