@@ -256,6 +256,22 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'breadcrumb',
+		name: 'Breadcrumb',
+		group: 'Navigation',
+		summary:
+			'The trail from the root to the current page, for a top bar. A crumb with an `href` is a link and the last is the current page. Below the sm breakpoint only the last shows.',
+		components: ['Breadcrumb'],
+		api: ['Crumb'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'A link, a plain crumb and the current page',
+				note: 'Narrow the window below sm to see only "Timber boards".'
+			}
+		]
+	},
+	{
 		slug: 'field',
 		name: 'Field',
 		group: 'Forms',

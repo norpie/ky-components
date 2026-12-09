@@ -189,3 +189,10 @@ export interface SwitcherEntry {
 	/** Shown at the right of the menu row. Display only: the host binds the keys. */
 	shortcut?: string;
 }
+
+/** One step of a `Breadcrumb`. */
+export interface Crumb {
+	label: string;
+	/** Already resolved by the caller, as a `SidebarLink`'s is. Without it the crumb is plain text. */
+	href?: string;
+}

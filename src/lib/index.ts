@@ -1,3 +1,4 @@
+export { default as Breadcrumb } from './Breadcrumb.svelte';
 export { default as Button } from './Button.svelte';
 export { default as Combobox } from './Combobox.svelte';
 export { default as CopyField } from './CopyField.svelte';
@@ -42,6 +43,7 @@ export type {
 	BookLevel,
 	BookSide,
 	ChoiceItem,
+	Crumb,
 	IconProps,
 	RecordEntry,
 	RecordItem,
