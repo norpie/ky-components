@@ -196,3 +196,20 @@ export interface Crumb {
 	/** Already resolved by the caller, as a `SidebarLink`'s is. Without it the crumb is plain text. */
 	href?: string;
 }
+
+/** One figure in a `StatRow`. */
+export interface Stat {
+	label: string;
+	/** The figure as shown, usually rounded or abbreviated. */
+	value: string;
+	/** The full figure, shown on hover over the value. */
+	exact?: string | null;
+	/** One muted line under the value, wrapping to two at most. */
+	note?: string;
+	/** Shown in amber in place of `note`. */
+	warn?: string;
+	/** Further explanation, in a tooltip on an info mark beside the label. */
+	detail?: string;
+	/** A class for the value's colour, such as `text-green` for a rise. Defaults to `text-ink`. */
+	tone?: string;
+}

@@ -349,6 +349,23 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'stat-row',
+		name: 'StatRow',
+		group: 'Data',
+		summary:
+			"A page's headline figures in one flat row with dividers: a label, the value and one muted note. Below the md breakpoint it becomes a two-column grid.",
+		components: ['StatRow'],
+		api: ['Stat'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'Detail, warn, exact and tone',
+				note: 'Hover a value for its exact figure and the info mark for its detail. A warning replaces the note.'
+			}
+		]
+	},
+	{
 		slug: 'table',
 		name: 'Table',
 		group: 'Data',

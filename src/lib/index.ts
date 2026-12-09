@@ -26,6 +26,7 @@ export { default as SidebarToggle } from './SidebarToggle.svelte';
 export { default as Skeleton } from './Skeleton.svelte';
 export { default as SkeletonRows } from './SkeletonRows.svelte';
 export { default as Spinner } from './Spinner.svelte';
+export { default as StatRow } from './StatRow.svelte';
 export { default as StatusBadge } from './StatusBadge.svelte';
 export { default as TabPanel } from './TabPanel.svelte';
 export { default as Table } from './Table.svelte';
@@ -50,6 +51,7 @@ export type {
 	RecordItem,
 	SegmentedItem,
 	SidebarGroup,
+	Stat,
 	SidebarLink,
 	SwitcherEntry,
 	TabItem,
