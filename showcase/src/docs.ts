@@ -228,7 +228,7 @@ export const docs: Doc[] = [
 		summary:
 			"A console's name at the left of its navbar, as a menu of its sibling applications on neighbouring subdomains.",
 		components: ['ServiceSwitcher'],
-		api: ['Service', 'serviceUrl', 'services'],
+		api: ['Service', 'serviceUrl'],
 		examples: [
 			{
 				file: 'Basic',
@@ -520,13 +520,12 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', title: 'Reading and setting the scheme' }]
 	},
 	{
-		slug: 'services',
-		name: 'services',
+		slug: 'service-url',
+		name: 'serviceUrl',
 		group: 'Helpers',
-		summary:
-			'The list of K/Y services and the function that builds a link to one from the current page.',
+		summary: 'Builds the link to a sibling service from the current page, as ServiceSwitcher does.',
 		components: [],
-		api: ['services', 'serviceUrl', 'KyService', 'PageLocation'],
+		api: ['serviceUrl', 'Service', 'PageLocation'],
 		examples: [
 			{
 				file: 'Urls',

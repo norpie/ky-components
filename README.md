@@ -47,7 +47,7 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 | Forms      | `Field`, `Input`, `Select`, `Combobox`                                                                                            |
 | Data       | `Table`, `Th`, `Td`, `RecordList`, `Meter`, `StatusBadge`, `OrderBook`                                                            |
 | Feedback   | `Spinner`, `Skeleton`, `SkeletonRows`                                                                                             |
-| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `services`, `serviceUrl`                      |
+| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `serviceUrl`                                  |
 
 Icons are not a dependency. `IconButton` and `SegmentedControl` take a component matching
 `IconProps`, which phosphor-svelte's icons satisfy, so a host picks its own icon set.

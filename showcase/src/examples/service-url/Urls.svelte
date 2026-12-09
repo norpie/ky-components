@@ -1,9 +1,14 @@
 <script lang="ts">
-	import { serviceUrl, services, type PageLocation } from 'ky-components';
+	import { serviceUrl, type PageLocation, type Service } from 'ky-components';
+
+	const services: Service[] = [
+		{ id: 'crm', name: 'CRM', subdomain: 'crm' },
+		{ id: 'billing', name: 'Billing', subdomain: 'billing' }
+	];
 
 	const pages: PageLocation[] = [
-		{ protocol: 'https:', hostname: 'assets.ky.test', port: '' },
-		{ protocol: 'http:', hostname: 'bi.example.com', port: '8080' },
+		{ protocol: 'https:', hostname: 'support.acme.test', port: '' },
+		{ protocol: 'http:', hostname: 'billing.example.com', port: '8080' },
 		{ protocol: 'http:', hostname: '127.0.0.1', port: '5175' }
 	];
 </script>

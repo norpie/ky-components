@@ -5,16 +5,6 @@ export interface Service {
 	subdomain: string;
 }
 
-/** @deprecated Renamed `Service`; kept for one release. */
-export type KyService = Service;
-
-/** @deprecated Pass the list to `ServiceSwitcher` yourself; this one goes in the next release. */
-export const services: readonly Service[] = [
-	{ id: 'bi', name: 'BI', subdomain: 'bi' },
-	{ id: 'assets', name: 'Assets', subdomain: 'assets' },
-	{ id: 'exchange', name: 'Exchange', subdomain: 'exchange' }
-];
-
 /** The parts of a `Location` or `URL` that a service link is built from. */
 export type PageLocation = Pick<Location, 'protocol' | 'hostname' | 'port'>;
 
