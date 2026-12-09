@@ -8,8 +8,9 @@
 		{ value: 'fittings', label: 'Brass fittings', note: '0', disabled: true }
 	];
 	let value = $state('');
+	let open = $state(true);
 </script>
 
 <div class="max-w-72">
-	<Combobox {items} bind:value label="Item" placeholder="Search items" />
+	<Combobox {items} bind:value bind:open label="Item" placeholder="Search items" />
 </div>

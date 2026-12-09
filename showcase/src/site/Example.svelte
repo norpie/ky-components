@@ -59,25 +59,6 @@
 		});
 		return () => (current = false);
 	});
-
-	// Select, Combobox and IconButton have no `open` prop, so their triggers get the events bits-ui
-	// opens them on. A library `open` prop would replace this.
-	$effect(() => {
-		if (!open || !box || !Live) return;
-		const target = box;
-		const timer = setTimeout(() => {
-			const pointer = { pointerType: 'mouse', bubbles: true };
-			for (const trigger of target.querySelectorAll(
-				'[data-select-trigger], [data-combobox-trigger]'
-			)) {
-				trigger.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, button: 0 }));
-			}
-			for (const trigger of target.querySelectorAll('[data-tooltip-trigger]')) {
-				trigger.dispatchEvent(new PointerEvent('pointerenter', pointer));
-			}
-		}, 100);
-		return () => clearTimeout(timer);
-	});
 </script>
 
 <section class="mt-6">

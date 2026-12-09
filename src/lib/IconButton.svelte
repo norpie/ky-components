@@ -21,6 +21,11 @@
 		 * would hide a label that changes in response, such as "Copied".
 		 */
 		keepTooltipOnClick?: boolean;
+		/**
+		 * Whether the tooltip is showing. Named for the tooltip because an icon button that opens
+		 * something says so through `aria-expanded`.
+		 */
+		tooltipOpen?: boolean;
 	}
 
 	let {
@@ -32,11 +37,16 @@
 		'aria-expanded': ariaExpanded,
 		onclick,
 		class: className,
-		keepTooltipOnClick = false
+		keepTooltipOnClick = false,
+		tooltipOpen = $bindable(false)
 	}: Props = $props();
 </script>
 
-<Tooltip.Root delayDuration={450} disableCloseOnTriggerClick={keepTooltipOnClick}>
+<Tooltip.Root
+	bind:open={tooltipOpen}
+	delayDuration={450}
+	disableCloseOnTriggerClick={keepTooltipOnClick}
+>
 	<Tooltip.Trigger
 		class={cn(iconButtonClass({ active, showLabel }), className)}
 		{disabled}

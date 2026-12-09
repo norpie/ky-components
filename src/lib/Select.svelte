@@ -5,6 +5,8 @@
 	interface Props {
 		items: { value: string; label: string; disabled?: boolean }[];
 		value?: string;
+		/** Whether the list is showing. */
+		open?: boolean;
 		/**
 		 * The accessible name, for a select that is not wrapped in a `Field`. A `Field` is a
 		 * `<label>` and a trigger is a `<button>`, which is labelable, so a select inside one
@@ -20,6 +22,7 @@
 	let {
 		items,
 		value = $bindable(''),
+		open = $bindable(false),
 		label,
 		placeholder = 'Select',
 		disabled = false,
@@ -34,7 +37,7 @@
      option list, so on the activity screen the two primary controls were the only chrome on
      the page the design did not decide. `items` is passed to the root as well as rendered,
      which is what gives the closed trigger the same typeahead a native select has. -->
-<Select.Root type="single" bind:value {items} {disabled}>
+<Select.Root type="single" bind:value bind:open {items} {disabled}>
 	<Select.Trigger
 		aria-label={label}
 		class={cn(

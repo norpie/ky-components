@@ -7,6 +7,8 @@
 	interface Props {
 		items: ChoiceItem[];
 		value?: string;
+		/** Whether the list is showing. */
+		open?: boolean;
 		/**
 		 * The accessible name. A combobox is an input rather than a labelable button, so
 		 * wrapping it in a `Field` does not name it and this is not optional.
@@ -25,6 +27,7 @@
 	let {
 		items,
 		value = $bindable(''),
+		open = $bindable(false),
 		label,
 		placeholder = 'Search',
 		empty = 'Nothing matches that.',
@@ -34,7 +37,6 @@
 		row
 	}: Props = $props();
 
-	let open = $state(false);
 	let typed = $state('');
 
 	let selected = $derived(items.find((item) => item.value === value));

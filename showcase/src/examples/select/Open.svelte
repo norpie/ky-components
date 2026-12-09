@@ -7,10 +7,11 @@
 		{ value: 'fittings', label: 'Brass fittings', disabled: true }
 	];
 	let value = $state('wire');
+	let open = $state(true);
 </script>
 
 <div class="max-w-72">
 	<Field label="Item">
-		<Select {items} bind:value placeholder="Choose an item" />
+		<Select {items} bind:value bind:open placeholder="Choose an item" />
 	</Field>
 </div>
