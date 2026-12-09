@@ -32,6 +32,7 @@ export { default as TabPanel } from './TabPanel.svelte';
 export { default as Table } from './Table.svelte';
 export { default as Tabs } from './Tabs.svelte';
 export { default as Td } from './Td.svelte';
+export { default as Textarea } from './Textarea.svelte';
 export { default as TextAction } from './TextAction.svelte';
 export { default as Th } from './Th.svelte';
 export { default as Toaster } from './Toaster.svelte';

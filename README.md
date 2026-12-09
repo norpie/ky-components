@@ -44,7 +44,7 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 | Actions    | `Button`, `IconButton`, `TextAction`                                                                                              |
 | Structure  | `Panel`, `Eyebrow`, `Modal`, `TooltipProvider`                                                                                    |
 | Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `Menu`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuSeparator`, `ServiceSwitcher` |
-| Forms      | `Field`, `Input`, `Select`, `Combobox`                                                                                            |
+| Forms      | `Field`, `Input`, `Textarea`, `Select`, `Combobox`                                                                                |
 | Data       | `Table`, `Th`, `Td`, `RecordList`, `Meter`, `StatusBadge`, `OrderBook`                                                            |
 | Feedback   | `Spinner`, `Skeleton`, `SkeletonRows`                                                                                             |
 | Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `serviceUrl`                                  |

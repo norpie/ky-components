@@ -331,6 +331,15 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'textarea',
+		name: 'Textarea',
+		group: 'Forms',
+		summary:
+			'A multi-line text input that matches Input and takes every attribute of the native element.',
+		components: ['Textarea'],
+		examples: [{ file: 'States', title: 'Bound, read only, disabled, invalid' }]
+	},
+	{
 		slug: 'copy-field',
 		name: 'CopyField',
 		group: 'Forms',
