@@ -1,6 +1,7 @@
 <script lang="ts">
 	import declarations from 'virtual:ky-types';
 	import { StatusBadge } from 'ky-components';
+	import CodeBlock from './CodeBlock.svelte';
 	import Prose from './Prose.svelte';
 
 	interface Props {
@@ -28,8 +29,11 @@
 			{#if found.doc}
 				<p class="mt-1 text-sm text-ink-muted"><Prose text={found.doc} /></p>
 			{/if}
-			<pre
-				class="mt-2 overflow-x-auto rounded-soft border border-line bg-canvas p-3 font-mono text-xs text-ink"><code>{found.source}</code></pre>
+			<CodeBlock
+				source={found.source}
+				html={found.html}
+				class="mt-2 rounded-soft border border-line bg-canvas"
+			/>
 		{:else}
 			<p class="text-sm text-red">No exported declaration named {name}.</p>
 		{/if}

@@ -38,7 +38,14 @@ declare module 'virtual:ky-types' {
 		kind: 'interface' | 'type' | 'function' | 'const';
 		doc: string;
 		source: string;
+		/** `source`, highlighted by shiki at build time. */
+		html: string;
 	}
 	const declarations: ExportedDeclaration[];
 	export default declarations;
+}
+
+declare module '*?highlight&raw' {
+	const code: { source: string; html: string };
+	export default code;
 }

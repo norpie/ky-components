@@ -1,30 +1,21 @@
 <script lang="ts">
 	import Prose from './Prose.svelte';
+	import CodeBlock from './CodeBlock.svelte';
 	import type { Component } from 'svelte';
-	import { Eyebrow, TextAction } from 'ky-components';
+	import { TextAction } from 'ky-components';
 
 	interface Props {
 		title: string;
 		note?: string;
 		component: Component;
 		source: string;
+		html: string;
 	}
 
-	let { title, note, component: Live, source }: Props = $props();
+	let { title, note, component: Live, source, html }: Props = $props();
 
-	let copied = $state(false);
-	let timer: ReturnType<typeof setTimeout> | undefined;
-
-	async function copy() {
-		try {
-			await navigator.clipboard.writeText(source);
-		} catch {
-			return;
-		}
-		copied = true;
-		clearTimeout(timer);
-		timer = setTimeout(() => (copied = false), 1500);
-	}
+	let shown = $state(false);
+	const codeId = $props.id();
 </script>
 
 <section class="mt-6">
@@ -35,12 +26,14 @@
 	<div class="mt-3 overflow-hidden rounded-soft border border-line bg-surface">
 		<div class="p-6"><Live /></div>
 		<div class="border-t border-line bg-canvas">
-			<div class="flex items-center justify-between px-3 pt-2">
-				<Eyebrow>Source</Eyebrow>
-				<TextAction onclick={copy}>{copied ? 'Copied' : 'Copy'}</TextAction>
+			<div class="px-3 py-2">
+				<TextAction aria-expanded={shown} aria-controls={codeId} onclick={() => (shown = !shown)}>
+					{shown ? 'Hide code' : 'Show code'}
+				</TextAction>
 			</div>
-			<pre
-				class="overflow-x-auto px-3 pt-1 pb-3 font-mono text-xs text-ink"><code>{source}</code></pre>
+			<div id={codeId} hidden={!shown} class="border-t border-line">
+				<CodeBlock {source} {html} />
+			</div>
 		</div>
 	</div>
 </section>

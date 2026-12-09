@@ -3,7 +3,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { kyData, mapTiles, themeBoot } from './plugins.js';
+import { highlightFiles, kyData, mapTiles, themeBoot } from './plugins.js';
 
 const repoRoot = realpathSync(resolve(import.meta.dirname, '..'));
 
@@ -29,6 +29,7 @@ export default defineConfig({
 		fs: { allow: [repoRoot] }
 	},
 	plugins: [
+		highlightFiles(),
 		tailwindcss(),
 		svelte({ configFile: `${repoRoot}/svelte.config.js` }),
 		themeBoot(repoRoot),

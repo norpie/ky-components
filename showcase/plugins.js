@@ -3,6 +3,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import ts from 'typescript';
 import { runnerImport } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { createCssVariablesTheme, createHighlighter } from 'shiki';
 
 /**
  * Puts `themeBootScript` from the package into index.html, as a host's hooks.server.ts does.
@@ -241,6 +242,53 @@ export function parseExports(source, file) {
 	return found;
 }
 
+const codeTheme = createCssVariablesTheme({
+	name: 'ky-code',
+	variablePrefix: '--code-',
+	variableDefaults: {},
+	fontStyle: true
+});
+
+/** @type {Promise<import('shiki').Highlighter> | undefined} */
+let highlighter;
+
+/**
+ * Shiki's HTML for `code`, coloured by the `--code-*` variables in app.css.
+ *
+ * @param {string} code
+ * @param {string} lang
+ */
+async function highlight(code, lang) {
+	highlighter ??= createHighlighter({
+		themes: [codeTheme],
+		langs: ['svelte', 'ts', 'css', 'sh']
+	});
+	return (await highlighter).codeToHtml(code, { lang, theme: 'ky-code' });
+}
+
+/**
+ * Serves a file imported with a `?highlight` query as `{ source, html }`: its trimmed text and
+ * the highlighted HTML, made at build time so the browser ships no highlighter. Import it as
+ * `x.svelte?highlight&raw`: without `raw` the Svelte plugin compiles this module's output as a
+ * component, and the CSS plugin takes a `.css` one as a stylesheet.
+ *
+ * @returns {import('vite').Plugin}
+ */
+export function highlightFiles() {
+	return {
+		name: 'ky-highlight',
+		enforce: 'pre',
+		async load(id) {
+			const [file, query = ''] = id.split('?');
+			if (!/(^|&)highlight(&|$)/.test(query)) return undefined;
+			this.addWatchFile(file);
+			const source = readFileSync(file, 'utf8').trim();
+			const html = await highlight(source, file.split('.').pop() ?? 'ts');
+			return `export default ${JSON.stringify({ source, html })};`;
+		}
+	};
+}
+
 const PROPS = 'virtual:ky-props';
 const TOKENS = 'virtual:ky-tokens';
 const TYPES = 'virtual:ky-types';
@@ -266,7 +314,7 @@ export function kyData(repoRoot) {
 	const lib = join(repoRoot, 'src/lib');
 
 	/** @param {string} id */
-	const generate = (id) => {
+	const generate = async (id) => {
 		if (id === PROPS) {
 			/** @type {Record<string, unknown>} */
 			const result = {};
@@ -280,8 +328,11 @@ export function kyData(repoRoot) {
 			return result;
 		}
 		if (id === TOKENS) return parseTokens(readFileSync(join(lib, 'styles.css'), 'utf8'));
-		return EXPORT_FILES.flatMap((file) =>
+		const declarations = EXPORT_FILES.flatMap((file) =>
 			parseExports(readFileSync(join(lib, file), 'utf8'), file)
+		);
+		return Promise.all(
+			declarations.map(async (d) => ({ ...d, html: await highlight(d.source, 'ts') }))
 		);
 	};
 
@@ -299,10 +350,10 @@ export function kyData(repoRoot) {
 		resolveId(id) {
 			return virtualIds.includes(id) ? `\0${id}` : undefined;
 		},
-		load(id) {
+		async load(id) {
 			if (!id.startsWith('\0') || !virtualIds.includes(id.slice(1))) return undefined;
 			for (const file of readdirSync(lib)) this.addWatchFile(join(lib, file));
-			return `export default ${JSON.stringify(generate(id.slice(1)))};`;
+			return `export default ${JSON.stringify(await generate(id.slice(1)))};`;
 		},
 		hotUpdate({ file, modules }) {
 			if (this.environment.name !== 'client') return;

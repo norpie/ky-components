@@ -11,8 +11,8 @@
 	const live = import.meta.glob<{ default: Component }>('../examples/**/*.svelte', {
 		eager: true
 	});
-	const sources = import.meta.glob<string>('../examples/**/*.svelte', {
-		query: '?raw',
+	const sources = import.meta.glob<{ source: string; html: string }>('../examples/**/*.svelte', {
+		query: '?highlight&raw',
 		import: 'default',
 		eager: true
 	});
@@ -31,7 +31,8 @@
 			title={example.title}
 			note={example.note}
 			component={live[key].default}
-			source={sources[key].trim()}
+			source={sources[key].source}
+			html={sources[key].html}
 		/>
 	{:else}
 		<p class="mt-6 text-sm text-red">Missing example file {key}.</p>

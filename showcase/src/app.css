@@ -3,3 +3,22 @@
 
 /* styles.css's own @source matches the packaged .js; the site renders the .ts source. */
 @source '../../src/lib/**/*.ts';
+
+/* The variables shiki's css-variables theme (highlightFiles in plugins.js) reads. */
+:root {
+	--code-foreground: var(--color-ink);
+	--code-background: transparent;
+	--code-token-keyword: var(--color-purple);
+	--code-token-string: var(--color-green);
+	--code-token-string-expression: var(--color-green);
+	--code-token-constant: var(--color-amber);
+	--code-token-comment: var(--color-ink-muted);
+	--code-token-punctuation: var(--color-ink-muted);
+	--code-token-function: var(--color-ink);
+	--code-token-parameter: var(--color-ink);
+	--code-token-link: var(--color-ink);
+}
+
+.shiki span[style*='--code-token-comment'] {
+	font-style: italic;
+}
