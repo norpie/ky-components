@@ -19,7 +19,7 @@
 	{value}
 	{max}
 	aria-label={label}
-	class={cn('h-1.25 overflow-hidden rounded-soft bg-surface-strong', className)}
+	class={cn('h-2 overflow-hidden rounded-soft bg-surface-strong p-px', className)}
 >
-	<div class="h-full bg-purple" style="width: {percent}%"></div>
+	<div class="h-full rounded-soft bg-purple" style="width: {percent}%"></div>
 </Meter.Root>
