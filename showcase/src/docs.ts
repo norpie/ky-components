@@ -309,6 +309,12 @@ export const docs: Doc[] = [
 				note: 'Group headings turn into rules and each link shows its label in a tooltip.'
 			},
 			{
+				file: 'NoIcons',
+				fill: true,
+				title: 'Links without icons',
+				note: "The rail shows the label's first letter. Expand it to see the labels line up."
+			},
+			{
 				file: 'Drawer',
 				title: 'Drawer',
 				note: 'A host shows its own menu button below md; this one opens the real drawer at any width.'

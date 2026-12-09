@@ -134,7 +134,8 @@ export interface SidebarLink {
 	/** Already resolved by the caller; the sidebar renders it as given. */
 	href: string;
 	label: string;
-	icon: Component<IconProps>;
+	/** Without one, the icon rail shows the label's first letter. */
+	icon?: Component<IconProps>;
 	/** The current page: drawn in the selection colours and marked `aria-current="page"`. */
 	active?: boolean;
 	/**

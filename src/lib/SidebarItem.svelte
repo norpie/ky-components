@@ -2,12 +2,12 @@
 	import { mergeProps, Tooltip } from 'bits-ui';
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
-	import { getSidebar } from './sidebar.js';
+	import { getSidebar, initial } from './sidebar.js';
 	import type { IconProps, SidebarTone } from './types.js';
 
 	interface Props {
 		label: string;
-		icon: Component<IconProps>;
+		icon?: Component<IconProps>;
 		/** Renders a link; without it, a button. */
 		href?: string;
 		active?: boolean;
@@ -51,7 +51,17 @@
 </script>
 
 {#snippet content()}
-	<span class="shrink-0"><Icon size="1.15em" weight="light" /></span>
+	{#if Icon}
+		<span class="shrink-0"><Icon size="1.15em" weight="light" /></span>
+	{:else}
+		<!-- The icon's box, kept when expanded so that the labels line up. -->
+		<span
+			aria-hidden="true"
+			class="grid size-[1.15em] shrink-0 place-items-center leading-none font-medium"
+		>
+			{sidebar.rail ? initial(label) : ''}
+		</span>
+	{/if}
 	{#if !sidebar.rail}
 		<span class="min-w-0 truncate">{label}</span>
 	{/if}
