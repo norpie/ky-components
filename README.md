@@ -45,7 +45,7 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 | Structure  | `Panel`, `Eyebrow`, `Modal`, `TooltipProvider`                                                                                    |
 | Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `Menu`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuSeparator`, `ServiceSwitcher` |
 | Forms      | `Field`, `Input`, `Select`, `Combobox`                                                                                            |
-| Data       | `Table`, `Th`, `Td`, `RecordList`, `Meter`, `StatusBadge`, `OrderBook`, `WorldMap`                                                |
+| Data       | `Table`, `Th`, `Td`, `RecordList`, `Meter`, `StatusBadge`, `OrderBook`                                                            |
 | Feedback   | `Spinner`, `Skeleton`, `SkeletonRows`                                                                                             |
 | Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `services`, `serviceUrl`                      |
 
@@ -106,8 +106,6 @@ from the source files as they are served, and `npm run check` fails when an expo
 page.
 
 The site is development tooling. Its dependencies are dev dependencies, and `dist/` and the
-package's `exports` are the same with or without it. The WorldMap page draws terrain when the
-dev server finds an unpacked map package: `KY_MAP_TILES`, or `map-tiles` beside this
-checkout.
+package's `exports` are the same with or without it.
 
 Conventions are in [AGENTS.md](AGENTS.md).

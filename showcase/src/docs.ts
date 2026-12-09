@@ -438,31 +438,6 @@ export const docs: Doc[] = [
 		]
 	},
 	{
-		slug: 'world-map',
-		name: 'WorldMap',
-		group: 'Data',
-		summary:
-			'A pan-and-zoom map of a tiled world, with point, line and polygon layers drawn over its terrain.',
-		components: ['WorldMap'],
-		api: [
-			'WorldCamera',
-			'MapLayer',
-			'MapFeature',
-			'MapPointFeature',
-			'MapLineFeature',
-			'MapPolygonFeature',
-			'MapColor'
-		],
-		examples: [
-			{
-				file: 'Basic',
-				fill: true,
-				title: 'Layers and hover',
-				note: 'The terrain comes from an unpacked map package served at `/map-tiles`. If the dev server cannot find one, the layers still draw on an empty background.'
-			}
-		]
-	},
-	{
 		slug: 'spinner',
 		name: 'Spinner',
 		group: 'Feedback',

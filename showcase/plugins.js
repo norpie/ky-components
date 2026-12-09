@@ -1,5 +1,5 @@
-import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, dirname, join, resolve, sep } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import ts from 'typescript';
 import { runnerImport } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -368,49 +368,6 @@ export function kyData(repoRoot) {
 			});
 			if (extra.length === 0) return;
 			return [...modules, ...extra];
-		}
-	};
-}
-
-/**
- * Serves an unpacked map package read-only at `/map-tiles`. The directory is `KY_MAP_TILES`
- * when set; otherwise `map-tiles` beside the nearest ancestor that has one.
- *
- * @param {string} repoRoot
- * @returns {import('vite').Plugin}
- */
-export function mapTiles(repoRoot) {
-	/** @type {string | undefined} */
-	let root = process.env.KY_MAP_TILES;
-	for (let dir = repoRoot; !root; dir = dirname(dir)) {
-		const candidate = join(dir, 'map-tiles');
-		if (existsSync(candidate)) root = candidate;
-		if (dirname(dir) === dir) break;
-	}
-	const types = /** @type {Record<string, string>} */ ({
-		png: 'image/png',
-		json: 'application/json'
-	});
-	return {
-		name: 'ky-map-tiles',
-		configureServer(server) {
-			if (!root) return;
-			const base = resolve(root);
-			server.middlewares.use('/map-tiles', (request, response, next) => {
-				const path = resolve(base, '.' + decodeURIComponent((request.url ?? '').split('?')[0]));
-				if (!path.startsWith(base + sep)) return next();
-				try {
-					if (!statSync(path).isFile()) return next();
-				} catch {
-					response.statusCode = 404;
-					return response.end();
-				}
-				response.setHeader(
-					'Content-Type',
-					types[path.split('.').pop() ?? ''] ?? 'application/octet-stream'
-				);
-				createReadStream(path).pipe(response);
-			});
 		}
 	};
 }

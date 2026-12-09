@@ -36,7 +36,6 @@ export { default as TextAction } from './TextAction.svelte';
 export { default as Th } from './Th.svelte';
 export { default as Toaster } from './Toaster.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
-export { default as WorldMap } from './WorldMap.svelte';
 
 export { iconButtonClass } from './iconButton.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
@@ -55,14 +54,7 @@ export type {
 	SidebarLink,
 	SwitcherEntry,
 	TabItem,
-	TableColumn,
-	WorldCamera,
-	MapColor,
-	MapFeature,
-	MapPointFeature,
-	MapLineFeature,
-	MapPolygonFeature,
-	MapLayer
+	TableColumn
 } from './types.js';
 
 // `cn` is exported because a consumer composing utilities onto a primitive needs the same

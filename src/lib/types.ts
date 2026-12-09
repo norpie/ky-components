@@ -114,56 +114,6 @@ export interface TableColumn {
 	title?: string;
 }
 
-/** Where a `WorldMap` looks: a world position at its centre and how far one pixel reaches. */
-export interface WorldCamera {
-	x: number;
-	z: number;
-	/** World blocks per CSS pixel. */
-	blocksPerPixel: number;
-}
-
-/**
- * A colour token without its `--color-` prefix, so a map feature follows the theme the same
- * way every other surface does.
- */
-export type MapColor = 'purple' | 'green' | 'red' | 'amber' | 'ink' | 'ink-muted' | 'white';
-
-interface MapFeatureBase {
-	id: string;
-	color: MapColor;
-	/** Shown beside the cursor while the feature is hovered. */
-	label?: string;
-}
-
-export interface MapPointFeature extends MapFeatureBase {
-	kind: 'point';
-	x: number;
-	z: number;
-	/** CSS pixels. */
-	radius?: number;
-}
-
-export interface MapLineFeature extends MapFeatureBase {
-	kind: 'line';
-	points: [number, number][];
-	/** CSS pixels. */
-	width?: number;
-}
-
-export interface MapPolygonFeature extends MapFeatureBase {
-	kind: 'polygon';
-	points: [number, number][];
-}
-
-export type MapFeature = MapPointFeature | MapLineFeature | MapPolygonFeature;
-
-/** Drawn in array order, so a later layer is on top and wins a hover. */
-export interface MapLayer {
-	id: string;
-	features: MapFeature[];
-	visible?: boolean;
-}
-
 export interface SidebarLink {
 	/** Already resolved by the caller; the sidebar renders it as given. */
 	href: string;
