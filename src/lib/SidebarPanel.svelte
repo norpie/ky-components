@@ -1,0 +1,75 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { cn } from './cn.js';
+	import Eyebrow from './Eyebrow.svelte';
+	import { setSidebar } from './sidebar.js';
+	import SidebarItem from './SidebarItem.svelte';
+	import type { SidebarGroup } from './types.js';
+
+	interface Props {
+		groups: SidebarGroup[];
+		label: string;
+		collapsed: boolean;
+		drawer: boolean;
+		header?: Snippet;
+		footer?: Snippet;
+		ontoggle: () => void;
+		onclose: () => void;
+	}
+
+	let { groups, label, collapsed, drawer, header, footer, ontoggle, onclose }: Props = $props();
+
+	const rail = $derived(collapsed && !drawer);
+	const visible = $derived(groups.filter((group) => group.links.length > 0));
+	const id = $props.id();
+
+	setSidebar({
+		get rail() {
+			return rail;
+		},
+		get drawer() {
+			return drawer;
+		},
+		get collapsed() {
+			return collapsed;
+		},
+		toggle: () => ontoggle(),
+		close: () => onclose()
+	});
+</script>
+
+{#if header}
+	<div class="p-3">{@render header()}</div>
+{/if}
+<nav aria-label={label} class={cn('flex-1 overflow-y-auto p-3', header && 'pt-0')}>
+	<div class={cn('flex flex-col', rail ? 'gap-2' : 'gap-5')}>
+		{#each visible as group, index (index)}
+			<div class={cn(rail && index > 0 && 'border-t border-line pt-2')}>
+				{#if group.label}
+					<div id="{id}-{index}" class={cn(rail && 'sr-only')}>
+						<Eyebrow class="px-2 pb-1">{group.label}</Eyebrow>
+					</div>
+				{/if}
+				<ul
+					class="flex flex-col gap-0.5"
+					aria-labelledby={group.label ? `${id}-${index}` : undefined}
+				>
+					{#each group.links as link (link.href)}
+						<li>
+							<SidebarItem
+								href={link.href}
+								label={link.label}
+								icon={link.icon}
+								active={link.active}
+								onclick={() => onclose()}
+							/>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+	</div>
+</nav>
+{#if footer}
+	<div class="border-t border-line p-3">{@render footer()}</div>
+{/if}

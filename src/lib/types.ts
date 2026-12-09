@@ -163,3 +163,29 @@ export interface MapLayer {
 	features: MapFeature[];
 	visible?: boolean;
 }
+
+export interface SidebarLink {
+	/** Already resolved by the caller; the sidebar renders it as given. */
+	href: string;
+	label: string;
+	icon: Component<IconProps>;
+	/** The current page: drawn in the selection colours and marked `aria-current="page"`. */
+	active?: boolean;
+}
+
+export interface SidebarGroup {
+	/** Heading above the links. In the icon rail it becomes a rule between groups. */
+	label?: string;
+	links: SidebarLink[];
+}
+
+/** One choice in a `SidebarSwitcher`, such as a workspace or an account. */
+export interface SwitcherEntry {
+	id: string;
+	label: string;
+	/** Second line under the label, such as a plan or a role. */
+	detail?: string;
+	icon: Component<IconProps>;
+	/** Shown at the right of the menu row. Display only: the host binds the keys. */
+	shortcut?: string;
+}
