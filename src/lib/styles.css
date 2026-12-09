@@ -83,7 +83,8 @@
 	   Button, the focus ring, the active tab underline and the soft fill of a highlighted
 	   menu item. Selection drawn as text or an icon is `purple-ink`. */
 	--color-purple: light-dark(#7c16aa, #a346d4);
-	--color-purple-hover: light-dark(#8b2cbb, #b360e3);
+	/* Darker than `purple` in the dark scheme: a lighter hover took white text to 3.68:1. */
+	--color-purple-hover: light-dark(#8b2cbb, #9738c7);
 	/* Selection drawn as text or an icon. Reads at 4.5:1 or more on every surface and on
 	   `purple-soft` over them. */
 	--color-purple-ink: light-dark(#7c16aa, #d590ff);
