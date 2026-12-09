@@ -1,8 +1,6 @@
 export { default as Button } from './Button.svelte';
 export { default as Combobox } from './Combobox.svelte';
 export { default as CopyField } from './CopyField.svelte';
-export { default as Toaster } from './Toaster.svelte';
-export { toast, type ToastOptions } from './toast.svelte.js';
 export { default as Eyebrow } from './Eyebrow.svelte';
 export { default as Field } from './Field.svelte';
 export { default as IconButton } from './IconButton.svelte';
@@ -30,10 +28,12 @@ export { default as Tabs } from './Tabs.svelte';
 export { default as Td } from './Td.svelte';
 export { default as TextAction } from './TextAction.svelte';
 export { default as Th } from './Th.svelte';
+export { default as Toaster } from './Toaster.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
 export { default as WorldMap } from './WorldMap.svelte';
 
 export { iconButtonClass } from './iconButton.js';
+export { toast, type ToastOptions } from './toast.svelte.js';
 export { services, serviceUrl, type KyService, type PageLocation } from './services.js';
 export type {
 	BookLevel,

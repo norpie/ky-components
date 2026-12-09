@@ -1,4 +1,5 @@
 export interface ToastOptions {
+	/** A bold line above the message, such as "Order refused" above the API's error. */
 	title?: string;
 	/** Milliseconds before the toast dismisses itself. Success defaults to 5000; an error has no timeout. */
 	duration?: number;
@@ -46,6 +47,11 @@ function add(kind: ToastKind, message: string, options: ToastOptions = {}): numb
 	return id;
 }
 
+/**
+ * Shows a toast in the app's `Toaster`. `success` dismisses itself after five seconds, paused while
+ * the pointer or focus is on it; `error` stays until dismissed. Both return the toast's id for
+ * `dismiss`. On the server they do nothing and return -1.
+ */
 export const toast = {
 	success: (message: string, options?: ToastOptions) => add('success', message, options),
 	error: (message: string, options?: ToastOptions) => add('error', message, options),

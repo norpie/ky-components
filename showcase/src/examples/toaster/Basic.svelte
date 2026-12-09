@@ -17,7 +17,7 @@
 	</Button>
 	<Button
 		onclick={() =>
-			toast.success('The funds arrive once the bank confirms it.', {
+			toast.success('The funds reach your bank account once it is processed.', {
 				title: 'Withdrawal requested'
 			})}
 	>
