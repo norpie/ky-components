@@ -598,6 +598,14 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'empty-state',
+		name: 'EmptyState',
+		group: 'Feedback',
+		summary: 'A short text where a list or table has nothing to show, with an optional action.',
+		components: ['EmptyState'],
+		examples: [{ file: 'Basic', fill: true, title: 'With and without an action' }]
+	},
+	{
 		slug: 'spinner',
 		name: 'Spinner',
 		group: 'Feedback',
