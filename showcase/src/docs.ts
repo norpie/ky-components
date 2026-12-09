@@ -43,14 +43,23 @@ export const docs: Doc[] = [
 		name: 'Button',
 		group: 'Actions',
 		summary:
-			'The standard action, in primary, secondary, ghost, buy and sell variants. It has no width or margin of its own; set them with `class`.',
+			'The standard action, in primary, secondary, ghost, buy, sell and danger variants. With `href` it is a link with the same look. It has no width or margin of its own; set them with `class`.',
 		components: ['Button'],
 		examples: [
-			{ file: 'Variants', title: 'Variants', note: 'Buy and sell are the order-side fills.' },
+			{
+				file: 'Variants',
+				title: 'Variants',
+				note: 'Buy and sell are the order-side fills. Danger is for deleting and overwriting.'
+			},
 			{
 				file: 'Disabled',
 				title: 'Disabled',
 				note: 'Disabled buttons are dimmed and lose their hover change.'
+			},
+			{
+				file: 'Links',
+				title: 'As links',
+				note: 'The last is disabled: it has no `href`, so it cannot be followed or focused.'
 			},
 			{ file: 'WithIcon', title: 'With an icon' },
 			{

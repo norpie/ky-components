@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button } from 'ky-components';
 
-	const variants = ['primary', 'secondary', 'ghost', 'buy', 'sell'] as const;
+	const variants = ['primary', 'secondary', 'ghost', 'buy', 'sell', 'danger'] as const;
 </script>
 
 <div class="flex flex-wrap gap-3">
