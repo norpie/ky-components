@@ -65,9 +65,8 @@
 	--color-surface-raised: light-dark(#ffffff, #1c1c1e);
 	/* Hover fills, tracks and disabled fields. */
 	--color-surface-strong: light-dark(#e6e3de, #242326);
-	/* The pressed segment of a control sitting on `surface-strong`. `surface-raised` was
-	   doing this job and in the dark scheme it is #1c1c1e on #242326 — darker than the
-	   track it sits in, so the selected side of the buy/sell control was invisible. */
+	/* The pressed segment of a control sitting on `surface-strong`. It has to stand out from
+	   `surface-strong` in both schemes, or the selected segment disappears into its track. */
 	--color-surface-selected: light-dark(#ffffff, #35333a);
 
 	--color-ink: light-dark(#181719, #f1eff1);

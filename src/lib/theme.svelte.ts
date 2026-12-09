@@ -35,9 +35,8 @@ function stored(): Theme {
 let current = $state<Theme>(stored());
 
 /**
- * The member's colour scheme choice. One holder, because a menu and anything else that
- * follows the scheme both need it and a second copy would let them disagree — which is the
- * defect this replaced, where toasts were pinned to the OS preference.
+ * The member's colour scheme choice. There is one holder so that a theme menu and anything
+ * else that follows the scheme, such as toasts, read the same value.
  *
  * The palette in `styles.css` resolves through `light-dark()`, so this sets `color-scheme`
  * by way of `data-theme` and nothing else has to know that attribute's name.

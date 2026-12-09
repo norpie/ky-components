@@ -6,8 +6,7 @@
 	/** Extends the cell's own attributes, for the same reason `Td` does. */
 	interface Props extends HTMLThAttributes {
 		children?: Snippet;
-		/** Alignment is per column and stated here. The stylesheet used to right-align by
-		    column index, which right-aligned "Asset / market" on the activity table. */
+		/** Set per column: `right` for a column of figures, matched by the `align` of its `Td`s. */
 		align?: 'left' | 'right';
 		class?: string;
 	}

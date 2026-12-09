@@ -19,8 +19,8 @@ export interface SegmentedItem {
 	icon?: Component<IconProps>;
 	/**
 	 * Colour of the label once this segment is pressed. Defaults to `accent` for an icon
-	 * item and `neutral` for a text one. `buy` and `sell` exist because the order side is a
-	 * pick-one-of-two like any other and had been hand-rolled to get the two colours.
+	 * item and `neutral` for a text one. `buy` and `sell` colour the two sides of an
+	 * order-side control.
 	 */
 	tone?: 'neutral' | 'accent' | 'buy' | 'sell';
 }
