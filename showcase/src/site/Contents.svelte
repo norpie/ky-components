@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from 'ky-components';
+	import { cn, Eyebrow } from 'ky-components';
 
 	interface Heading {
 		id: string;
@@ -38,10 +38,12 @@
 		const line = scroller.getBoundingClientRect().top + 80;
 		const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
 		let current = '';
+		let last = '';
 		for (const h of article.querySelectorAll<HTMLElement>('h2[id], h3[id]')) {
-			if (h.getBoundingClientRect().top <= line || (atEnd && !current)) current = h.id;
+			if (h.getBoundingClientRect().top <= line) current = h.id;
+			last = h.id;
 		}
-		active = current;
+		active = atEnd ? last : current;
 	}
 
 	$effect(() => {
@@ -64,7 +66,7 @@
 		class="sticky top-8 hidden max-h-[calc(100dvh-8rem)] w-52 shrink-0 self-start overflow-y-auto xl:block"
 	>
 		<nav aria-label="On this page">
-			<p class="mb-2 text-2xs tracking-wide text-ink-faint uppercase">On this page</p>
+			<Eyebrow class="mb-2">On this page</Eyebrow>
 			<ul class="flex flex-col gap-1.5 border-l border-line">
 				{#each headings as heading (heading.id)}
 					<li>
