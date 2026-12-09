@@ -36,7 +36,7 @@
 			<CodeBlock
 				source={found.source}
 				html={found.html}
-				class="mt-2 rounded-soft border border-line bg-canvas"
+				class="mt-2 rounded-panel border border-line bg-chrome"
 			/>
 		{:else}
 			<p class="text-sm text-red">No exported declaration named {name}.</p>

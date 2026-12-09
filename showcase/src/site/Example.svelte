@@ -71,7 +71,7 @@
 	{#if note}
 		<p class="mt-1 text-sm text-ink-muted"><Prose text={note} /></p>
 	{/if}
-	<div class="mt-3 overflow-hidden rounded-soft border border-line bg-surface">
+	<div class="mt-3 overflow-hidden rounded-panel border border-line bg-surface-raised">
 		{#if open}
 			<!-- [contain:layout] makes the box the containing block of the overlays' position: fixed. -->
 			<div bind:this={box} class={cn('p-6 [contain:layout]', openHeights[openHeight])}>
@@ -85,7 +85,7 @@
 				<div class={fill ? undefined : 'max-w-full min-w-0'}><Live /></div>
 			</div>
 		{/if}
-		<div class="border-t border-line bg-canvas">
+		<div class="border-t border-line bg-chrome">
 			<div class="flex items-center justify-between px-3 py-2">
 				<TextAction aria-expanded={shown} aria-controls={codeId} onclick={() => (shown = !shown)}>
 					{shown ? 'Hide code' : 'Show code'}

@@ -89,7 +89,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Disabled',
 				title: 'Disabled',
-				note: 'A disabled action dims and does not react to hover.'
+				note: 'A disabled action is drawn in faint ink and does not react to hover.'
 			},
 			{
 				file: 'Row',

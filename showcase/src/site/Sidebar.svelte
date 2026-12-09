@@ -5,7 +5,7 @@
 
 	let { class: className }: { class?: string } = $props();
 
-	const link = 'block rounded-soft px-2 py-1 text-sm transition-colors';
+	const link = 'block rounded-control px-2 py-1 text-sm transition-colors';
 </script>
 
 <nav aria-label="Components" class={className}>
@@ -14,7 +14,7 @@
 			href="/"
 			class={cn(
 				link,
-				router.path === '/' ? 'bg-purple-soft text-purple' : 'text-ink-muted hover:text-ink'
+				router.path === '/' ? 'bg-purple-soft text-purple-ink' : 'text-ink-muted hover:text-ink'
 			)}
 		>
 			Overview
@@ -34,7 +34,7 @@
 									class={cn(
 										link,
 										router.path === href
-											? 'bg-purple-soft text-purple'
+											? 'bg-purple-soft text-purple-ink'
 											: 'text-ink-muted hover:text-ink'
 									)}
 								>

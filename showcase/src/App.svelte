@@ -43,7 +43,7 @@
 		<div class="flex min-h-0 flex-1">
 			<Sidebar
 				class={cn(
-					'w-56 shrink-0 overflow-y-auto border-r border-line bg-surface',
+					'w-56 shrink-0 overflow-y-auto border-r border-line bg-chrome',
 					menuOpen ? 'block' : 'hidden md:block'
 				)}
 			/>

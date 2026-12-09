@@ -17,13 +17,13 @@
 </p>
 
 <h2 class="mt-8 text-2xl font-semibold text-ink">Using it</h2>
-<CodeBlock {...install} class="mt-3 rounded-soft border border-line bg-surface" />
+<CodeBlock {...install} class="mt-3 rounded-panel border border-line bg-chrome" />
 <!-- prettier-ignore -->
 <p class="mt-3 text-sm text-ink-muted">
 	Import the stylesheet after Tailwind. Anything that renders an <code class="font-mono text-xs">IconButton</code> needs the tooltip provider above it.
 </p>
-<CodeBlock {...stylesheet} class="mt-3 rounded-soft border border-line bg-surface" />
-<CodeBlock {...provider} class="mt-3 rounded-soft border border-line bg-surface" />
+<CodeBlock {...stylesheet} class="mt-3 rounded-panel border border-line bg-chrome" />
+<CodeBlock {...provider} class="mt-3 rounded-panel border border-line bg-chrome" />
 
 <h2 class="mt-8 text-2xl font-semibold text-ink">Components</h2>
 {#each groups as group (group)}
@@ -35,7 +35,7 @@
 				<li class="flex">
 					<a
 						href="/components/{doc.slug}"
-						class="block w-full rounded-soft border border-line bg-surface px-3 py-2 transition-colors hover:border-line-strong"
+						class="block w-full rounded-panel border border-line bg-surface-raised px-3 py-2 transition-colors hover:border-line-strong"
 					>
 						<span class="block text-sm font-medium text-ink">{doc.name}</span>
 						<span class="mt-0.5 block text-xs text-ink-muted">

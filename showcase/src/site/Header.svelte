@@ -18,19 +18,19 @@
 	});
 </script>
 
-<header class="flex h-12 shrink-0 items-center gap-4 border-b border-line bg-surface px-4">
+<header class="flex h-12 shrink-0 items-center gap-4 border-b border-line bg-chrome px-4">
 	<TextAction class="md:hidden" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)}>
 		Pages
 	</TextAction>
 	<a href="/" class="text-base font-semibold text-ink">
-		<span class="text-purple">K/Y</span>
+		<span class="text-purple-ink">K/Y</span>
 		Components
 	</a>
 	<nav class="ml-auto flex items-center gap-4">
 		<a
 			href="/tokens"
 			class={router.path === '/tokens'
-				? 'text-sm text-purple'
+				? 'text-sm text-purple-ink'
 				: 'text-sm text-ink-muted transition-colors hover:text-ink'}
 		>
 			Tokens

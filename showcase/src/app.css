@@ -8,7 +8,7 @@
 :root {
 	--code-foreground: var(--color-ink);
 	--code-background: transparent;
-	--code-token-keyword: var(--color-purple);
+	--code-token-keyword: var(--color-purple-ink);
 	--code-token-string: var(--color-green);
 	--code-token-string-expression: var(--color-green);
 	--code-token-constant: var(--color-amber);
