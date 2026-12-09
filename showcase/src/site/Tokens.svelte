@@ -17,8 +17,8 @@
 		{
 			title: 'Surfaces',
 			description:
-				'Backgrounds. `canvas` is the page and `surface` is a panel on it. `surface-raised` is for menus, dialogs and inputs, `surface-strong` for the resting fill of a control, and `surface-selected` for the pressed segment of a segmented control.',
-			match: (n) => n === 'canvas' || n.startsWith('surface')
+				'Backgrounds, in order. `canvas` is the page and `chrome` is for sidebars, code blocks and read-only fields. `surface-raised` is for panels, inputs, previews and floating layers, and is drawn with a `line` border. `surface-strong` is for hover fills and tracks, and `surface-selected` for the pressed segment of a segmented control. `surface` is a deprecated alias of `chrome`.',
+			match: (n) => n === 'canvas' || n === 'chrome' || n.startsWith('surface')
 		},
 		{
 			title: 'Ink',
@@ -35,20 +35,26 @@
 		{
 			title: 'Accents',
 			description:
-				'`purple` is the brand colour for links, primary actions and focus. `green` and `red` mark buy and sell, gain and loss, and `amber` marks a warning.',
-			match: (n) => ['purple', 'purple-hover', 'green', 'red', 'amber'].includes(n)
+				'`purple` fills primary actions and focus rings and carries white text, and `purple-hover` is its hover fill. `purple-ink` is purple as text or an icon, for a selected item. `link` is the colour of links and of the accent `TextAction`.',
+			match: (n) => ['purple', 'purple-hover', 'purple-ink', 'link'].includes(n)
+		},
+		{
+			title: 'Status',
+			description:
+				'Text colours for gain and loss (`green` and `red`) and for a warning (`amber`).',
+			match: (n) => ['green', 'red', 'amber'].includes(n)
+		},
+		{
+			title: 'Buy and sell fills',
+			description:
+				'The fills of the Buy and Sell buttons, which carry white text. They are darker than `green` and `red` in the dark scheme so the text stays readable.',
+			match: (n) => n === 'green-fill' || n === 'red-fill'
 		},
 		{
 			title: 'Soft accents',
 			description:
 				'Translucent tints of the accents, for badge backgrounds and highlights. They work on any surface.',
 			match: (n) => n.endsWith('-soft')
-		},
-		{
-			title: 'Ink on accents',
-			description:
-				'The text colour on a filled green or red button. Each one changes with the scheme, as the fill does.',
-			match: (n) => n.startsWith('ink-on-')
 		}
 	];
 
@@ -69,6 +75,12 @@
 	});
 
 	const rootPx = 16;
+
+	// An alias such as `--radius-soft: var(--radius-control)` shows the value it resolves to.
+	function resolved(token: { value: string }): string {
+		const alias = /^var\(--(.+)\)$/.exec(token.value);
+		return alias ? (tokens.find((t) => t.name === alias[1])?.value ?? token.value) : token.value;
+	}
 
 	function px(value: string): number {
 		const rem = /^([\d.]+)rem$/.exec(value);
@@ -123,11 +135,11 @@
 			</div>
 			{#each sides as side (side)}
 				<div
-					class="flex items-center rounded-soft border border-line bg-canvas p-2"
+					class="flex items-center rounded-control border border-line bg-canvas p-2"
 					style:color-scheme={side}
 				>
 					<div
-						class="h-8 w-full rounded-soft border border-line"
+						class="h-8 w-full rounded-control border border-line"
 						style:background={token.value}
 						title="{token.name}, {side}"
 					></div>
@@ -156,7 +168,7 @@
 				style:font-size={token.value}
 				style:line-height={token.lineHeight}
 			>
-				Dense chrome sits at eleven to fourteen pixels
+				Dense tables and panels read at a glance
 			</div>
 		</div>
 	{/each}
@@ -179,17 +191,19 @@
 	{#each radii as token (token.name)}
 		<div>
 			<div
-				class="h-16 w-28 border border-line-strong bg-surface"
-				style:border-radius={token.value}
+				class="h-16 w-28 border border-line-strong bg-surface-raised"
+				style:border-radius={resolved(token)}
 			></div>
 			<div class="mt-2 font-mono text-xs text-ink">--{token.name}</div>
-			<div class="font-mono text-2xs text-ink-muted">{token.value} / {fmt(px(token.value))}px</div>
+			<div class="font-mono text-2xs text-ink-muted">
+				{token.value} / {fmt(px(resolved(token)))}px
+			</div>
 		</div>
 	{/each}
 	{#each shadows as token (token.name)}
 		<div>
 			<div
-				class="h-16 w-28 rounded-soft border border-line bg-surface-raised"
+				class="h-16 w-28 rounded-panel border border-line bg-surface-raised"
 				style:box-shadow={token.value}
 			></div>
 			<div class="mt-2 font-mono text-xs text-ink">--{token.name}</div>
@@ -217,7 +231,7 @@
 					<span class="text-ink">{n}</span>
 					{fmt(step * n)}px
 				</div>
-				<div class="h-3 rounded-soft bg-purple" style:width="calc({spacing.value} * {n})"></div>
+				<div class="h-3 rounded-control bg-purple" style:width="calc({spacing.value} * {n})"></div>
 			</div>
 		{/each}
 	</div>
