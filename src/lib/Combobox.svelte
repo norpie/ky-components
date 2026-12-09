@@ -74,8 +74,8 @@
 >
 	<div
 		class={cn(
-			'relative inline-flex h-9 min-w-0 items-center rounded-soft border border-line bg-surface-raised',
-			'focus-within:border-line-strong',
+			'group relative inline-flex h-9 min-w-0 items-center rounded-soft border border-line bg-surface-raised',
+			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
 			className
 		)}
 	>
@@ -93,7 +93,7 @@
 			     no icon set, and one caret is not a reason to start. -->
 			<svg
 				viewBox="0 0 12 12"
-				class="size-3 stroke-ink-muted"
+				class="size-3 stroke-ink-muted group-has-disabled:stroke-ink-faint"
 				fill="none"
 				stroke-width="1.4"
 				aria-hidden="true"

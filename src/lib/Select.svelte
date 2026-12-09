@@ -38,8 +38,8 @@
 	<Select.Trigger
 		aria-label={label}
 		class={cn(
-			'inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-soft border border-line bg-surface-raised px-2 text-sm text-ink',
-			'hover:border-line-strong disabled:cursor-not-allowed disabled:text-ink-faint',
+			'group inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-soft border border-line bg-surface-raised px-2 text-sm text-ink',
+			'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
 			className
 		)}
 	>
@@ -48,7 +48,7 @@
 		     the one caret it needs is not a reason to start. -->
 		<svg
 			viewBox="0 0 12 12"
-			class="size-3 shrink-0 stroke-ink-muted"
+			class="size-3 shrink-0 stroke-ink-muted group-disabled:stroke-ink-faint"
 			fill="none"
 			stroke-width="1.4"
 			aria-hidden="true"
