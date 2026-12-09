@@ -15,8 +15,8 @@
 
 <!-- The control is wrapped rather than paired by id: implicit association cannot go stale
      when a screen copies a field and forgets to change the id. -->
-<label class={cn('grid gap-1.5 text-sm font-medium text-ink', className)}>
-	{label}
+<label class={cn('grid gap-1.5 text-sm text-ink', className)}>
+	<span class="font-medium">{label}</span>
 	{#if hint}<span class="font-mono text-2xs font-normal text-ink-muted">{hint}</span>{/if}
 	{@render children()}
 </label>
