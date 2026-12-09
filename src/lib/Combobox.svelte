@@ -37,7 +37,8 @@
 		filter?: boolean;
 		/**
 		 * Called with the typed text on each input, and with the current text (normally `''`) each
-		 * time the list opens. Debouncing and dropping stale answers are the caller's.
+		 * time the list opens. Debouncing and dropping stale answers are the caller's. The rows stay,
+		 * and can be picked, until `items` changes; empty it here to hide the previous results.
 		 */
 		onsearch?: (text: string) => void;
 		/** Shows `loadingText` in the list. */
@@ -95,11 +96,11 @@
 	});
 
 	let selected = $derived(items.find((item) => item.value === value));
-	let selectedText = $derived(
-		value === ''
-			? ''
-			: (selected?.label ?? (remembered?.value === value ? remembered.label : selectedLabel) ?? '')
-	);
+	let selectedText = $derived.by(() => {
+		if (selected) return selected.label;
+		if (value === '') return '';
+		return (remembered?.value === value ? remembered.label : selectedLabel) ?? '';
+	});
 
 	// Fully controlled: while the list is open the field shows what was typed, and closing
 	// it snaps back to the selection. Leaving bits-ui to manage the text instead would
