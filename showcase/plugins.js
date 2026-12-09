@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import ts from 'typescript';
 import { runnerImport } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 
@@ -18,6 +21,290 @@ export function themeBoot(repoRoot) {
 				plugins: [svelte({ configFile: `${repoRoot}/svelte.config.js` })]
 			});
 			return html.replace('%ky.themeBoot%', module.themeBootScript);
+		}
+	};
+}
+
+/** @param {string} text */
+const collapse = (text) => text.replace(/\s+/g, ' ').trim();
+
+/**
+ * @param {ts.Node} node
+ * @returns {string}
+ */
+function docOf(node) {
+	const docs = /** @type {{ jsDoc?: ts.JSDoc[] }} */ (node).jsDoc;
+	const comment = docs?.at(-1)?.comment;
+	return comment === undefined ? '' : collapse(ts.getTextOfJSDocComment(comment) ?? '');
+}
+
+/**
+ * @typedef {{ name: string, type: string, optional: boolean, doc: string, default?: string, bindable: boolean }} PropInfo
+ */
+
+/**
+ * Props of one component, read from its `<script lang="ts">` block.
+ *
+ * @param {string} source
+ * @returns {{ props: PropInfo[], extends: string[], doc: string } | { error: string }}
+ */
+export function parseProps(source) {
+	const block = /<script\b(?![^>]*\bmodule\b)[^>]*\blang="ts"[^>]*>([\s\S]*?)<\/script>/.exec(
+		source
+	);
+	if (!block) return { error: 'no <script lang="ts"> block' };
+	const sf = ts.createSourceFile('component.ts', block[1], ts.ScriptTarget.Latest, true);
+
+	/** @type {Map<string, ts.InterfaceDeclaration | ts.TypeAliasDeclaration>} */
+	const declared = new Map();
+	/** @type {ts.VariableDeclaration | undefined} */
+	let propsDeclaration;
+	for (const statement of sf.statements) {
+		if (ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement)) {
+			declared.set(statement.name.text, statement);
+		} else if (ts.isVariableStatement(statement)) {
+			for (const declaration of statement.declarationList.declarations) {
+				const init = declaration.initializer;
+				if (
+					init &&
+					ts.isCallExpression(init) &&
+					ts.isIdentifier(init.expression) &&
+					init.expression.text === '$props'
+				) {
+					propsDeclaration = declaration;
+				}
+			}
+		}
+	}
+	if (!propsDeclaration) return { error: 'no $props() declaration' };
+	if (!propsDeclaration.type) return { error: '$props() has no type annotation' };
+
+	/** @type {ts.TypeElement[]} */
+	const members = [];
+	/** @type {string[]} */
+	const extended = [];
+	let doc = '';
+
+	/** @param {ts.TypeNode} type */
+	const collect = (type) => {
+		if (ts.isTypeLiteralNode(type)) {
+			members.push(...type.members);
+		} else if (ts.isIntersectionTypeNode(type)) {
+			type.types.forEach(collect);
+		} else if (ts.isParenthesizedTypeNode(type)) {
+			collect(type.type);
+		} else if (ts.isTypeReferenceNode(type)) {
+			const target = ts.isIdentifier(type.typeName) ? declared.get(type.typeName.text) : undefined;
+			if (!target) {
+				extended.push(collapse(type.getText(sf)));
+			} else if (ts.isInterfaceDeclaration(target)) {
+				doc ||= docOf(target);
+				members.push(...target.members);
+				for (const clause of target.heritageClauses ?? []) {
+					extended.push(...clause.types.map((t) => collapse(t.getText(sf))));
+				}
+			} else {
+				doc ||= docOf(target);
+				collect(target.type);
+			}
+		} else {
+			extended.push(collapse(type.getText(sf)));
+		}
+	};
+	collect(propsDeclaration.type);
+
+	/** @type {Map<string, { default?: string, bindable: boolean }>} */
+	const defaults = new Map();
+	const pattern = propsDeclaration.name;
+	if (ts.isObjectBindingPattern(pattern)) {
+		for (const element of pattern.elements) {
+			if (element.dotDotDotToken) continue;
+			const key = element.propertyName ?? element.name;
+			if (!ts.isIdentifier(key) && !ts.isStringLiteral(key)) continue;
+			let init = element.initializer;
+			let bindable = false;
+			if (
+				init &&
+				ts.isCallExpression(init) &&
+				ts.isIdentifier(init.expression) &&
+				init.expression.text === '$bindable'
+			) {
+				bindable = true;
+				init = init.arguments[0];
+			}
+			defaults.set(key.text, { default: init ? collapse(init.getText(sf)) : undefined, bindable });
+		}
+	}
+
+	/** @type {PropInfo[]} */
+	const props = [];
+	for (const member of members) {
+		if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) continue;
+		if (!ts.isIdentifier(member.name) && !ts.isStringLiteral(member.name)) continue;
+		const name = member.name.text;
+		const found = defaults.get(name);
+		/** @type {PropInfo} */
+		const info = {
+			name,
+			type: collapse(
+				ts.isPropertySignature(member) && member.type
+					? member.type.getText(sf)
+					: member.getText(sf).slice(member.name.getText(sf).length)
+			),
+			optional: member.questionToken !== undefined,
+			doc: docOf(member),
+			bindable: found?.bindable ?? false
+		};
+		if (found?.default !== undefined) info.default = found.default;
+		props.push(info);
+	}
+	return { props, extends: extended, doc };
+}
+
+/**
+ * The `@theme` block of styles.css: each declaration with the comment above it.
+ *
+ * @param {string} css
+ */
+export function parseTokens(css) {
+	const start = css.search(/@theme\s*\{/);
+	const open = css.indexOf('{', start);
+	let depth = 0;
+	let end = open;
+	for (let i = open; i < css.length; i++) {
+		if (css[i] === '{') depth++;
+		if (css[i] === '}' && --depth === 0) {
+			end = i;
+			break;
+		}
+	}
+	const body = css.slice(open + 1, end);
+
+	/** @type {{ name: string, value: string, comment: string, kind: string, lineHeight?: string }[]} */
+	const tokens = [];
+	const pattern = /\/\*([\s\S]*?)\*\/|(--[\w*-]+)\s*:\s*([^;]+);/g;
+	let comment = '';
+	for (const match of body.matchAll(pattern)) {
+		if (match[1] !== undefined) {
+			comment = match[1]
+				.split('\n')
+				.map((line) => line.replace(/^\s*\*?\s?/, '').trimEnd())
+				.join('\n')
+				.trim()
+				.split(/\n{2,}/)
+				.map(collapse)
+				.join('\n\n');
+			continue;
+		}
+		const name = match[2].slice(2);
+		const value = collapse(match[3]);
+		if (name.endsWith('-*')) continue;
+		const lineHeight = /^(text-.+)--line-height$/.exec(name);
+		if (lineHeight) {
+			const owner = tokens.find((t) => t.name === lineHeight[1]);
+			if (owner) owner.lineHeight = value;
+			continue;
+		}
+		const kind = name === 'spacing' ? 'spacing' : (name.split('-')[0] ?? 'other');
+		tokens.push({ name, value, comment, kind });
+		comment = '';
+	}
+	return tokens;
+}
+
+/**
+ * Exported declarations of a module, each with its JSDoc and source text.
+ *
+ * @param {string} source
+ * @param {string} file
+ */
+export function parseExports(source, file) {
+	const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
+	/** @type {{ file: string, name: string, kind: string, doc: string, source: string }[]} */
+	const found = [];
+	for (const statement of sf.statements) {
+		if (!ts.canHaveModifiers(statement)) continue;
+		if (!ts.getModifiers(statement)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+		let name;
+		let kind;
+		if (ts.isInterfaceDeclaration(statement)) [name, kind] = [statement.name.text, 'interface'];
+		else if (ts.isTypeAliasDeclaration(statement)) [name, kind] = [statement.name.text, 'type'];
+		else if (ts.isFunctionDeclaration(statement) && statement.name)
+			[name, kind] = [statement.name.text, 'function'];
+		else if (ts.isVariableStatement(statement)) {
+			const declaration = statement.declarationList.declarations[0];
+			if (ts.isIdentifier(declaration.name)) [name, kind] = [declaration.name.text, 'const'];
+		}
+		if (!name || !kind) continue;
+		found.push({ file, name, kind, doc: docOf(statement), source: statement.getText(sf) });
+	}
+	return found;
+}
+
+const PROPS = 'virtual:ky-props';
+const TOKENS = 'virtual:ky-tokens';
+const TYPES = 'virtual:ky-types';
+const virtualIds = [PROPS, TOKENS, TYPES];
+
+/**
+ * Virtual modules carrying data read from `src/lib`: component props, the `@theme` tokens and
+ * the exported types. Each is reloaded when a file it read changes.
+ *
+ * @param {string} repoRoot
+ * @returns {import('vite').Plugin}
+ */
+export function kyData(repoRoot) {
+	const lib = join(repoRoot, 'src/lib');
+
+	/** @param {string} id */
+	const generate = (id) => {
+		if (id === PROPS) {
+			/** @type {Record<string, unknown>} */
+			const result = {};
+			for (const file of readdirSync(lib).filter((f) => f.endsWith('.svelte'))) {
+				try {
+					result[basename(file, '.svelte')] = parseProps(readFileSync(join(lib, file), 'utf8'));
+				} catch (error) {
+					result[basename(file, '.svelte')] = { error: String(error) };
+				}
+			}
+			return result;
+		}
+		if (id === TOKENS) return parseTokens(readFileSync(join(lib, 'styles.css'), 'utf8'));
+		return ['types.ts', 'services.ts'].flatMap((file) =>
+			parseExports(readFileSync(join(lib, file), 'utf8'), file)
+		);
+	};
+
+	/** @param {string} file */
+	const affects = (file) => {
+		if (!file.startsWith(`${lib}/`)) return [];
+		if (file.endsWith('.svelte')) return [PROPS];
+		if (file.endsWith('/styles.css')) return [TOKENS];
+		if (file.endsWith('/types.ts') || file.endsWith('/services.ts')) return [TYPES];
+		return [];
+	};
+
+	return {
+		name: 'ky-data',
+		resolveId(id) {
+			return virtualIds.includes(id) ? `\0${id}` : undefined;
+		},
+		load(id) {
+			if (!id.startsWith('\0') || !virtualIds.includes(id.slice(1))) return undefined;
+			for (const file of readdirSync(lib)) this.addWatchFile(join(lib, file));
+			return `export default ${JSON.stringify(generate(id.slice(1)))};`;
+		},
+		hotUpdate({ file, modules }) {
+			if (this.environment.name !== 'client') return;
+			const extra = affects(file).flatMap((id) => {
+				const mod = this.environment.moduleGraph.getModuleById(`\0${id}`);
+				if (!mod) return [];
+				this.environment.moduleGraph.invalidateModule(mod);
+				return [mod];
+			});
+			if (extra.length === 0) return;
+			return [...modules, ...extra];
 		}
 	};
 }

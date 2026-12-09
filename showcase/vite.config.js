@@ -3,7 +3,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { themeBoot } from './plugins.js';
+import { kyData, themeBoot } from './plugins.js';
 
 const repoRoot = realpathSync(resolve(import.meta.dirname, '..'));
 
@@ -31,6 +31,7 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		svelte({ configFile: `${repoRoot}/svelte.config.js` }),
-		themeBoot(repoRoot)
+		themeBoot(repoRoot),
+		kyData(repoRoot)
 	]
 });

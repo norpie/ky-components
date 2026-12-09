@@ -22,9 +22,10 @@
 			"ky-components/styles.css": ["./src/lib/styles.css"]
 		}
 	},
-	// Library source and the showcase site's `src`. The root config files are ESLint's and Prettier's, run under Node
-	// rather than shipped (as are showcase/vite.config.js and plugins.js), and type-checking them would mean adding @types/node to a package
-	// that never touches Node.
+	// Library source and the showcase site's `src`. The root config files, and the site's
+	// vite.config.js and plugins.js, are ESLint's, Prettier's and Vite's, run under Node rather than
+	// shipped, and type-checking them would mean adding @types/node to a package that never touches
+	// Node.
 	"include": [
 		"src/**/*.ts",
 		"src/**/*.js",
