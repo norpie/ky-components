@@ -353,7 +353,9 @@ export function kyData(repoRoot) {
 		},
 		async load(id) {
 			if (!id.startsWith('\0') || !virtualIds.includes(id.slice(1))) return undefined;
-			for (const file of readdirSync(lib)) this.addWatchFile(join(lib, file));
+			for (const entry of readdirSync(lib, { withFileTypes: true })) {
+				if (entry.isFile()) this.addWatchFile(join(lib, entry.name));
+			}
 			return `export default ${JSON.stringify(await generate(id.slice(1)))};`;
 		},
 		hotUpdate({ file, modules }) {
