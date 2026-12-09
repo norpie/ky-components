@@ -4,7 +4,7 @@
 	import { createCopier } from './clipboard.svelte.js';
 	import type { Component } from 'svelte';
 	import { BitsConfig } from 'bits-ui';
-	import { TextAction } from 'ky-components';
+	import { cn, TextAction } from 'ky-components';
 
 	interface Props {
 		title: string;
@@ -14,9 +14,23 @@
 		html: string;
 		/** Render the preview with its overlays open, contained in the preview box. */
 		open?: boolean;
+		openHeight?: 'sm' | 'md' | 'lg';
+		/** Keep wide content top-left and full width instead of centring it. */
+		fill?: boolean;
 	}
 
-	let { title, note, component: Live, source, html, open = false }: Props = $props();
+	let {
+		title,
+		note,
+		component: Live,
+		source,
+		html,
+		open = false,
+		openHeight = 'md',
+		fill = false
+	}: Props = $props();
+
+	const openHeights = { sm: 'min-h-24', md: 'min-h-64', lg: 'min-h-80' };
 
 	let shown = $state(false);
 	const codeId = $props.id();
@@ -60,13 +74,16 @@
 	<div class="mt-3 overflow-hidden rounded-soft border border-line bg-surface">
 		{#if open}
 			<!-- [contain:layout] makes the box the containing block of the overlays' position: fixed. -->
-			<div bind:this={box} class="min-h-72 p-6 [contain:layout]">
+			<div bind:this={box} class={cn('p-6 [contain:layout]', openHeights[openHeight])}>
 				{#if box}
 					<BitsConfig defaultPortalTo={box}><Live /></BitsConfig>
 				{/if}
 			</div>
 		{:else}
-			<div class="p-6"><Live /></div>
+			<div class={cn('p-6', !fill && 'flex min-h-32 items-center justify-center')}>
+				<!-- One block child, so an example of several elements stacks as it does when filled. -->
+				<div class={fill ? undefined : 'max-w-full min-w-0'}><Live /></div>
+			</div>
 		{/if}
 		<div class="border-t border-line bg-canvas">
 			<div class="flex items-center justify-between px-3 py-2">

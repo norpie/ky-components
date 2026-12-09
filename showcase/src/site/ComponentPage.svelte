@@ -31,6 +31,8 @@
 			title={example.title}
 			note={example.note}
 			open={example.open}
+			openHeight={example.openHeight}
+			fill={example.fill}
 			component={live[key].default}
 			source={sources[key].source}
 			html={sources[key].html}

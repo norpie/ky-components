@@ -17,6 +17,10 @@ export interface ExampleRef {
 	note?: string;
 	/** Shown with its overlays open, inside the preview. */
 	open?: boolean;
+	/** For an `open` example: how much room the open overlay needs. Defaults to `md`. */
+	openHeight?: 'sm' | 'md' | 'lg';
+	/** Content that is wide by nature: kept top-left and full width instead of centred. */
+	fill?: boolean;
 }
 
 export interface Doc {
@@ -103,10 +107,11 @@ export const docs: Doc[] = [
 		components: ['Panel'],
 		api: ['IconProps'],
 		examples: [
-			{ file: 'Basic', title: 'Eyebrow, title and action' },
-			{ file: 'WithIcon', title: 'With an icon' },
+			{ file: 'Basic', fill: true, title: 'Eyebrow, title and action' },
+			{ file: 'WithIcon', fill: true, title: 'With an icon' },
 			{
 				file: 'NoPadding',
+				fill: true,
 				title: 'Without padding',
 				note: 'A panel whose content meets its own edge says `p-0`.'
 			}
@@ -144,7 +149,8 @@ export const docs: Doc[] = [
 				file: 'Open',
 				title: 'Tooltip shown',
 				note: 'Shown open, as it looks once triggered.',
-				open: true
+				open: true,
+				openHeight: 'sm'
 			},
 			{ file: 'Basic', title: 'Around an IconButton' }
 		]
@@ -160,10 +166,11 @@ export const docs: Doc[] = [
 		examples: [
 			{
 				file: 'Inline',
+				fill: true,
 				title: 'Inline',
 				note: 'Tabs pack from the left. A badge follows the label.'
 			},
-			{ file: 'Split', title: 'Split', note: 'The strip is divided evenly.' }
+			{ file: 'Split', fill: true, title: 'Split', note: 'The strip is divided evenly.' }
 		]
 	},
 	{
@@ -187,7 +194,13 @@ export const docs: Doc[] = [
 		summary: 'A dropdown menu: items, links, disabled items, separators and a radio group.',
 		components: ['Menu', 'MenuItem', 'MenuRadioGroup', 'MenuRadioItem', 'MenuSeparator'],
 		examples: [
-			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
+			{
+				file: 'Open',
+				title: 'Open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
 			{ file: 'Basic', title: 'Items, a link, a radio group' }
 		]
 	},
@@ -262,11 +275,17 @@ export const docs: Doc[] = [
 		examples: [
 			{
 				file: 'Columns',
+				fill: true,
 				title: 'Column model',
 				note: "Sortable and resizable. The table reports a sort and the example applies it. The height is the caller's, and a sticky header needs one."
 			},
-			{ file: 'Plain', title: 'Plain table', note: '`Th` and `Td` take `align` and `numeric`.' },
-			{ file: 'Busy', title: 'Busy', note: 'The body dims while rows are stale.' }
+			{
+				file: 'Plain',
+				fill: true,
+				title: 'Plain table',
+				note: '`Th` and `Td` take `align` and `numeric`.'
+			},
+			{ file: 'Busy', fill: true, title: 'Busy', note: 'The body dims while rows are stale.' }
 		]
 	},
 	{
@@ -276,7 +295,7 @@ export const docs: Doc[] = [
 		summary: 'The stacked-card form of a table, for narrow screens.',
 		components: ['RecordList'],
 		api: ['RecordItem', 'RecordEntry'],
-		examples: [{ file: 'Basic', title: 'Cards with a footer' }]
+		examples: [{ file: 'Basic', fill: true, title: 'Cards with a footer' }]
 	},
 	{
 		slug: 'meter',
@@ -284,7 +303,7 @@ export const docs: Doc[] = [
 		group: 'Data',
 		summary: 'A horizontal gauge built on the bits-ui meter.',
 		components: ['Meter'],
-		examples: [{ file: 'Basic', title: 'Values and a width override' }]
+		examples: [{ file: 'Basic', fill: true, title: 'Values and a width override' }]
 	},
 	{
 		slug: 'status-badge',
@@ -305,6 +324,7 @@ export const docs: Doc[] = [
 		examples: [
 			{
 				file: 'Basic',
+				fill: true,
 				title: 'Asks, bids and a middle row',
 				note: 'The host supplies the formatters. Picking a level reports its side: an ask buys.'
 			}
@@ -329,6 +349,7 @@ export const docs: Doc[] = [
 		examples: [
 			{
 				file: 'Basic',
+				fill: true,
 				title: 'Layers and hover',
 				note: 'The terrain comes from an unpacked map package served at `/map-tiles`. If the dev server cannot find one, the layers still draw on an empty background.'
 			}
@@ -352,6 +373,7 @@ export const docs: Doc[] = [
 			{ file: 'Basic', title: 'Sizes and shapes' },
 			{
 				file: 'Rows',
+				fill: true,
 				title: 'Rows in a table',
 				note: 'The bars land in the columns of the model the table was given.'
 			}
