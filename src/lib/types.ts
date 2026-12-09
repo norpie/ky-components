@@ -47,9 +47,11 @@ export interface RecordEntry {
 	 * A snippet where the table cell this replaces held a component rather than a string,
 	 * such as a `Meter`. It takes the record, so one snippet serves every card and reads
 	 * the figures off the row it is drawing. Rendered in place of the value text, without
-	 * the truncation and the mono face, since a component sizes itself.
+	 * the truncation, since a component sizes itself.
 	 */
 	value: string | Snippet<[RecordItem]>;
+	/** A figure rather than a word: set in the monospaced face, like a numeric `Td`. */
+	numeric?: boolean;
 	/** For a value that carries its own colour, such as a side. */
 	class?: string;
 }

@@ -10,6 +10,6 @@
 	let { children, class: className }: Props = $props();
 </script>
 
-<span class={cn('block font-mono text-xs tracking-[0.04em] text-ink-muted uppercase', className)}>
+<span class={cn('block text-xs font-medium tracking-[0.06em] text-ink-muted uppercase', className)}>
 	{@render children()}
 </span>

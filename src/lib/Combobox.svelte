@@ -125,7 +125,7 @@
 							<span class="flex min-w-0 items-center justify-between gap-2">
 								<span class="min-w-0 truncate">{item.label}</span>
 								{#if item.note}
-									<span class="shrink-0 font-mono text-2xs text-ink-muted">{item.note}</span>
+									<span class="shrink-0 text-xs text-ink-muted tabular-nums">{item.note}</span>
 								{/if}
 							</span>
 						{/if}

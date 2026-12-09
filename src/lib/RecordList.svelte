@@ -57,11 +57,12 @@
 		<dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
 			{#each record.entries as entry (entry.label)}
 				<div class="flex min-w-0 flex-col">
-					<dt class="text-2xs text-ink-muted">{entry.label}</dt>
+					<dt class="text-xs text-ink-muted">{entry.label}</dt>
 					{#if typeof entry.value === 'string'}
 						<dd
 							class={cn(
-								'm-0 min-w-0 truncate font-mono text-2xs text-ink tabular-nums',
+								'm-0 min-w-0 truncate text-sm text-ink tabular-nums',
+								entry.numeric && 'font-mono',
 								entry.class
 							)}
 						>
@@ -69,7 +70,7 @@
 						</dd>
 					{:else}
 						<!-- A component sizes itself, so this keeps the width and drops the
-						     truncation and the mono face the text branch needs. -->
+						     truncation the text branch needs. -->
 						<dd class={cn('m-0 min-w-0', entry.class)}>{@render entry.value(record)}</dd>
 					{/if}
 				</div>

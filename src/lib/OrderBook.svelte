@@ -63,7 +63,7 @@
 	});
 
 	const row =
-		"relative grid h-7 w-full grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 overflow-hidden px-3.5 text-left font-mono text-2xs tabular-nums before:absolute before:top-0.5 before:right-0 before:bottom-0.5 before:w-[var(--depth)] before:opacity-65 before:content-['']";
+		"relative grid h-7 w-full grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 overflow-hidden px-3.5 text-left font-mono text-xs tabular-nums before:absolute before:top-0.5 before:right-0 before:bottom-0.5 before:w-[var(--depth)] before:opacity-65 before:content-['']";
 </script>
 
 {#snippet cells(entry: BookLevel & { total: number })}
@@ -100,7 +100,7 @@
 
 <div class={cn('flex min-h-0 flex-col', className)}>
 	<div
-		class="grid h-8 shrink-0 grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 px-3.5 font-mono text-2xs text-ink-muted"
+		class="grid h-8 shrink-0 grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 px-3.5 text-2xs text-ink-muted"
 	>
 		<span>{priceLabel}</span>
 		<span class="text-right">{amountLabel}</span>
@@ -114,7 +114,7 @@
 		</div>
 		<div
 			bind:this={middleRow}
-			class="flex h-9.25 items-center justify-between gap-2 border-y border-line px-3.5 font-mono text-2xs text-ink-muted tabular-nums"
+			class="flex h-9.25 items-center justify-between gap-2 border-y border-line px-3.5 font-mono text-xs text-ink-muted tabular-nums"
 		>
 			{@render middle()}
 		</div>

@@ -29,7 +29,7 @@
 		// The last column keeps its padding: a vertical scrollbar lands on that edge, and an
 		// overlay one paints over the digits rather than taking width from them.
 		'border-t border-line px-2 py-2.25 text-ink-muted first:pl-0 last:pr-4',
-		numeric && 'font-mono text-2xs text-ink tabular-nums',
+		numeric && 'font-mono text-xs text-ink tabular-nums',
 		alignment ? 'text-right' : 'text-left',
 		className
 	)}

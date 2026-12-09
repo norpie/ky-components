@@ -7,7 +7,7 @@
 			title: 'Steel bolts',
 			value: '41.50',
 			entries: [
-				{ label: 'Amount', value: '312' },
+				{ label: 'Amount', value: '312', numeric: true },
 				{ label: 'Side', value: 'Buy', class: 'text-green' }
 			]
 		},
@@ -17,7 +17,7 @@
 			value: '12.25',
 			href: '#copper-wire',
 			entries: [
-				{ label: 'Amount', value: '88' },
+				{ label: 'Amount', value: '88', numeric: true },
 				{ label: 'Side', value: 'Sell', class: 'text-red' }
 			]
 		}

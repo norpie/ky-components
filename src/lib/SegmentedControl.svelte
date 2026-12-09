@@ -58,7 +58,7 @@
 					? 'h-8 text-base font-medium'
 					: Icon
 						? 'grid h-8 w-9 place-items-center'
-						: 'h-8 px-2.25 font-mono text-2xs'
+						: 'h-8 px-2.25 text-sm'
 			)}
 		>
 			{#if Icon}
