@@ -398,7 +398,13 @@ export const docs: Doc[] = [
 				title: 'Notes and a disabled item',
 				note: 'Type to filter. Open it to see the list.'
 			},
-			{ file: 'CustomRow', title: 'Custom rows' }
+			{ file: 'CustomRow', title: 'Custom rows' },
+			{ file: 'Clearable', title: 'Clearable, with an error once cleared' },
+			{
+				file: 'HostSearch',
+				title: 'Host-side search',
+				note: 'A simulated search, debounced, ignoring stale answers. Typing "fail" shows the error state.'
+			}
 		]
 	},
 	{

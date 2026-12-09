@@ -1,23 +1,55 @@
 <script lang="ts">
 	import { Combobox } from 'bits-ui';
-	import type { Snippet } from 'svelte';
+	import { flushSync, untrack, type Snippet } from 'svelte';
+	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
+	import { fieldAria, getField, invalidWithin } from './field.js';
+	import Spinner from './Spinner.svelte';
 	import type { ChoiceItem } from './types.js';
 
-	interface Props {
+	interface Props extends Omit<
+		HTMLInputAttributes,
+		'value' | 'children' | 'type' | 'role' | 'name' | 'disabled' | 'class' | 'id' | 'form'
+	> {
+		id?: string;
 		items: ChoiceItem[];
 		value?: string;
 		/** Whether the list is showing. */
 		open?: boolean;
 		/**
-		 * The accessible name. A combobox is an input rather than a labelable button, so
-		 * wrapping it in a `Field` does not name it and this is not optional.
+		 * The accessible name, for a combobox that is not inside a `Field`. A `Field` names it
+		 * through `aria-labelledby`, so one inside a field leaves this unset.
 		 */
-		label: string;
+		label?: string;
 		placeholder?: string;
-		/** What the list says when the typed text matches none of the items. */
+		/** What the list says when there are no rows to show. */
 		empty?: string;
 		disabled?: boolean;
+		/** Submitted with the form under this name. */
+		name?: string;
+		/** Blocks a form submit while empty. Defaults to the `Field`'s `required`. */
+		required?: boolean;
+		/** Shows a button that sets the value back to `''` while something is selected. */
+		clearable?: boolean;
+		/** Names the clear button, followed by the label: "Clear Item". */
+		clearLabel?: string;
+		/** Filter `items` by the typed text. `false` shows `items` as given, for a host-side search. */
+		filter?: boolean;
+		/**
+		 * Called with the typed text on each input, and with the current text (normally `''`) each
+		 * time the list opens. Debouncing and dropping stale answers are the caller's.
+		 */
+		onsearch?: (text: string) => void;
+		/** Shows `loadingText` in the list. */
+		loading?: boolean;
+		loadingText?: string;
+		/** Shows this message in the list, in red. Not `error`, which belongs to the `Field`. */
+		loadError?: string | null;
+		/**
+		 * The label of the selected item while it is not in `items`, as when `items` holds the
+		 * results of the latest search. A label the component saw in `items` wins over it.
+		 */
+		selectedLabel?: string;
 		class?: string;
 		contentClass?: string;
 		/** Draws one row. Without it a row is its label, and its note at the right. */
@@ -32,32 +64,91 @@
 		placeholder = 'Search',
 		empty = 'Nothing matches that.',
 		disabled = false,
+		name,
+		required,
+		clearable = false,
+		clearLabel = 'Clear',
+		filter = true,
+		onsearch,
+		loading = false,
+		loadingText = 'Searching…',
+		loadError,
+		selectedLabel,
+		autocomplete = 'off',
+		oninput: callerOninput,
 		class: className,
 		contentClass,
-		row
+		row,
+		...rest
 	}: Props = $props();
 
+	const field = getField();
+
 	let typed = $state('');
-	let field = $state<HTMLElement>();
+	let box = $state<HTMLElement>();
+	let input = $state<HTMLElement | null>(null);
+
+	let remembered = $state<{ value: string; label: string } | null>(null);
+	$effect.pre(() => {
+		const hit = items.find((item) => item.value === value);
+		if (hit) remembered = { value: hit.value, label: hit.label };
+	});
 
 	let selected = $derived(items.find((item) => item.value === value));
+	let selectedText = $derived(
+		value === ''
+			? ''
+			: (selected?.label ?? (remembered?.value === value ? remembered.label : selectedLabel) ?? '')
+	);
 
 	// Fully controlled: while the list is open the field shows what was typed, and closing
 	// it snaps back to the selection. Leaving bits-ui to manage the text instead would
 	// leave an abandoned search in the field after a close that selected nothing.
-	let shown = $derived(open ? typed : (selected?.label ?? ''));
+	let shown = $derived(open ? typed : selectedText);
 
 	let needle = $derived(typed.trim().toLowerCase());
 	// Against the value as well as the label, so an item whose value is a code such as
 	// `SKU-4417` is reachable by typing either the code or its name.
-	let matches = $derived(
-		needle === ''
+	let rows = $derived(
+		!filter || needle === ''
 			? items
 			: items.filter(
 					(item) =>
 						item.label.toLowerCase().includes(needle) || item.value.toLowerCase().includes(needle)
 				)
 	);
+
+	let status = $derived(
+		loading ? loadingText : loadError ? loadError : rows.length === 0 ? empty : ''
+	);
+
+	// bits-ui highlights a row again only when one mounts. When `items` changes under an open
+	// list and the highlighted row is gone, remounting the rows makes it pick the first.
+	let highlighted = $state<string | null>(null);
+	let remount = $state(0);
+	$effect(() => {
+		if (open && highlighted !== null && !rows.some((r) => r.value === highlighted && !r.disabled)) {
+			highlighted = null;
+			remount++;
+		}
+	});
+
+	$effect(() => {
+		if (open) untrack(() => onsearch?.(typed));
+	});
+
+	let isRequired = $derived(required ?? field?.required ?? false);
+	let ariaLabel = $derived(rest['aria-label'] ?? label);
+	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
+	let clearName = $derived(
+		`${clearLabel} ${rest['aria-label'] ?? label ?? field?.label ?? ''}`.trim()
+	);
+
+	function clear() {
+		value = '';
+		typed = '';
+		input?.focus();
+	}
 </script>
 
 <!-- A search field and a list, rather than `Select`'s list alone. The difference is worth a
@@ -69,26 +160,62 @@
 	bind:value
 	bind:open
 	{disabled}
-	items={matches}
+	{name}
+	required={isRequired}
+	allowDeselect={filter && !clearable}
+	items={rows}
 	inputValue={shown}
 	onOpenChange={(next) => {
 		if (!next) typed = '';
 	}}
 >
 	<div
-		bind:this={field}
+		bind:this={box}
 		class={cn(
 			'group relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised',
 			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
+			'has-[[aria-invalid=true]:focus]:outline-2 has-[[aria-invalid=true]:focus]:outline-offset-2 has-[[aria-invalid=true]:focus]:outline-purple',
+			invalidWithin,
 			className
 		)}
 	>
 		<Combobox.Input
-			aria-label={label}
+			bind:ref={input}
+			{...rest}
+			{...fieldAria(field, rest)}
+			aria-label={ariaLabel}
+			aria-labelledby={labelledby}
+			aria-required={isRequired ? true : undefined}
+			{autocomplete}
 			{placeholder}
-			oninput={(event) => (typed = event.currentTarget.value)}
+			oninput={(event) => {
+				typed = event.currentTarget.value;
+				flushSync();
+				onsearch?.(typed);
+				callerOninput?.(event);
+			}}
 			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
 		/>
+		{#if clearable && value !== '' && !disabled}
+			<button
+				type="button"
+				aria-label={clearName}
+				onclick={clear}
+				class="mr-0.5 grid size-6 shrink-0 place-items-center rounded-control text-ink-muted hover:text-ink"
+			>
+				<svg
+					viewBox="0 0 12 12"
+					class="size-3"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.4"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M3 3l6 6M9 3l-6 6" />
+				</svg>
+			</button>
+		{/if}
 		<Combobox.Trigger
 			aria-label="Show the list"
 			class="grid h-full w-7 shrink-0 place-items-center text-ink-muted"
@@ -105,13 +232,25 @@
 				<path d="M3 4.75 6 7.75 9 4.75" />
 			</svg>
 		</Combobox.Trigger>
+		<span class="sr-only" role="status">{open ? status : ''}</span>
+		{#if isRequired && !name}
+			<input
+				{value}
+				required
+				{disabled}
+				tabindex="-1"
+				aria-hidden="true"
+				class="sr-only top-0 left-0"
+				onfocus={() => input?.focus()}
+			/>
+		{/if}
 	</div>
 
 	<Combobox.Portal>
 		<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
 		     centres on it. -->
 		<Combobox.Content
-			customAnchor={field}
+			customAnchor={box}
 			align="start"
 			sideOffset={5}
 			class={cn(
@@ -120,11 +259,12 @@
 			)}
 		>
 			<Combobox.Viewport class="grid gap-0.5">
-				{#each matches as item (item.value)}
+				{#each rows as item (`${remount}:${item.value}`)}
 					<Combobox.Item
 						value={item.value}
 						label={item.label}
 						disabled={item.disabled}
+						onHighlight={() => (highlighted = item.value)}
 						class="cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 					>
 						{#if row}
@@ -138,10 +278,20 @@
 							</span>
 						{/if}
 					</Combobox.Item>
-				{:else}
-					<span class="block px-2 py-1.75 text-sm text-ink-muted">{empty}</span>
 				{/each}
 			</Combobox.Viewport>
+			{#if status}
+				<span
+					class={cn(
+						'block px-2 py-1.75 text-sm text-ink-muted',
+						!loading && loadError && 'text-red'
+					)}
+				>
+					{#if loading}<span aria-hidden="true" class="mr-2 inline-flex align-middle">
+							<Spinner />
+						</span>{/if}{status}
+				</span>
+			{/if}
 		</Combobox.Content>
 	</Combobox.Portal>
 </Combobox.Root>
