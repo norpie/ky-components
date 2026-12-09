@@ -4,7 +4,7 @@ K/Y Group's Svelte component library: the primitives, the design tokens they are
 and the colour-scheme mechanism that resolves them. Svelte 5 runes, Tailwind CSS 4, bits-ui
 for behaviour. No SvelteKit — a host supplies the framework.
 
-It was extracted from one of K/Y's applications.
+It names no product, so any Svelte 5 and Tailwind 4 host can use it.
 
 ## Using it
 

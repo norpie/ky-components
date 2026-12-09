@@ -1,8 +1,8 @@
 # ky-components: working notes for agents
 
-K/Y Group's Svelte component library. Svelte 5 runes, Tailwind CSS 4, bits-ui, packaged by
-`@sveltejs/package`. What the code will not tell you is below. [README.md](README.md) covers
-what the package is and how a host wires it up.
+K/Y Group's Svelte component library, for any project that wants it. Svelte 5 runes,
+Tailwind CSS 4, bits-ui, packaged by `@sveltejs/package`. What the code will not tell you is
+below. [README.md](README.md) covers what the package is and how a host wires it up.
 
 ## Commands
 
