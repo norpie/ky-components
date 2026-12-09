@@ -13,7 +13,7 @@
 	let { children, tone = 'neutral', class: className }: Props = $props();
 
 	const tones: Record<Tone, string> = {
-		neutral: 'bg-surface-strong text-ink-muted',
+		neutral: 'bg-neutral-soft text-ink',
 		good: 'bg-green-soft text-green',
 		warning: 'bg-amber-soft text-amber',
 		bad: 'bg-red-soft text-red'

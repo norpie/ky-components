@@ -24,11 +24,11 @@
      application's layout and not to a list. -->
 <ul class={cn('grid gap-2', className)}>
 	{#each records as record (record.id)}
-		<li class="rounded-soft bg-surface-strong">
+		<li class="rounded-soft border border-line bg-surface-raised">
 			{#if record.href}
 				<!-- The anchor stops short of the footer, which holds this card's own buttons
 				     and links, and an anchor may not contain either. -->
-				<a class="block rounded-soft p-3 hover:bg-surface-selected" href={record.href}>
+				<a class="block rounded-soft p-3 hover:bg-surface-strong" href={record.href}>
 					{@render body(record)}
 				</a>
 			{:else}
@@ -37,10 +37,7 @@
 
 			{#if footer}
 				<div
-					class={cn(
-						'flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 pb-3',
-						record.href ? 'pt-0' : 'pt-2.5'
-					)}
+					class={cn('flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 pt-0 pb-3')}
 				>
 					{@render footer(record)}
 				</div>
@@ -57,10 +54,10 @@
 		{/if}
 	</div>
 	{#if record.entries.length > 0}
-		<dl class="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+		<dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
 			{#each record.entries as entry (entry.label)}
-				<div class="flex min-w-0 items-baseline justify-between gap-2">
-					<dt class="shrink-0 text-2xs text-ink-muted">{entry.label}</dt>
+				<div class="flex min-w-0 flex-col">
+					<dt class="text-2xs text-ink-muted">{entry.label}</dt>
 					{#if typeof entry.value === 'string'}
 						<dd
 							class={cn(
