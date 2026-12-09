@@ -248,7 +248,7 @@ export const docs: Doc[] = [
 		summary:
 			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A switcher and a collapse toggle go in its header and footer.',
 		components: ['Sidebar', 'SidebarSwitcher', 'SidebarToggle'],
-		api: ['SidebarLink', 'SidebarGroup', 'SwitcherEntry'],
+		api: ['SidebarLink', 'SidebarGroup', 'SidebarTone', 'SwitcherEntry'],
 		examples: [
 			{
 				file: 'SwitcherOpen',
@@ -263,6 +263,12 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Expanded',
 				note: 'Hidden below md, where it becomes the drawer.'
+			},
+			{
+				file: 'Tone',
+				fill: true,
+				title: 'A page set apart',
+				note: "A link's `tone` colours it while it is active, for a page that should not pass for the rest: a sandbox, a danger zone."
 			},
 			{
 				file: 'Rail',

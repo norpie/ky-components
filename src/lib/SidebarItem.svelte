@@ -3,7 +3,7 @@
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
 	import { getSidebar } from './sidebar.js';
-	import type { IconProps } from './types.js';
+	import type { IconProps, SidebarTone } from './types.js';
 
 	interface Props {
 		label: string;
@@ -11,6 +11,7 @@
 		/** Renders a link; without it, a button. */
 		href?: string;
 		active?: boolean;
+		tone?: SidebarTone;
 		/** Accessible name where it differs from the visible label. In the rail the label is used. */
 		'aria-label'?: string;
 		/** Tooltip text in the rail, where it differs from the label. */
@@ -23,6 +24,7 @@
 		icon: Icon,
 		href,
 		active = false,
+		tone = 'accent',
 		'aria-label': ariaLabel,
 		tooltip,
 		onclick
@@ -30,13 +32,18 @@
 
 	const sidebar = getSidebar();
 
+	const activeClass: Record<SidebarTone, string> = {
+		accent: 'bg-purple-soft text-purple-ink',
+		amber: 'bg-amber-soft text-amber',
+		green: 'bg-green-soft text-green',
+		red: 'bg-red-soft text-red'
+	};
+
 	const rowClass = $derived(
 		cn(
 			'flex w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
 			sidebar.rail && 'justify-center',
-			active
-				? 'bg-purple-soft text-purple-ink'
-				: 'text-ink-muted hover:bg-surface-strong hover:text-ink',
+			active ? activeClass[tone] : 'text-ink-muted hover:bg-surface-strong hover:text-ink',
 			!href && 'cursor-pointer'
 		)
 	);

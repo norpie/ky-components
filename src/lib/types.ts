@@ -121,7 +121,14 @@ export interface SidebarLink {
 	icon: Component<IconProps>;
 	/** The current page: drawn in the selection colours and marked `aria-current="page"`. */
 	active?: boolean;
+	/**
+	 * The colour the link takes while active. `accent` is the selection purple; the others mark
+	 * a page that is set apart, such as a sandbox or a danger zone.
+	 */
+	tone?: SidebarTone;
 }
+
+export type SidebarTone = 'accent' | 'amber' | 'green' | 'red';
 
 export interface SidebarGroup {
 	/** Heading above the links. In the icon rail it becomes a rule between groups. */

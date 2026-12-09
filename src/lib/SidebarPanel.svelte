@@ -61,6 +61,7 @@
 								label={link.label}
 								icon={link.icon}
 								active={link.active}
+								tone={link.tone}
 								onclick={() => onclose()}
 							/>
 						</li>

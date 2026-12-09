@@ -52,6 +52,7 @@ export type {
 	SidebarGroup,
 	Stat,
 	SidebarLink,
+	SidebarTone,
 	SwitcherEntry,
 	TabItem,
 	TableColumn
