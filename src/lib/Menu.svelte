@@ -43,7 +43,7 @@
 			{align}
 			sideOffset={5}
 			class={cn(
-				'z-70 min-w-48 rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-70 min-w-48 rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel outline-none',
 				contentClass
 			)}
 		>
