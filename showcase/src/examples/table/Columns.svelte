@@ -38,14 +38,19 @@
 	}
 </script>
 
-<Table {columns} {sort} {descending} {onsort} bind:widths label="Items" class="h-56">
-	<tbody>
-		{#each sorted as row (row.name)}
-			<tr>
-				<Td class="text-ink">{row.name}</Td>
-				<Td numeric>{row.amount}</Td>
-				<Td numeric>{row.price.toFixed(2)}</Td>
-			</tr>
-		{/each}
-	</tbody>
-</Table>
+<div class="relative">
+	<Table {columns} {sort} {descending} {onsort} bind:widths label="Items" class="h-56">
+		<tbody>
+			{#each sorted as row (row.name)}
+				<tr>
+					<Td class="text-ink">{row.name}</Td>
+					<Td numeric>{row.amount}</Td>
+					<Td numeric>{row.price.toFixed(2)}</Td>
+				</tr>
+			{/each}
+		</tbody>
+	</Table>
+	<div
+		class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-t from-surface to-transparent"
+	></div>
+</div>

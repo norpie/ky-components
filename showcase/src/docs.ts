@@ -277,7 +277,7 @@ export const docs: Doc[] = [
 				file: 'Columns',
 				fill: true,
 				title: 'Column model',
-				note: "Sortable and resizable. The table reports a sort and the example applies it. The height is the caller's, and a sticky header needs one."
+				note: "Sortable and resizable. The table reports a sort and the example applies it. The height is the caller's, and a sticky header needs one: the body scrolls under the header, and the fade at the bottom edge shows there are more rows."
 			},
 			{
 				file: 'Plain',
