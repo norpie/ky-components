@@ -38,6 +38,7 @@
 	}: Props = $props();
 
 	let typed = $state('');
+	let field = $state<HTMLElement>();
 
 	let selected = $derived(items.find((item) => item.value === value));
 
@@ -75,6 +76,7 @@
 	}}
 >
 	<div
+		bind:this={field}
 		class={cn(
 			'group relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised',
 			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
@@ -106,7 +108,11 @@
 	</div>
 
 	<Combobox.Portal>
+		<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
+		     centres on it. -->
 		<Combobox.Content
+			customAnchor={field}
+			align="start"
 			sideOffset={5}
 			class={cn(
 				'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
