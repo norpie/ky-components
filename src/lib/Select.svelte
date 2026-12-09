@@ -1,20 +1,34 @@
 <script lang="ts">
 	import { Select } from 'bits-ui';
+	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
+	import { fieldAria, getField, invalidLook, invalidWithin } from './field.js';
 
-	interface Props {
+	interface Props extends Omit<
+		HTMLButtonAttributes,
+		'value' | 'children' | 'type' | 'role' | 'name' | 'disabled' | 'class' | 'id'
+	> {
+		id?: string;
 		items: { value: string; label: string; disabled?: boolean }[];
 		value?: string;
 		/** Whether the list is showing. */
 		open?: boolean;
 		/**
-		 * The accessible name, for a select that is not wrapped in a `Field`. A `Field` is a
-		 * `<label>` and a trigger is a `<button>`, which is labelable, so a select inside one
-		 * is already named and leaves this unset.
+		 * The accessible name, for a select that is not wrapped in a `Field`. A `Field` names the
+		 * select through `aria-labelledby`, so a select inside one leaves this unset.
 		 */
 		label?: string;
 		placeholder?: string;
 		disabled?: boolean;
+		/** Submitted with the form under this name. */
+		name?: string;
+		/** Blocks a form submit while empty. Defaults to the `Field`'s `required`. */
+		required?: boolean;
+		/** Shows a button that sets the value back to `''` while something is selected. */
+		clearable?: boolean;
+		/** Names the clear button, followed by the label: "Clear Item". */
+		clearLabel?: string;
+		/** On the trigger, or on the box around the trigger and clear button when `clearable`. */
 		class?: string;
 		contentClass?: string;
 	}
@@ -26,42 +40,132 @@
 		label,
 		placeholder = 'Select',
 		disabled = false,
+		name,
+		required,
+		clearable = false,
+		clearLabel = 'Clear',
 		class: className,
-		contentClass
+		contentClass,
+		...rest
 	}: Props = $props();
 
+	const field = getField();
+
 	let selected = $derived(items.find((item) => item.value === value));
+	let isRequired = $derived(required ?? field?.required ?? false);
+	let ariaLabel = $derived(rest['aria-label'] ?? label);
+	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
+	let clearName = $derived(
+		`${clearLabel} ${rest['aria-label'] ?? label ?? field?.label ?? ''}`.trim()
+	);
+
+	let trigger = $state<HTMLElement | null>(null);
+	let box = $state<HTMLElement | null>(null);
+
+	function clear() {
+		value = '';
+		trigger?.focus();
+	}
 </script>
+
+{#snippet triggerContent()}
+	<span class="min-w-0 truncate">{selected?.label ?? placeholder}</span>
+	<!-- Drawn here rather than taken as a prop: this package depends on no icon set, and
+	     the one caret it needs is not a reason to start. -->
+	<svg
+		viewBox="0 0 12 12"
+		class="size-3 shrink-0 stroke-ink-muted group-disabled:stroke-ink-faint"
+		fill="none"
+		stroke-width="1.4"
+		aria-hidden="true"
+	>
+		<path d="M3 4.75 6 7.75 9 4.75" />
+	</svg>
+{/snippet}
 
 <!-- bits-ui rather than a native `<select>`. The user agent draws its own arrow and its own
      option list, so on the activity screen the two primary controls were the only chrome on
      the page the design did not decide. `items` is passed to the root as well as rendered,
      which is what gives the closed trigger the same typeahead a native select has. -->
-<Select.Root type="single" bind:value bind:open {items} {disabled}>
-	<Select.Trigger
-		aria-label={label}
-		class={cn(
-			'group inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
-			'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
-			className
-		)}
-	>
-		<span class="min-w-0 truncate">{selected?.label ?? placeholder}</span>
-		<!-- Drawn here rather than taken as a prop: this package depends on no icon set, and
-		     the one caret it needs is not a reason to start. -->
-		<svg
-			viewBox="0 0 12 12"
-			class="size-3 shrink-0 stroke-ink-muted group-disabled:stroke-ink-faint"
-			fill="none"
-			stroke-width="1.4"
-			aria-hidden="true"
+<Select.Root type="single" bind:value bind:open {items} {disabled} {name} required={isRequired}>
+	{#if clearable}
+		<span
+			bind:this={box}
+			class={cn(
+				'inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
+				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-purple',
+				disabled && 'cursor-not-allowed bg-surface-strong text-ink-faint',
+				invalidWithin,
+				className
+			)}
 		>
-			<path d="M3 4.75 6 7.75 9 4.75" />
-		</svg>
-	</Select.Trigger>
+			<Select.Trigger
+				bind:ref={trigger}
+				{...rest}
+				{...fieldAria(field, rest)}
+				aria-label={ariaLabel}
+				aria-labelledby={labelledby}
+				aria-required={isRequired ? true : undefined}
+				role="combobox"
+				class="group inline-flex h-full min-w-0 flex-1 items-center justify-between gap-2 bg-transparent px-2 outline-none disabled:cursor-not-allowed"
+			>
+				{@render triggerContent()}
+			</Select.Trigger>
+			{#if value !== '' && !disabled}
+				<button
+					type="button"
+					aria-label={clearName}
+					onclick={clear}
+					class="mr-1 grid size-6 shrink-0 place-items-center rounded-control text-ink-muted hover:text-ink"
+				>
+					<svg
+						viewBox="0 0 12 12"
+						class="size-3"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.4"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="M3 3l6 6M9 3l-6 6" />
+					</svg>
+				</button>
+			{/if}
+		</span>
+	{:else}
+		<Select.Trigger
+			bind:ref={trigger}
+			{...rest}
+			{...fieldAria(field, rest)}
+			aria-label={ariaLabel}
+			aria-labelledby={labelledby}
+			aria-required={isRequired ? true : undefined}
+			role="combobox"
+			class={cn(
+				'group inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
+				'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
+				invalidLook,
+				className
+			)}
+		>
+			{@render triggerContent()}
+		</Select.Trigger>
+	{/if}
+	{#if isRequired && !name}
+		<input
+			{value}
+			required
+			{disabled}
+			tabindex="-1"
+			aria-hidden="true"
+			class="sr-only top-0 left-0"
+			onfocus={() => trigger?.focus()}
+		/>
+	{/if}
 	<Select.Portal>
 		<Select.Content
 			sideOffset={5}
+			customAnchor={clearable ? box : null}
 			class={cn(
 				'z-70 max-h-64 min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass

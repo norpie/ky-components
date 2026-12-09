@@ -362,7 +362,13 @@ export const docs: Doc[] = [
 		components: ['Select'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
-			{ file: 'Basic', title: 'In a Field, disabled', note: 'The selected value is bound.' }
+			{ file: 'Basic', title: 'In a Field, disabled', note: 'The selected value is bound.' },
+			{
+				file: 'Clearable',
+				title: 'Clearable',
+				note: 'The clear button is named "Clear" plus the label, and focus returns to the select.'
+			},
+			{ file: 'Invalid', title: 'Required, with an error, and invalid by attribute' }
 		]
 	},
 	{
