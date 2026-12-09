@@ -2,6 +2,9 @@ import type { MapColor, MapFeature, MapLayer, WorldCamera } from './types.js';
 
 const HIT_SLOP = 4;
 
+const CASING = 'rgb(0 0 0 / 55%)';
+const CASING_EXTRA = 2.5;
+
 /** What a canvas can use for a token. Custom properties hold `light-dark()`, which only an element resolves. */
 export class TokenColors {
 	private readonly cache = new Map<MapColor, string>();
@@ -134,10 +137,14 @@ export function drawLayers(
 		for (const [color, path] of areas) {
 			const colour = colors.get(color);
 			context.fillStyle = colour;
-			context.strokeStyle = colour;
 			context.globalAlpha = 0.18;
 			context.fill(path);
 			context.globalAlpha = 1;
+			context.lineWidth = (1.5 + CASING_EXTRA) * camera.blocksPerPixel;
+			context.strokeStyle = CASING;
+			context.stroke(path);
+			context.lineWidth = 1.5 * camera.blocksPerPixel;
+			context.strokeStyle = colour;
 			context.stroke(path);
 		}
 		if (hovered?.kind === 'polygon' && bounds.has(hovered)) {
@@ -150,7 +157,11 @@ export function drawLayers(
 			context.globalAlpha = 0.35;
 			context.fill();
 			context.globalAlpha = 1;
+			context.lineWidth = (2.5 + CASING_EXTRA) * camera.blocksPerPixel;
+			context.strokeStyle = CASING;
+			context.stroke();
 			context.lineWidth = 2.5 * camera.blocksPerPixel;
+			context.strokeStyle = colour;
 			context.stroke();
 		}
 		context.restore();
@@ -158,16 +169,20 @@ export function drawLayers(
 		for (const feature of layer.features) {
 			if (feature.kind !== 'line' || !visible(bounds.get(feature))) continue;
 			const lit = feature === hovered;
-			context.strokeStyle = colors.get(feature.color);
 			context.beginPath();
 			feature.points.forEach(([x, z], index) => {
 				const [sx, sy] = toScreen(camera, width, height, x, z);
 				if (index === 0) context.moveTo(sx, sy);
 				else context.lineTo(sx, sy);
 			});
-			context.lineWidth = (feature.width ?? 2) + (lit ? 1.5 : 0);
+			const lineWidth = (feature.width ?? 2) + (lit ? 1.5 : 0);
 			context.lineJoin = 'round';
 			context.lineCap = 'round';
+			context.lineWidth = lineWidth + CASING_EXTRA;
+			context.strokeStyle = CASING;
+			context.stroke();
+			context.lineWidth = lineWidth;
+			context.strokeStyle = colors.get(feature.color);
 			context.stroke();
 		}
 
@@ -179,6 +194,9 @@ export function drawLayers(
 			context.fillStyle = colors.get(feature.color);
 			context.beginPath();
 			context.arc(sx, sy, radius, 0, Math.PI * 2);
+			context.lineWidth = 1.5 + CASING_EXTRA;
+			context.strokeStyle = CASING;
+			context.stroke();
 			context.fill();
 			context.lineWidth = 1.5;
 			context.strokeStyle = colors.get('white');
