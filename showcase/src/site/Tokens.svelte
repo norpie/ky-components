@@ -13,19 +13,43 @@
 	const shadows = $derived(tokens.filter((t) => t.kind === 'shadow'));
 	const spacing = $derived(tokens.find((t) => t.kind === 'spacing'));
 
-	const groups: { title: string; match: (name: string) => boolean }[] = [
+	const groups: { title: string; description: string; match: (name: string) => boolean }[] = [
 		{
 			title: 'Surfaces',
+			description:
+				'Backgrounds. `canvas` is the page and `surface` is a panel on it. `surface-raised` is for menus, dialogs and inputs, `surface-strong` for the resting fill of a control, and `surface-selected` for the pressed segment of a segmented control.',
 			match: (n) => n === 'canvas' || n.startsWith('surface')
 		},
-		{ title: 'Ink', match: (n) => n === 'ink' || n === 'ink-muted' || n === 'ink-faint' },
-		{ title: 'Lines', match: (n) => n.startsWith('line') },
+		{
+			title: 'Ink',
+			description:
+				'Text. `ink` is body text and `ink-muted` is secondary text and captions. `ink-faint` is for disabled text only.',
+			match: (n) => n === 'ink' || n === 'ink-muted' || n === 'ink-faint'
+		},
+		{
+			title: 'Lines',
+			description:
+				'Borders and dividers. `line` is the default, and `line-strong` is the firmer border of a control or a hovered element.',
+			match: (n) => n.startsWith('line')
+		},
 		{
 			title: 'Accents',
+			description:
+				'`purple` is the brand colour for links, primary actions and focus. `green` and `red` mark buy and sell, gain and loss, and `amber` marks a warning.',
 			match: (n) => ['purple', 'purple-hover', 'green', 'red', 'amber'].includes(n)
 		},
-		{ title: 'Soft accents', match: (n) => n.endsWith('-soft') },
-		{ title: 'Ink on accents', match: (n) => n.startsWith('ink-on-') }
+		{
+			title: 'Soft accents',
+			description:
+				'Translucent tints of the accents, for badge backgrounds and highlights. They work on any surface.',
+			match: (n) => n.endsWith('-soft')
+		},
+		{
+			title: 'Ink on accents',
+			description:
+				'The text colour on a filled green or red button. Each one changes with the scheme, as the fill does.',
+			match: (n) => n.startsWith('ink-on-')
+		}
 	];
 
 	const grouped = $derived.by(() => {
@@ -33,9 +57,14 @@
 		const result = groups.map((group) => {
 			const items = colors.filter((t) => group.match(t.name.slice('color-'.length)));
 			shown.push(...items.map((t) => t.name));
-			return { title: group.title, items };
+			return { title: group.title, description: group.description, items };
 		});
-		result.push({ title: 'Other', items: colors.filter((t) => !shown.includes(t.name)) });
+		result.push({
+			title: 'Other',
+			description:
+				'Utility colours: the modal scrim, the panel shadow tint, white, transparent and current.',
+			items: colors.filter((t) => !shown.includes(t.name))
+		});
 		return result.filter((group) => group.items.length > 0);
 	});
 
@@ -75,12 +104,6 @@
 	<code class="font-mono text-xs text-ink">color-scheme: dark</code>
 	, each on that scheme's canvas.
 </p>
-{#each colors.filter((t) => t.comment) as token (token.name)}
-	<p class="mt-2 text-sm text-ink-muted">
-		<code class="font-mono text-xs text-ink">--{token.name}</code>
-		: <Prose text={token.comment} />
-	</p>
-{/each}
 
 {#each grouped as group (group.title)}
 	<h3
@@ -89,13 +112,14 @@
 	>
 		{group.title}
 	</h3>
+	<p class="mb-3 text-sm text-ink-muted"><Prose text={group.description} /></p>
 	<div
 		class="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-2"
 	>
 		{#each group.items as token (token.name)}
 			<div class="min-w-0">
 				<div class="font-mono text-xs break-words text-ink">--{token.name}</div>
-				<div class="font-mono text-2xs break-words text-ink-faint">{token.value}</div>
+				<div class="font-mono text-2xs break-words text-ink-muted">{token.value}</div>
 			</div>
 			{#each sides as side (side)}
 				<div
@@ -114,9 +138,11 @@
 {/each}
 
 <h2 id="type-scale" class={heading}>Type scale</h2>
-{#if text[0]?.comment}
-	<p class="mt-2 text-sm text-ink-muted"><Prose text={text[0].comment} /></p>
-{/if}
+<p class="mt-2 text-sm text-ink-muted">
+	Sizes are written in rem against the browser's root size, so they follow the user's font setting.
+	Use the named utilities, such as <code class="font-mono text-xs text-ink">text-sm</code>
+	, and let the line height come with them.
+</p>
 <div class="mt-4 flex flex-col divide-y divide-line border-y border-line">
 	{#each text as token (token.name)}
 		<div class="grid grid-cols-[9rem_minmax(0,1fr)] items-baseline gap-4 py-2">
@@ -157,7 +183,7 @@
 				style:border-radius={token.value}
 			></div>
 			<div class="mt-2 font-mono text-xs text-ink">--{token.name}</div>
-			<div class="font-mono text-2xs text-ink-faint">{token.value} / {fmt(px(token.value))}px</div>
+			<div class="font-mono text-2xs text-ink-muted">{token.value} / {fmt(px(token.value))}px</div>
 		</div>
 	{/each}
 	{#each shadows as token (token.name)}
@@ -167,7 +193,7 @@
 				style:box-shadow={token.value}
 			></div>
 			<div class="mt-2 font-mono text-xs text-ink">--{token.name}</div>
-			<div class="max-w-56 font-mono text-2xs break-words text-ink-faint">{token.value}</div>
+			<div class="max-w-56 font-mono text-2xs break-words text-ink-muted">{token.value}</div>
 		</div>
 	{/each}
 </div>
@@ -175,9 +201,6 @@
 <h2 id="spacing" class={heading}>Spacing</h2>
 {#if spacing}
 	{@const step = px(spacing.value)}
-	{#if spacing.comment}
-		<p class="mt-2 text-sm text-ink-muted"><Prose text={spacing.comment} /></p>
-	{/if}
 	<p class="mt-2 text-sm text-ink-muted">
 		<code class="font-mono text-xs text-ink">--spacing</code>
 		is {spacing.value}, which is {fmt(step)}px at a {rootPx}px root. A utility's number multiplies

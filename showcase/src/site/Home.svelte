@@ -12,9 +12,8 @@
 
 <h1 class="text-4xl font-semibold text-ink">K/Y Components</h1>
 <p class="mt-2 text-base text-ink-muted">
-	K/Y Group's Svelte component library: the primitives, the design tokens they are written in, and
-	the colour-scheme mechanism that resolves them. Svelte 5 runes, Tailwind CSS 4, bits-ui for
-	behaviour.
+	K/Y Group's Svelte component library: primitives, the design tokens they use, and light and dark
+	colour schemes. Built with Svelte 5, Tailwind CSS 4 and bits-ui.
 </p>
 
 <h2 class="mt-8 text-2xl font-semibold text-ink">Using it</h2>

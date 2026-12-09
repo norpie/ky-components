@@ -43,7 +43,7 @@ export const docs: Doc[] = [
 		name: 'Button',
 		group: 'Actions',
 		summary:
-			'The standard action. It carries no width and no margin, so the caller places it with `class`.',
+			'The standard action, in primary, secondary, ghost, buy and sell variants. It has no width or margin of its own; set them with `class`.',
 		components: ['Button'],
 		examples: [
 			{ file: 'Variants', title: 'Variants', note: 'Buy and sell are the order-side fills.' },
@@ -70,7 +70,7 @@ export const docs: Doc[] = [
 		api: ['IconProps'],
 		examples: [
 			{ file: 'Basic', title: 'States', note: 'Active, inactive and disabled.' },
-			{ file: 'ShowLabel', title: 'With the label shown', note: "The width is the caller's." },
+			{ file: 'ShowLabel', title: 'With the label shown', note: 'Set the width with `class`.' },
 			{
 				file: 'Expanded',
 				title: 'Controlling something open',
@@ -82,19 +82,19 @@ export const docs: Doc[] = [
 		slug: 'text-action',
 		name: 'TextAction',
 		group: 'Actions',
-		summary: 'A quiet text-only action for the edge of a panel or a row of secondary actions.',
+		summary: 'A text-only action for the edge of a panel or a row of secondary actions.',
 		components: ['TextAction'],
 		examples: [
 			{ file: 'Tones', title: 'Tones' },
 			{
 				file: 'Disabled',
 				title: 'Disabled',
-				note: 'Both tones turn faint grey and stop reacting to hover.'
+				note: 'A disabled action dims and does not react to hover.'
 			},
 			{
 				file: 'Row',
 				title: 'In a row',
-				note: '`danger` is for a destructive action beside siblings.'
+				note: '`danger` is plain ink that turns red under the pointer. Use it for a destructive or cancelling action.'
 			}
 		]
 	},
@@ -113,7 +113,7 @@ export const docs: Doc[] = [
 				file: 'NoPadding',
 				fill: true,
 				title: 'Without padding',
-				note: 'A panel whose content meets its own edge says `p-0`.'
+				note: '`flush` removes the panel padding so a list can meet the edges. The header keeps its inset.'
 			}
 		]
 	},
@@ -142,7 +142,7 @@ export const docs: Doc[] = [
 		name: 'TooltipProvider',
 		group: 'Structure',
 		summary:
-			'Mounts the tooltip context that `IconButton` reads. It lives in this package so the provider and its consumer share one copy of bits-ui. A host mounts it once, near the root; this site already does.',
+			'Mounts the tooltip context that `IconButton` reads. Mount it once, near the root of the app. It is exported from this package so the provider and `IconButton` use the same copy of bits-ui.',
 		components: ['TooltipProvider'],
 		examples: [
 			{
@@ -215,7 +215,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Basic',
 				title: 'Current service',
-				note: 'On an IP address or a one-label host such as 127.0.0.1 there are no sibling services, so the links show disabled with a note. That is expected here.'
+				note: 'On an IP address or a one-label host such as 127.0.0.1 there are no sibling services, so the links are disabled.'
 			}
 		]
 	},
@@ -277,7 +277,7 @@ export const docs: Doc[] = [
 				file: 'Columns',
 				fill: true,
 				title: 'Column model',
-				note: "Sortable and resizable. The table reports a sort and the example applies it. The height is the caller's, and a sticky header needs one: the body scrolls under the header, and the fade at the bottom edge shows there are more rows."
+				note: 'Sortable and resizable. The table reports a sort and the example applies it. The header is sticky, so the table needs a height from its caller; the body scrolls under it.'
 			},
 			{
 				file: 'Plain',
@@ -309,7 +309,7 @@ export const docs: Doc[] = [
 		slug: 'status-badge',
 		name: 'StatusBadge',
 		group: 'Data',
-		summary: 'A small pill for a state.',
+		summary: 'A small label for a state, in neutral, good, warning and bad tones.',
 		components: ['StatusBadge'],
 		examples: [{ file: 'Tones', title: 'Tones' }]
 	},
