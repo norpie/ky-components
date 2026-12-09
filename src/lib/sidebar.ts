@@ -7,7 +7,7 @@ export interface SidebarContext {
 	readonly drawer: boolean;
 	readonly collapsed: boolean;
 	toggle(): void;
-	/** Closes the drawer; does nothing in the inline sidebar. */
+	/** Closes the drawer. Harmless in the inline sidebar. */
 	close(): void;
 }
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Tooltip } from 'bits-ui';
+	import { mergeProps, Tooltip } from 'bits-ui';
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
 	import { getSidebar } from './sidebar.js';
@@ -53,17 +53,16 @@
 {#snippet row(props: Record<string, unknown>)}
 	{#if href}
 		<a
-			{...props}
+			{...mergeProps(props, { onclick })}
 			{href}
 			class={rowClass}
 			aria-label={name}
 			aria-current={active ? 'page' : undefined}
-			{onclick}
 		>
 			{@render content()}
 		</a>
 	{:else}
-		<button {...props} type="button" class={rowClass} aria-label={name} {onclick}>
+		<button {...mergeProps(props, { onclick })} type="button" class={rowClass} aria-label={name}>
 			{@render content()}
 		</button>
 	{/if}
