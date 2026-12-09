@@ -14,6 +14,7 @@ export { default as MenuSeparator } from './MenuSeparator.svelte';
 export { default as Meter } from './Meter.svelte';
 export { default as Modal } from './Modal.svelte';
 export { default as OrderBook } from './OrderBook.svelte';
+export { default as PageHeader } from './PageHeader.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as RecordList } from './RecordList.svelte';
 export { default as ServiceSwitcher } from './ServiceSwitcher.svelte';

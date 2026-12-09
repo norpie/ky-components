@@ -99,6 +99,23 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'page-header',
+		name: 'PageHeader',
+		group: 'Structure',
+		summary:
+			'The top of a page: its title, a one-sentence summary, the actions at the right and, where a line is not enough, an explanation in a disclosure.',
+		components: ['PageHeader'],
+		examples: [
+			{ file: 'Basic', fill: true, title: 'Title and summary' },
+			{
+				file: 'Full',
+				fill: true,
+				title: 'With leading, actions and about',
+				note: "`leading` is for the entity's own icon. The actions wrap under the title when the row is too narrow."
+			}
+		]
+	},
+	{
 		slug: 'panel',
 		name: 'Panel',
 		group: 'Structure',
