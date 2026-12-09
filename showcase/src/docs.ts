@@ -511,6 +511,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'alert',
+		name: 'Alert',
+		group: 'Feedback',
+		summary:
+			'A message that stays in the page, in info, warning and error tones, with an optional title and actions. For the passing result of an action, use a toast.',
+		components: ['Alert'],
+		examples: [
+			{
+				file: 'Tones',
+				fill: true,
+				title: 'Tones',
+				note: 'Each tone has its own icon, whose name is read before the message.'
+			},
+			{
+				file: 'Actions',
+				fill: true,
+				title: 'With actions',
+				note: 'The actions wrap under the message when the row is too narrow.'
+			},
+			{
+				file: 'Appearing',
+				fill: true,
+				title: 'Appearing',
+				note: 'An error is announced at once when it appears. The other tones wait until the screen reader is idle; pass `role="alert"` to one that should not wait.'
+			}
+		]
+	},
+	{
 		slug: 'spinner',
 		name: 'Spinner',
 		group: 'Feedback',
