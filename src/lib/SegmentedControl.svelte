@@ -39,7 +39,7 @@
 	}}
 	aria-label={label}
 	class={cn(
-		'rounded-soft bg-surface-strong',
+		'rounded-control bg-surface-strong',
 		size === 'prominent'
 			? 'grid auto-cols-fr grid-flow-col gap-1 p-0.75'
 			: 'inline-flex gap-0.5 p-0.5',
@@ -52,7 +52,7 @@
 			value={item.value}
 			aria-label={Icon ? item.label : undefined}
 			class={cn(
-				'rounded-soft border border-transparent text-ink-muted transition-colors data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
+				'rounded-control border border-transparent text-ink-muted transition-colors data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
 				toneOn[item.tone ?? (Icon ? 'accent' : 'neutral')],
 				size === 'prominent'
 					? 'h-8 text-base font-medium'

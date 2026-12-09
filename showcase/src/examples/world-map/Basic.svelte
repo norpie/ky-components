@@ -50,7 +50,7 @@
 	{layers}
 	onhover={(hit) => (hovered = hit?.feature.label ?? 'none')}
 	label="Overview"
-	class="h-96 rounded-soft"
+	class="h-96 rounded-panel"
 />
 <p class="mt-3 text-xs text-ink-muted">
 	Hovering: {hovered}. Camera: {Math.round(camera.x)}, {Math.round(camera.z)}.

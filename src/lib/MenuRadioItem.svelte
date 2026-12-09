@@ -19,7 +19,7 @@
 	{value}
 	{disabled}
 	class={cn(
-		'flex cursor-pointer items-center gap-2 rounded-soft px-2 py-1.75 text-sm text-ink-muted',
+		'flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.75 text-sm text-ink-muted',
 		'data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink',
 		className
 	)}

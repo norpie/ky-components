@@ -10,7 +10,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
 	extend: {
 		theme: {
-			radius: ['soft'],
+			radius: ['control', 'panel', 'soft'],
 			shadow: ['panel']
 		}
 	}

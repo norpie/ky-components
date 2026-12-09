@@ -19,7 +19,7 @@
 <button
 	{type}
 	class={cn(
-		'py-0.75 text-sm transition-colors disabled:text-ink-faint',
+		'rounded-control py-0.75 text-sm transition-colors disabled:text-ink-faint',
 		tone === 'danger'
 			? 'text-ink enabled:hover:text-red'
 			: 'text-purple enabled:hover:text-purple-hover',

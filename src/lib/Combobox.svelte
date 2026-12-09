@@ -74,7 +74,7 @@
 >
 	<div
 		class={cn(
-			'group relative inline-flex h-9 min-w-0 items-center rounded-soft border border-line bg-surface-raised',
+			'group relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised',
 			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
 			className
 		)}
@@ -107,7 +107,7 @@
 		<Combobox.Content
 			sideOffset={5}
 			class={cn(
-				'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass
 			)}
 		>
@@ -117,7 +117,7 @@
 						value={item.value}
 						label={item.label}
 						disabled={item.disabled}
-						class="cursor-pointer rounded-soft px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+						class="cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 					>
 						{#if row}
 							{@render row(item)}

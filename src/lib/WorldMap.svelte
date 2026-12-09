@@ -255,7 +255,7 @@
 	{/if}
 	{#if hovered?.feature.label}
 		<div
-			class="pointer-events-none absolute z-10 max-w-64 rounded-soft bg-surface-raised px-2 py-1 text-xs text-ink shadow-panel"
+			class="pointer-events-none absolute z-10 max-w-64 rounded-panel bg-surface-raised px-2 py-1 text-xs text-ink shadow-panel"
 			style:left="{cursor.x + 12}px"
 			style:top="{cursor.y + 12}px"
 		>

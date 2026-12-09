@@ -37,14 +37,14 @@
 </script>
 
 <!-- The border is there because in the light scheme the panel and the canvas are the same
-     white, so nothing else separates them. Padding and the gap under the header are the panel's, not the caller's. They used to be
-     the caller's, and six call sites wanting the same 18–20px produced five different
-     numbers. `flush` removes the panel's padding for content that meets its own edge, and
-     the header keeps its inset. A panel with no header says `p-0` instead, and
-     tailwind-merge lets that win. -->
+     white, so nothing else separates them. Padding and the gap under the header are the
+     panel's, not the caller's. They used to be the caller's, and six call sites wanting the
+     same 18–20px produced five different numbers. `flush` removes the panel's padding for
+     content that meets its own edge, and the header keeps its inset. A panel with no header
+     says `p-0` instead, and tailwind-merge lets that win. -->
 <section
 	class={cn(
-		'min-w-0 rounded-soft border border-line bg-surface-raised p-5',
+		'min-w-0 rounded-panel border border-line bg-surface-raised p-5',
 		flush && 'p-0',
 		className
 	)}

@@ -1,6 +1,6 @@
 /*
  * The design tokens, and the reason this package is worth having. Every component here is
- * written in token utilities — `bg-surface`, `text-ink-muted`, `rounded-soft` — so a copy
+ * written in token utilities — `bg-surface`, `text-ink-muted`, `rounded-control` — so a copy
  * of Button without this file renders unstyled markup. The palette travels with the
  * components rather than being restated by each application.
  *
@@ -58,7 +58,7 @@
 	--color-canvas: light-dark(#ffffff, #0c0c0d);
 	/* Sidebars, code blocks and read-only fields: set back from the canvas. */
 	--color-chrome: light-dark(#f7f5f1, #151516);
-	/* Deprecated: the name of `chrome` before it was renamed. */
+	/* Deprecated: kept for one release because consumers use it. Use `chrome`. */
 	--color-surface: var(--color-chrome);
 	/* Panels, inputs, previews and floating layers. Always drawn with a `line` border, since in
 	   the light scheme it is the same white as the canvas. */
@@ -132,7 +132,12 @@
 	   type or the chrome closes in on it, and this is the one declaration that does it. */
 	--spacing: 0.275rem;
 
-	--radius-soft: 0.125rem;
+	/* 6px: buttons, inputs, triggers, segments and the items inside a menu. */
+	--radius-control: 0.375rem;
+	/* 8px: panels, modals and the content of menus and popovers. */
+	--radius-panel: 0.5rem;
+	/* Deprecated: kept for one release because consumers use it. Use `control`. */
+	--radius-soft: var(--radius-control);
 
 	/* Floating layers only (menus, popovers, modals, tooltips). A panel in the page has a border. */
 	--shadow-panel: 0 0.8125rem 2.25rem var(--color-shadow-tint);

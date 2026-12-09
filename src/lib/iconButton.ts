@@ -10,7 +10,7 @@ export function iconButtonClass(options: { active?: boolean; showLabel?: boolean
 		// `min-w-0` is what keeps a rail button inside the rail. Without it the grid item
 		// refuses to size below its own min-content, the `whitespace-nowrap` label sets that
 		// min-content, and every button overhangs the rail's right border by the difference.
-		'inline-flex h-10 min-w-0 items-center rounded-soft text-ink-muted transition-colors not-disabled:hover:bg-surface-strong not-disabled:hover:text-ink disabled:opacity-40',
+		'inline-flex h-10 min-w-0 items-center rounded-control text-ink-muted transition-colors not-disabled:hover:bg-surface-strong not-disabled:hover:text-ink disabled:opacity-40',
 		showLabel ? 'w-full justify-start gap-2.5 px-2.5' : 'w-10 justify-center',
 		active && 'bg-purple-soft text-purple'
 	);

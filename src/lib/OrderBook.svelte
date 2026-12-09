@@ -70,7 +70,9 @@
 	<span class="relative z-1 flex min-w-0 items-center gap-1.5">
 		{formatPrice(entry.price)}
 		{#if entry.tag}
-			<span class="truncate rounded-soft bg-surface-strong px-1 text-ink-muted">{entry.tag}</span>
+			<span class="truncate rounded-control bg-surface-strong px-1 text-ink-muted">
+				{entry.tag}
+			</span>
 		{/if}
 	</span>
 	<span class="relative z-1 text-right">{formatAmount(entry.amount)}</span>

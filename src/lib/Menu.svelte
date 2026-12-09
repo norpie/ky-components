@@ -31,7 +31,7 @@
 	<DropdownMenu.Trigger
 		aria-label={label}
 		class={cn(
-			'inline-flex h-9 min-w-0 items-center gap-2 rounded-soft border border-line bg-surface-raised px-2 text-sm text-ink',
+			'inline-flex h-9 min-w-0 items-center gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
 			'hover:border-line-strong',
 			className
 		)}
@@ -43,7 +43,7 @@
 			{align}
 			sideOffset={5}
 			class={cn(
-				'z-70 min-w-48 rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-70 min-w-48 rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass
 			)}
 		>

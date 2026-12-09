@@ -49,7 +49,7 @@
 				{item.label}
 				{#if item.badge !== undefined}
 					<span
-						class="ml-1 inline-grid min-w-4.25 place-items-center rounded-soft bg-surface-strong font-mono text-2xs"
+						class="ml-1 inline-grid min-w-4.25 place-items-center rounded-full bg-surface-strong px-1.25 font-mono text-2xs"
 					>
 						{item.badge}
 					</span>

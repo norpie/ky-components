@@ -20,6 +20,6 @@
 	};
 </script>
 
-<span class={cn('inline-flex w-fit rounded-soft px-1.5 py-0.75 text-2xs', tones[tone], className)}>
+<span class={cn('inline-flex w-fit rounded-full px-2 py-0.75 text-2xs', tones[tone], className)}>
 	{@render children()}
 </span>

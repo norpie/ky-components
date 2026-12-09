@@ -38,7 +38,7 @@
 	<Select.Trigger
 		aria-label={label}
 		class={cn(
-			'group inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-soft border border-line bg-surface-raised px-2 text-sm text-ink',
+			'group inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
 			'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
 			className
 		)}
@@ -60,7 +60,7 @@
 		<Select.Content
 			sideOffset={5}
 			class={cn(
-				'z-70 max-h-64 min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-soft border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-70 max-h-64 min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass
 			)}
 		>
@@ -70,7 +70,7 @@
 						value={item.value}
 						label={item.label}
 						disabled={item.disabled}
-						class="cursor-pointer rounded-soft px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+						class="cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 					>
 						{item.label}
 					</Select.Item>

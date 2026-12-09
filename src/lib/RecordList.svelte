@@ -24,11 +24,11 @@
      application's layout and not to a list. -->
 <ul class={cn('grid gap-2', className)}>
 	{#each records as record (record.id)}
-		<li class="rounded-soft border border-line bg-surface-raised">
+		<li class="rounded-panel border border-line bg-surface-raised">
 			{#if record.href}
 				<!-- The anchor stops short of the footer, which holds this card's own buttons
 				     and links, and an anchor may not contain either. -->
-				<a class="block rounded-soft p-3 hover:bg-surface-strong" href={record.href}>
+				<a class="block rounded-panel p-3 hover:bg-surface-strong" href={record.href}>
 					{@render body(record)}
 				</a>
 			{:else}
