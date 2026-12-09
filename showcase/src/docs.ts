@@ -322,7 +322,13 @@ export const docs: Doc[] = [
 		group: 'Forms',
 		summary: 'A text input that takes every attribute of the native element.',
 		components: ['Input'],
-		examples: [{ file: 'States', title: 'Bound, read only, disabled, number' }]
+		examples: [
+			{
+				file: 'States',
+				title: 'Bound, read only, disabled, invalid, number',
+				note: '`aria-invalid="true"` alone gives the red border, with or without a Field.'
+			}
+		]
 	},
 	{
 		slug: 'copy-field',
