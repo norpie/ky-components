@@ -494,6 +494,23 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', fill: true, title: 'Cards with a footer' }]
 	},
 	{
+		slug: 'description-list',
+		name: 'DescriptionList',
+		group: 'Data',
+		summary:
+			'Labels and values for the page of one record. Long values wrap. Below the sm breakpoint each value sits under its label.',
+		components: ['DescriptionList'],
+		api: ['DescriptionItem'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'Text, a figure, snippets and an empty value',
+				note: 'An empty value is a dash, read out as "Empty".'
+			}
+		]
+	},
+	{
 		slug: 'meter',
 		name: 'Meter',
 		group: 'Data',

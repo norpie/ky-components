@@ -73,6 +73,22 @@ export interface RecordItem {
 	entries: RecordEntry[];
 }
 
+/** One pair of a `DescriptionList`. */
+export interface DescriptionItem {
+	/** For a snippet that draws several values: which one this is. Labels may repeat. */
+	id?: string;
+	label: string;
+	/**
+	 * Text, or a snippet for a link or a badge. Text keeps its line breaks. Blank text, `null` and
+	 * `undefined` are drawn as a dash; a snippet that draws nothing is not.
+	 */
+	value?: string | Snippet<[DescriptionItem]> | null;
+	/** A figure rather than a word: set in the monospaced face. */
+	numeric?: boolean;
+	/** For a value that carries its own colour. */
+	class?: string;
+}
+
 /**
  * One price level of an order book. `price` is whatever unit the host's formatter reads.
  * Use `bigint` for values past 2^53, such as minor units at a large scale; `OrderBook`

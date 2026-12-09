@@ -5,6 +5,7 @@ export { default as Checkbox } from './Checkbox.svelte';
 export { default as Combobox } from './Combobox.svelte';
 export { default as ConfirmDialog } from './ConfirmDialog.svelte';
 export { default as CopyField } from './CopyField.svelte';
+export { default as DescriptionList } from './DescriptionList.svelte';
 export { default as Eyebrow } from './Eyebrow.svelte';
 export { default as Field } from './Field.svelte';
 export { default as IconButton } from './IconButton.svelte';
@@ -49,6 +50,7 @@ export type {
 	BookSide,
 	ChoiceItem,
 	Crumb,
+	DescriptionItem,
 	IconProps,
 	RecordEntry,
 	RecordItem,
