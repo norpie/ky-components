@@ -61,7 +61,7 @@
 					{#if typeof entry.value === 'string'}
 						<dd
 							class={cn(
-								'm-0 min-w-0 truncate font-mono text-2xs text-ink-muted tabular-nums',
+								'm-0 min-w-0 truncate font-mono text-2xs text-ink tabular-nums',
 								entry.class
 							)}
 						>
