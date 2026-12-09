@@ -48,7 +48,8 @@
 		loadError?: string | null;
 		/**
 		 * The label of the selected item while it is not in `items`, as when `items` holds the
-		 * results of the latest search. A label the component saw in `items` wins over it.
+		 * results of the latest search. Changing it replaces the label the component remembers from
+		 * `items`, so a renamed record shows its new name.
 		 */
 		selectedLabel?: string;
 		class?: string;
@@ -89,7 +90,17 @@
 	let box = $state<HTMLElement>();
 	let input = $state<HTMLElement | null>(null);
 
+	// The latest label known for `value`: the host's when `selectedLabel` changes, or the one last
+	// seen in `items`. A `selectedLabel` left over from an earlier value doesn't replace a newer pick.
 	let remembered = $state<{ value: string; label: string } | null>(null);
+	let givenLabel = $derived(selectedLabel);
+	$effect.pre(() => {
+		const given = givenLabel;
+		if (given === undefined) return;
+		untrack(() => {
+			if (value !== '') remembered = { value, label: given };
+		});
+	});
 	$effect.pre(() => {
 		const hit = items.find((item) => item.value === value);
 		if (hit) remembered = { value: hit.value, label: hit.label };
