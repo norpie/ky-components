@@ -99,22 +99,16 @@
 
 <h1 class="text-4xl font-semibold text-ink">Tokens</h1>
 <p class="mt-2 text-base text-ink-muted">
-	Every colour, size, radius and shadow in <code class="font-mono text-xs text-ink">
-		src/lib/styles.css
-	</code>
-	, read from its
-	<code class="font-mono text-xs text-ink">@theme</code>
-	block.
+	<Prose
+		text="Every colour, size, radius and shadow in `src/lib/styles.css`, read from its `@theme` block."
+	/>
 </p>
 
 <h2 id="colours" class={heading}>Colours</h2>
 <p class="mt-2 text-sm text-ink-muted">
-	Each colour is written once with <code class="font-mono text-xs text-ink">light-dark()</code>
-	. The two columns render the same token under
-	<code class="font-mono text-xs text-ink">color-scheme: light</code>
-	and
-	<code class="font-mono text-xs text-ink">color-scheme: dark</code>
-	, each on that scheme's canvas.
+	<Prose
+		text="Each colour is written once with `light-dark()`. The two columns render the same token under `color-scheme: light` and `color-scheme: dark`, each on that scheme's canvas."
+	/>
 </p>
 
 {#each grouped as group (group.title)}
@@ -140,7 +134,7 @@
 				>
 					<div
 						class="h-8 w-full rounded-control border border-line"
-						style:background={token.value}
+						style:background={resolved(token)}
 						title="{token.name}, {side}"
 					></div>
 				</div>
@@ -152,8 +146,9 @@
 <h2 id="type-scale" class={heading}>Type scale</h2>
 <p class="mt-2 text-sm text-ink-muted">
 	Sizes are written in rem against the browser's root size, so they follow the user's font setting.
-	Use the named utilities, such as <code class="font-mono text-xs text-ink">text-sm</code>
-	, and let the line height come with them.
+	<Prose
+		text="Use the named utilities, such as `text-sm`, and let the line height come with them."
+	/>
 </p>
 <div class="mt-4 flex flex-col divide-y divide-line border-y border-line">
 	{#each text as token (token.name)}
@@ -215,14 +210,9 @@
 <h2 id="spacing" class={heading}>Spacing</h2>
 {#if spacing}
 	{@const step = px(spacing.value)}
+	{@const note = `\`--spacing\` is ${spacing.value}, which is ${fmt(step)}px at a ${rootPx}px root. A utility's number multiplies it, so \`p-4\` is ${fmt(step * 4)}px, and quarter steps such as \`p-4.5\` keep the grid fine enough for dense chrome. Reach for the scale rather than an arbitrary value.`}
 	<p class="mt-2 text-sm text-ink-muted">
-		<code class="font-mono text-xs text-ink">--spacing</code>
-		is {spacing.value}, which is {fmt(step)}px at a {rootPx}px root. A utility's number multiplies
-		it, so
-		<code class="font-mono text-xs text-ink">p-4</code>
-		is {fmt(step * 4)}px, and quarter steps such as
-		<code class="font-mono text-xs text-ink">p-4.5</code>
-		keep the grid fine enough for dense chrome. Reach for the scale rather than an arbitrary value.
+		<Prose text={note} />
 	</p>
 	<div class="mt-4 flex flex-col gap-1.5">
 		{#each multipliers as n (n)}
