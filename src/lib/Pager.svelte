@@ -30,8 +30,15 @@
 	}: Props = $props();
 
 	// A control without a target is the same element as the other one, so that the control just pressed
-	// keeps its focus when its target goes away.
-	const links = $derived(typeof first === 'string' || typeof next === 'string');
+	// keeps its focus when its target goes away. With no target at all, as while a page loads, both stay
+	// what they were.
+	let wereLinks = false;
+	const links = $derived.by(() => {
+		const targets = [first, next];
+		if (targets.some((target) => typeof target === 'string')) wereLinks = true;
+		else if (targets.some((target) => typeof target === 'function')) wereLinks = false;
+		return wereLinks;
+	});
 </script>
 
 <!--
@@ -40,7 +47,7 @@
 -->
 {#snippet control(target: Target, text: string)}
 	{@const off = busy || target === null}
-	{#if typeof target === 'string' || (target === null && links)}
+	{#if links && typeof target !== 'function'}
 		<Button href={target ?? ''} disabled={off} tabindex={0}>
 			{text}
 		</Button>
@@ -48,7 +55,7 @@
 		<Button
 			aria-disabled={off || undefined}
 			onclick={(event) => {
-				if (!off) target?.(event);
+				if (!off && typeof target === 'function') target(event);
 			}}
 		>
 			{text}
