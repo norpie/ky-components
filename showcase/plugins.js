@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { basename, dirname, join, resolve, sep } from 'node:path';
 import ts from 'typescript';
 import { runnerImport } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -246,6 +246,15 @@ const TOKENS = 'virtual:ky-tokens';
 const TYPES = 'virtual:ky-types';
 const virtualIds = [PROPS, TOKENS, TYPES];
 
+/** The non-component modules whose exports `virtual:ky-types` carries. */
+export const EXPORT_FILES = [
+	'types.ts',
+	'services.ts',
+	'cn.ts',
+	'iconButton.ts',
+	'theme.svelte.ts'
+];
+
 /**
  * Virtual modules carrying data read from `src/lib`: component props, the `@theme` tokens and
  * the exported types. Each is reloaded when a file it read changes.
@@ -271,7 +280,7 @@ export function kyData(repoRoot) {
 			return result;
 		}
 		if (id === TOKENS) return parseTokens(readFileSync(join(lib, 'styles.css'), 'utf8'));
-		return ['types.ts', 'services.ts'].flatMap((file) =>
+		return EXPORT_FILES.flatMap((file) =>
 			parseExports(readFileSync(join(lib, file), 'utf8'), file)
 		);
 	};
@@ -281,7 +290,7 @@ export function kyData(repoRoot) {
 		if (!file.startsWith(`${lib}/`)) return [];
 		if (file.endsWith('.svelte')) return [PROPS];
 		if (file.endsWith('/styles.css')) return [TOKENS];
-		if (file.endsWith('/types.ts') || file.endsWith('/services.ts')) return [TYPES];
+		if (EXPORT_FILES.some((name) => file.endsWith(`/${name}`))) return [TYPES];
 		return [];
 	};
 
@@ -305,6 +314,49 @@ export function kyData(repoRoot) {
 			});
 			if (extra.length === 0) return;
 			return [...modules, ...extra];
+		}
+	};
+}
+
+/**
+ * Serves an unpacked map package read-only at `/map-tiles`. The directory is `KY_MAP_TILES`
+ * when set; otherwise `map-tiles` beside the nearest ancestor that has one.
+ *
+ * @param {string} repoRoot
+ * @returns {import('vite').Plugin}
+ */
+export function mapTiles(repoRoot) {
+	/** @type {string | undefined} */
+	let root = process.env.KY_MAP_TILES;
+	for (let dir = repoRoot; !root; dir = dirname(dir)) {
+		const candidate = join(dir, 'map-tiles');
+		if (existsSync(candidate)) root = candidate;
+		if (dirname(dir) === dir) break;
+	}
+	const types = /** @type {Record<string, string>} */ ({
+		png: 'image/png',
+		json: 'application/json'
+	});
+	return {
+		name: 'ky-map-tiles',
+		configureServer(server) {
+			if (!root) return;
+			const base = resolve(root);
+			server.middlewares.use('/map-tiles', (request, response, next) => {
+				const path = resolve(base, '.' + decodeURIComponent((request.url ?? '').split('?')[0]));
+				if (!path.startsWith(base + sep)) return next();
+				try {
+					if (!statSync(path).isFile()) return next();
+				} catch {
+					response.statusCode = 404;
+					return response.end();
+				}
+				response.setHeader(
+					'Content-Type',
+					types[path.split('.').pop() ?? ''] ?? 'application/octet-stream'
+				);
+				createReadStream(path).pipe(response);
+			});
 		}
 	};
 }
