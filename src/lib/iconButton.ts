@@ -12,6 +12,6 @@ export function iconButtonClass(options: { active?: boolean; showLabel?: boolean
 		// min-content, and every button overhangs the rail's right border by the difference.
 		'inline-flex h-10 min-w-0 items-center rounded-control text-ink-muted transition-colors not-disabled:hover:bg-surface-strong not-disabled:hover:text-ink disabled:opacity-40',
 		showLabel ? 'w-full justify-start gap-2.5 px-2.5' : 'w-10 justify-center',
-		active && 'bg-purple-soft text-purple'
+		active && 'bg-purple-soft text-purple-ink'
 	);
 }

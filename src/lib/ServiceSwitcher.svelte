@@ -39,7 +39,7 @@
 >
 	{#snippet trigger()}
 		<span>
-			<span class="font-medium text-purple">K/Y</span>
+			<span class="font-medium text-ink">K/Y</span>
 			{currentService?.name ?? current}
 		</span>
 		<!-- Drawn here, like `Select`'s caret: this package depends on no icon set. -->
@@ -72,7 +72,7 @@
 				<path d="M2.5 6.25 5 8.75 9.5 3.75" />
 			</svg>
 			<span class="min-w-0 truncate">
-				<span class="text-purple">K/Y</span>
+				<span class="text-ink">K/Y</span>
 				{service.name}
 				{#if isCurrent}<span class="sr-only">(current)</span>{/if}
 			</span>

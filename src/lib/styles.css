@@ -79,25 +79,30 @@
 	--color-line: light-dark(#d7d3ce, #302e32);
 	--color-line-strong: light-dark(#bdb8b4, #464249);
 
-	/* K/Y purple, oklch hue 311.39. The light pair are fills carrying white text; the dark
-	   pair also has to read as text on the canvas, which the old #9d18ae did at 2.96:1. */
+	/* K/Y purple, oklch hue 311.39, for fills and indicators carrying white text: the primary
+	   Button, the focus ring, the active tab underline and the soft fill of a highlighted
+	   menu item. Selection drawn as text or an icon is `purple-ink`. */
 	--color-purple: light-dark(#7c16aa, #a346d4);
 	--color-purple-hover: light-dark(#8b2cbb, #b360e3);
+	/* Selection drawn as text or an icon. Reads at 4.5:1 or more on every surface and on
+	   `purple-soft` over them. */
+	--color-purple-ink: light-dark(#7c16aa, #d590ff);
+	/* Links and the accent TextAction. */
+	--color-link: light-dark(#245cc3, #72a3ff);
 	--color-green: light-dark(#016543, #35b77e);
 	--color-red: light-dark(#a5253d, #f7717f);
 	--color-amber: light-dark(#755000, #d9a441);
+	/* Fills of the Buy and Sell buttons, carrying white text at 4.5:1 or more even under
+	   `hover:brightness-110`. `green` and `red` are the lighter text colours in the dark
+	   scheme and would fail that. */
+	--color-green-fill: light-dark(#016543, #037b50);
+	--color-red-fill: light-dark(#a5253d, #be3d50);
 
 	--color-purple-soft: color-mix(in srgb, var(--color-purple) 11%, transparent);
 	--color-green-soft: color-mix(in srgb, var(--color-green) 14%, transparent);
 	--color-red-soft: color-mix(in srgb, var(--color-red) 14%, transparent);
 	--color-amber-soft: color-mix(in srgb, var(--color-amber) 16%, transparent);
 	--color-neutral-soft: color-mix(in srgb, var(--color-ink) 8%, transparent);
-
-	/* The accent fills are dark in the light scheme and light in the dark one, so the text
-	   on top of them has to flip too. A fixed near-black gave a light-mode Buy button
-	   #071b12 on #14845a, which is unreadable. */
-	--color-ink-on-green: light-dark(#ffffff, #071b12);
-	--color-ink-on-red: light-dark(#ffffff, #24080b);
 
 	--color-shadow-tint: light-dark(rgb(37 31 36 / 5%), rgb(0 0 0 / 22%));
 	--color-scrim: rgb(0 0 0 / 56%);

@@ -23,7 +23,7 @@
 	// was close to unreadable. Tone colours the label on top of that fill.
 	const toneOn: Record<NonNullable<SegmentedItem['tone']>, string> = {
 		neutral: 'data-[state=on]:text-ink',
-		accent: 'data-[state=on]:text-purple',
+		accent: 'data-[state=on]:text-purple-ink',
 		buy: 'data-[state=on]:text-green',
 		sell: 'data-[state=on]:text-red'
 	};

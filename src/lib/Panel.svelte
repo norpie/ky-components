@@ -71,7 +71,7 @@
 						<!-- Sized in em rather than the 19px the rail buttons use, so the icon grows with
 						     the heading it is set against and with a host that moves its root font size. -->
 						{#if Icon}
-							<span class="shrink-0 text-purple"><Icon size="1.15em" weight="light" /></span>
+							<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
 						{/if}
 						{title}
 					</svelte:element>

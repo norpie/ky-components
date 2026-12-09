@@ -26,9 +26,9 @@
 	const variants: Record<Variant, string> = {
 		primary: 'bg-purple text-white enabled:hover:bg-purple-hover',
 		secondary: 'border-line-strong text-ink enabled:hover:bg-surface-strong',
-		ghost: 'text-purple enabled:hover:bg-purple-soft',
-		buy: 'bg-green text-ink-on-green enabled:hover:brightness-110',
-		sell: 'bg-red text-ink-on-red enabled:hover:brightness-110'
+		ghost: 'text-ink enabled:hover:bg-surface-strong',
+		buy: 'bg-green-fill text-white enabled:hover:brightness-110',
+		sell: 'bg-red-fill text-white enabled:hover:brightness-110'
 	};
 </script>
 

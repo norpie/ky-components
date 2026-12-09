@@ -6,9 +6,9 @@
 	interface Props extends HTMLButtonAttributes {
 		children: Snippet;
 		/**
-		 * `danger` is an action in plain ink that turns red under the pointer, so it reads as
-		 * available on its own and stays quieter than the accent colour next to it. Use it for
-		 * a destructive or cancelling action, alone or beside siblings.
+		 * `accent` is the link colour. `danger` is an action in plain ink that turns red under
+		 * the pointer, so it reads as available on its own and stays quieter than the accent
+		 * next to it. Use it for a destructive or cancelling action, alone or beside siblings.
 		 */
 		tone?: 'accent' | 'danger';
 	}
@@ -22,7 +22,7 @@
 		'rounded-control py-0.75 text-sm transition-colors disabled:text-ink-faint',
 		tone === 'danger'
 			? 'text-ink enabled:hover:text-red'
-			: 'text-purple enabled:hover:text-purple-hover',
+			: 'text-link underline-offset-2 enabled:hover:underline',
 		className
 	)}
 	{...rest}

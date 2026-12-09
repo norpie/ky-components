@@ -24,5 +24,5 @@
 		className
 	)}
 >
-	<div class="h-full rounded-full bg-purple" style="width: {percent}%"></div>
+	<div class="h-full rounded-full bg-ink-muted" style="width: {percent}%"></div>
 </Meter.Root>
