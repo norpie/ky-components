@@ -8,6 +8,7 @@
 
 <Modal
 	bind:open
+	trapFocus={false}
 	title="Cancel the order?"
 	description="The reserved funds are released straight away."
 >
