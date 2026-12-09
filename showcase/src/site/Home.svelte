@@ -4,7 +4,10 @@
 	import install from './snippets/install.sh?highlight&raw';
 	import stylesheet from './snippets/stylesheet.css?highlight&raw';
 	import provider from './snippets/provider.svelte?highlight&raw';
+	import Prose from './Prose.svelte';
 	import { docs, groups } from '../docs.js';
+
+	const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0];
 </script>
 
 <h1 class="text-4xl font-semibold text-ink">K/Y Components</h1>
@@ -30,12 +33,15 @@
 		<Eyebrow class="mt-5 mb-2">{group}</Eyebrow>
 		<ul class="grid grid-cols-2 gap-2 lg:grid-cols-3">
 			{#each items as doc (doc.slug)}
-				<li>
+				<li class="flex">
 					<a
 						href="/components/{doc.slug}"
-						class="block rounded-soft border border-line bg-surface px-3 py-2 text-sm text-ink transition-colors hover:border-line-strong"
+						class="block w-full rounded-soft border border-line bg-surface px-3 py-2 transition-colors hover:border-line-strong"
 					>
-						{doc.name}
+						<span class="block text-sm font-medium text-ink">{doc.name}</span>
+						<span class="mt-0.5 block text-xs text-ink-muted">
+							<Prose text={firstSentence(doc.summary)} />
+						</span>
 					</a>
 				</li>
 			{/each}
