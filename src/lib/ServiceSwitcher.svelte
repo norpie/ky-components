@@ -3,17 +3,19 @@
 	import MenuItem from './MenuItem.svelte';
 	import { cn } from './cn.js';
 	import * as ky from './services.js';
-	import type { KyService } from './services.js';
+	import type { Service } from './services.js';
 
 	interface Props {
 		/** The id of the service this page belongs to, from `services`. */
 		current: string;
-		/** The services the menu lists, in order. Defaults to K/Y's own, the exported `services`. */
-		services?: readonly KyService[];
+		/** The services the menu lists, in order. */
+		services?: readonly Service[];
+		/** The suite's name, shown in front of every service's. */
+		brand?: string;
 		class?: string;
 	}
 
-	let { current, services = ky.services, class: className }: Props = $props();
+	let { current, services = ky.services, brand = 'K/Y', class: className }: Props = $props();
 
 	let open = $state(false);
 	let currentService = $derived(services.find((service) => service.id === current));
@@ -32,7 +34,7 @@
 
 <Menu
 	bind:open
-	label="Switch K/Y service"
+	label="Switch service"
 	align="start"
 	class={cn(
 		'h-auto shrink-0 gap-1 border-0 bg-transparent px-0 text-2xs tracking-wide text-ink-muted uppercase',
@@ -42,7 +44,7 @@
 >
 	{#snippet trigger()}
 		<span>
-			<span class="font-medium text-ink">K/Y</span>
+			{#if brand}<span class="font-medium text-ink">{brand}</span>{/if}
 			{currentService?.name ?? current}
 		</span>
 		<!-- Drawn here, like `Select`'s caret: this package depends on no icon set. -->
@@ -75,7 +77,7 @@
 				<path d="M2.5 6.25 5 8.75 9.5 3.75" />
 			</svg>
 			<span class="min-w-0 truncate">
-				<span class="text-ink">K/Y</span>
+				{#if brand}<span class="text-ink">{brand}</span>{/if}
 				{service.name}
 				{#if isCurrent}<span class="sr-only">(current)</span>{/if}
 			</span>
@@ -83,7 +85,7 @@
 	{/each}
 	{#if unreachable}
 		<p class="max-w-56 px-2 pt-1 pb-1.5 text-2xs text-ink-muted">
-			Other services need a K/Y subdomain; this page has none.
+			Other services need a subdomain; this page has none.
 		</p>
 	{/if}
 </Menu>

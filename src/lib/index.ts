@@ -39,7 +39,13 @@ export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { iconButtonClass } from './iconButton.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
-export { services, serviceUrl, type KyService, type PageLocation } from './services.js';
+export {
+	services,
+	serviceUrl,
+	type KyService,
+	type PageLocation,
+	type Service
+} from './services.js';
 export type {
 	BookLevel,
 	BookSide,

@@ -54,23 +54,23 @@ Icons are not a dependency. `IconButton` and `SegmentedControl` take a component
 
 ## The service switcher
 
-`ServiceSwitcher` is the "K/Y <app>" label at the left of a console's navbar, as a menu of
-every K/Y service. A host passes its own service's id:
+`ServiceSwitcher` is a console's name at the left of its navbar, as a menu of its sibling
+applications. A host passes the list, its own service's id and the suite's name:
 
 ```svelte
-<ServiceSwitcher current="bi" />
+<ServiceSwitcher
+	current="crm"
+	brand="Acme"
+	services={[{ id: 'crm', name: 'CRM', subdomain: 'crm' }]}
+/>
 ```
 
 Each link is built by `serviceUrl` from the current page: the service's subdomain on the
 page's parent domain, with the same protocol and port, so `assets.ky.test` links to
 `https://bi.ky.test/`. A page on a host with fewer than three labels or on an IP address
 (`localhost`, `myhost.local:5173`) has no sibling services, and the menu shows them
-disabled with a note. A new K/Y service is one entry in `src/lib/services.ts`. A host with
-other services passes its own list, of the exported `KyService` type:
-
-```svelte
-<ServiceSwitcher current="docs" services={[{ id: 'docs', name: 'Docs', subdomain: 'docs' }]} />
-```
+disabled with a note. The list is of the exported `Service` type; the package keeps none of
+its own.
 
 ## The theme
 

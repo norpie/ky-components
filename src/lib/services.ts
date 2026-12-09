@@ -1,10 +1,15 @@
-export interface KyService {
+/** One application in a `ServiceSwitcher`, reached at its own subdomain. */
+export interface Service {
 	id: string;
 	name: string;
 	subdomain: string;
 }
 
-export const services: readonly KyService[] = [
+/** @deprecated Renamed `Service`; kept for one release. */
+export type KyService = Service;
+
+/** @deprecated Pass the list to `ServiceSwitcher` yourself; this one goes in the next release. */
+export const services: readonly Service[] = [
 	{ id: 'bi', name: 'BI', subdomain: 'bi' },
 	{ id: 'assets', name: 'Assets', subdomain: 'assets' },
 	{ id: 'exchange', name: 'Exchange', subdomain: 'exchange' }
@@ -22,7 +27,7 @@ function isIpAddress(hostname: string): boolean {
  * service subdomain. A host needs at least three labels: `myhost.local` has only a one-label
  * parent, which no sibling service can live under.
  */
-export function serviceUrl(service: KyService, location: PageLocation): string | null {
+export function serviceUrl(service: Service, location: PageLocation): string | null {
 	const { protocol, hostname, port } = location;
 	if (isIpAddress(hostname)) return null;
 	const labels = hostname.split('.');

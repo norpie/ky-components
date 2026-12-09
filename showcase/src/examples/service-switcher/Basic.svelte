@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { ServiceSwitcher } from 'ky-components';
+	import { ServiceSwitcher, type Service } from 'ky-components';
+
+	const services: Service[] = [
+		{ id: 'crm', name: 'CRM', subdomain: 'crm' },
+		{ id: 'billing', name: 'Billing', subdomain: 'billing' },
+		{ id: 'support', name: 'Support', subdomain: 'support' }
+	];
 </script>
 
-<ServiceSwitcher current="bi" />
+<ServiceSwitcher current="crm" {services} brand="Acme" />

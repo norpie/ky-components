@@ -225,9 +225,10 @@ export const docs: Doc[] = [
 		slug: 'service-switcher',
 		name: 'ServiceSwitcher',
 		group: 'Navigation',
-		summary: 'The "K/Y" label of a console as a menu of every K/Y service.',
+		summary:
+			"A console's name at the left of its navbar, as a menu of its sibling applications on neighbouring subdomains.",
 		components: ['ServiceSwitcher'],
-		api: ['services', 'serviceUrl'],
+		api: ['Service', 'serviceUrl', 'services'],
 		examples: [
 			{
 				file: 'Basic',
@@ -236,8 +237,8 @@ export const docs: Doc[] = [
 			},
 			{
 				file: 'Custom',
-				title: 'Its own list of services',
-				note: "Without `services` the menu lists K/Y's own, the exported `services`."
+				title: 'Without a brand',
+				note: 'With an empty `brand` each entry is the service name alone.'
 			}
 		]
 	},
