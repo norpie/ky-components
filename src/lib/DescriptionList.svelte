@@ -20,7 +20,7 @@
 				<dd class={cn('min-w-0 wrap-anywhere text-ink sm:col-span-2', item.class)}>
 					{@render item.value(item)}
 				</dd>
-			{:else if item.value?.trim()}
+			{:else if item.value}
 				<dd
 					class={cn(
 						'min-w-0 wrap-anywhere whitespace-pre-wrap text-ink tabular-nums sm:col-span-2',

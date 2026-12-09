@@ -79,8 +79,8 @@ export interface DescriptionItem {
 	id?: string;
 	label: string;
 	/**
-	 * Text, or a snippet for a link or a badge. Text keeps its line breaks. Blank text, `null` and
-	 * `undefined` are drawn as a dash; a snippet that draws nothing is not.
+	 * Text, or a snippet for a link or a badge. Text keeps its line breaks. An empty string,
+	 * `null` and `undefined` are drawn as a dash; a snippet that draws nothing is not.
 	 */
 	value?: string | Snippet<[DescriptionItem]> | null;
 	/** A figure rather than a word: set in the monospaced face. */
