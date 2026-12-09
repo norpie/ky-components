@@ -33,7 +33,7 @@ and put the tooltip provider above anything that renders an `IconButton`:
 ```
 
 The stylesheet is not optional and is not a theme. Every component here is written in token
-utilities — `bg-surface`, `text-ink-muted`, `rounded-soft` — so without it they render as
+utilities — `bg-surface-raised`, `text-ink-muted`, `rounded-control` — so without it they render as
 unstyled markup. It carries the palette, the type scale, the fonts, the control defaults,
 and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 
