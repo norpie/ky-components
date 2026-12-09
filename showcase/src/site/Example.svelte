@@ -45,7 +45,15 @@
 </script>
 
 <section class="mt-6">
-	<h3 class="text-base font-medium text-ink">{title}</h3>
+	<h3
+		id={title
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/^-|-$/g, '')}
+		class="text-base font-medium text-ink"
+	>
+		{title}
+	</h3>
 	{#if note}
 		<p class="mt-1 text-sm text-ink-muted"><Prose text={note} /></p>
 	{/if}

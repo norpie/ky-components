@@ -66,7 +66,7 @@
 	block.
 </p>
 
-<h2 class={heading}>Colours</h2>
+<h2 id="colours" class={heading}>Colours</h2>
 <p class="mt-2 text-sm text-ink-muted">
 	Each colour is written once with <code class="font-mono text-xs text-ink">light-dark()</code>
 	. The two columns render the same token under
@@ -83,7 +83,12 @@
 {/each}
 
 {#each grouped as group (group.title)}
-	<h3 class="mt-6 mb-2 text-base font-medium text-ink">{group.title}</h3>
+	<h3
+		id="colours-{group.title.toLowerCase().replace(/ /g, '-')}"
+		class="mt-6 mb-2 text-base font-medium text-ink"
+	>
+		{group.title}
+	</h3>
 	<div
 		class="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-2"
 	>
@@ -108,7 +113,7 @@
 	</div>
 {/each}
 
-<h2 class={heading}>Type scale</h2>
+<h2 id="type-scale" class={heading}>Type scale</h2>
 {#if text[0]?.comment}
 	<p class="mt-2 text-sm text-ink-muted"><Prose text={text[0].comment} /></p>
 {/if}
@@ -131,7 +136,7 @@
 	{/each}
 </div>
 
-<h2 class={heading}>Fonts</h2>
+<h2 id="fonts" class={heading}>Fonts</h2>
 <div class="mt-4 flex flex-col gap-3">
 	{#each fonts as token (token.name)}
 		<div>
@@ -143,7 +148,7 @@
 	{/each}
 </div>
 
-<h2 class={heading}>Radius and shadow</h2>
+<h2 id="radius-and-shadow" class={heading}>Radius and shadow</h2>
 <div class="mt-4 flex flex-wrap gap-6">
 	{#each radii as token (token.name)}
 		<div>
@@ -167,7 +172,7 @@
 	{/each}
 </div>
 
-<h2 class={heading}>Spacing</h2>
+<h2 id="spacing" class={heading}>Spacing</h2>
 {#if spacing}
 	{@const step = px(spacing.value)}
 	{#if spacing.comment}

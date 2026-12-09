@@ -4,6 +4,7 @@
 	import { navigate, router, startRouter } from './router.svelte.js';
 	import ComponentPage from './site/ComponentPage.svelte';
 	import Header from './site/Header.svelte';
+	import Contents from './site/Contents.svelte';
 	import Home from './site/Home.svelte';
 	import NotFound from './site/NotFound.svelte';
 	import Sidebar from './site/Sidebar.svelte';
@@ -12,6 +13,7 @@
 	$effect(startRouter);
 
 	let menuOpen = $state(false);
+	let article = $state<HTMLElement>();
 
 	let doc = $derived.by(() => {
 		const match = /^\/components\/([^/]+)\/?$/.exec(router.path);
@@ -46,16 +48,19 @@
 				)}
 			/>
 			<main id="main" class="min-w-0 flex-1 overflow-y-auto">
-				<div class="mx-auto max-w-4xl px-6 py-8">
-					{#if router.path === '/'}
-						<Home />
-					{:else if router.path === '/tokens'}
-						<Tokens />
-					{:else if doc}
-						{#key doc.slug}<ComponentPage {doc} />{/key}
-					{:else}
-						<NotFound />
-					{/if}
+				<div class="mx-auto flex max-w-6xl gap-10 px-6 py-8">
+					<article bind:this={article} class="mx-auto max-w-4xl min-w-0 flex-1">
+						{#if router.path === '/'}
+							<Home />
+						{:else if router.path === '/tokens'}
+							<Tokens />
+						{:else if doc}
+							{#key doc.slug}<ComponentPage {doc} />{/key}
+						{:else}
+							<NotFound />
+						{/if}
+					</article>
+					<Contents {article} path={router.path} />
 				</div>
 			</main>
 		</div>

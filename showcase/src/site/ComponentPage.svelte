@@ -22,7 +22,7 @@
 <p class="mt-2 text-base text-ink-muted"><Prose text={doc.summary} /></p>
 
 {#if doc.examples.length > 0}
-	<h2 class="mt-8 text-2xl font-semibold text-ink">Examples</h2>
+	<h2 id="examples" class="mt-8 text-2xl font-semibold text-ink">Examples</h2>
 {/if}
 {#each doc.examples as example (example.file)}
 	{@const key = `../examples/${doc.slug}/${example.file}.svelte`}
@@ -41,10 +41,10 @@
 {/each}
 
 {#if doc.components.length > 0}
-	<h2 class="mt-10 text-2xl font-semibold text-ink">Props</h2>
+	<h2 id="props" class="mt-10 text-2xl font-semibold text-ink">Props</h2>
 	{#each doc.components as component (component)}
 		{#if doc.components.length > 1}
-			<h3 class="mt-6 mb-2 font-mono text-base text-ink">{component}</h3>
+			<h3 id="props-{component}" class="mt-6 mb-2 font-mono text-base text-ink">{component}</h3>
 		{:else}
 			<div class="mt-3"></div>
 		{/if}
@@ -53,7 +53,10 @@
 {/if}
 
 {#if doc.api || doc.apiFiles}
-	<h2 class="mt-10 text-2xl font-semibold text-ink">
+	<h2
+		id={doc.components.length > 0 ? 'related-types' : 'api'}
+		class="mt-10 text-2xl font-semibold text-ink"
+	>
 		{doc.components.length > 0 ? 'Related types' : 'API'}
 	</h2>
 	<ApiList names={doc.api} files={doc.apiFiles} />
