@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Tooltip } from 'bits-ui';
-	import type { Component } from 'svelte';
+	import { onMount, type Component } from 'svelte';
 	import { cn } from './cn.js';
 	import { iconButtonClass } from './iconButton.js';
 	import type { IconProps } from './types.js';
@@ -40,10 +40,17 @@
 		keepTooltipOnClick = false,
 		tooltipOpen = $bindable(false)
 	}: Props = $props();
+
+	// bits-ui positions the tooltip only when `open` changes, so an initial true is passed
+	// after mount.
+	let mounted = $state(false);
+	onMount(() => {
+		mounted = true;
+	});
 </script>
 
 <Tooltip.Root
-	bind:open={tooltipOpen}
+	bind:open={() => mounted && tooltipOpen, (next) => (tooltipOpen = next)}
 	delayDuration={450}
 	disableCloseOnTriggerClick={keepTooltipOnClick}
 >
