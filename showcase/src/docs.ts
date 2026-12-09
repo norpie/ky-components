@@ -220,6 +220,41 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'sidebar',
+		name: 'Sidebar',
+		group: 'Navigation',
+		summary:
+			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A switcher and a collapse toggle go in its header and footer.',
+		components: ['Sidebar', 'SidebarSwitcher', 'SidebarToggle'],
+		api: ['SidebarLink', 'SidebarGroup', 'SwitcherEntry'],
+		examples: [
+			{
+				file: 'Expanded',
+				fill: true,
+				title: 'Expanded',
+				note: 'Hidden below md, where it becomes the drawer.'
+			},
+			{
+				file: 'Rail',
+				fill: true,
+				title: 'Icon rail',
+				note: 'Group headings turn into rules and each link shows its label in a tooltip.'
+			},
+			{
+				file: 'Drawer',
+				title: 'Drawer',
+				note: 'A host shows its own menu button below md; this one opens the real drawer at any width.'
+			},
+			{
+				file: 'SwitcherOpen',
+				fill: true,
+				title: 'Switcher open',
+				open: true,
+				openHeight: 'lg'
+			}
+		]
+	},
+	{
 		slug: 'field',
 		name: 'Field',
 		group: 'Forms',

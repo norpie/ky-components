@@ -18,6 +18,9 @@ export { default as RecordList } from './RecordList.svelte';
 export { default as ServiceSwitcher } from './ServiceSwitcher.svelte';
 export { default as SegmentedControl } from './SegmentedControl.svelte';
 export { default as Select } from './Select.svelte';
+export { default as Sidebar } from './Sidebar.svelte';
+export { default as SidebarSwitcher } from './SidebarSwitcher.svelte';
+export { default as SidebarToggle } from './SidebarToggle.svelte';
 export { default as Skeleton } from './Skeleton.svelte';
 export { default as SkeletonRows } from './SkeletonRows.svelte';
 export { default as Spinner } from './Spinner.svelte';
@@ -43,6 +46,9 @@ export type {
 	RecordEntry,
 	RecordItem,
 	SegmentedItem,
+	SidebarGroup,
+	SidebarLink,
+	SwitcherEntry,
 	TabItem,
 	TableColumn,
 	WorldCamera,
