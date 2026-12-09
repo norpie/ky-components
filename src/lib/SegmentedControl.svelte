@@ -52,13 +52,13 @@
 			value={item.value}
 			aria-label={Icon ? item.label : undefined}
 			class={cn(
-				'rounded-soft text-ink-muted transition-colors data-[state=on]:bg-surface-selected',
+				'rounded-soft border border-transparent text-ink-muted transition-colors data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
 				toneOn[item.tone ?? (Icon ? 'accent' : 'neutral')],
 				size === 'prominent'
 					? 'h-8 text-base font-medium'
 					: Icon
-						? 'grid h-6.25 w-7 place-items-center'
-						: 'h-6 px-2.25 font-mono text-2xs'
+						? 'grid h-8 w-9 place-items-center'
+						: 'h-8 px-2.25 font-mono text-2xs'
 			)}
 		>
 			{#if Icon}
