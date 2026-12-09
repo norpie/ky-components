@@ -10,4 +10,4 @@
 </script>
 
 <SegmentedControl {items} bind:value label="Range" />
-<p class="mt-3 text-xs text-ink-faint">Selected: {value}</p>
+<p class="mt-3 text-xs text-ink-muted">Selected: {value}</p>

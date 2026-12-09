@@ -52,6 +52,6 @@
 	label="Overview"
 	class="h-96 rounded-soft"
 />
-<p class="mt-3 text-xs text-ink-faint">
+<p class="mt-3 text-xs text-ink-muted">
 	Hovering: {hovered}. Camera: {Math.round(camera.x)}, {Math.round(camera.z)}.
 </p>

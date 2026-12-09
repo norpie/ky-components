@@ -60,7 +60,7 @@
 		<dl class="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2">
 			{#each record.entries as entry (entry.label)}
 				<div class="flex min-w-0 items-baseline justify-between gap-2">
-					<dt class="shrink-0 text-2xs text-ink-faint">{entry.label}</dt>
+					<dt class="shrink-0 text-2xs text-ink-muted">{entry.label}</dt>
 					{#if typeof entry.value === 'string'}
 						<dd
 							class={cn(

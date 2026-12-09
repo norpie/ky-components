@@ -83,7 +83,7 @@
 			aria-label={label}
 			{placeholder}
 			oninput={(event) => (typed = event.currentTarget.value)}
-			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-faint disabled:cursor-not-allowed disabled:text-ink-faint"
+			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
 		/>
 		<Combobox.Trigger
 			aria-label="Show the list"
@@ -125,13 +125,13 @@
 							<span class="flex min-w-0 items-center justify-between gap-2">
 								<span class="min-w-0 truncate">{item.label}</span>
 								{#if item.note}
-									<span class="shrink-0 font-mono text-2xs text-ink-faint">{item.note}</span>
+									<span class="shrink-0 font-mono text-2xs text-ink-muted">{item.note}</span>
 								{/if}
 							</span>
 						{/if}
 					</Combobox.Item>
 				{:else}
-					<span class="block px-2 py-1.75 text-sm text-ink-faint">{empty}</span>
+					<span class="block px-2 py-1.75 text-sm text-ink-muted">{empty}</span>
 				{/each}
 			</Combobox.Viewport>
 		</Combobox.Content>

@@ -17,7 +17,7 @@
 <DropdownMenu.RadioGroup bind:value class={cn('grid gap-0.5', className)}>
 	{#if label}
 		<DropdownMenu.GroupHeading
-			class="px-2 pt-1 pb-0.5 text-2xs tracking-wide text-ink-faint uppercase"
+			class="px-2 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase"
 		>
 			{label}
 		</DropdownMenu.GroupHeading>

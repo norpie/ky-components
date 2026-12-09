@@ -61,7 +61,9 @@
 	--color-surface-selected: light-dark(#ffffff, #35333a);
 
 	--color-ink: light-dark(#181719, #f1eff1);
-	--color-ink-muted: light-dark(#716d70, #a19da2);
+	--color-ink-muted: light-dark(#686467, #a19da2);
+	/* Disabled text and decoration only. It sits below 4.5:1 on purpose; text people need to
+	   read is `ink-muted`. */
 	--color-ink-faint: light-dark(#989398, #706d72);
 
 	--color-line: light-dark(#d7d3ce, #302e32);
@@ -71,14 +73,15 @@
 	   pair also has to read as text on the canvas, which the old #9d18ae did at 2.96:1. */
 	--color-purple: light-dark(#7c16aa, #a346d4);
 	--color-purple-hover: light-dark(#8b2cbb, #b360e3);
-	--color-green: light-dark(#14845a, #35b77e);
-	--color-red: light-dark(#bd3e50, #f06b79);
-	--color-amber: light-dark(#b68219, #d9a441);
+	--color-green: light-dark(#016543, #35b77e);
+	--color-red: light-dark(#a5253d, #f7717f);
+	--color-amber: light-dark(#755000, #d9a441);
 
 	--color-purple-soft: color-mix(in srgb, var(--color-purple) 11%, transparent);
 	--color-green-soft: color-mix(in srgb, var(--color-green) 14%, transparent);
 	--color-red-soft: color-mix(in srgb, var(--color-red) 14%, transparent);
 	--color-amber-soft: color-mix(in srgb, var(--color-amber) 16%, transparent);
+	--color-neutral-soft: color-mix(in srgb, var(--color-ink) 8%, transparent);
 
 	/* The accent fills are dark in the light scheme and light in the dark one, so the text
 	   on top of them has to flip too. A fixed near-black gave a light-mode Buy button

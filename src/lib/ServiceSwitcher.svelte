@@ -79,7 +79,7 @@
 		</MenuItem>
 	{/each}
 	{#if unreachable}
-		<p class="max-w-56 px-2 pt-1 pb-1.5 text-2xs text-ink-faint">
+		<p class="max-w-56 px-2 pt-1 pb-1.5 text-2xs text-ink-muted">
 			Other services need a K/Y subdomain; this page has none.
 		</p>
 	{/if}
