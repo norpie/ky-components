@@ -15,6 +15,8 @@ export interface ExampleRef {
 	file: string;
 	title: string;
 	note?: string;
+	/** Shown with its overlays open, inside the preview. */
+	open?: boolean;
 }
 
 export interface Doc {
@@ -125,7 +127,10 @@ export const docs: Doc[] = [
 		summary:
 			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes.',
 		components: ['Modal'],
-		examples: [{ file: 'Basic', title: 'Opened by a button' }]
+		examples: [
+			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
+			{ file: 'Basic', title: 'Opened by a button' }
+		]
 	},
 	{
 		slug: 'tooltip-provider',
@@ -134,7 +139,15 @@ export const docs: Doc[] = [
 		summary:
 			'Mounts the tooltip context that `IconButton` reads. It lives in this package so the provider and its consumer share one copy of bits-ui. A host mounts it once, near the root; this site already does.',
 		components: ['TooltipProvider'],
-		examples: [{ file: 'Basic', title: 'Around an IconButton' }]
+		examples: [
+			{
+				file: 'Open',
+				title: 'Tooltip shown',
+				note: 'Shown open, as it looks once triggered.',
+				open: true
+			},
+			{ file: 'Basic', title: 'Around an IconButton' }
+		]
 	},
 	{
 		slug: 'tabs',
@@ -173,7 +186,10 @@ export const docs: Doc[] = [
 		group: 'Navigation',
 		summary: 'A dropdown menu: items, links, disabled items, separators and a radio group.',
 		components: ['Menu', 'MenuItem', 'MenuRadioGroup', 'MenuRadioItem', 'MenuSeparator'],
-		examples: [{ file: 'Basic', title: 'Items, a link, a radio group' }]
+		examples: [
+			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
+			{ file: 'Basic', title: 'Items, a link, a radio group' }
+		]
 	},
 	{
 		slug: 'service-switcher',
@@ -213,6 +229,7 @@ export const docs: Doc[] = [
 		summary: 'A pick-one dropdown on bits-ui.',
 		components: ['Select'],
 		examples: [
+			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
 			{ file: 'Basic', title: 'In a Field, disabled', note: 'The selected value is bound.' }
 		]
 	},
@@ -225,6 +242,7 @@ export const docs: Doc[] = [
 		components: ['Combobox'],
 		api: ['ChoiceItem'],
 		examples: [
+			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
 			{
 				file: 'Basic',
 				title: 'Notes and a disabled item',

@@ -30,6 +30,7 @@
 		<Example
 			title={example.title}
 			note={example.note}
+			open={example.open}
 			component={live[key].default}
 			source={sources[key].source}
 			html={sources[key].html}

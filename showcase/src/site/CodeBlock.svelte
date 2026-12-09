@@ -1,34 +1,32 @@
 <script lang="ts">
 	import { cn, TextAction } from 'ky-components';
+	import { createCopier } from './clipboard.svelte.js';
 
 	interface Props {
 		source: string;
 		html: string;
+		/** Show a Copy button in the corner; off where the caller has its own. */
+		copyable?: boolean;
 		class?: string;
 	}
 
-	let { source, html, class: className }: Props = $props();
+	let { source, html, copyable = true, class: className }: Props = $props();
 
-	let copied = $state(false);
-	let timer: ReturnType<typeof setTimeout> | undefined;
-
-	async function copy() {
-		try {
-			await navigator.clipboard.writeText(source);
-		} catch {
-			return;
-		}
-		copied = true;
-		clearTimeout(timer);
-		timer = setTimeout(() => (copied = false), 1500);
-	}
+	const copier = createCopier(() => source);
 </script>
 
 <div class={cn('relative', className)}>
-	<TextAction class="absolute top-2 right-3" onclick={copy}>
-		{copied ? 'Copied' : 'Copy'}
-	</TextAction>
-	<div class="overflow-x-auto p-3 pr-16 font-mono text-xs [tab-size:2] [&_pre]:whitespace-pre">
+	{#if copyable}
+		<TextAction class="absolute top-2 right-3" onclick={copier.copy}>
+			{copier.copied ? 'Copied' : 'Copy'}
+		</TextAction>
+	{/if}
+	<div
+		class={cn(
+			'overflow-x-auto p-3 font-mono text-xs [tab-size:2] [&_pre]:whitespace-pre',
+			copyable && 'pr-16'
+		)}
+	>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html html}
 	</div>
