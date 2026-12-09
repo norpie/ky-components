@@ -164,6 +164,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'confirm-dialog',
+		name: 'ConfirmDialog',
+		group: 'Structure',
+		summary:
+			'Asks before an action, on the bits-ui alert dialog. It runs the action itself: while that is under way neither Escape nor Cancel closes it, on success it closes, and on failure it stays open with the error. A click outside never closes it.',
+		components: ['ConfirmDialog'],
+		examples: [
+			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
+			{
+				file: 'Slow',
+				title: 'A slow action',
+				note: 'Focus starts on Cancel, because the variant is `danger`.'
+			},
+			{
+				file: 'Failing',
+				title: 'An action that fails',
+				note: 'The first try fails and the second succeeds.'
+			},
+			{ file: 'Primary', title: 'Primary', note: 'Focus starts on the confirm button.' }
+		]
+	},
+	{
 		slug: 'tooltip-provider',
 		name: 'TooltipProvider',
 		group: 'Structure',
