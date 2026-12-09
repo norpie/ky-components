@@ -335,6 +335,11 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Asks, bids and a middle row',
 				note: 'The host supplies the formatters. Picking a level reports its side: an ask buys.'
+			},
+			{
+				file: 'Exact',
+				title: 'bigint levels past 2^53',
+				note: 'Totals are summed in bigint, so they stay exact where a Number sum drops the last digit.'
 			}
 		]
 	},

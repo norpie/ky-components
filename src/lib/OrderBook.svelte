@@ -1,23 +1,24 @@
-<script lang="ts">
+<script lang="ts" generics="P extends number | bigint = number, A extends number | bigint = P">
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import type { BookLevel, BookSide } from './types.js';
 
-	interface Props {
+	type Props = {
 		/** Best first, as are `bids`. */
-		asks: BookLevel[];
-		bids: BookLevel[];
-		formatPrice: (price: number) => string;
-		formatAmount: (amount: number) => string;
+		asks: BookLevel<P, A>[];
+		bids: BookLevel<P, A>[];
+		formatPrice: (price: P) => string;
+		/** Formats an amount and a running total alike. */
+		formatAmount: (amount: A) => string;
 		priceLabel?: string;
 		amountLabel?: string;
 		totalLabel?: string;
 		/** The row between the two sides: the spread, a last or mark price. */
 		middle: Snippet;
 		/** Picking a level. An ask picks `buy`. Without it the rows are not buttons. */
-		onselect?: (side: BookSide, level: BookLevel) => void;
+		onselect?: (side: BookSide, level: BookLevel<P, A>) => void;
 		class?: string;
-	}
+	};
 
 	let {
 		asks,
@@ -32,18 +33,33 @@
 		class: className
 	}: Props = $props();
 
-	function cumulative(levels: BookLevel[]) {
-		let running = 0;
+	type Total = BookLevel<P, A> & { total: A };
+
+	function add(a: number | bigint, b: number | bigint): number | bigint {
+		return typeof a === 'bigint' && typeof b === 'bigint' ? a + b : Number(a) + Number(b);
+	}
+
+	function cumulative(levels: BookLevel<P, A>[]): Total[] {
+		let running: number | bigint | undefined;
 		return levels.map((level) => {
-			running += level.amount;
-			return { ...level, total: running };
+			running = running === undefined ? level.amount : add(running, level.amount);
+			return { ...level, total: running as A };
 		});
+	}
+
+	/** Depth bar width as a percentage; a book with nothing in it draws no bars. */
+	function depth(total: A, deepest: A | undefined): number {
+		if (deepest === undefined) return 0;
+		if (typeof total === 'bigint') {
+			return deepest === 0n ? 0 : Number((total * 10000n) / (deepest as bigint)) / 100;
+		}
+		return deepest === 0 ? 0 : ((total as number) / (deepest as number)) * 100;
 	}
 
 	let askLevels = $derived(cumulative(asks));
 	let bidLevels = $derived(cumulative(bids));
-	let deepestAsk = $derived(askLevels.at(-1)?.total || 1);
-	let deepestBid = $derived(bidLevels.at(-1)?.total || 1);
+	let deepestAsk = $derived(askLevels.at(-1)?.total);
+	let deepestBid = $derived(bidLevels.at(-1)?.total);
 
 	// Best ask sits next to the spread, as it does on every book a member has seen.
 	let askRows = $derived([...askLevels].reverse());
@@ -66,7 +82,7 @@
 		"relative grid h-7 w-full grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 overflow-hidden px-3.5 text-left font-mono text-xs tabular-nums before:absolute before:top-0.5 before:right-0 before:bottom-0.5 before:w-[var(--depth)] before:opacity-65 before:content-['']";
 </script>
 
-{#snippet cells(entry: BookLevel & { total: number })}
+{#snippet cells(entry: Total)}
 	<span class="relative z-1 flex min-w-0 items-center gap-1.5">
 		{formatPrice(entry.price)}
 		{#if entry.tag}
@@ -79,22 +95,17 @@
 	<span class="relative z-1 text-right">{formatAmount(entry.total)}</span>
 {/snippet}
 
-{#snippet level(
-	entry: BookLevel & { total: number },
-	side: BookSide,
-	deepest: number,
-	tone: string
-)}
+{#snippet level(entry: Total, side: BookSide, deepest: A | undefined, tone: string)}
 	{#if onselect}
 		<button
 			class={cn(row, tone, 'hover:bg-surface-strong')}
-			style="--depth: {(entry.total / deepest) * 100}%"
+			style="--depth: {depth(entry.total, deepest)}%"
 			onclick={() => onselect(side, entry)}
 		>
 			{@render cells(entry)}
 		</button>
 	{:else}
-		<div class={cn(row, tone)} style="--depth: {(entry.total / deepest) * 100}%">
+		<div class={cn(row, tone)} style="--depth: {depth(entry.total, deepest)}%">
 			{@render cells(entry)}
 		</div>
 	{/if}
