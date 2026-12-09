@@ -52,8 +52,10 @@
 
 {#snippet row(props: Record<string, unknown>)}
 	{#if href}
+		<!-- The tooltip trigger's props carry `type="button"`, which on an anchor names a MIME type. -->
 		<a
 			{...mergeProps(props, { onclick })}
+			type={undefined}
 			{href}
 			class={rowClass}
 			aria-label={name}
