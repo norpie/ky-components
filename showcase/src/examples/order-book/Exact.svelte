@@ -35,7 +35,7 @@
 	{bids}
 	formatPrice={(price) => format(price, 4)}
 	formatAmount={(amount) => amount.toString()}
-	class="h-72 max-w-md"
+	class="h-72 max-w-xl"
 >
 	{#snippet middle()}
 		<span class="font-mono text-xs text-ink-muted">Spread {format(5_000_000_000n, 2)}</span>
