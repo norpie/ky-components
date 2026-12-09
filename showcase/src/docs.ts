@@ -313,6 +313,11 @@ export const docs: Doc[] = [
 				file: 'Required',
 				title: 'Required and with an error',
 				note: 'The message is in a live region, so a screen reader announces it when it appears.'
+			},
+			{
+				file: 'Form',
+				title: 'A form that shows its errors after a submit',
+				note: 'Press Save with the fields empty. `novalidate` turns off the checks the browser would do for `required`, so the form shows its own messages.'
 			}
 		]
 	},
