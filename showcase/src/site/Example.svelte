@@ -9,9 +9,8 @@
 	interface Props {
 		title: string;
 		note?: string;
-		component: Component;
-		source: string;
-		html: string;
+		loadComponent: () => Promise<{ default: Component }>;
+		load: () => Promise<{ source: string; html: string }>;
 		/** Render the preview with its overlays open, contained in the preview box. */
 		open?: boolean;
 		openHeight?: 'sm' | 'md' | 'lg';
@@ -22,9 +21,8 @@
 	let {
 		title,
 		note,
-		component: Live,
-		source,
-		html,
+		loadComponent,
+		load,
 		open = false,
 		openHeight = 'md',
 		fill = false
@@ -33,15 +31,39 @@
 	const openHeights = { sm: 'min-h-24', md: 'min-h-64', lg: 'min-h-80' };
 
 	let shown = $state(false);
+	let code = $state<{ source: string; html: string }>();
 	const codeId = $props.id();
-	const copier = createCopier(() => source);
+	const copier = createCopier(() => code?.source ?? '');
+
+	async function loadCode() {
+		code ??= await load();
+	}
+
+	async function toggle() {
+		shown = !shown;
+		if (shown) await loadCode();
+	}
+
+	async function copy() {
+		await loadCode();
+		await copier.copy();
+	}
 
 	let box = $state<HTMLElement>();
+	let Live = $state<Component>();
+
+	$effect(() => {
+		let current = true;
+		loadComponent().then((module) => {
+			if (current) Live = module.default;
+		});
+		return () => (current = false);
+	});
 
 	// Select, Combobox and IconButton have no `open` prop, so their triggers get the events bits-ui
 	// opens them on. A library `open` prop would replace this.
 	$effect(() => {
-		if (!open || !box) return;
+		if (!open || !box || !Live) return;
 		const target = box;
 		const timer = setTimeout(() => {
 			const pointer = { pointerType: 'mouse', bubbles: true };
@@ -75,25 +97,27 @@
 		{#if open}
 			<!-- [contain:layout] makes the box the containing block of the overlays' position: fixed. -->
 			<div bind:this={box} class={cn('p-6 [contain:layout]', openHeights[openHeight])}>
-				{#if box}
+				{#if box && Live}
 					<BitsConfig defaultPortalTo={box}><Live /></BitsConfig>
 				{/if}
 			</div>
 		{:else}
 			<div class={cn('p-6', !fill && 'flex min-h-32 items-center justify-center')}>
 				<!-- One block child, so an example of several elements stacks as it does when filled. -->
-				<div class={fill ? undefined : 'max-w-full min-w-0'}><Live /></div>
+				<div class={fill ? undefined : 'max-w-full min-w-0'}>
+					{#if Live}<Live />{/if}
+				</div>
 			</div>
 		{/if}
 		<div class="border-t border-line bg-chrome">
 			<div class="flex items-center justify-between px-3 py-2">
-				<TextAction aria-expanded={shown} aria-controls={codeId} onclick={() => (shown = !shown)}>
+				<TextAction aria-expanded={shown} aria-controls={codeId} onclick={toggle}>
 					{shown ? 'Hide code' : 'Show code'}
 				</TextAction>
-				<TextAction onclick={copier.copy}>{copier.copied ? 'Copied' : 'Copy'}</TextAction>
+				<TextAction onclick={copy}>{copier.copied ? 'Copied' : 'Copy'}</TextAction>
 			</div>
 			<div id={codeId} hidden={!shown} class="border-t border-line">
-				<CodeBlock {source} {html} copyable={false} />
+				{#if code}<CodeBlock source={code.source} html={code.html} copyable={false} />{/if}
 			</div>
 		</div>
 	</div>

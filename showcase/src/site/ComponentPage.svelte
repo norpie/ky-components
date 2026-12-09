@@ -8,13 +8,12 @@
 
 	let { doc }: { doc: Doc } = $props();
 
-	const live = import.meta.glob<{ default: Component }>('../examples/**/*.svelte', {
-		eager: true
-	});
+	// Not eager: each example is a chunk of its own, and its source and highlighted HTML are
+	// another, fetched when its code is shown or copied. Together they would pass 500 kB.
+	const live = import.meta.glob<{ default: Component }>('../examples/**/*.svelte');
 	const sources = import.meta.glob<{ source: string; html: string }>('../examples/**/*.svelte', {
 		query: '?highlight&raw',
-		import: 'default',
-		eager: true
+		import: 'default'
 	});
 </script>
 
@@ -33,9 +32,8 @@
 			open={example.open}
 			openHeight={example.openHeight}
 			fill={example.fill}
-			component={live[key].default}
-			source={sources[key].source}
-			html={sources[key].html}
+			loadComponent={live[key]}
+			load={sources[key]}
 		/>
 	{:else}
 		<p class="mt-6 text-sm text-red">Missing example file {key}.</p>
