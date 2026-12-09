@@ -3,8 +3,8 @@ import { extendTailwindMerge } from 'tailwind-merge';
 
 /**
  * tailwind-merge decides which group a utility belongs to by looking at the value. A
- * `rounded-*` or `shadow-*` value it does not know matches no group, so `cn('rounded-soft', 'rounded-full')` kept both and
- * stylesheet order decided. The theme keys below name the values `styles.css` adds to those
+ * `rounded-*` or `shadow-*` value it does not know matches no group, so
+ * `cn('rounded-soft', 'rounded-full')` kept both and stylesheet order decided. The theme keys below name the values `styles.css` adds to those
  * scales; colours take any value and font families already merge.
  */
 const twMerge = extendTailwindMerge({

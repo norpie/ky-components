@@ -25,9 +25,10 @@
 <th
 	scope="col"
 	class={cn(
+		// Tables sit in panels, so the sticky header matches `surface-raised`.
 		// The last column keeps its padding: a vertical scrollbar lands on that edge, and an
 		// overlay one paints over the digits rather than taking width from them.
-		'sticky top-0 z-1 bg-surface px-2 pb-2 text-2xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-0 last:pr-4',
+		'sticky top-0 z-1 bg-surface-raised px-2 pb-2 text-2xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-0 last:pr-4',
 		align === 'right' ? 'text-right' : 'text-left',
 		className
 	)}

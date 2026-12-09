@@ -51,9 +51,19 @@
 	--color-current: currentColor;
 	--color-white: #ffffff;
 
-	--color-canvas: light-dark(#eeece8, #0c0c0d);
-	--color-surface: light-dark(#f7f5f1, #151516);
+	/* Surfaces, in order. Light: the canvas and raised surfaces are both white and the chrome
+	   is one step darker. Dark: canvas, chrome, raised, strong and selected each step lighter. */
+
+	/* The page itself. */
+	--color-canvas: light-dark(#ffffff, #0c0c0d);
+	/* Sidebars, code blocks and read-only fields: set back from the canvas. */
+	--color-chrome: light-dark(#f7f5f1, #151516);
+	/* Deprecated: the name of `chrome` before it was renamed. */
+	--color-surface: var(--color-chrome);
+	/* Panels, inputs, previews and floating layers. Always drawn with a `line` border, since in
+	   the light scheme it is the same white as the canvas. */
 	--color-surface-raised: light-dark(#ffffff, #1c1c1e);
+	/* Hover fills, tracks and disabled fields. */
 	--color-surface-strong: light-dark(#e6e3de, #242326);
 	/* The pressed segment of a control sitting on `surface-strong`. `surface-raised` was
 	   doing this job and in the dark scheme it is #1c1c1e on #242326 — darker than the
@@ -124,6 +134,7 @@
 
 	--radius-soft: 0.125rem;
 
+	/* Floating layers only (menus, popovers, modals, tooltips). A panel in the page has a border. */
 	--shadow-panel: 0 0.8125rem 2.25rem var(--color-shadow-tint);
 }
 
