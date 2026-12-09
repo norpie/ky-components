@@ -25,7 +25,7 @@
 		if (!article) return;
 		headings = [...article.querySelectorAll<HTMLElement>('h2[id], h3[id]')].map((h) => ({
 			id: h.id,
-			label: h.textContent?.trim() ?? h.id,
+			label: h.dataset.contentsLabel ?? h.textContent?.trim() ?? h.id,
 			level: h.tagName === 'H2' ? 2 : 3
 		}));
 		track();

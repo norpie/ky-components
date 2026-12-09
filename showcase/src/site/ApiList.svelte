@@ -22,7 +22,11 @@
 {#each shown as { name, found } (name)}
 	<section class="mt-6">
 		{#if found}
-			<h3 id={name} class="flex items-center gap-2 font-mono text-base text-ink">
+			<h3
+				id={name}
+				data-contents-label={name}
+				class="flex items-center gap-2 font-mono text-base text-ink"
+			>
 				{name}
 				<StatusBadge>{found.kind}</StatusBadge>
 			</h3>
