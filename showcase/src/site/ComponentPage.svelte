@@ -1,0 +1,46 @@
+<script lang="ts">
+	import Prose from './Prose.svelte';
+	import type { Component } from 'svelte';
+	import type { Doc } from '../docs.js';
+	import Example from './Example.svelte';
+	import PropsTable from './PropsTable.svelte';
+
+	let { doc }: { doc: Doc } = $props();
+
+	const live = import.meta.glob<{ default: Component }>('../examples/**/*.svelte', {
+		eager: true
+	});
+	const sources = import.meta.glob<string>('../examples/**/*.svelte', {
+		query: '?raw',
+		import: 'default',
+		eager: true
+	});
+</script>
+
+<h1 class="text-4xl font-semibold text-ink">{doc.name}</h1>
+<p class="mt-2 text-base text-ink-muted"><Prose text={doc.summary} /></p>
+
+<h2 class="mt-8 text-2xl font-semibold text-ink">Examples</h2>
+{#each doc.examples as example (example.file)}
+	{@const key = `../examples/${doc.slug}/${example.file}.svelte`}
+	{#if live[key] && sources[key] !== undefined}
+		<Example
+			title={example.title}
+			note={example.note}
+			component={live[key].default}
+			source={sources[key].trim()}
+		/>
+	{:else}
+		<p class="mt-6 text-sm text-red">Missing example file {key}.</p>
+	{/if}
+{/each}
+
+<h2 class="mt-10 text-2xl font-semibold text-ink">Props</h2>
+{#each doc.components as component (component)}
+	{#if doc.components.length > 1}
+		<h3 class="mt-6 mb-2 font-mono text-base text-ink">{component}</h3>
+	{:else}
+		<div class="mt-3"></div>
+	{/if}
+	<PropsTable {component} />
+{/each}
