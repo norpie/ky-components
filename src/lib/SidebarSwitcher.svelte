@@ -1,0 +1,135 @@
+<script lang="ts">
+	import { DropdownMenu } from 'bits-ui';
+	import { cn } from './cn.js';
+	import MenuItem from './MenuItem.svelte';
+	import MenuSeparator from './MenuSeparator.svelte';
+	import { getSidebar } from './sidebar.js';
+	import type { SwitcherEntry } from './types.js';
+
+	interface Props {
+		/** The menu's heading, and with the current entry the rail trigger's accessible name. */
+		label: string;
+		entries: SwitcherEntry[];
+		/** The `id` of the current entry. Without one, the first entry is current. */
+		value?: string;
+		onselect?: (id: string) => void;
+		/** A last action under the entries, such as creating a new one. */
+		add?: { label: string; onselect: () => void };
+		open?: boolean;
+	}
+
+	let {
+		label,
+		entries,
+		value = $bindable(),
+		onselect,
+		add,
+		open = $bindable(false)
+	}: Props = $props();
+
+	const sidebar = getSidebar();
+	const current = $derived(entries.find((entry) => entry.id === value) ?? entries[0]);
+
+	function select(id: string) {
+		value = id;
+		onselect?.(id);
+	}
+</script>
+
+<DropdownMenu.Root bind:open>
+	<DropdownMenu.Trigger
+		aria-label={sidebar.rail && current ? `${label}: ${current.label}` : undefined}
+		class={cn(
+			'flex min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+			sidebar.rail ? 'mx-auto p-0.5' : 'w-full p-1.5'
+		)}
+	>
+		{#if current}
+			{@const Icon = current.icon}
+			<span
+				class="flex size-8 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink"
+			>
+				<Icon size={18} weight="light" />
+			</span>
+			{#if !sidebar.rail}
+				<span class="grid min-w-0 flex-1">
+					<span class="truncate text-sm font-medium text-ink">{current.label}</span>
+					{#if current.detail}
+						<span class="truncate text-xs text-ink-muted">{current.detail}</span>
+					{/if}
+				</span>
+				<svg
+					class="shrink-0 text-ink-muted"
+					width="1em"
+					height="1em"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="m8 9.5 4-4 4 4M8 14.5l4 4 4-4" />
+				</svg>
+			{/if}
+		{/if}
+	</DropdownMenu.Trigger>
+	<DropdownMenu.Portal>
+		<DropdownMenu.Content
+			side={sidebar.rail ? 'right' : 'bottom'}
+			align="start"
+			sideOffset={sidebar.rail ? 8 : 5}
+			class={cn(
+				'z-70 rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel outline-none',
+				sidebar.rail ? 'min-w-48' : 'min-w-(--bits-dropdown-menu-anchor-width)'
+			)}
+		>
+			<DropdownMenu.Group class="grid gap-0.5">
+				<DropdownMenu.GroupHeading
+					class="px-2 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase"
+				>
+					{label}
+				</DropdownMenu.GroupHeading>
+				{#each entries as entry (entry.id)}
+					{@const Icon = entry.icon}
+					{@const isCurrent = entry.id === current?.id}
+					<MenuItem onSelect={() => select(entry.id)} class={cn(isCurrent && 'text-ink')}>
+						<span
+							class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink"
+						>
+							<Icon size={14} weight="light" />
+						</span>
+						<span class="min-w-0 truncate">{entry.label}</span>
+						{#if isCurrent}<span class="sr-only">(current)</span>{/if}
+						{#if entry.shortcut}
+							<span class="ml-auto text-xs text-ink-muted">{entry.shortcut}</span>
+						{/if}
+					</MenuItem>
+				{/each}
+			</DropdownMenu.Group>
+			{#if add}
+				<MenuSeparator />
+				<MenuItem onSelect={add.onselect} class="text-ink-muted">
+					<span
+						class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink-muted"
+					>
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<path d="M12 5v14M5 12h14" />
+						</svg>
+					</span>
+					{add.label}
+				</MenuItem>
+			{/if}
+		</DropdownMenu.Content>
+	</DropdownMenu.Portal>
+</DropdownMenu.Root>
