@@ -6,7 +6,7 @@
 
 	interface Props extends Omit<
 		HTMLButtonAttributes,
-		'value' | 'children' | 'type' | 'role' | 'name' | 'disabled' | 'class' | 'id'
+		'value' | 'children' | 'type' | 'role' | 'name' | 'disabled' | 'class' | 'id' | 'form'
 	> {
 		id?: string;
 		items: { value: string; label: string; disabled?: boolean }[];
@@ -59,6 +59,8 @@
 		`${clearLabel} ${rest['aria-label'] ?? label ?? field?.label ?? ''}`.trim()
 	);
 
+	let showClear = $derived(clearable && value !== '' && !disabled);
+
 	let trigger = $state<HTMLElement | null>(null);
 	let box = $state<HTMLElement | null>(null);
 
@@ -69,7 +71,9 @@
 </script>
 
 {#snippet triggerContent()}
-	<span class="min-w-0 truncate">{selected?.label ?? placeholder}</span>
+	<span class={cn('min-w-0 truncate', showClear && 'pr-7.5')}>
+		{selected?.label ?? placeholder}
+	</span>
 	<!-- Drawn here rather than taken as a prop: this package depends on no icon set, and
 	     the one caret it needs is not a reason to start. -->
 	<svg
@@ -92,7 +96,7 @@
 		<span
 			bind:this={box}
 			class={cn(
-				'inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
+				'relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
 				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-purple',
 				disabled && 'cursor-not-allowed bg-surface-strong text-ink-faint',
 				invalidWithin,
@@ -111,12 +115,12 @@
 			>
 				{@render triggerContent()}
 			</Select.Trigger>
-			{#if value !== '' && !disabled}
+			{#if showClear}
 				<button
 					type="button"
 					aria-label={clearName}
 					onclick={clear}
-					class="mr-1 grid size-6 shrink-0 place-items-center rounded-control text-ink-muted hover:text-ink"
+					class="absolute top-1/2 right-7.5 grid size-6 -translate-y-1/2 place-items-center rounded-control text-ink-muted hover:text-ink"
 				>
 					<svg
 						viewBox="0 0 12 12"
