@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
 	import type { Snippet } from 'svelte';
+	import { dialogContent, dialogDescription, dialogOverlay, dialogTitle } from './dialog.js';
 
 	interface Props {
 		open?: boolean;
@@ -20,18 +21,18 @@
 
 <Dialog.Root bind:open>
 	<Dialog.Portal>
-		<Dialog.Overlay class="fixed inset-0 z-60 bg-scrim" />
+		<Dialog.Overlay class={dialogOverlay} />
 		<Dialog.Content
 			{trapFocus}
 			preventScroll={trapFocus}
 			onOpenAutoFocus={(e) => {
 				if (!trapFocus) e.preventDefault();
 			}}
-			class="fixed top-1/2 left-1/2 z-61 w-[min(27.5rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-panel border border-line-strong bg-surface-raised p-5 shadow-panel"
+			class={dialogContent}
 		>
-			<Dialog.Title class="text-xl font-medium text-ink">{title}</Dialog.Title>
+			<Dialog.Title class={dialogTitle}>{title}</Dialog.Title>
 			{#if description}
-				<Dialog.Description class="mt-3 text-sm text-ink-muted">{description}</Dialog.Description>
+				<Dialog.Description class={dialogDescription}>{description}</Dialog.Description>
 			{/if}
 			{@render children()}
 		</Dialog.Content>
