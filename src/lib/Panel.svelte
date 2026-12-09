@@ -16,6 +16,8 @@
 		as?: 'h1' | 'h2';
 		/** Rendered opposite the title: a text action, a badge, a caption. */
 		action?: Snippet;
+		/** No padding on the panel; the header keeps its inset, so a list can meet the edges below it. */
+		flush?: boolean;
 		class?: string;
 		'aria-label'?: string;
 	}
@@ -28,6 +30,7 @@
 		titleId,
 		as = 'h2',
 		action,
+		flush = false,
 		class: className,
 		...rest
 	}: Props = $props();
@@ -35,10 +38,11 @@
 
 <!-- Padding and the gap under the header are the panel's, not the caller's. They used to be
      the caller's, and six call sites wanting the same 18–20px produced five different
-     numbers. A panel whose content meets its own edge — a tab strip — says `p-0`, and
+     numbers. `flush` removes the panel's padding for content that meets its own edge, and
+     the header keeps its inset. A panel with no header says `p-0` instead, and
      tailwind-merge lets that win. -->
 <section
-	class={cn('min-w-0 rounded-soft bg-surface p-5 shadow-panel', className)}
+	class={cn('min-w-0 rounded-soft bg-surface p-5 shadow-panel', flush && 'p-0', className)}
 	aria-labelledby={titleId}
 	{...rest}
 >
@@ -47,7 +51,7 @@
 		     children would put a div between the panel and a flex or grid child that is
 		     sized by it, which is how the chart panel gives its plot the height left over.
 		     `shrink-0` is there for the same reason. -->
-		<div class="mb-4 flex shrink-0 items-start justify-between gap-3.5">
+		<div class={cn('mb-4 flex shrink-0 items-start justify-between gap-3.5', flush && 'px-5 pt-5')}>
 			<div class="min-w-0">
 				{#if eyebrow}<Eyebrow>{eyebrow}</Eyebrow>{/if}
 				{#if title}
