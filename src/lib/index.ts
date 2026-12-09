@@ -1,5 +1,6 @@
 export { default as Breadcrumb } from './Breadcrumb.svelte';
 export { default as Button } from './Button.svelte';
+export { default as Checkbox } from './Checkbox.svelte';
 export { default as Combobox } from './Combobox.svelte';
 export { default as CopyField } from './CopyField.svelte';
 export { default as Eyebrow } from './Eyebrow.svelte';

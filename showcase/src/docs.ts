@@ -372,6 +372,18 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'checkbox',
+		name: 'Checkbox',
+		group: 'Forms',
+		summary:
+			'A checkbox with a label, on bits-ui, with two states. Inside a `Field` the field names it together with its own text.',
+		components: ['Checkbox'],
+		examples: [
+			{ file: 'States', title: 'Bound, disabled, invalid, unlabelled' },
+			{ file: 'InField', title: 'In a required Field with an error' }
+		]
+	},
+	{
 		slug: 'combobox',
 		name: 'Combobox',
 		group: 'Forms',
