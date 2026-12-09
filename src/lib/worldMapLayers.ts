@@ -2,8 +2,11 @@ import type { MapColor, MapFeature, MapLayer, WorldCamera } from './types.js';
 
 const HIT_SLOP = 4;
 
-const CASING = 'rgb(0 0 0 / 55%)';
-const CASING_EXTRA = 2.5;
+// Lines and outlines sit on a pale halo and points inside a dark ring, so each reads on
+// forest, water, sand and snow alike, whatever its own colour.
+const CASING = 'rgb(255 255 255 / 80%)';
+const CASING_EXTRA = 3;
+const POINT_RING = 'rgb(0 0 0 / 55%)';
 
 /** What a canvas can use for a token. Custom properties hold `light-dark()`, which only an element resolves. */
 export class TokenColors {
@@ -195,7 +198,7 @@ export function drawLayers(
 			context.beginPath();
 			context.arc(sx, sy, radius, 0, Math.PI * 2);
 			context.lineWidth = 1.5 + CASING_EXTRA;
-			context.strokeStyle = CASING;
+			context.strokeStyle = POINT_RING;
 			context.stroke();
 			context.fill();
 			context.lineWidth = 1.5;
