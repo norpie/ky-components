@@ -39,14 +39,15 @@ and the `@source` glob Tailwind needs to find class names inside `node_modules`.
 
 ## What is in it
 
-|            |                                                                                         |
-| ---------- | --------------------------------------------------------------------------------------- |
-| Actions    | `Button`, `IconButton`, `TextAction`                                                    |
-| Structure  | `Panel`, `PageHeader`, `Eyebrow`, `Modal`, `TooltipProvider`                            |
-| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `ServiceSwitcher`                               |
-| Forms      | `Field`, `Input`, `Select`                                                              |
-| Data       | `Table`, `Th`, `Td`, `Meter`, `StatusBadge`, `OrderBook`                                |
-| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `services`, `serviceUrl` |
+|            |                                                                                                                                   |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Actions    | `Button`, `IconButton`, `TextAction`                                                                                              |
+| Structure  | `Panel`, `Eyebrow`, `Modal`, `TooltipProvider`                                                                                    |
+| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `Menu`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuSeparator`, `ServiceSwitcher` |
+| Forms      | `Field`, `Input`, `Select`, `Combobox`                                                                                            |
+| Data       | `Table`, `Th`, `Td`, `RecordList`, `Meter`, `StatusBadge`, `OrderBook`, `WorldMap`                                                |
+| Feedback   | `Spinner`, `Skeleton`, `SkeletonRows`                                                                                             |
+| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `services`, `serviceUrl`                      |
 
 Icons are not a dependency. `IconButton` and `SegmentedControl` take a component matching
 `IconProps`, which phosphor-svelte's icons satisfy, so a host picks its own icon set.
@@ -83,8 +84,9 @@ errors.
 ## Commands
 
 ```sh
-npm run build     # svelte-package: src/lib -> dist
-npm run check     # svelte-check, must be clean
+npm run dev       # the showcase site on http://127.0.0.1:5175/
+npm run build     # svelte-package (src/lib -> dist), then the showcase site
+npm run check     # svelte-check, then the showcase's page coverage; must be clean
 npm run lint      # prettier --check and eslint, must be clean
 npm run format    # prettier --write
 ```
@@ -93,6 +95,19 @@ npm run format    # prettier --write
 its own `npm install`. While editing the library, run `npm run build` here — a host's dev
 server reads `dist/`, not `src/`.
 
-There is no showcase application yet. The application it came from is the only place these render.
+## The showcase
+
+`npm run dev` serves a documentation site for the package on `http://127.0.0.1:5175/`, and
+at `https://components.ky.test/` through a local proxy: a page per export with live
+examples, their source and a props table, a tokens page, and the theme switch in its header.
+It is a Vite app in `showcase/` that imports `ky-components` from `src/lib` directly, so an
+edit to a component shows up without a build. The props tables and the tokens page are read
+from the source files as they are served, and `npm run check` fails when an export has no
+page.
+
+The site is development tooling. Its dependencies are dev dependencies, and `dist/` and the
+package's `exports` are the same with or without it. The WorldMap page draws terrain when the
+dev server finds an unpacked map package: `KY_MAP_TILES`, or `map-tiles` beside this
+checkout.
 
 Conventions are in [AGENTS.md](AGENTS.md).

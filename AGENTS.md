@@ -17,15 +17,29 @@ root.
 | Lint (before every commit)       | `npm run lint`   |
 | Build (before every commit)      | `npm run build`  |
 | Format                           | `npm run format` |
+| Showcase site on 127.0.0.1:5175  | `npm run dev`    |
 
 There is no test suite; check, lint and build are the gate.
-They pass clean; any error or warning is real.
+They pass clean; any error or warning is real. `check` ends with `showcase/check-docs.js`,
+which fails when an export of `src/lib/index.ts` has no showcase page, and `build` builds the
+showcase after `dist/`.
 
-They are for changes to `src/`, `package.json`, `package-lock.json`, `flake.nix`, `flake.lock`
-and the tool configs (`svelte.config.js`, `tsconfig.json`, `eslint.config.js`,
+They are for changes to `src/`, `showcase/`, `package.json`, `package-lock.json`, `flake.nix`,
+`flake.lock` and the tool configs (`svelte.config.js`, `tsconfig.json`, `eslint.config.js`,
 `prettier.config.js`). A change that touches none of these (notes, scripts) skips them, except that `npm run lint` also runs Prettier over Markdown.
 
 A worktree has no `node_modules`; run `npm ci` in it first.
+
+## The showcase
+
+`showcase/` is a Vite + Svelte site documenting the package (`npm run dev`, port 5175,
+`https://components.ky.test/` through a local proxy). It is not SvelteKit: a `kit` block in
+`svelte.config.js` would be read by svelte-package too, and the site's routing is a sidebar of
+pages, which `showcase/src/router.svelte.ts` does in fifty lines. `ky-components` is aliased to `src/lib/index.ts` in its Vite config and
+in `tsconfig.json`'s `paths`, so examples import it the way a host does while rendering the
+source live. A new export needs a page in `showcase/src/docs.ts` or `npm run check` fails;
+props tables and the tokens page are parsed from the source by `showcase/plugins.js`, so they
+need no upkeep. The site's own markup follows the same rules as the components below.
 
 ## Before calling anything done
 
