@@ -16,10 +16,20 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
-		"verbatimModuleSyntax": true
+		"verbatimModuleSyntax": true,
+		"paths": {
+			"ky-components": ["./src/lib/index.ts"],
+			"ky-components/styles.css": ["./src/lib/styles.css"]
+		}
 	},
-	// Library source only. The root config files are ESLint's and Prettier's, run under Node
-	// rather than shipped, and type-checking them would mean adding @types/node to a package
+	// Library source and the showcase site's `src`. The root config files are ESLint's and Prettier's, run under Node
+	// rather than shipped (as are showcase/vite.config.js and plugins.js), and type-checking them would mean adding @types/node to a package
 	// that never touches Node.
-	"include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"]
+	"include": [
+		"src/**/*.ts",
+		"src/**/*.js",
+		"src/**/*.svelte",
+		"showcase/src/**/*.ts",
+		"showcase/src/**/*.svelte"
+	]
 }
