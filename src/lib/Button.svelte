@@ -21,14 +21,14 @@
 	// No width and no margin: both are the caller's layout, and baking them in is what
 	// forced `.activity-export` and `.modal-actions .ky-button` to undo them.
 	const base =
-		'inline-flex h-9.5 items-center justify-center rounded-soft border border-transparent px-3 text-sm font-medium transition-colors';
+		'inline-flex h-9.5 items-center justify-center rounded-soft border border-transparent px-3 text-sm font-medium transition-colors disabled:opacity-50';
 
 	const variants: Record<Variant, string> = {
-		primary: 'bg-purple text-white hover:bg-purple-hover',
-		secondary: 'border-line-strong text-ink hover:bg-surface-strong',
-		ghost: 'text-purple hover:bg-purple-soft',
-		buy: 'bg-green text-ink-on-green hover:brightness-110',
-		sell: 'bg-red text-ink-on-red hover:brightness-110'
+		primary: 'bg-purple text-white enabled:hover:bg-purple-hover',
+		secondary: 'border-line-strong text-ink enabled:hover:bg-surface-strong',
+		ghost: 'text-purple enabled:hover:bg-purple-soft',
+		buy: 'bg-green text-ink-on-green enabled:hover:brightness-110',
+		sell: 'bg-red text-ink-on-red enabled:hover:brightness-110'
 	};
 </script>
 

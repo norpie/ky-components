@@ -117,7 +117,7 @@
 						value={item.value}
 						label={item.label}
 						disabled={item.disabled}
-						class="cursor-pointer rounded-soft px-2 py-1.75 text-sm text-ink-muted data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+						class="cursor-pointer rounded-soft px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 					>
 						{#if row}
 							{@render row(item)}

@@ -44,7 +44,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Disabled',
 				title: 'Disabled',
-				note: 'These buttons are inert, but Button draws no disabled style of its own, so they look the same as enabled ones.'
+				note: 'Disabled buttons are dimmed and lose their hover change.'
 			},
 			{ file: 'WithIcon', title: 'With an icon' },
 			{
@@ -80,6 +80,11 @@ export const docs: Doc[] = [
 		components: ['TextAction'],
 		examples: [
 			{ file: 'Tones', title: 'Tones' },
+			{
+				file: 'Disabled',
+				title: 'Disabled',
+				note: 'Both tones turn faint grey and stop reacting to hover.'
+			},
 			{
 				file: 'Row',
 				title: 'In a row',

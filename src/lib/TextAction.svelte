@@ -9,8 +9,8 @@
 		 * `danger` stays muted until hovered, so a Cancel in a row of actions does not read
 		 * as the thing to press. It is only for that case — a destructive action **beside
 		 * siblings**. A row whose only action is Cancel takes the default tone, because
-		 * muted grey is also the disabled colour and a lone one reads as unavailable rather
-		 * than as understated.
+		 * muted grey is close to the disabled colour and a lone one reads as unavailable
+		 * rather than as understated.
 		 */
 		tone?: 'accent' | 'danger';
 	}
@@ -21,8 +21,10 @@
 <button
 	{type}
 	class={cn(
-		'py-0.75 text-sm transition-colors',
-		tone === 'danger' ? 'text-ink-muted hover:text-red' : 'text-purple hover:text-purple-hover',
+		'py-0.75 text-sm transition-colors disabled:text-ink-faint',
+		tone === 'danger'
+			? 'text-ink-muted enabled:hover:text-red'
+			: 'text-purple enabled:hover:text-purple-hover',
 		className
 	)}
 	{...rest}
