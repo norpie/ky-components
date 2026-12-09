@@ -68,7 +68,7 @@
 		{disabled}
 		class={cn(
 			'group grid size-4.5 shrink-0 place-items-center rounded-control border border-ink-muted bg-surface-raised',
-			'data-[state=checked]:border-purple data-[state=checked]:bg-purple',
+			'not-disabled:data-[state=checked]:border-purple not-disabled:data-[state=checked]:bg-purple',
 			'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong',
 			invalidLook
 		)}
