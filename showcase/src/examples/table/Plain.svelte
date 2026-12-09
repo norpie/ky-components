@@ -12,7 +12,7 @@
 	</thead>
 	<tbody>
 		<tr>
-			<Td class="text-ink">Treasury</Td>
+			<Td class="text-ink">Operating</Td>
 			<Td numeric>12,480.00</Td>
 			<Td numeric class="text-green">+3.2%</Td>
 		</tr>
