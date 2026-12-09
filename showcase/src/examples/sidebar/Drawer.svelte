@@ -4,7 +4,9 @@
 		BuildingsIcon,
 		ChartLineIcon,
 		CreditCardIcon,
+		FactoryIcon,
 		HouseIcon,
+		RocketIcon,
 		TrayIcon,
 		UsersIcon,
 		UsersThreeIcon
@@ -43,8 +45,8 @@
 			icon: BuildingsIcon,
 			shortcut: 'Ctrl 1'
 		},
-		{ id: 'globex', label: 'Globex', detail: 'Startup', icon: BuildingsIcon, shortcut: 'Ctrl 2' },
-		{ id: 'initech', label: 'Initech', icon: BuildingsIcon, shortcut: 'Ctrl 3' }
+		{ id: 'globex', label: 'Globex', detail: 'Startup', icon: RocketIcon, shortcut: 'Ctrl 2' },
+		{ id: 'initech', label: 'Initech', icon: FactoryIcon, shortcut: 'Ctrl 3' }
 	];
 
 	let workspace = $state('northwind');

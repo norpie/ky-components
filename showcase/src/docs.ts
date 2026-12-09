@@ -229,6 +229,14 @@ export const docs: Doc[] = [
 		api: ['SidebarLink', 'SidebarGroup', 'SwitcherEntry'],
 		examples: [
 			{
+				file: 'SwitcherOpen',
+				fill: true,
+				title: 'Switcher open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
+			{
 				file: 'Expanded',
 				fill: true,
 				title: 'Expanded',
@@ -244,13 +252,6 @@ export const docs: Doc[] = [
 				file: 'Drawer',
 				title: 'Drawer',
 				note: 'A host shows its own menu button below md; this one opens the real drawer at any width.'
-			},
-			{
-				file: 'SwitcherOpen',
-				fill: true,
-				title: 'Switcher open',
-				open: true,
-				openHeight: 'lg'
 			}
 		]
 	},
