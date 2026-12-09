@@ -236,6 +236,14 @@ export const docs: Doc[] = [
 		examples: [{ file: 'States', title: 'Bound, read only, disabled, number' }]
 	},
 	{
+		slug: 'copy-field',
+		name: 'CopyField',
+		group: 'Forms',
+		summary: 'A read-only value with a button that copies it.',
+		components: ['CopyField'],
+		examples: [{ file: 'Basic', title: 'Inside a Field' }]
+	},
+	{
 		slug: 'select',
 		name: 'Select',
 		group: 'Forms',

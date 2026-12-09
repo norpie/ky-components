@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Tooltip } from 'bits-ui';
 	import type { Component } from 'svelte';
+	import { cn } from './cn.js';
 	import { iconButtonClass } from './iconButton.js';
 	import type { IconProps } from './types.js';
 
@@ -13,6 +14,13 @@
 		/** For a button that opens or closes something, such as the rail's own collapse. */
 		'aria-expanded'?: boolean;
 		onclick?: (event: MouseEvent) => void;
+		/** Merged onto the button after the base classes, so a caller's utilities win. */
+		class?: string;
+		/**
+		 * Keep the tooltip open after a click. bits-ui closes it on a trigger click, which
+		 * would hide a label that changes in response, such as "Copied".
+		 */
+		keepTooltipOnClick?: boolean;
 	}
 
 	let {
@@ -22,13 +30,15 @@
 		showLabel = false,
 		disabled = false,
 		'aria-expanded': ariaExpanded,
-		onclick
+		onclick,
+		class: className,
+		keepTooltipOnClick = false
 	}: Props = $props();
 </script>
 
-<Tooltip.Root delayDuration={450}>
+<Tooltip.Root delayDuration={450} disableCloseOnTriggerClick={keepTooltipOnClick}>
 	<Tooltip.Trigger
-		class={iconButtonClass({ active, showLabel })}
+		class={cn(iconButtonClass({ active, showLabel }), className)}
 		{disabled}
 		{onclick}
 		aria-expanded={ariaExpanded}
