@@ -3,21 +3,24 @@
 	import { cn } from './cn.js';
 	import IconButton from './IconButton.svelte';
 	import Input from './Input.svelte';
-	import CheckIcon from './icons/CheckIcon.svelte';
-	import CopyIcon from './icons/CopyIcon.svelte';
-
-	interface Props {
-		value: string;
-		'aria-label'?: string;
-		copyLabel?: string;
-		copiedLabel?: string;
-		class?: string;
-	}
+	import CheckIcon from './CheckIcon.svelte';
+	import CopyIcon from './CopyIcon.svelte';
 
 	/**
 	 * A read-only value with a button that copies it. Needs a `TooltipProvider` above it,
 	 * as `IconButton` does. Inside a `Field` the label names the input.
 	 */
+	interface Props {
+		value: string;
+		/** The input's name when no `Field` label wraps it. */
+		'aria-label'?: string;
+		/** The button's tooltip and accessible name. */
+		copyLabel?: string;
+		/** Shown in its place for two seconds after a copy, and announced. */
+		copiedLabel?: string;
+		class?: string;
+	}
+
 	let {
 		value,
 		'aria-label': ariaLabel,

@@ -3,7 +3,7 @@
 </script>
 
 <div class="flex max-w-96 flex-col gap-4">
-	<Field label="Payment reference" hint="Send this with your bank transfer">
+	<Field label="Payment reference" hint="Put it in the memo of the bank transfer">
 		<CopyField value="KY-7Q4M2XRA" />
 	</Field>
 	<Field label="Deposit memo">

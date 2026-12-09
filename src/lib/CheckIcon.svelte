@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { IconProps } from '../types.js';
+	import type { IconProps } from './types.js';
 
 	let { size = 24 }: IconProps = $props();
 </script>
@@ -15,5 +15,5 @@
 	stroke-linejoin="round"
 	aria-hidden="true"
 >
-	<path d="M5 12.5l4.5 4.5L19 7.5" />
+	<path d="M4 12.5l5 5L20 6.5" />
 </svg>
