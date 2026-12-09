@@ -32,4 +32,4 @@
 		<span class="font-mono text-xs text-ink-muted">Spread 0.20</span>
 	{/snippet}
 </OrderBook>
-<p class="mt-3 text-xs text-ink-faint">Picked: {picked}</p>
+<p class="mt-3 text-xs text-ink-muted">Picked: {picked}</p>

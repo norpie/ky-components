@@ -12,4 +12,4 @@
 		</Button>
 	{/each}
 </div>
-<p class="mt-3 text-xs text-ink-faint">theme.current: {theme.current}</p>
+<p class="mt-3 text-xs text-ink-muted">theme.current: {theme.current}</p>

@@ -14,5 +14,5 @@
 		<Select {items} bind:value placeholder="Choose an item" />
 	</Field>
 	<Select {items} label="Disabled select" disabled />
-	<p class="text-xs text-ink-faint">Selected: {value || '(none)'}</p>
+	<p class="text-xs text-ink-muted">Selected: {value || '(none)'}</p>
 </div>

@@ -14,4 +14,4 @@
 	<TabPanel value="history" class="pt-3 text-sm text-ink-muted">Nothing filled yet.</TabPanel>
 	<TabPanel value="funds" class="pt-3 text-sm text-ink-muted">No balances to show.</TabPanel>
 </Tabs>
-<p class="mt-3 text-xs text-ink-faint">Selected: {value}</p>
+<p class="mt-3 text-xs text-ink-muted">Selected: {value}</p>

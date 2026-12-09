@@ -16,4 +16,4 @@
 		<MenuRadioItem value="compact">Compact</MenuRadioItem>
 	</MenuRadioGroup>
 </Menu>
-<p class="mt-3 text-xs text-ink-faint">Density: {density}. Last picked: {last}.</p>
+<p class="mt-3 text-xs text-ink-muted">Density: {density}. Last picked: {last}.</p>

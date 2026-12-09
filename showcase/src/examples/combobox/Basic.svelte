@@ -13,5 +13,5 @@
 <div class="flex max-w-72 flex-col gap-3">
 	<Combobox {items} bind:value label="Item" placeholder="Search items" />
 	<Combobox {items} label="Disabled combobox" disabled />
-	<p class="text-xs text-ink-faint">Selected: {value || '(none)'}</p>
+	<p class="text-xs text-ink-muted">Selected: {value || '(none)'}</p>
 </div>
