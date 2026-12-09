@@ -53,8 +53,8 @@ All three must be clean. Then build the consuming application too.
 
 ## The palette is written once, and there is no `dark:` variant
 
-`src/lib/styles.css` defines every colour with `light-dark()`, so `--color-surface` holds
-both values and `bg-surface` is correct in either scheme. `:root` carries `color-scheme:
+`src/lib/styles.css` defines every colour with `light-dark()`, so `--color-chrome` holds
+both values and `bg-chrome` is correct in either scheme. `:root` carries `color-scheme:
 light dark`; a stored choice narrows it to one value through `data-theme`, which is
 `theme.svelte.ts`'s half of the same mechanism.
 
@@ -67,9 +67,26 @@ they had already drifted. If something needs a dark value, it needs a token.
 hexes bypassing the tokens, and an available default palette is the same hole with a nicer
 spelling. Add a token instead.
 
-Two tokens are worth knowing about. `--color-ink-on-green` and `--color-ink-on-red` are the
-text on a filled Buy or Sell button, and they flip with the scheme because the fills do — a
-fixed near-black gave a light-mode Buy button #071b12 on #14845a.
+**Surfaces have an order.** The page is `canvas`; `chrome` (sidebars, code, read-only fields)
+is one step from it; panels, inputs, previews and floating layers are `surface-raised` with a
+1px `line` border. In light, canvas and raised are both white, so the border is what separates a
+panel; in dark each layer is a step lighter. `shadow-panel` is for floating layers only (menus,
+popovers, modals, tooltips), not for a panel in the page. Radius goes by role the same way:
+`rounded-control` (6px) on anything you press or type in, `rounded-panel` (8px) on panels and
+floating layers, `rounded-full` on pills. `surface` and `rounded-soft` are deprecated aliases kept
+for one release because the consumers use them.
+
+**Each colour has one role.** Purple (`purple`, `purple-soft`) is for primary actions and
+selection only: the primary Button, the focus ring, the active tab, a highlighted menu item.
+Selection drawn as text or an icon uses `purple-ink`, which the dark scheme makes lighter: dark
+`purple` read at 3.81:1 as text. Links and TextAction's accent use `link`. Buy and Sell buttons are
+`green-fill` and `red-fill` under white text; `green` and `red` are the text colours, which in the
+dark scheme are too light to carry white. Every text pairing is at 4.5:1 or more on the surfaces it
+sits on, in both schemes; `ink-faint` is the deliberate exception, for disabled text only.
+
+**Monospace is for figures and code.** Table numeric cells, OrderBook levels, RecordList entries
+marked `numeric` and code use `font-mono`; inputs, labels, hints and captions are sans, with
+`tabular-nums` where digits should line up.
 
 ## The `@source` glob is required
 
