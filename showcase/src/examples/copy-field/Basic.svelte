@@ -2,7 +2,7 @@
 	import { CopyField, Field } from 'ky-components';
 </script>
 
-<div class="flex max-w-96 flex-col gap-4">
+<div class="flex w-96 max-w-full flex-col gap-4">
 	<Field label="Payment reference" hint="Put it in the memo of the bank transfer">
 		<CopyField value="KY-7Q4M2XRA" />
 	</Field>

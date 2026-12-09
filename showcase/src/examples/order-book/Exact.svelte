@@ -41,7 +41,7 @@
 		<span class="font-mono text-xs text-ink-muted">Spread {format(5_000_000_000n, 2)}</span>
 	{/snippet}
 </OrderBook>
-<p class="mt-3 font-mono text-xs text-ink-faint">
+<p class="mt-3 font-mono text-xs text-ink-muted">
 	Ask total, exact: {exact}
 	<br />
 	Ask total, summed as Number: {lossy}

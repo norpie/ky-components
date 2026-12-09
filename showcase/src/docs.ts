@@ -239,9 +239,16 @@ export const docs: Doc[] = [
 		slug: 'copy-field',
 		name: 'CopyField',
 		group: 'Forms',
-		summary: 'A read-only value with a button that copies it.',
+		summary:
+			'A read-only value in monospace with a button that copies it, for a code the user has to paste somewhere else. The button turns to a tick and its tooltip says "Copied" for two seconds. It needs a `TooltipProvider` above it.',
 		components: ['CopyField'],
-		examples: [{ file: 'Basic', title: 'Inside a Field' }]
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Inside a Field',
+				note: 'The `Field` label names the input. Focusing the input selects the whole value.'
+			}
+		]
 	},
 	{
 		slug: 'select',
@@ -338,8 +345,9 @@ export const docs: Doc[] = [
 			},
 			{
 				file: 'Exact',
-				title: 'bigint levels past 2^53',
-				note: 'Totals are summed in bigint, so they stay exact where a Number sum drops the last digit.'
+				fill: true,
+				title: 'Amounts past 2^53',
+				note: 'Levels can be `bigint`. The totals are then summed in `bigint` and stay exact, where a `number` sum loses the last digits. Each formatter receives the type it was given.'
 			}
 		]
 	},
@@ -380,10 +388,17 @@ export const docs: Doc[] = [
 		slug: 'toaster',
 		name: 'Toaster',
 		group: 'Feedback',
-		summary: 'Toasts for the result of an action: `toast.success` times out, `toast.error` stays.',
+		summary:
+			'Short messages about the result of an action. Mount one `Toaster` near the root of the app and call `toast.success` or `toast.error` from anywhere. A success closes itself after five seconds, paused while the pointer or focus is on it. An error stays until it is dismissed.',
 		components: ['Toaster'],
 		api: ['toast', 'ToastOptions'],
-		examples: [{ file: 'Basic', title: 'Success and error' }]
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Success and error',
+				note: 'The toasts appear in the bottom-right corner of the window, not in this preview. Errors are announced as alerts and successes as status messages.'
+			}
+		]
 	},
 	{
 		slug: 'skeleton',
