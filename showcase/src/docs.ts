@@ -304,9 +304,17 @@ export const docs: Doc[] = [
 		slug: 'field',
 		name: 'Field',
 		group: 'Forms',
-		summary: 'A label, an optional hint and the control it names.',
+		summary:
+			'A label, an optional hint and the control it names. `error` shows a message under the control, marks it invalid and describes it; `required` adds a mark and marks the control required. Input, Textarea and the other controls here read both without wiring ids.',
 		components: ['Field'],
-		examples: [{ file: 'Basic', title: 'Around an Input' }]
+		examples: [
+			{ file: 'Basic', title: 'Around an Input' },
+			{
+				file: 'Required',
+				title: 'Required and with an error',
+				note: 'The message is in a live region, so a screen reader announces it when it appears.'
+			}
+		]
 	},
 	{
 		slug: 'input',
