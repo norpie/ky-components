@@ -24,6 +24,10 @@ export interface Doc {
 	summary: string;
 	/** Component names in `virtual:ky-props` whose props are tabulated. */
 	components: string[];
+	/** Exported names in `virtual:ky-types` shown with their doc and source. */
+	api?: string[];
+	/** Source files of `virtual:ky-types` whose every export is shown. */
+	apiFiles?: string[];
 	examples: ExampleRef[];
 }
 
@@ -37,7 +41,11 @@ export const docs: Doc[] = [
 		components: ['Button'],
 		examples: [
 			{ file: 'Variants', title: 'Variants', note: 'Buy and sell are the order-side fills.' },
-			{ file: 'Disabled', title: 'Disabled' },
+			{
+				file: 'Disabled',
+				title: 'Disabled',
+				note: 'These buttons are inert, but Button draws no disabled style of its own, so they look the same as enabled ones.'
+			},
 			{ file: 'WithIcon', title: 'With an icon' },
 			{
 				file: 'ClassOverride',
@@ -45,6 +53,341 @@ export const docs: Doc[] = [
 				note: 'A utility passed as `class` wins over the base through `cn()`.'
 			}
 		]
+	},
+	{
+		slug: 'icon-button',
+		name: 'IconButton',
+		group: 'Actions',
+		summary:
+			'A square icon button for rails and toolbars. Its label is its tooltip and its accessible name, so it needs a `TooltipProvider` above it.',
+		components: ['IconButton'],
+		api: ['IconProps'],
+		examples: [
+			{ file: 'Basic', title: 'States', note: 'Active, inactive and disabled.' },
+			{ file: 'ShowLabel', title: 'With the label shown', note: "The width is the caller's." },
+			{
+				file: 'Expanded',
+				title: 'Controlling something open',
+				note: '`aria-expanded` is passed through.'
+			}
+		]
+	},
+	{
+		slug: 'text-action',
+		name: 'TextAction',
+		group: 'Actions',
+		summary: 'A quiet text-only action for the edge of a panel or a row of secondary actions.',
+		components: ['TextAction'],
+		examples: [
+			{ file: 'Tones', title: 'Tones' },
+			{
+				file: 'Row',
+				title: 'In a row',
+				note: '`danger` is for a destructive action beside siblings.'
+			}
+		]
+	},
+	{
+		slug: 'panel',
+		name: 'Panel',
+		group: 'Structure',
+		summary:
+			'The bordered surface that holds a section of a page, with an optional eyebrow, title, icon and action.',
+		components: ['Panel'],
+		api: ['IconProps'],
+		examples: [
+			{ file: 'Basic', title: 'Eyebrow, title and action' },
+			{ file: 'WithIcon', title: 'With an icon' },
+			{
+				file: 'NoPadding',
+				title: 'Without padding',
+				note: 'A panel whose content meets its own edge says `p-0`.'
+			}
+		]
+	},
+	{
+		slug: 'eyebrow',
+		name: 'Eyebrow',
+		group: 'Structure',
+		summary: 'A small uppercase kicker above a title or a figure.',
+		components: ['Eyebrow'],
+		examples: [{ file: 'Basic', title: 'Above a line of text' }]
+	},
+	{
+		slug: 'modal',
+		name: 'Modal',
+		group: 'Structure',
+		summary:
+			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes.',
+		components: ['Modal'],
+		examples: [{ file: 'Basic', title: 'Opened by a button' }]
+	},
+	{
+		slug: 'tooltip-provider',
+		name: 'TooltipProvider',
+		group: 'Structure',
+		summary:
+			'Mounts the tooltip context that `IconButton` reads. It lives in this package so the provider and its consumer share one copy of bits-ui. A host mounts it once, near the root; this site already does.',
+		components: ['TooltipProvider'],
+		examples: [{ file: 'Basic', title: 'Around an IconButton' }]
+	},
+	{
+		slug: 'tabs',
+		name: 'Tabs',
+		group: 'Navigation',
+		summary:
+			'A tab strip with one `TabPanel` per item. Roles and arrow-key movement come from bits-ui.',
+		components: ['Tabs', 'TabPanel'],
+		api: ['TabItem'],
+		examples: [
+			{
+				file: 'Inline',
+				title: 'Inline',
+				note: 'Tabs pack from the left. A badge follows the label.'
+			},
+			{ file: 'Split', title: 'Split', note: 'The strip is divided evenly.' }
+		]
+	},
+	{
+		slug: 'segmented-control',
+		name: 'SegmentedControl',
+		group: 'Navigation',
+		summary:
+			'A pick-one-of-few control, as text, as icons, or as the full-width order-side switch.',
+		components: ['SegmentedControl'],
+		api: ['SegmentedItem', 'IconProps'],
+		examples: [
+			{ file: 'Compact', title: 'Compact' },
+			{ file: 'Icons', title: 'Icons' },
+			{ file: 'Prominent', title: 'Prominent', note: '`tone` colours the pressed label.' }
+		]
+	},
+	{
+		slug: 'menu',
+		name: 'Menu',
+		group: 'Navigation',
+		summary: 'A dropdown menu: items, links, disabled items, separators and a radio group.',
+		components: ['Menu', 'MenuItem', 'MenuRadioGroup', 'MenuRadioItem', 'MenuSeparator'],
+		examples: [{ file: 'Basic', title: 'Items, a link, a radio group' }]
+	},
+	{
+		slug: 'service-switcher',
+		name: 'ServiceSwitcher',
+		group: 'Navigation',
+		summary: 'The "K/Y" label of a console as a menu of every K/Y service.',
+		components: ['ServiceSwitcher'],
+		api: ['services', 'serviceUrl'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Current service',
+				note: 'On an IP address or a one-label host such as 127.0.0.1 there are no sibling services, so the links show disabled with a note. That is expected here.'
+			}
+		]
+	},
+	{
+		slug: 'field',
+		name: 'Field',
+		group: 'Forms',
+		summary: 'A label, an optional hint and the control it names.',
+		components: ['Field'],
+		examples: [{ file: 'Basic', title: 'Around an Input' }]
+	},
+	{
+		slug: 'input',
+		name: 'Input',
+		group: 'Forms',
+		summary: 'A text input that takes every attribute of the native element.',
+		components: ['Input'],
+		examples: [{ file: 'States', title: 'Bound, read only, disabled, number' }]
+	},
+	{
+		slug: 'select',
+		name: 'Select',
+		group: 'Forms',
+		summary: 'A pick-one dropdown on bits-ui.',
+		components: ['Select'],
+		examples: [
+			{ file: 'Basic', title: 'In a Field, disabled', note: 'The selected value is bound.' }
+		]
+	},
+	{
+		slug: 'combobox',
+		name: 'Combobox',
+		group: 'Forms',
+		summary:
+			'A search-as-you-type picker, with a figure beside each row and an optional row snippet.',
+		components: ['Combobox'],
+		api: ['ChoiceItem'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Notes and a disabled item',
+				note: 'Type to filter. Open it to see the list.'
+			},
+			{ file: 'CustomRow', title: 'Custom rows' }
+		]
+	},
+	{
+		slug: 'table',
+		name: 'Table',
+		group: 'Data',
+		summary:
+			'A dense table. With a column model it sizes its own columns, renders a sortable header and lets columns be dragged; without one it is a plain table for `Th` and `Td`.',
+		components: ['Table', 'Th', 'Td'],
+		api: ['TableColumn'],
+		examples: [
+			{
+				file: 'Columns',
+				title: 'Column model',
+				note: "Sortable and resizable. The table reports a sort and the example applies it. The height is the caller's, and a sticky header needs one."
+			},
+			{ file: 'Plain', title: 'Plain table', note: '`Th` and `Td` take `align` and `numeric`.' },
+			{ file: 'Busy', title: 'Busy', note: 'The body dims while rows are stale.' }
+		]
+	},
+	{
+		slug: 'record-list',
+		name: 'RecordList',
+		group: 'Data',
+		summary: 'The stacked-card form of a table, for narrow screens.',
+		components: ['RecordList'],
+		api: ['RecordItem', 'RecordEntry'],
+		examples: [{ file: 'Basic', title: 'Cards with a footer' }]
+	},
+	{
+		slug: 'meter',
+		name: 'Meter',
+		group: 'Data',
+		summary: 'A horizontal gauge built on the bits-ui meter.',
+		components: ['Meter'],
+		examples: [{ file: 'Basic', title: 'Values and a width override' }]
+	},
+	{
+		slug: 'status-badge',
+		name: 'StatusBadge',
+		group: 'Data',
+		summary: 'A small pill for a state.',
+		components: ['StatusBadge'],
+		examples: [{ file: 'Tones', title: 'Tones' }]
+	},
+	{
+		slug: 'order-book',
+		name: 'OrderBook',
+		group: 'Data',
+		summary:
+			'Two sides of price levels with cumulative depth bars, and a row between them for the spread or last price.',
+		components: ['OrderBook'],
+		api: ['BookLevel', 'BookSide'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Asks, bids and a middle row',
+				note: 'The host supplies the formatters. Picking a level reports its side: an ask buys.'
+			}
+		]
+	},
+	{
+		slug: 'world-map',
+		name: 'WorldMap',
+		group: 'Data',
+		summary:
+			'A pan-and-zoom map of a tiled world, with point, line and polygon layers drawn over its terrain.',
+		components: ['WorldMap'],
+		api: [
+			'WorldCamera',
+			'MapLayer',
+			'MapFeature',
+			'MapPointFeature',
+			'MapLineFeature',
+			'MapPolygonFeature',
+			'MapColor'
+		],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Layers and hover',
+				note: 'The terrain comes from an unpacked map package served at `/map-tiles`. If the dev server cannot find one, the layers still draw on an empty background.'
+			}
+		]
+	},
+	{
+		slug: 'spinner',
+		name: 'Spinner',
+		group: 'Feedback',
+		summary: 'An indeterminate spinner that sizes itself to the text beside it.',
+		components: ['Spinner'],
+		examples: [{ file: 'Basic', title: 'Sizes and inside a button' }]
+	},
+	{
+		slug: 'skeleton',
+		name: 'Skeleton',
+		group: 'Feedback',
+		summary: 'Placeholder bars for content that is loading, and `SkeletonRows` for a table.',
+		components: ['Skeleton', 'SkeletonRows'],
+		examples: [
+			{ file: 'Basic', title: 'Sizes and shapes' },
+			{
+				file: 'Rows',
+				title: 'Rows in a table',
+				note: 'The bars land in the columns of the model the table was given.'
+			}
+		]
+	},
+	{
+		slug: 'cn',
+		name: 'cn',
+		group: 'Helpers',
+		summary:
+			'Joins class values and lets the later Tailwind utility win. Primitives use it for their `class` prop, and a host composing utilities onto one needs the same merge.',
+		components: [],
+		api: ['cn'],
+		examples: [{ file: 'Merge', title: 'Merging utilities' }]
+	},
+	{
+		slug: 'icon-button-class',
+		name: 'iconButtonClass',
+		group: 'Helpers',
+		summary:
+			'The class string of an `IconButton`, for an element that has to render itself, such as a link.',
+		components: [],
+		api: ['iconButtonClass'],
+		examples: [{ file: 'Basic', title: 'On links' }]
+	},
+	{
+		slug: 'theme',
+		name: 'theme',
+		group: 'Helpers',
+		summary:
+			"The colour-scheme holder and the inline script that applies the stored choice before first paint. The switch in this site's header uses both.",
+		components: [],
+		api: ['theme', 'themes', 'themeBootScript', 'THEME_STORAGE_KEY', 'Theme'],
+		examples: [{ file: 'Basic', title: 'Reading and setting the scheme' }]
+	},
+	{
+		slug: 'services',
+		name: 'services',
+		group: 'Helpers',
+		summary:
+			'The list of K/Y services and the function that builds a link to one from the current page.',
+		components: [],
+		api: ['services', 'serviceUrl', 'KyService', 'PageLocation'],
+		examples: [
+			{
+				file: 'Urls',
+				title: 'Links from different pages',
+				note: 'A page without a service subdomain gets `null`.'
+			}
+		]
+	},
+	{
+		slug: 'types',
+		name: 'Types',
+		group: 'Helpers',
+		summary: 'Every type exported from the package for describing the data its components take.',
+		components: [],
+		apiFiles: ['types.ts'],
+		examples: []
 	}
 ];
 

@@ -2,6 +2,7 @@
 	import Prose from './Prose.svelte';
 	import type { Component } from 'svelte';
 	import type { Doc } from '../docs.js';
+	import ApiList from './ApiList.svelte';
 	import Example from './Example.svelte';
 	import PropsTable from './PropsTable.svelte';
 
@@ -20,7 +21,9 @@
 <h1 class="text-4xl font-semibold text-ink">{doc.name}</h1>
 <p class="mt-2 text-base text-ink-muted"><Prose text={doc.summary} /></p>
 
-<h2 class="mt-8 text-2xl font-semibold text-ink">Examples</h2>
+{#if doc.examples.length > 0}
+	<h2 class="mt-8 text-2xl font-semibold text-ink">Examples</h2>
+{/if}
 {#each doc.examples as example (example.file)}
 	{@const key = `../examples/${doc.slug}/${example.file}.svelte`}
 	{#if live[key] && sources[key] !== undefined}
@@ -35,12 +38,21 @@
 	{/if}
 {/each}
 
-<h2 class="mt-10 text-2xl font-semibold text-ink">Props</h2>
-{#each doc.components as component (component)}
-	{#if doc.components.length > 1}
-		<h3 class="mt-6 mb-2 font-mono text-base text-ink">{component}</h3>
-	{:else}
-		<div class="mt-3"></div>
-	{/if}
-	<PropsTable {component} />
-{/each}
+{#if doc.components.length > 0}
+	<h2 class="mt-10 text-2xl font-semibold text-ink">Props</h2>
+	{#each doc.components as component (component)}
+		{#if doc.components.length > 1}
+			<h3 class="mt-6 mb-2 font-mono text-base text-ink">{component}</h3>
+		{:else}
+			<div class="mt-3"></div>
+		{/if}
+		<PropsTable {component} />
+	{/each}
+{/if}
+
+{#if doc.api || doc.apiFiles}
+	<h2 class="mt-10 text-2xl font-semibold text-ink">
+		{doc.components.length > 0 ? 'Related types' : 'API'}
+	</h2>
+	<ApiList names={doc.api} files={doc.apiFiles} />
+{/if}
