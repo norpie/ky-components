@@ -71,14 +71,6 @@ export interface RecordItem {
 	entries: RecordEntry[];
 }
 
-/**
- * One column of a `Table` that sizes its own columns.
- *
- * Widths are pixels because a drag is pixels. A percentage cannot be added to a
- * pointer delta without reading the container first, and the layout that made
- * percentages necessary (`table-layout: auto`, where a stated width is a hint the
- * browser may discard) is what a column model replaces.
- */
 /** One price level of an order book. `price` is whatever unit the host's formatter reads. */
 export interface BookLevel {
 	price: number;
@@ -90,6 +82,14 @@ export interface BookLevel {
 /** The side a picked level trades on: picking an ask buys. */
 export type BookSide = 'buy' | 'sell';
 
+/**
+ * One column of a `Table` that sizes its own columns.
+ *
+ * Widths are pixels because a drag is pixels. A percentage cannot be added to a
+ * pointer delta without reading the container first, and the layout that made
+ * percentages necessary (`table-layout: auto`, where a stated width is a hint the
+ * browser may discard) is what a column model replaces.
+ */
 export interface TableColumn {
 	/** Stable identity: what a sort reports, and what a stored width is filed under. */
 	key: string;
