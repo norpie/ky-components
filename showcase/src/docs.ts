@@ -63,6 +63,12 @@ export const docs: Doc[] = [
 			},
 			{ file: 'WithIcon', title: 'With an icon' },
 			{
+				file: 'LongLabel',
+				title: 'Long labels',
+				note: 'A label wraps between words and the button grows with it. `class="wrap-anywhere"` also breaks a word that is too long for a line.'
+			},
+			{ file: 'InRow', title: 'Beside an Input and a Select', note: 'All three are one height.' },
+			{
 				file: 'ClassOverride',
 				title: 'Class override',
 				note: 'A utility passed as `class` wins over the base through `cn()`.'
@@ -463,7 +469,12 @@ export const docs: Doc[] = [
 				title: 'Clearable',
 				note: 'The clear button is named "Clear" plus the label, and focus returns to the select.'
 			},
-			{ file: 'Invalid', title: 'Required, with an error, and invalid by attribute' }
+			{ file: 'Invalid', title: 'Required, with an error, and invalid by attribute' },
+			{
+				file: 'LongLabels',
+				title: 'Long labels',
+				note: 'The list is as wide as its longest label, up to the width of the window. Past that the labels wrap.'
+			}
 		]
 	},
 	{
@@ -491,7 +502,13 @@ export const docs: Doc[] = [
 			{
 				file: 'Basic',
 				title: 'Notes and a disabled item',
-				note: 'Type to filter. Open it to see the list.'
+				note: 'Click the field or type to open the list.'
+			},
+			{
+				file: 'LongLabels',
+				title: 'Long labels',
+				note: 'The list is as wide as the field, and a label that does not fit ends in an ellipsis.',
+				open: true
 			},
 			{ file: 'CustomRow', title: 'Custom rows' },
 			{ file: 'Clearable', title: 'Clearable, with an error once cleared' },
