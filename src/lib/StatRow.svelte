@@ -11,6 +11,13 @@
 	}
 
 	let { stats, class: className }: Props = $props();
+
+	/** The label of the stat whose detail is showing. */
+	let opened = $state<string>();
+
+	// bits-ui opens a tooltip on hover and focus and closes it on a press, so a tap would never
+	// show one. Set while a finger or pen is down: whether its tap opens the detail or closes it.
+	let tapOpens: boolean | undefined;
 </script>
 
 <TooltipProvider>
@@ -20,10 +27,29 @@
 				<dt class="flex items-center gap-1 text-2xs text-ink-muted">
 					{stat.label}
 					{#if stat.detail}
-						<Tooltip.Root delayDuration={200}>
+						<Tooltip.Root
+							delayDuration={200}
+							bind:open={
+								() => opened === stat.label,
+								(open) => {
+									if (open) opened = stat.label;
+									else if (opened === stat.label) opened = undefined;
+								}
+							}
+						>
 							<Tooltip.Trigger
 								class="flex cursor-pointer items-center rounded-full text-ink-muted transition-colors hover:text-ink"
 								aria-label="About {stat.label}"
+								onpointerdown={(event) => {
+									tapOpens = event.pointerType === 'mouse' ? undefined : opened !== stat.label;
+								}}
+								onclick={(event) => {
+									if (tapOpens === undefined) return;
+									// Keeps bits-ui from closing it.
+									event.preventDefault();
+									opened = tapOpens ? stat.label : undefined;
+									tapOpens = undefined;
+								}}
 							>
 								<svg
 									viewBox="0 0 16 16"
