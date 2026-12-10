@@ -90,6 +90,7 @@
 	let typed = $state('');
 	let box = $state<HTMLElement>();
 	let input = $state<HTMLElement | null>(null);
+	let viewport = $state<HTMLElement | null>(null);
 
 	// The latest label known for `value`: the host's when `selectedLabel` changes, or the one last
 	// seen in `items`. A `selectedLabel` left over from an earlier value doesn't replace a newer pick.
@@ -142,6 +143,7 @@
 	$effect(() => {
 		if (open && highlighted !== null && !rows.some((r) => r.value === highlighted && !r.disabled)) {
 			highlighted = null;
+			toTop();
 			remount++;
 		}
 	});
@@ -164,6 +166,11 @@
 		const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
 		const { clientX: x, clientY: y } = event;
 		return x < left || x > right || y < top || y > bottom;
+	}
+
+	// bits-ui highlights the first row in view, so a list left scrolled would offer one from its middle.
+	function toTop() {
+		if (viewport) viewport.scrollTop = 0;
 	}
 
 	function clear() {
@@ -213,6 +220,7 @@
 			oninput={(event) => {
 				typed = event.currentTarget.value;
 				flushSync();
+				toTop();
 				onsearch?.(typed);
 				callerOninput?.(event);
 			}}
@@ -284,7 +292,7 @@
 				contentClass
 			)}
 		>
-			<Combobox.Viewport class="grid gap-0.5">
+			<Combobox.Viewport bind:ref={viewport} class="grid gap-0.5">
 				{#each rows as item (`${remount}:${item.value}`)}
 					<Combobox.Item
 						value={item.value}
