@@ -92,9 +92,9 @@
 			onOpenAutoFocus={focusFirst}
 			class={dialogContent}
 		>
-			<AlertDialog.Title class={cn(dialogTitle, 'wrap-anywhere')}>{title}</AlertDialog.Title>
+			<AlertDialog.Title class={dialogTitle}>{title}</AlertDialog.Title>
 			{#if description}
-				<AlertDialog.Description class={cn(dialogDescription, 'wrap-anywhere')}>
+				<AlertDialog.Description class={dialogDescription}>
 					{description}
 				</AlertDialog.Description>
 			{/if}
