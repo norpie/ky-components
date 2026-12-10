@@ -143,7 +143,7 @@
 			class={cn(
 				'relative inline-flex h-9 max-w-full min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
 				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-purple',
-				disabled && 'cursor-not-allowed bg-surface-strong text-ink-faint',
+				'has-disabled:cursor-not-allowed has-disabled:bg-surface-strong has-disabled:text-ink-faint',
 				invalidWithin,
 				className
 			)}
@@ -165,7 +165,7 @@
 					type="button"
 					aria-label={clearName}
 					onclick={clear}
-					class="absolute top-1/2 right-7.5 grid size-6 -translate-y-1/2 place-items-center rounded-control text-ink-muted hover:text-ink"
+					class="absolute top-1/2 right-7.5 grid size-6 -translate-y-1/2 place-items-center rounded-control text-ink-muted hover:text-ink disabled:hidden"
 				>
 					<svg
 						viewBox="0 0 12 12"
