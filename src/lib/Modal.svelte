@@ -1,7 +1,13 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
 	import type { Snippet } from 'svelte';
-	import { dialogContent, dialogDescription, dialogOverlay, dialogTitle } from './dialog.js';
+	import {
+		dialogContent,
+		dialogDescription,
+		dialogOverlay,
+		dialogTitle,
+		ignoreToaster
+	} from './dialog.js';
 
 	interface Props {
 		open?: boolean;
@@ -44,6 +50,7 @@
 				if (trapFocus) startAtTop();
 				else e.preventDefault();
 			}}
+			onInteractOutside={ignoreToaster}
 			class={dialogContent}
 		>
 			<Dialog.Title class={dialogTitle}>{title}</Dialog.Title>
