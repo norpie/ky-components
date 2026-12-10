@@ -162,17 +162,23 @@
 	// A scroll container carries no keyboard affordance of its own in Chrome, so a
 	// table wider than its panel cannot be scrolled without a pointer. Focusable only
 	// while it overflows: a table that fits would otherwise be a tab stop that does
-	// nothing. One pixel of tolerance, because both figures are rounded.
+	// nothing. So would one overflowing a container the caller made `overflow-visible`,
+	// hence the computed style. One pixel of tolerance, because both figures are rounded.
 	let overflowing = $state(false);
 
 	$effect(() => {
 		const region = viewport;
 		if (!region) return;
 
+		// A change of class can turn scrolling on or off without resizing anything.
+		void className;
+
+		const scrolls = (overflow: string) => overflow === 'auto' || overflow === 'scroll';
 		const measure = () => {
+			const { overflowX, overflowY } = getComputedStyle(region);
 			overflowing =
-				region.scrollWidth - region.clientWidth > 1 ||
-				region.scrollHeight - region.clientHeight > 1;
+				(scrolls(overflowX) && region.scrollWidth - region.clientWidth > 1) ||
+				(scrolls(overflowY) && region.scrollHeight - region.clientHeight > 1);
 		};
 
 		// The table as well as the container: a drag changes the table's width without
