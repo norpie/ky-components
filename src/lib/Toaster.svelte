@@ -38,9 +38,13 @@
 		class="pointer-events-auto flex items-start gap-2.5 rounded-panel border border-line-strong bg-surface-raised p-3 text-sm text-ink shadow-panel"
 		role="presentation"
 		onmouseenter={() => pauseToast(item.id)}
-		onmouseleave={() => resumeToast(item.id)}
+		onmouseleave={({ currentTarget: card }) => {
+			if (!card.contains(document.activeElement)) resumeToast(item.id);
+		}}
 		onfocusin={() => pauseToast(item.id)}
-		onfocusout={() => resumeToast(item.id)}
+		onfocusout={({ currentTarget: card }) => {
+			if (!card.matches(':hover')) resumeToast(item.id);
+		}}
 	>
 		<svg
 			class={cn('mt-px size-4.5 shrink-0', item.kind === 'success' ? 'text-green' : 'text-red')}
