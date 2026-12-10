@@ -2,13 +2,16 @@
 	import { cn } from './cn.js';
 
 	interface Props {
-		/** What is being waited on. Announced, so a busy control is not silent. */
+		/**
+		 * What is being waited on. Announced, so a busy control is not silent. Where text beside it
+		 * already says so, wrap the spinner in an `aria-hidden` element.
+		 */
 		label?: string;
 		/** Sized in em, so it matches whatever text it sits beside. */
 		class?: string;
 	}
 
-	let { label, class: className }: Props = $props();
+	let { label = 'Loading', class: className }: Props = $props();
 </script>
 
 <span

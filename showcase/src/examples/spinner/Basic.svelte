@@ -3,10 +3,10 @@
 </script>
 
 <div class="flex flex-wrap items-center gap-6">
-	<Spinner label="Loading" />
-	<Spinner label="Loading" class="text-2xl" />
+	<Spinner />
+	<Spinner class="text-2xl" />
 	<Button variant="primary" disabled class="gap-2">
-		<Spinner label="Saving" />
+		<span aria-hidden="true" class="inline-flex"><Spinner /></span>
 		Saving
 	</Button>
 </div>
