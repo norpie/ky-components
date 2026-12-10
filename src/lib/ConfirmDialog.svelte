@@ -105,12 +105,19 @@
 			<div class="mt-5 flex flex-wrap justify-end gap-2">
 				<AlertDialog.Cancel bind:ref={cancelButton}>
 					{#snippet child({ props })}
-						<Button {...props} aria-disabled={busy || undefined}>{cancelLabel}</Button>
+						<Button {...props} aria-disabled={busy || undefined} class="py-1.5 wrap-anywhere">
+							{cancelLabel}
+						</Button>
 					{/snippet}
 				</AlertDialog.Cancel>
 				<AlertDialog.Action bind:ref={confirmButton} onclick={confirm}>
 					{#snippet child({ props })}
-						<Button {...props} {variant} aria-disabled={busy || undefined} class="gap-2">
+						<Button
+							{...props}
+							{variant}
+							aria-disabled={busy || undefined}
+							class="gap-2 py-1.5 wrap-anywhere"
+						>
 							{#if busy}
 								<span aria-hidden="true" class="inline-flex">
 									<Spinner class="border-white/40 border-t-white" />
