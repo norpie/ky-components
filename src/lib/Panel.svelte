@@ -13,7 +13,8 @@
 		icon?: Component<IconProps>;
 		/** Set when the panel's own aria-labelledby should point at the heading. */
 		titleId?: string;
-		as?: 'h1' | 'h2';
+		/** The title's heading level. `h3` is for a panel inside another, at `text-base`. */
+		as?: 'h1' | 'h2' | 'h3';
 		/** Rendered opposite the title: a text action, a badge, a caption. */
 		action?: Snippet;
 		/** No padding on the panel; the header keeps its inset, so a list can meet the edges below it. */
@@ -65,7 +66,7 @@
 						id={titleId}
 						class={cn(
 							'mt-1 flex items-center gap-2 font-medium text-ink',
-							as === 'h1' ? 'text-xl' : 'text-lg'
+							as === 'h1' ? 'text-xl' : as === 'h3' ? 'text-base' : 'text-lg'
 						)}
 					>
 						<!-- Sized in em rather than the 19px the rail buttons use, so the icon grows with

@@ -136,6 +136,12 @@ export const docs: Doc[] = [
 			{ file: 'Basic', fill: true, title: 'Eyebrow, title and action' },
 			{ file: 'WithIcon', fill: true, title: 'With an icon' },
 			{
+				file: 'Nested',
+				fill: true,
+				title: 'Panels inside a panel',
+				note: 'The inner titles are `h3`, one level under the outer `h2`.'
+			},
+			{
 				file: 'NoPadding',
 				fill: true,
 				title: 'Without padding',
