@@ -16,6 +16,9 @@ export interface ToastItem {
 
 const SUCCESS_DURATION = 5000;
 
+// `setTimeout` fires at once for anything longer, so such a toast gets no timer and stays.
+const LONGEST_TIMEOUT = 2 ** 31 - 1;
+
 let nextId = 1;
 let items = $state<ToastItem[]>([]);
 
@@ -39,7 +42,7 @@ function add(kind: ToastKind, message: string, options: ToastOptions = {}): numb
 	const id = nextId++;
 	items.push({ id, kind, message, title: options.title });
 	const duration = options.duration ?? (kind === 'success' ? SUCCESS_DURATION : undefined);
-	if (duration !== undefined && duration > 0) {
+	if (duration !== undefined && duration > 0 && duration <= LONGEST_TIMEOUT) {
 		const timer: Timer = { handle: undefined, remaining: duration, startedAt: 0 };
 		timers[id] = timer;
 		start(id, timer);
