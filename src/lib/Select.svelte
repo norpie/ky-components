@@ -45,6 +45,7 @@
 		required,
 		clearable = false,
 		clearLabel = 'Clear',
+		onkeydown: callerOnkeydown,
 		class: className,
 		contentClass,
 		...rest
@@ -69,6 +70,21 @@
 	let trigger = $state<HTMLElement | null>(null);
 	let box = $state<HTMLElement | null>(null);
 
+	// Decides which keys bits-ui gets to see. While closed it adds the name of any key it doesn't open on
+	// to its search text, so Tab would pick "Tablet".
+	function onkeydown(
+		event: KeyboardEvent & { currentTarget: HTMLButtonElement },
+		next: (event: KeyboardEvent) => void
+	) {
+		callerOnkeydown?.(event);
+		if (event.defaultPrevented) return;
+		const { key } = event;
+		const typing =
+			key.length === 1 &&
+			(event.getModifierState('AltGraph') || !(event.ctrlKey || event.altKey || event.metaKey));
+		if (isOpen || typing || ['Enter', 'ArrowDown', 'ArrowUp'].includes(key)) next(event);
+	}
+
 	function clear() {
 		value = '';
 		trigger?.focus();
@@ -83,21 +99,26 @@
 	}}
 />
 
-{#snippet triggerContent()}
-	<span class={cn('min-w-0 truncate', showClear && 'pr-7.5')}>
-		{selected?.label ?? placeholder}
-	</span>
-	<!-- Drawn here rather than taken as a prop: this package depends on no icon set, and
-	     the one caret it needs is not a reason to start. -->
-	<svg
-		viewBox="0 0 12 12"
-		class="size-3 shrink-0 stroke-ink-muted group-disabled:stroke-ink-faint"
-		fill="none"
-		stroke-width="1.4"
-		aria-hidden="true"
+{#snippet button(props: Record<string, unknown>)}
+	<button
+		{...props}
+		onkeydown={(event) => onkeydown(event, props.onkeydown as (event: KeyboardEvent) => void)}
 	>
-		<path d="M3 4.75 6 7.75 9 4.75" />
-	</svg>
+		<span class={cn('min-w-0 truncate', showClear && 'pr-7.5')}>
+			{selected?.label ?? placeholder}
+		</span>
+		<!-- Drawn here rather than taken as a prop: this package depends on no icon set, and
+		     the one caret it needs is not a reason to start. -->
+		<svg
+			viewBox="0 0 12 12"
+			class="size-3 shrink-0 stroke-ink-muted group-disabled:stroke-ink-faint"
+			fill="none"
+			stroke-width="1.4"
+			aria-hidden="true"
+		>
+			<path d="M3 4.75 6 7.75 9 4.75" />
+		</svg>
+	</button>
 {/snippet}
 
 <!-- bits-ui rather than a native `<select>`. The user agent draws its own arrow and its own
@@ -134,7 +155,7 @@
 				role="combobox"
 				class="group inline-flex h-full min-w-0 flex-1 items-center justify-between gap-2 bg-transparent px-2 outline-none disabled:cursor-not-allowed"
 			>
-				{@render triggerContent()}
+				{#snippet child({ props })}{@render button(props)}{/snippet}
 			</Select.Trigger>
 			{#if showClear}
 				<button
@@ -173,7 +194,7 @@
 				className
 			)}
 		>
-			{@render triggerContent()}
+			{#snippet child({ props })}{@render button(props)}{/snippet}
 		</Select.Trigger>
 	{/if}
 	{#if isRequired && !name}
