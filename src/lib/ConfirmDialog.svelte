@@ -71,7 +71,9 @@
 	function focusFirst(event: Event) {
 		event.preventDefault();
 		if (!trapFocus) return;
-		requestAnimationFrame(() => (variant === 'danger' ? cancelButton : confirmButton)?.focus());
+		requestAnimationFrame(() =>
+			(variant === 'danger' ? cancelButton : confirmButton)?.focus({ preventScroll: true })
+		);
 	}
 </script>
 

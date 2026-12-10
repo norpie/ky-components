@@ -17,16 +17,32 @@
 	}
 
 	let { open = $bindable(false), title, description, trapFocus = true, children }: Props = $props();
+
+	let content = $state<HTMLElement | null>(null);
+
+	// bits-ui focuses the first control in the next frame, right after this returns. In a dialog too tall
+	// for the window that can scroll the title out of sight, so the dialog itself takes the focus instead.
+	function startAtTop() {
+		queueMicrotask(() =>
+			requestAnimationFrame(() => {
+				if (!content?.scrollTop) return;
+				content.focus({ preventScroll: true });
+				content.scrollTop = 0;
+			})
+		);
+	}
 </script>
 
 <Dialog.Root bind:open>
 	<Dialog.Portal>
 		<Dialog.Overlay class={dialogOverlay} />
 		<Dialog.Content
+			bind:ref={content}
 			{trapFocus}
 			preventScroll={trapFocus}
 			onOpenAutoFocus={(e) => {
-				if (!trapFocus) e.preventDefault();
+				if (trapFocus) startAtTop();
+				else e.preventDefault();
 			}}
 			class={dialogContent}
 		>
