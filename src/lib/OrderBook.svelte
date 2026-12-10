@@ -93,6 +93,9 @@
 
 	let scroller = $state<HTMLElement | null>(null);
 	let middleRow = $state<HTMLElement | null>(null);
+	let scrollerHeight = $state(0);
+	let scrollerWidth = $state(0);
+	let scrollerOuterWidth = $state(0);
 
 	// The book is deeper than its box, and the rows either side of the spread are the ones
 	// being read. Centred once, so a host refreshing the levels does not undo a scroll.
@@ -100,7 +103,8 @@
 	let centred = false;
 
 	$effect(() => {
-		if (centred || !scroller || !middleRow) return;
+		if (centred || !scroller || !middleRow || scrollerHeight === 0) return;
+		if (askLevels.length + bidLevels.length === 0) return;
 		scroller.scrollTop =
 			middleRow.offsetTop + middleRow.offsetHeight / 2 - scroller.clientHeight / 2;
 		centred = true;
@@ -132,8 +136,13 @@
 		});
 	});
 
-	const row =
-		"relative grid h-7 w-full grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 overflow-hidden px-3.5 text-left font-mono text-xs tabular-nums before:absolute before:top-0.5 before:right-0 before:bottom-0.5 before:w-[var(--depth)] before:opacity-65 before:content-['']";
+	// Every row and the headings take their columns from one grid, so they line up. The grid's
+	// padding is undone and put back by each of them, which lets a row's fill reach the edges.
+	const columns = 'col-span-full grid grid-cols-subgrid -mx-3.5 px-3.5';
+	const row = cn(
+		columns,
+		"relative h-7 items-center overflow-hidden text-left font-mono text-xs whitespace-nowrap tabular-nums before:absolute before:top-0.5 before:right-0 before:bottom-0.5 before:w-[var(--depth)] before:opacity-65 before:content-['']"
+	);
 </script>
 
 <svelte:window
@@ -147,8 +156,11 @@
 	<span class="relative z-1 flex min-w-0 items-center gap-1.5">
 		{formatPrice(entry.price)}
 		{#if entry.tag}
-			<span class="truncate rounded-control bg-surface-strong px-1 text-ink-muted">
-				{entry.tag}
+			<!-- The column makes room for this width only, and a longer tag uses what is spare. -->
+			<span class="flex w-8 grow">
+				<span class="truncate rounded-control bg-surface-strong px-1 text-ink-muted">
+					{entry.tag}
+				</span>
 			</span>
 		{/if}
 	</span>
@@ -185,15 +197,26 @@
 {/snippet}
 
 <div class={cn('flex min-h-0 flex-col', className)}>
+	<!-- Too wide for its box, the book scrolls sideways here, with its headings. -->
 	<div
-		class="grid h-8 shrink-0 grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 px-3.5 text-2xs text-ink-muted"
+		class="grid min-h-0 flex-1 grid-cols-[minmax(min-content,1.3fr)_minmax(min-content,0.85fr)_minmax(min-content,0.85fr)] grid-rows-[auto_minmax(0,1fr)] gap-x-2 overflow-x-auto overflow-y-hidden pr-[calc(var(--spacing)*3.5+var(--scrollbar))] pl-3.5"
+		style="--scrollbar: {scrollerOuterWidth - scrollerWidth}px"
 	>
-		<span>{priceLabel}</span>
-		<span class="text-right">{amountLabel}</span>
-		<span class="text-right">{totalLabel}</span>
-	</div>
-	<div bind:this={scroller} class="relative min-h-0 flex-1 overflow-auto">
-		<div class="grid">
+		<div class={cn(columns, 'h-8 items-center text-2xs text-ink-muted')}>
+			<span>{priceLabel}</span>
+			<span class="text-right">{amountLabel}</span>
+			<span class="text-right">{totalLabel}</span>
+		</div>
+		<div
+			bind:this={scroller}
+			bind:clientHeight={scrollerHeight}
+			bind:clientWidth={scrollerWidth}
+			bind:offsetWidth={scrollerOuterWidth}
+			class={cn(
+				columns,
+				'relative mr-[calc(var(--spacing)*-3.5-var(--scrollbar))] min-h-0 content-start overflow-x-hidden overflow-y-auto'
+			)}
+		>
 			{#each askRows as entry, index (askRows.length - index)}
 				{@render level(
 					entry,
@@ -203,14 +226,12 @@
 					'text-red before:bg-red-soft'
 				)}
 			{/each}
-		</div>
-		<div
-			bind:this={middleRow}
-			class="flex h-9.25 items-center justify-between gap-2 border-y border-line px-3.5 font-mono text-xs text-ink-muted tabular-nums"
-		>
-			{@render middle()}
-		</div>
-		<div class="grid">
+			<div
+				bind:this={middleRow}
+				class="col-span-full -mx-3.5 flex h-9.25 items-center justify-between gap-2 border-y border-line px-3.5 font-mono text-xs text-ink-muted tabular-nums"
+			>
+				{@render middle()}
+			</div>
 			{#each bidLevels as entry, index (index)}
 				{@render level(entry, 'sell', index, deepestBid, 'text-green before:bg-green-soft')}
 			{/each}
