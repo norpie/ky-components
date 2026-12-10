@@ -19,7 +19,7 @@
 	{value}
 	{disabled}
 	class={cn(
-		'flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.75 text-sm text-ink-muted outline-none',
+		'flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted outline-none',
 		'data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink',
 		className
 	)}
@@ -38,6 +38,6 @@
 		>
 			<path d="M2.5 6.25 5 8.75 9.5 3.75" />
 		</svg>
-		<span class="min-w-0 truncate">{@render label()}</span>
+		<span class="min-w-0">{@render label()}</span>
 	{/snippet}
 </DropdownMenu.RadioItem>
