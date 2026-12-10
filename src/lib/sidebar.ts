@@ -5,6 +5,8 @@ export interface SidebarContext {
 	readonly rail: boolean;
 	/** This copy of the panel is the one inside the phone drawer. */
 	readonly drawer: boolean;
+	/** Some link has an icon, so a link without one keeps the icon's space to line up. */
+	readonly icons: boolean;
 	readonly collapsed: boolean;
 	toggle(): void;
 	/** Closes the drawer. Harmless in the inline sidebar. */

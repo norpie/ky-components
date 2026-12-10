@@ -53,7 +53,7 @@
 {#snippet content()}
 	{#if Icon}
 		<span class="shrink-0"><Icon size="1.15em" weight="light" /></span>
-	{:else}
+	{:else if sidebar.rail || sidebar.icons}
 		<!-- The icon's box, kept when expanded so that the labels line up. -->
 		<span
 			aria-hidden="true"

@@ -20,12 +20,16 @@
 	let { groups, label, collapsed, drawer, header, footer, ontoggle, onclose }: Props = $props();
 
 	const rail = $derived(collapsed && !drawer);
+	const icons = $derived(groups.some((group) => group.links.some((link) => link.icon)));
 	const visible = $derived(groups.filter((group) => group.links.length > 0));
 	const id = $props.id();
 
 	setSidebar({
 		get rail() {
 			return rail;
+		},
+		get icons() {
+			return icons;
 		},
 		get drawer() {
 			return drawer;

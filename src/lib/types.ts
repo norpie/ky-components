@@ -134,7 +134,10 @@ export interface SidebarLink {
 	/** Already resolved by the caller; the sidebar renders it as given. */
 	href: string;
 	label: string;
-	/** Without one, the icon rail shows the label's first letter. */
+	/**
+	 * Without one, the icon rail shows the label's first letter. The expanded sidebar keeps
+	 * room for the icon only while some link has one; with none, the labels start at the edge.
+	 */
 	icon?: Component<IconProps>;
 	/** The current page: drawn in the selection colours and marked `aria-current="page"`. */
 	active?: boolean;

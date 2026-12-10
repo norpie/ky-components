@@ -321,6 +321,12 @@ export const docs: Doc[] = [
 				note: "The rail shows the label's first letter. Expand it to see the labels line up."
 			},
 			{
+				file: 'TextOnly',
+				fill: true,
+				title: 'Text only',
+				note: 'When no link has an icon, the expanded sidebar keeps no room for one. The rail still shows initials.'
+			},
+			{
 				file: 'Drawer',
 				title: 'Drawer',
 				note: 'A host shows its own menu button below md; this one opens the real drawer at any width.'
