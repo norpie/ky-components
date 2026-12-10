@@ -12,7 +12,9 @@
 
 	let { columns, rows = 6 }: Props = $props();
 
-	let placeholders = $derived([...Array(rows).keys()]);
+	// A host may subtract its way to the count, as in `total - loaded`.
+	let count = $derived(rows > 0 && rows < Infinity ? Math.floor(rows) : 0);
+	let placeholders = $derived([...Array(count).keys()]);
 
 	// Bars of one width read as a grid rather than as text. The widths vary by
 	// position instead of at random, so a re-render does not reshuffle them.
