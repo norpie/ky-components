@@ -3,6 +3,7 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { cn } from './cn.js';
+	import { ignoreToaster } from './dialog.js';
 	import SidebarPanel from './SidebarPanel.svelte';
 	import TooltipProvider from './TooltipProvider.svelte';
 	import type { SidebarGroup } from './types.js';
@@ -98,6 +99,7 @@
 			<Dialog.Overlay class="fixed inset-0 z-60 bg-scrim" />
 			<Dialog.Content
 				aria-label={label}
+				onInteractOutside={ignoreToaster}
 				class="fixed inset-y-0 left-0 z-61 flex w-64 max-w-[85vw] flex-col border-r border-line bg-chrome shadow-panel"
 			>
 				<SidebarPanel
