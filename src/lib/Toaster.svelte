@@ -31,6 +31,20 @@
 	$effect(() => {
 		if (toasts().length > 0 && atEnd) scroller.scrollTop = scroller.scrollHeight;
 	});
+
+	let cameFrom: HTMLElement | null = null;
+
+	// Dismissing by keyboard moves the focus to the next toast, or after the last one back to where it was
+	// before. A pointer's click reports a `detail` of 1 or more, and leaves the focus alone: on the next
+	// toast it would hold up that toast's countdown.
+	function dismiss(event: MouseEvent & { currentTarget: HTMLElement }, id: number) {
+		if (event.detail === 0) {
+			const buttons = [...scroller.querySelectorAll<HTMLElement>('button:not([inert] *)')];
+			const at = buttons.indexOf(event.currentTarget);
+			(buttons[at + 1] ?? buttons[at - 1] ?? cameFrom)?.focus();
+		}
+		toast.dismiss(id);
+	}
 </script>
 
 {#snippet card(item: ToastItem)}
@@ -72,7 +86,7 @@
 			type="button"
 			class="grid size-7 shrink-0 place-items-center rounded-control text-ink-muted hover:bg-surface-strong hover:text-ink"
 			aria-label={dismissLabel}
-			onclick={() => toast.dismiss(item.id)}
+			onclick={(event) => dismiss(event, item.id)}
 		>
 			<svg
 				class="size-4"
@@ -102,6 +116,10 @@
 	<div
 		bind:this={scroller}
 		class="-m-12 flex min-h-0 scroll-p-12 [scrollbar-width:none] flex-col gap-[inherit] overflow-y-auto p-12"
+		role="presentation"
+		onfocusin={({ currentTarget: box, relatedTarget: from }) => {
+			if (from instanceof HTMLElement && !box.contains(from)) cameFrom = from;
+		}}
 		onscroll={({ currentTarget: box }) =>
 			(atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 8)}
 	>
