@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { cn } from './cn.js';
+	import { getField } from './field.js';
 	import IconButton from './IconButton.svelte';
 	import Input from './Input.svelte';
 	import CheckIcon from './CheckIcon.svelte';
@@ -18,6 +19,8 @@
 		copyLabel?: string;
 		/** Shown in its place for two seconds after a copy, and announced. */
 		copiedLabel?: string;
+		/** Shown for two seconds, and announced, when the browser refuses to copy. */
+		failedLabel?: string;
 		class?: string;
 	}
 
@@ -26,32 +29,48 @@
 		'aria-label': ariaLabel,
 		copyLabel = 'Copy',
 		copiedLabel = 'Copied',
+		failedLabel = 'Copying failed',
 		class: className
 	}: Props = $props();
 
 	const id = $props.id();
-	let copied = $state(false);
+	const field = getField();
+
+	let text = $derived(value ?? '');
+	let last = $state.raw<{ text: string; done: boolean }>();
+	// Held against the current text, so a value that changes after a copy isn't called copied.
+	let outcome = $derived(last?.text === text ? last : undefined);
+	let message = $derived(outcome && (outcome.done ? copiedLabel : failedLabel));
+	let tooltipOpen = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	onDestroy(() => clearTimeout(timer));
 
 	async function copy() {
+		const copying = text;
 		let done = false;
 		try {
-			await navigator.clipboard.writeText(value);
+			await navigator.clipboard.writeText(copying);
 			done = true;
 		} catch {
 			// No clipboard API (plain-http pages) or permission refused: fall back to the selection.
 			const input = document.getElementById(id) as HTMLInputElement | null;
 			if (input) {
+				const focused = document.activeElement;
 				input.select();
 				done = document.execCommand('copy');
+				if (focused instanceof HTMLElement && focused !== document.body) focused.focus();
+				else input.blur();
 			}
 		}
-		if (!done) return;
-		copied = true;
+		last = { text: copying, done };
+		// A touch doesn't open the tooltip, and a failure has no icon of its own to show.
+		if (!done) tooltipOpen = true;
 		clearTimeout(timer);
-		timer = setTimeout(() => (copied = false), 2000);
+		timer = setTimeout(() => {
+			last = undefined;
+			if (!done) tooltipOpen = false;
+		}, 2000);
 	}
 </script>
 
@@ -59,17 +78,19 @@
 	<Input
 		{id}
 		readonly
-		{value}
+		value={text}
 		aria-label={ariaLabel}
+		aria-labelledby={ariaLabel ? undefined : field?.labelledby}
 		class="min-w-0 flex-1 font-mono"
 		onfocus={(event) => event.currentTarget.select()}
 	/>
 	<IconButton
-		label={copied ? copiedLabel : copyLabel}
-		icon={copied ? CheckIcon : CopyIcon}
+		label={message ?? copyLabel}
+		icon={outcome?.done ? CheckIcon : CopyIcon}
+		bind:tooltipOpen
 		class="size-9 shrink-0"
 		keepTooltipOnClick
 		onclick={copy}
 	/>
-	<span class="sr-only" role="status">{copied ? copiedLabel : ''}</span>
+	<span class="sr-only" role="status">{message ?? ''}</span>
 </div>
