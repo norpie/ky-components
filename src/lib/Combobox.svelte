@@ -78,6 +78,7 @@
 		selectedLabel,
 		autocomplete = 'off',
 		oninput: callerOninput,
+		onclick: callerOnclick,
 		class: className,
 		contentClass,
 		row,
@@ -156,6 +157,15 @@
 		`${clearLabel} ${rest['aria-label'] ?? label ?? field?.label ?? ''}`.trim()
 	);
 
+	// A click on the `Field`'s label reaches the input as a click of its own, at the label's position. It
+	// moves the focus there and, as with `Select`, opens nothing.
+	function fromLabel(event: MouseEvent & { currentTarget: HTMLElement }) {
+		if (event.detail === 0) return false;
+		const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+		const { clientX: x, clientY: y } = event;
+		return x < left || x > right || y < top || y > bottom;
+	}
+
 	function clear() {
 		value = '';
 		typed = '';
@@ -205,6 +215,10 @@
 				flushSync();
 				onsearch?.(typed);
 				callerOninput?.(event);
+			}}
+			onclick={(event) => {
+				callerOnclick?.(event);
+				if (!event.defaultPrevented && !fromLabel(event)) open = true;
 			}}
 			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
 		/>
