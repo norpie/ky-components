@@ -29,6 +29,8 @@
 		 * announces as "group".
 		 */
 		label?: string;
+		/** Names the `<table>` itself, and the scroll region too when `label` is not given. */
+		tableLabel?: string;
 		/** The scroll container, for a host that needs to return it to the top. */
 		viewport?: HTMLDivElement | null;
 		/**
@@ -55,6 +57,7 @@
 		onsort,
 		resizable = true,
 		label,
+		tableLabel,
 		viewport = $bindable(null),
 		busy = false,
 		class: className
@@ -191,7 +194,7 @@
 	class={cn('overflow-auto', className)}
 	role={overflowing ? 'region' : undefined}
 	tabindex={overflowing ? 0 : undefined}
-	aria-label={overflowing ? label : undefined}
+	aria-label={overflowing ? (label ?? tableLabel) : undefined}
 	aria-busy={busy || undefined}
 >
 	<!-- A fixed layout and a definite width are what make a stated width the width. The
@@ -202,6 +205,7 @@
 	<!-- The body alone dims, because the header is not stale: it carries the sort the host
 	     has already moved to, over rows still ordered by the one before it. -->
 	<table
+		aria-label={tableLabel}
 		class={cn(
 			'w-full border-collapse text-sm [&_tbody]:transition-opacity',
 			columns && 'table-fixed',

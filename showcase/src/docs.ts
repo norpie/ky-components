@@ -512,6 +512,12 @@ export const docs: Doc[] = [
 				title: 'Plain table',
 				note: '`Th` and `Td` take `align` and `numeric`.'
 			},
+			{
+				file: 'Named',
+				fill: true,
+				title: 'Named table',
+				note: "`tableLabel` is the `<table>`'s accessible name. `label` names only the scroll region, and only while it overflows."
+			},
 			{ file: 'Busy', fill: true, title: 'Busy', note: 'The body dims while rows are stale.' }
 		]
 	},
