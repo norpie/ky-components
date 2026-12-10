@@ -79,6 +79,7 @@
 		selectedLabel,
 		autocomplete = 'off',
 		oninput: callerOninput,
+		onkeydown: callerOnkeydown,
 		onclick: callerOnclick,
 		class: className,
 		contentClass,
@@ -184,6 +185,35 @@
 		if (viewport) viewport.scrollTop = 0;
 	}
 
+	// Decides which keys bits-ui gets to see.
+	function onkeydown(
+		event: KeyboardEvent & { currentTarget: HTMLInputElement },
+		next: (event: KeyboardEvent) => void
+	) {
+		callerOnkeydown?.(event);
+		if (event.defaultPrevented) return;
+		const { key } = event;
+		if (!isOpen) {
+			// bits-ui opens on these, which empties the field before the browser copies or selects its text.
+			// Pasting is left to it, so the pasted text starts a search of its own.
+			const shortcut =
+				key.length === 1 &&
+				(event.ctrlKey || event.metaKey) &&
+				!event.getModifierState('AltGraph') &&
+				key.toLowerCase() !== 'v';
+			if (shortcut) return;
+		} else if (key === 'Enter' && !event.isComposing) {
+			const row = viewport?.querySelector<HTMLElement>('[data-highlighted]');
+			if (!row) {
+				event.preventDefault();
+				return;
+			}
+			// bits-ui closes without picking when the row's value is empty.
+			if (row.dataset.value === '') value = '';
+		}
+		next(event);
+	}
+
 	function clear() {
 		value = '';
 		typed = '';
@@ -251,7 +281,14 @@
 				if (!event.defaultPrevented && !fromLabel(event)) open = true;
 			}}
 			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
-		/>
+		>
+			{#snippet child({ props })}
+				<input
+					{...props}
+					onkeydown={(event) => onkeydown(event, props.onkeydown as (event: KeyboardEvent) => void)}
+				/>
+			{/snippet}
+		</Combobox.Input>
 		{#if clearable && current !== '' && !disabled}
 			<button
 				type="button"
