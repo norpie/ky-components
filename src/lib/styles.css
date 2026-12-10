@@ -90,8 +90,8 @@
 	/* Links and the accent TextAction. */
 	--color-link: light-dark(#245cc3, #72a3ff);
 	--color-green: light-dark(#016543, #35b77e);
-	--color-red: light-dark(#a5253d, #f7717f);
-	--color-amber: light-dark(#755000, #d9a441);
+	--color-red: light-dark(#a3243c, #f7717f);
+	--color-amber: light-dark(#734f00, #d9a441);
 	/* Fills of the Buy and Sell buttons, carrying white text at 4.5:1 or more even under
 	   `hover:brightness-110`. `green` and `red` are the lighter text colours in the dark
 	   scheme and would fail that. */
