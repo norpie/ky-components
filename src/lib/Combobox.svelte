@@ -191,7 +191,7 @@
 	{disabled}
 	{name}
 	required={isRequired}
-	allowDeselect={filter && !clearable}
+	allowDeselect={false}
 	items={rows}
 	inputValue={shown}
 	onOpenChange={(next) => {
