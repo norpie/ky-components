@@ -77,6 +77,7 @@
 		loadingText = 'Searching…',
 		loadError,
 		selectedLabel,
+		readonly = false,
 		autocomplete = 'off',
 		oninput: callerOninput,
 		onkeydown: callerOnkeydown,
@@ -90,7 +91,7 @@
 	const field = getField();
 
 	let current = $derived(value ?? '');
-	let isOpen = $derived(open ?? false);
+	let isOpen = $derived(!readonly && (open ?? false));
 
 	let typed = $state('');
 	let box = $state<HTMLElement>();
@@ -163,7 +164,8 @@
 		if (isOpen) untrack(() => onsearch?.(typed));
 	});
 
-	let isRequired = $derived(required ?? field?.required ?? false);
+	// A field nobody can fill in doesn't hold up the form, as with a native read-only input.
+	let isRequired = $derived(!readonly && (required ?? field?.required ?? false));
 	let hasHiddenInput = $derived(isRequired || !!name);
 	let ariaLabel = $derived(rest['aria-label'] ?? label);
 	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
@@ -236,7 +238,12 @@
 <Combobox.Root
 	type="single"
 	bind:value={() => current, (next) => (value = next)}
-	bind:open={() => isOpen, (next) => (open = next)}
+	bind:open={
+		() => isOpen,
+		(next) => {
+			if (!readonly) open = next;
+		}
+	}
 	{disabled}
 	{name}
 	required={isRequired}
@@ -253,6 +260,7 @@
 			'group relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised',
 			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
 			'has-[[aria-invalid=true]:focus]:outline-2 has-[[aria-invalid=true]:focus]:outline-offset-2 has-[[aria-invalid=true]:focus]:outline-purple',
+			readonly && !disabled && 'border-dashed bg-chrome',
 			invalidWithin,
 			className
 		)}
@@ -264,6 +272,7 @@
 			aria-label={ariaLabel}
 			aria-labelledby={labelledby}
 			aria-required={isRequired ? true : undefined}
+			{readonly}
 			{autocomplete}
 			{placeholder}
 			oninput={(event) => {
@@ -278,7 +287,7 @@
 			}}
 			onclick={(event) => {
 				callerOnclick?.(event);
-				if (!event.defaultPrevented && !fromLabel(event)) open = true;
+				if (!event.defaultPrevented && !readonly && !fromLabel(event)) open = true;
 			}}
 			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
 		>
@@ -289,7 +298,7 @@
 				/>
 			{/snippet}
 		</Combobox.Input>
-		{#if clearable && current !== '' && !disabled}
+		{#if clearable && current !== '' && !disabled && !readonly}
 			<button
 				type="button"
 				aria-label={clearName}
@@ -309,22 +318,24 @@
 				</svg>
 			</button>
 		{/if}
-		<Combobox.Trigger
-			aria-label="Show the list"
-			class="grid h-full w-7 shrink-0 place-items-center text-ink-muted"
-		>
-			<!-- Drawn here for the same reason `Select` draws its own: this package depends on
-			     no icon set, and one caret is not a reason to start. -->
-			<svg
-				viewBox="0 0 12 12"
-				class="size-3 stroke-ink-muted group-has-disabled:stroke-ink-faint"
-				fill="none"
-				stroke-width="1.4"
-				aria-hidden="true"
+		{#if !readonly}
+			<Combobox.Trigger
+				aria-label="Show the list"
+				class="grid h-full w-7 shrink-0 place-items-center text-ink-muted"
 			>
-				<path d="M3 4.75 6 7.75 9 4.75" />
-			</svg>
-		</Combobox.Trigger>
+				<!-- Drawn here for the same reason `Select` draws its own: this package depends on
+				     no icon set, and one caret is not a reason to start. -->
+				<svg
+					viewBox="0 0 12 12"
+					class="size-3 stroke-ink-muted group-has-disabled:stroke-ink-faint"
+					fill="none"
+					stroke-width="1.4"
+					aria-hidden="true"
+				>
+					<path d="M3 4.75 6 7.75 9 4.75" />
+				</svg>
+			</Combobox.Trigger>
+		{/if}
 		<span class="sr-only" role="status">{isOpen ? status : ''}</span>
 		{#if isRequired && !name}
 			<input
