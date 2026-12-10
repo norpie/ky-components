@@ -171,7 +171,7 @@
 			sideOffset={5}
 			customAnchor={clearable ? box : null}
 			class={cn(
-				'z-70 max-h-64 min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
+				'z-70 max-h-64 max-w-(--bits-floating-available-width) min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
 				contentClass
 			)}
 		>
@@ -181,7 +181,7 @@
 						value={item.value}
 						label={item.label}
 						disabled={item.disabled}
-						class="cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+						class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 					>
 						{item.label}
 					</Select.Item>
