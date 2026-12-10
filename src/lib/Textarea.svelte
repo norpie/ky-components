@@ -7,13 +7,13 @@
 		value?: string;
 	}
 
-	let { value = $bindable(''), rows = 3, class: className, ...rest }: Props = $props();
+	let { value = $bindable(), rows = 3, class: className, ...rest }: Props = $props();
 
 	const field = getField();
 </script>
 
 <textarea
-	bind:value
+	bind:value={() => value ?? '', (next) => (value = next)}
 	{rows}
 	class={cn(
 		'min-h-9 w-full resize-y rounded-control border border-line bg-surface-raised px-2.25 py-1.5 text-sm text-ink tabular-nums placeholder:text-ink-muted',

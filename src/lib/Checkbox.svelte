@@ -25,7 +25,7 @@
 	}
 
 	let {
-		checked = $bindable(false),
+		checked = $bindable(),
 		label,
 		name,
 		value = 'on',
@@ -58,7 +58,7 @@
 >
 	<Checkbox.Root
 		bind:ref={box}
-		bind:checked
+		bind:checked={() => checked ?? false, (next) => (checked = next)}
 		{...rest}
 		{...fieldAria(field, rest)}
 		aria-labelledby={labelledby}
@@ -93,7 +93,7 @@
 	{#if isRequired && !name}
 		<input
 			type="checkbox"
-			{checked}
+			checked={checked ?? false}
 			required
 			{disabled}
 			tabindex="-1"

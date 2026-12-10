@@ -38,7 +38,7 @@
 		onclick,
 		class: className,
 		keepTooltipOnClick = false,
-		tooltipOpen = $bindable(false)
+		tooltipOpen = $bindable()
 	}: Props = $props();
 
 	// bits-ui positions the tooltip only when `open` changes, so an initial true is passed
@@ -50,7 +50,7 @@
 </script>
 
 <Tooltip.Root
-	bind:open={() => mounted && tooltipOpen, (next) => (tooltipOpen = next)}
+	bind:open={() => mounted && (tooltipOpen ?? false), (next) => (tooltipOpen = next)}
 	delayDuration={450}
 	disableCloseOnTriggerClick={keepTooltipOnClick}
 >
