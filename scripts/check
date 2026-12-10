@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Runs the checks that the changes between <commit> and HEAD can affect, taking <commit> as good.
+# Usage: scripts/check [<commit>]    (default: the merge base with main)
+# Uncommitted changes don't count.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+base=$(git rev-parse --verify --quiet "${1:-$(git merge-base main HEAD)}^{commit}") || {
+    echo "scripts/check: no such commit: ${1-}" >&2
+    exit 2
+}
+
+lint='' code=''
+while IFS= read -r -d '' file; do
+    case $file in
+        scripts/check | flake.nix | flake.lock) lint=1 code=1 ;;
+        src/* | showcase/* | package.json | package-lock.json | .npmrc) lint=1 code=1 ;;
+        svelte.config.js | tsconfig.json | eslint.config.js | prettier.config.js) lint=1 code=1 ;;
+        scripts/* | systemd/* | .envrc) ;;
+        # Prettier reads the notes too.
+        *) lint=1 ;;
+    esac
+done < <(git diff --name-only --no-renames -z "$base" HEAD)
+wait "$!"
+
+step() { # <name> <command...>
+    local name=$1
+    shift
+    echo "== $name"
+    "$@" || {
+        echo "scripts/check: $name failed" >&2
+        exit 1
+    }
+}
+
+if [[ -z $lint$code ]]; then
+    echo "scripts/check: nothing to run for the changes since ${base:0:9}"
+    exit 0
+fi
+if ! [[ node_modules/.package-lock.json -nt package-lock.json ]]; then
+    step packages nix develop -c npm ci --ignore-scripts
+fi
+if [[ -n $code ]]; then
+    step check nix develop -c npm run check
+fi
+step lint nix develop -c npm run lint
+if [[ -n $code ]]; then
+    step build nix develop -c npm run build
+fi
+echo "scripts/check: passed"

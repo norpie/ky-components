@@ -26,9 +26,11 @@ showcase after `dist/`.
 
 They are for changes to `src/`, `showcase/`, `package.json`, `package-lock.json`, `flake.nix`,
 `flake.lock` and the tool configs (`svelte.config.js`, `tsconfig.json`, `eslint.config.js`,
-`prettier.config.js`). A change that touches none of these (notes, scripts) skips them, except that `npm run lint` also runs Prettier over Markdown.
+`prettier.config.js`). A change that touches none of these (notes, scripts) skips them, except that `npm run lint` also runs Prettier over Markdown. `scripts/check`
+picks them by the files changed, and installs the packages when they are missing or older than the
+lock file.
 
-A worktree has no `node_modules`; run `npm ci` in it first.
+A worktree has no `node_modules`; run `npm ci` in it before running one of these by hand.
 
 ## The showcase
 
@@ -43,13 +45,7 @@ need no upkeep. The site's own markup follows the same rules as the components b
 
 ## Before calling anything done
 
-```sh
-nix develop -c npm run check
-nix develop -c npm run lint
-nix develop -c npm run build
-```
-
-All three must be clean. Then build the consuming application too.
+`scripts/check`, with everything committed, must pass.
 
 ## The palette is written once, and there is no `dark:` variant
 
