@@ -55,6 +55,7 @@
 	}: Props = $props();
 
 	const field = getField();
+	const listId = $props.id();
 
 	let current = $derived(value ?? '');
 	let isOpen = $derived(open ?? false);
@@ -155,6 +156,7 @@
 				aria-label={ariaLabel}
 				aria-labelledby={labelledby}
 				aria-required={isRequired ? true : undefined}
+				aria-controls={isOpen ? listId : undefined}
 				role="combobox"
 				class="group inline-flex h-full min-w-0 flex-1 items-center justify-between gap-2 bg-transparent px-2 outline-none disabled:cursor-not-allowed"
 			>
@@ -189,6 +191,7 @@
 			aria-label={ariaLabel}
 			aria-labelledby={labelledby}
 			aria-required={isRequired ? true : undefined}
+			aria-controls={isOpen ? listId : undefined}
 			role="combobox"
 			class={cn(
 				'group inline-flex h-9 max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
@@ -213,6 +216,8 @@
 	{/if}
 	<Select.Portal>
 		<Select.Content
+			aria-label={ariaLabel}
+			aria-labelledby={labelledby}
 			sideOffset={5}
 			customAnchor={clearable ? box : null}
 			class={cn(
@@ -220,20 +225,27 @@
 				contentClass
 			)}
 		>
-			<Select.Viewport class="grid gap-0.5">
-				{#each items as item, i (keys[i])}
-					<Select.Item
-						value={item.value}
-						label={item.label}
-						disabled={item.disabled}
-						class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
-					>
-						{item.label}
-					</Select.Item>
-				{:else}
-					<span class="px-2 py-1.75 text-sm text-ink-muted">{empty}</span>
-				{/each}
-			</Select.Viewport>
+			<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
+			{#snippet child({ props, wrapperProps })}
+				<div {...wrapperProps}>
+					<div {...props} id={listId}>
+						<Select.Viewport class="grid gap-0.5">
+							{#each items as item, i (keys[i])}
+								<Select.Item
+									value={item.value}
+									label={item.label}
+									disabled={item.disabled}
+									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+								>
+									{item.label}
+								</Select.Item>
+							{:else}
+								<span class="px-2 py-1.75 text-sm text-ink-muted">{empty}</span>
+							{/each}
+						</Select.Viewport>
+					</div>
+				</div>
+			{/snippet}
 		</Select.Content>
 	</Select.Portal>
 </Select.Root>

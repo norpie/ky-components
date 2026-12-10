@@ -89,6 +89,7 @@
 	}: Props = $props();
 
 	const field = getField();
+	const listId = $props.id();
 
 	let current = $derived(value ?? '');
 	let isOpen = $derived(!readonly && (open ?? false));
@@ -272,6 +273,7 @@
 			aria-label={ariaLabel}
 			aria-labelledby={labelledby}
 			aria-required={isRequired ? true : undefined}
+			aria-controls={isOpen ? listId : undefined}
 			{readonly}
 			{autocomplete}
 			{placeholder}
@@ -354,6 +356,8 @@
 		<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
 		     centres on it. -->
 		<Combobox.Content
+			aria-label={ariaLabel}
+			aria-labelledby={labelledby}
 			customAnchor={box}
 			align="start"
 			sideOffset={5}
@@ -362,40 +366,49 @@
 				contentClass
 			)}
 		>
-			<Combobox.Viewport bind:ref={viewport} class="grid gap-0.5">
-				{#each rows as item, i (`${remount}:${keys[i]}`)}
-					<Combobox.Item
-						value={item.value}
-						label={item.label}
-						disabled={item.disabled}
-						onHighlight={() => (highlighted = item.value)}
-						class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
-					>
-						{#if row}
-							{@render row(item)}
-						{:else}
-							<span class="flex min-w-0 items-center justify-between gap-2">
-								<span class="min-w-0 truncate">{item.label}</span>
-								{#if item.note}
-									<span class="shrink-0 text-xs text-ink-muted tabular-nums">{item.note}</span>
-								{/if}
+			<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
+			{#snippet child({ props, wrapperProps })}
+				<div {...wrapperProps}>
+					<div {...props} id={listId}>
+						<Combobox.Viewport bind:ref={viewport} class="grid gap-0.5">
+							{#each rows as item, i (`${remount}:${keys[i]}`)}
+								<Combobox.Item
+									value={item.value}
+									label={item.label}
+									disabled={item.disabled}
+									onHighlight={() => (highlighted = item.value)}
+									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+								>
+									{#if row}
+										{@render row(item)}
+									{:else}
+										<span class="flex min-w-0 items-center justify-between gap-2">
+											<span class="min-w-0 truncate">{item.label}</span>
+											{#if item.note}
+												<span class="shrink-0 text-xs text-ink-muted tabular-nums">
+													{item.note}
+												</span>
+											{/if}
+										</span>
+									{/if}
+								</Combobox.Item>
+							{/each}
+						</Combobox.Viewport>
+						{#if status}
+							<span
+								class={cn(
+									'block px-2 py-1.75 text-sm text-ink-muted',
+									!loading && loadError && 'text-red'
+								)}
+							>
+								{#if loading}<span aria-hidden="true" class="mr-2 inline-flex align-middle">
+										<Spinner />
+									</span>{/if}{status}
 							</span>
 						{/if}
-					</Combobox.Item>
-				{/each}
-			</Combobox.Viewport>
-			{#if status}
-				<span
-					class={cn(
-						'block px-2 py-1.75 text-sm text-ink-muted',
-						!loading && loadError && 'text-red'
-					)}
-				>
-					{#if loading}<span aria-hidden="true" class="mr-2 inline-flex align-middle">
-							<Spinner />
-						</span>{/if}{status}
-				</span>
-			{/if}
+					</div>
+				</div>
+			{/snippet}
 		</Combobox.Content>
 	</Combobox.Portal>
 </Combobox.Root>
