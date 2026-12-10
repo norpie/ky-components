@@ -45,7 +45,14 @@
 		return label ? `${field.labelledby} ${textId}` : field.labelledby;
 	});
 	let box = $state<HTMLElement | null>(null);
+
+	function onreset(event: Event) {
+		const form = rest.form ? document.getElementById(rest.form) : box?.closest('form');
+		if (event.target === form && !event.defaultPrevented) checked = false;
+	}
 </script>
+
+<svelte:document {onreset} />
 
 <!-- Inside a `Field` the field is the label already, and labels cannot nest. -->
 <svelte:element
