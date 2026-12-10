@@ -23,6 +23,14 @@
 	let errors = $derived(toasts().filter((item) => item.kind === 'error'));
 	let successes = $derived(toasts().filter((item) => item.kind === 'success'));
 	let ms = $derived(prefersReducedMotion.current ? 0 : 160);
+
+	let scroller: HTMLElement;
+	let atEnd = true;
+
+	// New toasts join at the bottom. Somebody who scrolled up to read an earlier one stays there.
+	$effect(() => {
+		if (toasts().length > 0 && atEnd) scroller.scrollTop = scroller.scrollHeight;
+	});
 </script>
 
 {#snippet card(item: ToastItem)}
@@ -81,26 +89,35 @@
 	data-toaster
 	aria-label={label}
 	class={cn(
-		'pointer-events-none fixed right-4 bottom-4 z-80 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2',
+		'pointer-events-none fixed right-4 bottom-4 z-80 flex max-h-[calc(100dvh-2rem)] w-[min(24rem,calc(100vw-2rem))] flex-col gap-2',
 		className
 	)}
 >
-	<div role="alert" class="flex flex-col gap-2">
-		{#each errors as item (item.id)}<div
-				in:fly={{ y: 8, duration: ms }}
-				out:fade={{ duration: ms }}
-				animate:flip={{ duration: ms }}
-			>
-				{@render card(item)}
-			</div>{/each}
-	</div>
-	<div role="status" class="flex flex-col gap-2">
-		{#each successes as item (item.id)}<div
-				in:fly={{ y: 8, duration: ms }}
-				out:fade={{ duration: ms }}
-				animate:flip={{ duration: ms }}
-			>
-				{@render card(item)}
-			</div>{/each}
+	<!-- The padding holds the cards' shadows, which scrolling would clip. It can reach past the window's
+	     edge, and the scrollbar with it, so none is drawn. -->
+	<div
+		bind:this={scroller}
+		class="-m-12 flex min-h-0 scroll-p-12 [scrollbar-width:none] flex-col gap-[inherit] overflow-y-auto p-12"
+		onscroll={({ currentTarget: box }) =>
+			(atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 8)}
+	>
+		<div role="alert" class="flex flex-col gap-2">
+			{#each errors as item (item.id)}<div
+					in:fly={{ y: 8, duration: ms }}
+					out:fade={{ duration: ms }}
+					animate:flip={{ duration: ms }}
+				>
+					{@render card(item)}
+				</div>{/each}
+		</div>
+		<div role="status" class="flex flex-col gap-2">
+			{#each successes as item (item.id)}<div
+					in:fly={{ y: 8, duration: ms }}
+					out:fade={{ duration: ms }}
+					animate:flip={{ duration: ms }}
+				>
+					{@render card(item)}
+				</div>{/each}
+		</div>
 	</div>
 </section>
