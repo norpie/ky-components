@@ -74,13 +74,13 @@
 			value={key}
 			aria-label={Icon ? item.label : undefined}
 			class={cn(
-				'rounded-control border border-transparent text-ink-muted transition-colors data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
+				'min-h-8 rounded-control border border-transparent text-ink-muted transition-colors data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
 				toneOn[item.tone ?? (Icon ? 'accent' : 'neutral')],
 				size === 'prominent'
-					? 'h-8 text-base font-medium'
+					? 'py-0.5 text-base font-medium wrap-break-word'
 					: Icon
-						? 'grid h-8 w-9 place-items-center'
-						: 'h-8 px-2.25 text-sm'
+						? 'grid w-9 place-items-center'
+						: 'px-2.25 py-0.5 text-sm'
 			)}
 		>
 			{#snippet child({ props })}
