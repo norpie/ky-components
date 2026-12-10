@@ -83,7 +83,7 @@
 			align="start"
 			sideOffset={sidebar.rail ? 8 : 5}
 			class={cn(
-				'z-70 rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel outline-none',
+				'z-70 max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised p-1 wrap-anywhere shadow-panel outline-none',
 				sidebar.rail ? 'min-w-48' : 'min-w-(--bits-dropdown-menu-anchor-width)'
 			)}
 		>
@@ -96,16 +96,19 @@
 				{#each entries as entry (entry.id)}
 					{@const Icon = entry.icon}
 					{@const isCurrent = entry.id === current?.id}
-					<MenuItem onSelect={() => select(entry.id)} class={cn(isCurrent && 'text-ink')}>
+					<MenuItem
+						onSelect={() => select(entry.id)}
+						class={cn('relative', isCurrent && 'text-ink')}
+					>
 						<span
 							class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink"
 						>
 							<Icon size={14} weight="light" />
 						</span>
-						<span class="min-w-0 truncate">{entry.label}</span>
+						<span class="min-w-0">{entry.label}</span>
 						{#if isCurrent}<span class="sr-only">(current)</span>{/if}
 						{#if entry.shortcut}
-							<span class="ml-auto text-xs text-ink-muted">{entry.shortcut}</span>
+							<span class="ml-auto shrink-0 text-xs text-ink-muted">{entry.shortcut}</span>
 						{/if}
 					</MenuItem>
 				{/each}
