@@ -90,6 +90,10 @@
 		</div>
 	</div>
 	{#if actions}
-		<div class="flex flex-wrap items-center gap-2">{@render actions()}</div>
+		<!-- `:empty` doesn't match the whitespace between two blocks that draw nothing. Without an element
+		     the margin cancels the row's gap, and the indent gives it back to a snippet of plain text. -->
+		<div class="flex flex-wrap items-center gap-2 not-has-[*]:-ml-4 not-has-[*]:indent-4">
+			{@render actions()}
+		</div>
 	{/if}
 </div>
