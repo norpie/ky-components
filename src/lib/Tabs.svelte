@@ -41,7 +41,7 @@
 		aria-label={label}
 		class={cn(
 			'border-b border-line',
-			variant === 'split' ? 'grid grid-cols-2' : 'flex gap-5',
+			variant === 'split' ? 'grid auto-cols-fr grid-flow-col' : 'flex gap-5',
 			listClass
 		)}
 	>
