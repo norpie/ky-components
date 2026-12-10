@@ -1,5 +1,5 @@
 <script lang="ts" generics="P extends number | bigint = number, A extends number | bigint = P">
-	import type { Snippet } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import type { BookLevel, BookSide } from './types.js';
 
@@ -56,19 +56,47 @@
 		return deepest === 0 ? 0 : ((total as number) / (deepest as number)) * 100;
 	}
 
-	let askLevels = $derived(cumulative(asks));
-	let bidLevels = $derived(cumulative(bids));
+	type Levels = Record<BookSide, Total[]>;
+
+	let live: Levels = $derived({ buy: cumulative(asks), sell: cumulative(bids) });
+
+	// The levels drawn when a press began. A host refreshing the book between the press and the
+	// click would otherwise put another price under the pointer, and that one would be picked.
+	let held = $state.raw<Levels>();
+	let release: ReturnType<typeof setTimeout> | undefined;
+	let book = $derived(held ?? live);
+
+	function hold() {
+		clearTimeout(release);
+		held ??= live;
+	}
+
+	function letGo() {
+		clearTimeout(release);
+		held = undefined;
+	}
+
+	/** The click follows the release, on a touch screen by as much as 300ms, or never comes. */
+	function letGoSoon() {
+		if (!held) return;
+		clearTimeout(release);
+		release = setTimeout(letGo, 400);
+	}
+
+	let askLevels = $derived(book.buy);
+	let bidLevels = $derived(book.sell);
 	let deepestAsk = $derived(askLevels.at(-1)?.total);
 	let deepestBid = $derived(bidLevels.at(-1)?.total);
 
 	// Best ask sits next to the spread, as it does on every book a member has seen.
 	let askRows = $derived([...askLevels].reverse());
 
+	let scroller = $state<HTMLElement | null>(null);
+	let middleRow = $state<HTMLElement | null>(null);
+
 	// The book is deeper than its box, and the rows either side of the spread are the ones
 	// being read. Centred once, so a host refreshing the levels does not undo a scroll.
 	// Arithmetic rather than `scrollIntoView`, which would also scroll every scrollable ancestor.
-	let scroller = $state<HTMLElement | null>(null);
-	let middleRow = $state<HTMLElement | null>(null);
 	let centred = false;
 
 	$effect(() => {
@@ -78,9 +106,42 @@
 		centred = true;
 	});
 
+	// A row keeps its place while the levels move through it, so focus has to be handed on for
+	// Enter to pick the level that was focused.
+	let drawn: Levels | undefined;
+
+	$effect.pre(() => {
+		const before = drawn;
+		drawn = book;
+		const focused = document.activeElement;
+		if (!before || !(focused instanceof HTMLElement) || !scroller?.contains(focused)) return;
+		const side = focused.dataset.side as BookSide | undefined;
+		if (!side) return;
+
+		const rank = Number(focused.dataset.rank);
+		const levels = book[side];
+		const price = before[side][rank]?.price;
+		const moved =
+			levels[rank]?.price === price ? rank : levels.findIndex((level) => level.price === price);
+		const next = moved === -1 ? Math.min(rank, levels.length - 1) : moved;
+		if (next === rank) return;
+		void tick().then(() => {
+			scroller
+				?.querySelector<HTMLElement>(`[data-side='${side}'][data-rank='${next}']`)
+				?.focus({ preventScroll: true });
+		});
+	});
+
 	const row =
 		"relative grid h-7 w-full grid-cols-[1.3fr_0.85fr_0.85fr] items-center gap-2 overflow-hidden px-3.5 text-left font-mono text-xs tabular-nums before:absolute before:top-0.5 before:right-0 before:bottom-0.5 before:w-[var(--depth)] before:opacity-65 before:content-['']";
 </script>
+
+<svelte:window
+	onpointerupcapture={letGoSoon}
+	onkeyupcapture={letGoSoon}
+	onpointercancelcapture={letGo}
+	onblur={letGo}
+/>
 
 {#snippet cells(entry: Total)}
 	<span class="relative z-1 flex min-w-0 items-center gap-1.5">
@@ -95,12 +156,24 @@
 	<span class="relative z-1 text-right">{formatAmount(entry.total)}</span>
 {/snippet}
 
-{#snippet level(entry: Total, side: BookSide, deepest: A | undefined, tone: string)}
+{#snippet level(entry: Total, side: BookSide, rank: number, deepest: A | undefined, tone: string)}
 	{#if onselect}
 		<button
+			type="button"
+			data-side={side}
+			data-rank={rank}
 			class={cn(row, tone, 'hover:bg-surface-strong')}
 			style="--depth: {depth(entry.total, deepest)}%"
-			onclick={() => onselect(side, entry)}
+			onpointerdown={(event) => {
+				if (event.button === 0) hold();
+			}}
+			onkeydown={(event) => {
+				if (event.key === ' ') hold();
+			}}
+			onclick={() => {
+				onselect(side, entry);
+				letGo();
+			}}
 		>
 			{@render cells(entry)}
 		</button>
@@ -121,8 +194,14 @@
 	</div>
 	<div bind:this={scroller} class="relative min-h-0 flex-1 overflow-auto">
 		<div class="grid">
-			{#each askRows as entry, index (index)}
-				{@render level(entry, 'buy', deepestAsk, 'text-red before:bg-red-soft')}
+			{#each askRows as entry, index (askRows.length - index)}
+				{@render level(
+					entry,
+					'buy',
+					askRows.length - index - 1,
+					deepestAsk,
+					'text-red before:bg-red-soft'
+				)}
 			{/each}
 		</div>
 		<div
@@ -133,7 +212,7 @@
 		</div>
 		<div class="grid">
 			{#each bidLevels as entry, index (index)}
-				{@render level(entry, 'sell', deepestBid, 'text-green before:bg-green-soft')}
+				{@render level(entry, 'sell', index, deepestBid, 'text-green before:bg-green-soft')}
 			{/each}
 		</div>
 	</div>
