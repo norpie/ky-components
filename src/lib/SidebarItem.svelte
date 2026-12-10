@@ -32,6 +32,13 @@
 
 	const sidebar = getSidebar();
 
+	let tip = $state(false);
+
+	// Disabling the tooltip doesn't close an open one.
+	$effect(() => {
+		if (!sidebar.rail) tip = false;
+	});
+
 	const activeClass: Record<SidebarTone, string> = {
 		accent: 'bg-purple-soft text-purple-ink',
 		amber: 'bg-amber-soft text-amber',
@@ -87,23 +94,25 @@
 	{/if}
 {/snippet}
 
-{#if sidebar.rail}
-	<Tooltip.Root delayDuration={450}>
-		<Tooltip.Trigger>
-			{#snippet child({ props })}
-				{@render row(props)}
-			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Portal>
-			<Tooltip.Content
-				side="right"
-				sideOffset={8}
-				class="z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
-			>
-				{tooltip ?? label}
-			</Tooltip.Content>
-		</Tooltip.Portal>
-	</Tooltip.Root>
-{:else}
-	{@render row({})}
-{/if}
+<!-- One element at both widths: a branch for each would drop the focus when the sidebar is collapsed
+     or expanded from the keyboard. -->
+<Tooltip.Root
+	bind:open={() => tip, (next) => (tip = next && sidebar.rail)}
+	delayDuration={450}
+	disabled={!sidebar.rail}
+>
+	<Tooltip.Trigger>
+		{#snippet child({ props })}
+			{@render row(props)}
+		{/snippet}
+	</Tooltip.Trigger>
+	<Tooltip.Portal>
+		<Tooltip.Content
+			side="right"
+			sideOffset={8}
+			class="z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
+		>
+			{tooltip ?? label}
+		</Tooltip.Content>
+	</Tooltip.Portal>
+</Tooltip.Root>
