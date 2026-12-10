@@ -138,7 +138,7 @@
 		<span
 			bind:this={box}
 			class={cn(
-				'relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
+				'relative inline-flex h-9 max-w-full min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
 				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-purple',
 				disabled && 'cursor-not-allowed bg-surface-strong text-ink-faint',
 				invalidWithin,
@@ -188,7 +188,7 @@
 			aria-required={isRequired ? true : undefined}
 			role="combobox"
 			class={cn(
-				'group inline-flex h-9 min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
+				'group inline-flex h-9 max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
 				'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
 				invalidLook,
 				className
