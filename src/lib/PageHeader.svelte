@@ -33,10 +33,10 @@
 	<div class="min-w-0">
 		<div class="flex min-w-0 items-center gap-3">
 			{#if leading}{@render leading()}{/if}
-			<h1 class="min-w-0 text-2xl font-semibold text-ink">{title}</h1>
+			<h1 class="min-w-0 text-2xl font-semibold wrap-anywhere text-ink">{title}</h1>
 		</div>
 		{#if summary}
-			<p class="mt-1 text-sm text-ink-muted">{summary}</p>
+			<p class="mt-1 text-sm wrap-anywhere text-ink-muted">{summary}</p>
 		{/if}
 		{#if about}
 			<details class="group mt-2">
