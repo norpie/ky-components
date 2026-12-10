@@ -419,6 +419,22 @@ export const docs: Doc[] = [
 		examples: [{ file: 'States', title: 'Bound, read only, disabled, invalid' }]
 	},
 	{
+		slug: 'file-input',
+		name: 'FileInput',
+		group: 'Forms',
+		summary:
+			'A file input that matches Input and takes every attribute of the native element. Bind `files` to read the choice. The button and the "No file chosen" text are the browser\'s own, in the user\'s language, and cannot be reworded.',
+		components: ['FileInput'],
+		examples: [
+			{ file: 'States', title: 'Bound, multiple, disabled' },
+			{
+				file: 'InField',
+				title: 'Required, with an error',
+				note: 'The error clears once a file is chosen.'
+			}
+		]
+	},
+	{
 		slug: 'copy-field',
 		name: 'CopyField',
 		group: 'Forms',

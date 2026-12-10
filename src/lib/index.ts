@@ -9,6 +9,7 @@ export { default as DescriptionList } from './DescriptionList.svelte';
 export { default as EmptyState } from './EmptyState.svelte';
 export { default as Eyebrow } from './Eyebrow.svelte';
 export { default as Field } from './Field.svelte';
+export { default as FileInput } from './FileInput.svelte';
 export { default as IconButton } from './IconButton.svelte';
 export { default as Input } from './Input.svelte';
 export { default as Menu } from './Menu.svelte';
