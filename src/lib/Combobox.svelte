@@ -160,6 +160,7 @@
 	});
 
 	let isRequired = $derived(required ?? field?.required ?? false);
+	let hasHiddenInput = $derived(isRequired || !!name);
 	let ariaLabel = $derived(rest['aria-label'] ?? label);
 	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
 	let clearName = $derived(
@@ -186,6 +187,14 @@
 		input?.focus();
 	}
 </script>
+
+<!-- The hidden input's binding hears a reset by itself, but not every use has one. -->
+<svelte:document
+	onreset={(event) => {
+		if (hasHiddenInput || event.defaultPrevented) return;
+		if ((event.target as Node).contains(input)) value = '';
+	}}
+/>
 
 <!-- A search field and a list, rather than `Select`'s list alone. The difference is worth a
      second component once the list runs to hundreds of rows: typeahead on a closed trigger
@@ -276,7 +285,7 @@
 		<span class="sr-only" role="status">{isOpen ? status : ''}</span>
 		{#if isRequired && !name}
 			<input
-				value={current}
+				bind:value={() => current, (next) => (value = next)}
 				required
 				{disabled}
 				tabindex="-1"

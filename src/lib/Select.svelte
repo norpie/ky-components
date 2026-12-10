@@ -55,6 +55,7 @@
 	let isOpen = $derived(open ?? false);
 	let selected = $derived(items.find((item) => item.value === current));
 	let isRequired = $derived(required ?? field?.required ?? false);
+	let hasHiddenInput = $derived(isRequired || !!name);
 	let ariaLabel = $derived(rest['aria-label'] ?? label);
 	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
 	let clearName = $derived(
@@ -71,6 +72,14 @@
 		trigger?.focus();
 	}
 </script>
+
+<!-- The hidden input's binding hears a reset by itself, but not every use has one. -->
+<svelte:document
+	onreset={(event) => {
+		if (hasHiddenInput || event.defaultPrevented) return;
+		if ((event.target as Node).contains(trigger)) value = '';
+	}}
+/>
 
 {#snippet triggerContent()}
 	<span class={cn('min-w-0 truncate', showClear && 'pr-7.5')}>
@@ -167,7 +176,7 @@
 	{/if}
 	{#if isRequired && !name}
 		<input
-			value={current}
+			bind:value={() => current, (next) => (value = next)}
 			required
 			{disabled}
 			tabindex="-1"
