@@ -36,6 +36,16 @@
 			return { item, key: `${repeat}:${item.value}` };
 		})
 	);
+
+	// bits-ui's own tab stop starts on the first item and is lost when the item holding it is removed.
+	let focused = $state<string>();
+	let tabStop = $derived(
+		(
+			segments.find(({ key }) => key === focused) ??
+			segments.find(({ item }) => item.value === (value ?? '')) ??
+			segments[0]
+		)?.key
+	);
 </script>
 
 <ToggleGroup.Root
@@ -48,6 +58,7 @@
 			if (next) value = next.slice(next.indexOf(':') + 1);
 		}
 	}
+	onfocusout={() => (focused = undefined)}
 	aria-label={label}
 	class={cn(
 		'rounded-control bg-surface-strong',
@@ -73,7 +84,12 @@
 			)}
 		>
 			{#snippet child({ props })}
-				<button {...props} data-value={item.value}>
+				<button
+					{...props}
+					data-value={item.value}
+					tabindex={key === tabStop ? 0 : -1}
+					onfocus={() => (focused = key)}
+				>
 					{#if Icon}
 						<Icon size={17} weight="light" />
 					{:else}
