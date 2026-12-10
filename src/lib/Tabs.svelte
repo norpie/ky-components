@@ -6,7 +6,8 @@
 
 	interface Props {
 		items: TabItem[];
-		value: string;
+		/** The current tab's `value`. While it matches no item, no tab is current. */
+		value?: string;
 		/** `split` divides the strip evenly; `inline` packs tabs from the left. */
 		variant?: 'split' | 'inline';
 		label: string;
@@ -25,11 +26,17 @@
 		class: className,
 		listClass
 	}: Props = $props();
+
+	const current = $derived(value ?? '');
+	// bits-ui takes every tab out of the Tab order when none is current.
+	const tabStop = $derived(
+		items.some((item) => item.value === current) ? current : items[0]?.value
+	);
 </script>
 
 <!-- bits-ui supplies the roles, aria-controls pairing and arrow-key movement that the
      hand-rolled strips were missing. -->
-<Tabs.Root bind:value class={className}>
+<Tabs.Root bind:value={() => current, (next) => (value = next)} class={className}>
 	<Tabs.List
 		aria-label={label}
 		class={cn(
@@ -46,14 +53,18 @@
 					variant === 'split' ? 'h-11' : 'pt-3.5 pb-2.5'
 				)}
 			>
-				{item.label}
-				{#if item.badge !== undefined}
-					<span
-						class="ml-1 inline-grid min-w-4.25 place-items-center rounded-full bg-surface-strong px-1.25 font-mono text-2xs"
-					>
-						{item.badge}
-					</span>
-				{/if}
+				{#snippet child({ props })}
+					<button {...props} tabindex={item.value === tabStop ? 0 : -1}>
+						{item.label}
+						{#if item.badge !== undefined}
+							<span
+								class="ml-1 inline-grid min-w-4.25 place-items-center rounded-full bg-surface-strong px-1.25 font-mono text-2xs"
+							>
+								{item.badge}
+							</span>
+						{/if}
+					</button>
+				{/snippet}
 			</Tabs.Trigger>
 		{/each}
 	</Tabs.List>
