@@ -96,7 +96,7 @@
 			{/if}
 		{/snippet}
 	</Checkbox.Root>
-	{#if label}<span id={textId}>{label}</span>{/if}
+	{#if label}<span id={textId} class="min-w-0 wrap-anywhere">{label}</span>{/if}
 	{#if isRequired && !name}
 		<input
 			type="checkbox"

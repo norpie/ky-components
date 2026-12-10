@@ -56,13 +56,17 @@
      label so it stays out of the control's name. -->
 <div class={cn('relative grid gap-1.5 text-sm text-ink', className)}>
 	<label class="contents">
-		<span id={labelId} class={hideLabel ? 'sr-only' : 'font-medium'}>
+		<span id={labelId} class={hideLabel ? 'sr-only' : 'min-w-0 font-medium wrap-anywhere'}>
 			{label}{#if required}<span aria-hidden="true" class="text-red">&nbsp;*</span>{/if}
 		</span>
-		{#if hint}<span id={hintId} class="text-2xs font-normal text-ink-muted">{hint}</span>{/if}
+		{#if hint}
+			<span id={hintId} class="min-w-0 text-2xs font-normal wrap-anywhere text-ink-muted">
+				{hint}
+			</span>
+		{/if}
 		{@render children()}
 	</label>
 	<div aria-live="polite" class="contents">
-		{#if error}<p id={errorId} class="text-xs text-red">{error}</p>{/if}
+		{#if error}<p id={errorId} class="min-w-0 text-xs wrap-anywhere text-red">{error}</p>{/if}
 	</div>
 </div>
