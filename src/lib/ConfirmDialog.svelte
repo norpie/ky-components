@@ -33,7 +33,7 @@
 	}
 
 	let {
-		open = $bindable(false),
+		open = $bindable(),
 		title,
 		description,
 		variant = 'primary',
@@ -80,7 +80,7 @@
 <!-- Every way bits-ui has of closing the dialog goes through this binding. -->
 <AlertDialog.Root
 	bind:open={
-		() => open,
+		() => open ?? false,
 		(next) => {
 			if (!busy) open = next;
 		}

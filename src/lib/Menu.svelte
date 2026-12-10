@@ -19,7 +19,7 @@
 	let {
 		trigger,
 		children,
-		open = $bindable(false),
+		open = $bindable(),
 		label,
 		align = 'end',
 		class: className,
@@ -27,7 +27,7 @@
 	}: Props = $props();
 </script>
 
-<DropdownMenu.Root bind:open>
+<DropdownMenu.Root bind:open={() => open ?? false, (next) => (open = next)}>
 	<DropdownMenu.Trigger
 		aria-label={label}
 		class={cn(

@@ -22,7 +22,7 @@
 		children: Snippet;
 	}
 
-	let { open = $bindable(false), title, description, trapFocus = true, children }: Props = $props();
+	let { open = $bindable(), title, description, trapFocus = true, children }: Props = $props();
 
 	let content = $state<HTMLElement | null>(null);
 
@@ -39,7 +39,7 @@
 	}
 </script>
 
-<Dialog.Root bind:open>
+<Dialog.Root bind:open={() => open ?? false, (next) => (open = next)}>
 	<Dialog.Portal>
 		<Dialog.Overlay class={dialogOverlay} />
 		<Dialog.Content
