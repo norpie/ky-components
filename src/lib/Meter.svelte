@@ -12,12 +12,15 @@
 
 	let { value, max = 100, label, class: className }: Props = $props();
 
-	let percent = $derived(max === 0 ? 0 : Math.min(100, Math.max(0, (value / max) * 100)));
+	// A figure the host's data lacks arrives as null, undefined or NaN whatever the types say,
+	// and is drawn as an empty track.
+	let shown = $derived(max > 0 && max < Infinity ? Math.min(max, Math.max(0, value || 0)) : 0);
+	let percent = $derived(shown > 0 ? (shown / max) * 100 : 0);
 </script>
 
 <Meter.Root
-	{value}
-	{max}
+	value={shown}
+	max={max >= 0 ? max : undefined}
 	aria-label={label}
 	class={cn(
 		'h-2.5 overflow-hidden rounded-full border border-line-strong bg-surface-strong p-px',
