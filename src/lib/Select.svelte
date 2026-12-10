@@ -35,8 +35,8 @@
 
 	let {
 		items,
-		value = $bindable(''),
-		open = $bindable(false),
+		value = $bindable(),
+		open = $bindable(),
 		label,
 		placeholder = 'Select',
 		disabled = false,
@@ -51,7 +51,9 @@
 
 	const field = getField();
 
-	let selected = $derived(items.find((item) => item.value === value));
+	let current = $derived(value ?? '');
+	let isOpen = $derived(open ?? false);
+	let selected = $derived(items.find((item) => item.value === current));
 	let isRequired = $derived(required ?? field?.required ?? false);
 	let ariaLabel = $derived(rest['aria-label'] ?? label);
 	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
@@ -59,7 +61,7 @@
 		`${clearLabel} ${rest['aria-label'] ?? label ?? field?.label ?? ''}`.trim()
 	);
 
-	let showClear = $derived(clearable && value !== '' && !disabled);
+	let showClear = $derived(clearable && current !== '' && !disabled);
 
 	let trigger = $state<HTMLElement | null>(null);
 	let box = $state<HTMLElement | null>(null);
@@ -91,7 +93,15 @@
      option list, so on the activity screen the two primary controls were the only chrome on
      the page the design did not decide. `items` is passed to the root as well as rendered,
      which is what gives the closed trigger the same typeahead a native select has. -->
-<Select.Root type="single" bind:value bind:open {items} {disabled} {name} required={isRequired}>
+<Select.Root
+	type="single"
+	bind:value={() => current, (next) => (value = next)}
+	bind:open={() => isOpen, (next) => (open = next)}
+	{items}
+	{disabled}
+	{name}
+	required={isRequired}
+>
 	{#if clearable}
 		<span
 			bind:this={box}
@@ -157,7 +167,7 @@
 	{/if}
 	{#if isRequired && !name}
 		<input
-			{value}
+			value={current}
 			required
 			{disabled}
 			tabindex="-1"
