@@ -45,26 +45,33 @@
 		trapFocus = true
 	}: Props = $props();
 
+	let isOpen = $derived(open ?? false);
 	let busy = $state(false);
 	let error = $state<string>();
 	let cancelButton = $state<HTMLElement | null>(null);
 	let confirmButton = $state<HTMLElement | null>(null);
 
+	// The host can close the dialog while its action runs, and ask another question. Each opening starts
+	// clean, and a result that belongs to an earlier one is dropped.
+	let opening = 0;
 	$effect(() => {
-		if (!open) error = undefined;
+		if (isOpen) opening++;
+		busy = false;
+		error = undefined;
 	});
 
 	async function confirm() {
 		if (busy) return;
+		const current = opening;
 		error = undefined;
 		busy = true;
 		try {
 			await onconfirm();
-			open = false;
+			if (current === opening) open = false;
 		} catch (reason) {
-			error = (reason instanceof Error && reason.message) || errorText;
+			if (current === opening) error = (reason instanceof Error && reason.message) || errorText;
 		} finally {
-			busy = false;
+			if (current === opening) busy = false;
 		}
 	}
 
@@ -80,7 +87,7 @@
 <!-- Every way bits-ui has of closing the dialog goes through this binding. -->
 <AlertDialog.Root
 	bind:open={
-		() => open ?? false,
+		() => isOpen,
 		(next) => {
 			if (!busy) open = next;
 		}
