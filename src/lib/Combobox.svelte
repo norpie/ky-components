@@ -60,8 +60,8 @@
 
 	let {
 		items,
-		value = $bindable(''),
-		open = $bindable(false),
+		value = $bindable(),
+		open = $bindable(),
 		label,
 		placeholder = 'Search',
 		empty = 'Nothing matches that.',
@@ -87,6 +87,9 @@
 
 	const field = getField();
 
+	let current = $derived(value ?? '');
+	let isOpen = $derived(open ?? false);
+
 	let typed = $state('');
 	let box = $state<HTMLElement>();
 	let input = $state<HTMLElement | null>(null);
@@ -100,25 +103,25 @@
 		const given = givenLabel;
 		if (given === undefined) return;
 		untrack(() => {
-			if (value !== '') remembered = { value, label: given };
+			if (current !== '') remembered = { value: current, label: given };
 		});
 	});
 	$effect.pre(() => {
-		const hit = items.find((item) => item.value === value);
+		const hit = items.find((item) => item.value === current);
 		if (hit) remembered = { value: hit.value, label: hit.label };
 	});
 
-	let selected = $derived(items.find((item) => item.value === value));
+	let selected = $derived(items.find((item) => item.value === current));
 	let selectedText = $derived.by(() => {
 		if (selected) return selected.label;
-		if (value === '') return '';
-		return (remembered?.value === value ? remembered.label : selectedLabel) ?? '';
+		if (current === '') return '';
+		return (remembered?.value === current ? remembered.label : selectedLabel) ?? '';
 	});
 
 	// Fully controlled: while the list is open the field shows what was typed, and closing
 	// it snaps back to the selection. Leaving bits-ui to manage the text instead would
 	// leave an abandoned search in the field after a close that selected nothing.
-	let shown = $derived(open ? typed : selectedText);
+	let shown = $derived(isOpen ? typed : selectedText);
 
 	let needle = $derived(typed.trim().toLowerCase());
 	// Against the value as well as the label, so an item whose value is a code such as
@@ -141,7 +144,11 @@
 	let highlighted = $state<string | null>(null);
 	let remount = $state(0);
 	$effect(() => {
-		if (open && highlighted !== null && !rows.some((r) => r.value === highlighted && !r.disabled)) {
+		if (
+			isOpen &&
+			highlighted !== null &&
+			!rows.some((r) => r.value === highlighted && !r.disabled)
+		) {
 			highlighted = null;
 			toTop();
 			remount++;
@@ -149,7 +156,7 @@
 	});
 
 	$effect(() => {
-		if (open) untrack(() => onsearch?.(typed));
+		if (isOpen) untrack(() => onsearch?.(typed));
 	});
 
 	let isRequired = $derived(required ?? field?.required ?? false);
@@ -186,8 +193,8 @@
      describe. -->
 <Combobox.Root
 	type="single"
-	bind:value
-	bind:open
+	bind:value={() => current, (next) => (value = next)}
+	bind:open={() => isOpen, (next) => (open = next)}
 	{disabled}
 	{name}
 	required={isRequired}
@@ -230,7 +237,7 @@
 			}}
 			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
 		/>
-		{#if clearable && value !== '' && !disabled}
+		{#if clearable && current !== '' && !disabled}
 			<button
 				type="button"
 				aria-label={clearName}
@@ -266,10 +273,10 @@
 				<path d="M3 4.75 6 7.75 9 4.75" />
 			</svg>
 		</Combobox.Trigger>
-		<span class="sr-only" role="status">{open ? status : ''}</span>
+		<span class="sr-only" role="status">{isOpen ? status : ''}</span>
 		{#if isRequired && !name}
 			<input
-				{value}
+				value={current}
 				required
 				{disabled}
 				tabindex="-1"
