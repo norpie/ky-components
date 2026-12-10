@@ -87,12 +87,13 @@
 	}
 >
 	<AlertDialog.Portal>
-		<AlertDialog.Overlay class={dialogOverlay} />
+		<!-- Above a Modal, wherever the two are declared, and below the menus' z-70. -->
+		<AlertDialog.Overlay class={cn(dialogOverlay, 'z-62')} />
 		<AlertDialog.Content
 			{trapFocus}
 			preventScroll={trapFocus}
 			onOpenAutoFocus={focusFirst}
-			class={dialogContent}
+			class={cn(dialogContent, 'z-63')}
 		>
 			<AlertDialog.Title class={dialogTitle}>{title}</AlertDialog.Title>
 			{#if description}
