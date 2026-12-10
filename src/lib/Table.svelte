@@ -102,6 +102,8 @@
 	// dragged has no entry there and the declared width is not necessarily what the
 	// browser gave it.
 	function startDrag(event: PointerEvent, column: TableColumn): void {
+		if (event.button !== 0) return;
+
 		const handle = event.currentTarget as HTMLElement;
 		const cell = handle.closest('th');
 		if (!cell) return;
@@ -115,6 +117,8 @@
 
 	function moveDrag(event: PointerEvent, column: TableColumn): void {
 		if (dragging !== column.key) return;
+		// The main button is up, so its release went somewhere else.
+		if (!(event.buttons & 1)) return endDrag(event);
 		set(column, originWidth + (event.clientX - origin));
 	}
 
@@ -294,6 +298,7 @@
 									onpointermove={(event) => moveDrag(event, column)}
 									onpointerup={endDrag}
 									onpointercancel={endDrag}
+									onlostpointercapture={endDrag}
 									onkeydown={(event) => nudge(event, column)}
 									ondblclick={() => reset(column)}
 								></button>
