@@ -27,16 +27,27 @@
 		buy: 'data-[state=on]:text-green',
 		sell: 'data-[state=on]:text-red'
 	};
+
+	// bits-ui reports a deselect as '', so its values carry a prefix that tells that from an item
+	// whose value is ''. The number keeps them unique when a value is repeated.
+	let segments = $derived(
+		items.map((item, index) => {
+			const repeat = items.slice(0, index).filter((other) => other.value === item.value).length;
+			return { item, key: `${repeat}:${item.value}` };
+		})
+	);
 </script>
 
 <ToggleGroup.Root
 	type="single"
-	{value}
-	onValueChange={(next) => {
-		// A toggle group lets you deselect the pressed item, which for a range or a chart
-		// type would leave the view with no answer to what it is showing.
-		if (next) value = next;
-	}}
+	bind:value={
+		() => `0:${value ?? ''}`,
+		(next) => {
+			// A toggle group lets you deselect the pressed item, which for a range or a chart
+			// type would leave the view with no answer to what it is showing.
+			if (next) value = next.slice(next.indexOf(':') + 1);
+		}
+	}
 	aria-label={label}
 	class={cn(
 		'rounded-control bg-surface-strong',
@@ -46,10 +57,10 @@
 		className
 	)}
 >
-	{#each items as item (item.value)}
+	{#each segments as { item, key } (key)}
 		{@const Icon = item.icon}
 		<ToggleGroup.Item
-			value={item.value}
+			value={key}
 			aria-label={Icon ? item.label : undefined}
 			class={cn(
 				'rounded-control border border-transparent text-ink-muted transition-colors data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
@@ -61,11 +72,15 @@
 						: 'h-8 px-2.25 text-sm'
 			)}
 		>
-			{#if Icon}
-				<Icon size={17} weight="light" />
-			{:else}
-				{item.label}
-			{/if}
+			{#snippet child({ props })}
+				<button {...props} data-value={item.value}>
+					{#if Icon}
+						<Icon size={17} weight="light" />
+					{:else}
+						{item.label}
+					{/if}
+				</button>
+			{/snippet}
 		</ToggleGroup.Item>
 	{/each}
 </ToggleGroup.Root>
