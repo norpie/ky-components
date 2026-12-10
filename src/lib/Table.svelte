@@ -234,9 +234,11 @@
 			<thead>
 				<tr>
 					{#each columns as column (column.key)}
+						<!-- Named outright: a name taken from the content includes the handle's value. -->
 						<Th
 							align={column.align}
 							title={column.title}
+							aria-label={column.label || column.title}
 							aria-sort={ordering(column)}
 							style={column.key === elastic ? `min-width:${floor(column)}px` : undefined}
 						>
@@ -274,7 +276,8 @@
 							<!-- A button carrying `role="separator"`, which is what ARIA asks a width
 							     handle to be. The element is a button so that focus, the focus ring and
 							     the tab order come from the platform rather than from a `tabindex` on a
-							     `<div>`. -->
+							     `<div>`. The maximum is stated because it defaults to 100, and the
+							     browser caps the reported width to it. -->
 							{#if resizable && column.key !== elastic}
 								<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
 								<button
@@ -284,6 +287,7 @@
 									aria-label="Resize {column.label}"
 									aria-valuenow={width(column) ?? undefined}
 									aria-valuemin={floor(column)}
+									aria-valuemax={Number.MAX_SAFE_INTEGER}
 									class="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none before:absolute before:inset-y-1 before:right-[3px] before:w-px hover:before:bg-line-strong focus-visible:-outline-offset-2"
 									class:before:bg-line-strong={dragging === column.key}
 									onpointerdown={(event) => startDrag(event, column)}
