@@ -9,7 +9,8 @@
 		children: Snippet;
 		/**
 		 * The column model. Given one, the table sizes its columns in pixels and renders
-		 * the header row itself, so the caller supplies only `<tbody>`.
+		 * the header row itself, so the caller supplies only `<tbody>`. An empty list
+		 * counts as none, for a host whose columns arrive later.
 		 */
 		columns?: TableColumn[];
 		/**
@@ -149,7 +150,7 @@
 	);
 
 	let tableStyle = $derived.by(() => {
-		if (!columns) return undefined;
+		if (!columns?.length) return undefined;
 
 		const held = columns.find((column) => column.key === elastic);
 		// Without an elastic column the table is exactly its columns, and may leave
@@ -211,12 +212,12 @@
 		aria-label={tableLabel}
 		class={cn(
 			'w-full border-collapse text-sm [&_tbody]:transition-opacity',
-			columns && 'table-fixed',
+			columns?.length && 'table-fixed',
 			busy && '[&_tbody]:opacity-40'
 		)}
 		style={tableStyle}
 	>
-		{#if columns}
+		{#if columns?.length}
 			<colgroup>
 				{#each columns as column (column.key)}
 					{@const px = width(column)}
