@@ -20,7 +20,7 @@
 	{disabled}
 	class={cn(
 		'flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted outline-none',
-		'data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink',
+		'data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink not-data-disabled:data-[state=checked]:text-ink',
 		className
 	)}
 >
