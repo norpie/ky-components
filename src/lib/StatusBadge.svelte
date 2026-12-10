@@ -21,5 +21,6 @@
 </script>
 
 <span class={cn('inline-flex w-fit rounded-full px-2 py-0.75 text-2xs', tones[tone], className)}>
-	{@render children()}
+	<!-- As items of the flex box, text and elements would lose the spaces between them. -->
+	<span>{@render children()}</span>
 </span>
