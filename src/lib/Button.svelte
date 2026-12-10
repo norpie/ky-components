@@ -34,7 +34,7 @@
 	// `min-h-fit` lets a label on several lines grow the button, whatever height the caller passes. The
 	// padding is small enough that one line still fits in `h-6`.
 	const base =
-		'inline-flex h-9.5 min-h-fit items-center justify-center rounded-control border border-transparent px-3 py-0.25 text-center text-sm font-medium transition-colors disabled:opacity-50';
+		'inline-flex h-9 min-h-fit items-center justify-center rounded-control border border-transparent px-3 py-0.25 text-center text-sm font-medium transition-colors disabled:opacity-50';
 
 	const redFill = 'bg-red-fill text-white';
 	const looks: Record<Variant, string> = {
