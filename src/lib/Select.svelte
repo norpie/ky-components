@@ -20,6 +20,8 @@
 		 */
 		label?: string;
 		placeholder?: string;
+		/** What the list says when `items` is empty. */
+		empty?: string;
 		disabled?: boolean;
 		/** Submitted with the form under this name. */
 		name?: string;
@@ -40,6 +42,7 @@
 		open = $bindable(),
 		label,
 		placeholder = 'Select',
+		empty = 'Nothing to choose from.',
 		disabled = false,
 		name,
 		required,
@@ -227,6 +230,8 @@
 					>
 						{item.label}
 					</Select.Item>
+				{:else}
+					<span class="px-2 py-1.75 text-sm text-ink-muted">{empty}</span>
 				{/each}
 			</Select.Viewport>
 		</Select.Content>
