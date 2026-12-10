@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Select } from 'bits-ui';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import { rowKeys } from './choices.js';
 	import { cn } from './cn.js';
 	import { fieldAria, getField, invalidLook, invalidWithin } from './field.js';
 
@@ -54,6 +55,7 @@
 	let current = $derived(value ?? '');
 	let isOpen = $derived(open ?? false);
 	let selected = $derived(items.find((item) => item.value === current));
+	let keys = $derived(rowKeys(items));
 	let isRequired = $derived(required ?? field?.required ?? false);
 	let hasHiddenInput = $derived(isRequired || !!name);
 	let ariaLabel = $derived(rest['aria-label'] ?? label);
@@ -195,7 +197,7 @@
 			)}
 		>
 			<Select.Viewport class="grid gap-0.5">
-				{#each items as item (item.value)}
+				{#each items as item, i (keys[i])}
 					<Select.Item
 						value={item.value}
 						label={item.label}

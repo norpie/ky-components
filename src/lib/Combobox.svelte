@@ -2,6 +2,7 @@
 	import { Combobox } from 'bits-ui';
 	import { flushSync, untrack, type Snippet } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
+	import { rowKeys } from './choices.js';
 	import { cn } from './cn.js';
 	import { fieldAria, getField, invalidWithin } from './field.js';
 	import Spinner from './Spinner.svelte';
@@ -134,6 +135,8 @@
 						item.label.toLowerCase().includes(needle) || item.value.toLowerCase().includes(needle)
 				)
 	);
+
+	let keys = $derived(rowKeys(rows));
 
 	let status = $derived(
 		loading ? loadingText : loadError ? loadError : rows.length === 0 ? empty : ''
@@ -309,7 +312,7 @@
 			)}
 		>
 			<Combobox.Viewport bind:ref={viewport} class="grid gap-0.5">
-				{#each rows as item (`${remount}:${item.value}`)}
+				{#each rows as item, i (`${remount}:${keys[i]}`)}
 					<Combobox.Item
 						value={item.value}
 						label={item.label}
