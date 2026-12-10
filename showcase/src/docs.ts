@@ -513,6 +513,12 @@ export const docs: Doc[] = [
 				note: '`Th` and `Td` take `align` and `numeric`.'
 			},
 			{
+				file: 'RowHeaders',
+				fill: true,
+				title: 'Row headers',
+				note: '`Th` with `scope="row"` names its row. It is drawn like a `Td` and does not stick.'
+			},
+			{
 				file: 'Named',
 				fill: true,
 				title: 'Named table',
