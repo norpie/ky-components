@@ -30,8 +30,8 @@
 		"format": "prettier --write ."
 	},
 	"peerDependencies": {
-		"svelte": "^5.0.0",
-		"tailwindcss": "^4.0.0"
+		"svelte": "^5.33.0",
+		"tailwindcss": "^4.1.0"
 	},
 	"dependencies": {
 		"@fontsource/ibm-plex-mono": "^5.3.0",
