@@ -14,9 +14,10 @@
 		columns?: TableColumn[];
 		/**
 		 * Widths in pixels, by column key. Bindable, so a host that wants a width to
-		 * survive a reload has somewhere to read it from and write it back to.
+		 * survive a reload has somewhere to read it from and write it back to. Null, as an
+		 * empty storage entry parses to, counts as no widths.
 		 */
-		widths?: Record<string, number>;
+		widths?: Record<string, number> | null;
 		/** The column ordering the rows. The table reports a header press and orders nothing itself. */
 		sort?: string | null;
 		descending?: boolean;
@@ -48,17 +49,19 @@
 		class?: string;
 	}
 
+	// `widths` and `viewport` have no fallback: Svelte throws when a host binds an undefined
+	// variable to a prop that has one.
 	let {
 		children,
 		columns,
-		widths = $bindable({}),
+		widths = $bindable(),
 		sort = null,
 		descending = false,
 		onsort,
 		resizable = true,
 		label,
 		tableLabel,
-		viewport = $bindable(null),
+		viewport = $bindable(),
 		busy = false,
 		class: className
 	}: Props = $props();
@@ -79,7 +82,7 @@
 
 	function width(column: TableColumn): number | null {
 		if (column.key === elastic) return null;
-		return widths[column.key] ?? column.width ?? null;
+		return widths?.[column.key] ?? column.width ?? null;
 	}
 
 	function floor(column: TableColumn): number {
