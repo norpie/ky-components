@@ -372,6 +372,11 @@ export const docs: Doc[] = [
 				note: 'The message is in a live region, so a screen reader announces it when it appears.'
 			},
 			{
+				file: 'HiddenLabel',
+				title: 'Hidden label',
+				note: "`hideLabel` keeps the label as the control's name and draws nothing. Here the button beside it supplies the context."
+			},
+			{
 				file: 'Form',
 				title: 'A form that shows its errors after a submit',
 				note: 'Press Save with the fields empty. `novalidate` turns off the checks the browser would do for `required`, so the form shows its own messages.'

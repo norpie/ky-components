@@ -11,11 +11,21 @@
 		error?: string | null;
 		/** Shows a required mark after the label and marks the control required. */
 		required?: boolean;
+		/** Hides the label visually. It still names the control. The required mark is hidden with it. */
+		hideLabel?: boolean;
 		children: Snippet;
 		class?: string;
 	}
 
-	let { label, hint, error, required = false, children, class: className }: Props = $props();
+	let {
+		label,
+		hint,
+		error,
+		required = false,
+		hideLabel = false,
+		children,
+		class: className
+	}: Props = $props();
 
 	const id = $props.id();
 	const labelId = `${id}-label`;
@@ -46,7 +56,7 @@
      label so it stays out of the control's name. -->
 <div class={cn('relative grid gap-1.5 text-sm text-ink', className)}>
 	<label class="contents">
-		<span id={labelId} class="font-medium">
+		<span id={labelId} class={hideLabel ? 'sr-only' : 'font-medium'}>
 			{label}{#if required}<span aria-hidden="true" class="text-red">&nbsp;*</span>{/if}
 		</span>
 		{#if hint}<span id={hintId} class="text-2xs font-normal text-ink-muted">{hint}</span>{/if}
