@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { ToggleGroup } from 'bits-ui';
 	import { cn } from './cn.js';
+	import { getField } from './field.js';
 	import type { SegmentedItem } from './types.js';
 
 	interface Props {
 		items: SegmentedItem[];
 		value: string;
+		/** Names the group. Inside a `Field` the field's label and hint name it instead. */
 		label: string;
 		/**
 		 * `prominent` is the full-width, text-sized form: equal columns, a taller hit area,
@@ -17,6 +19,8 @@
 	}
 
 	let { items, value = $bindable(), label, size = 'compact', class: className }: Props = $props();
+
+	const field = getField();
 
 	// The pressed fill is `surface-selected`, which exists for this: `surface-raised` on
 	// `surface-strong` is #1c1c1e on #242326 in the dark scheme, so which segment was pressed
@@ -60,6 +64,8 @@
 	}
 	onfocusout={() => (focused = undefined)}
 	aria-label={label}
+	aria-labelledby={field?.labelledby}
+	aria-describedby={field?.describedby}
 	class={cn(
 		'rounded-control bg-surface-strong',
 		size === 'prominent'
@@ -68,6 +74,11 @@
 		className
 	)}
 >
+	{#if field}
+		<!-- The field's <label> belongs to the first labelable element inside it. Without this one
+		     that is the first segment, which a click on the label presses. -->
+		<output hidden></output>
+	{/if}
 	{#each segments as { item, key } (key)}
 		{@const Icon = item.icon}
 		<ToggleGroup.Item
