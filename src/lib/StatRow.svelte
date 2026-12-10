@@ -78,7 +78,7 @@
 				</dt>
 				<dd class="m-0">
 					<div
-						class={cn('mt-1 font-mono text-xl text-ink tabular-nums', stat.tone)}
+						class={cn('mt-1 font-mono text-xl wrap-anywhere text-ink tabular-nums', stat.tone)}
 						title={stat.exact ?? undefined}
 					>
 						{stat.value}
