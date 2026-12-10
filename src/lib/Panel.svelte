@@ -65,7 +65,7 @@
 						this={as}
 						id={titleId}
 						class={cn(
-							'mt-1 flex items-center gap-2 font-medium text-ink',
+							'mt-1 flex items-center gap-2 font-medium wrap-anywhere text-ink',
 							as === 'h1' ? 'text-xl' : as === 'h3' ? 'text-base' : 'text-lg'
 						)}
 					>
