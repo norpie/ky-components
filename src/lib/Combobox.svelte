@@ -238,9 +238,12 @@
 			{placeholder}
 			oninput={(event) => {
 				typed = event.currentTarget.value;
+				// Text from a context menu or a drop arrives without a key. Opening calls `onsearch`.
+				const opening = !isOpen;
+				if (opening) open = true;
 				flushSync();
 				toTop();
-				onsearch?.(typed);
+				if (!opening) onsearch?.(typed);
 				callerOninput?.(event);
 			}}
 			onclick={(event) => {
