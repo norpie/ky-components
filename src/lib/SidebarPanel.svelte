@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { rowKeys } from './choices.js';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
 	import { setSidebar } from './sidebar.js';
@@ -48,6 +49,7 @@
 <nav aria-label={label} class={cn('flex-1 overflow-y-auto p-3', header && 'pt-0')}>
 	<div class={cn('flex flex-col', rail ? 'gap-2' : 'gap-5')}>
 		{#each visible as group, index (index)}
+			{@const keys = rowKeys(group.links.map(({ href }) => ({ value: href })))}
 			<div class={cn(rail && index > 0 && 'border-t border-line pt-2')}>
 				{#if group.label}
 					<div id="{id}-{index}" class={cn(rail && 'sr-only')}>
@@ -58,7 +60,7 @@
 					class="flex flex-col gap-0.5"
 					aria-labelledby={group.label ? `${id}-${index}` : undefined}
 				>
-					{#each group.links as link (link.href)}
+					{#each group.links as link, i (keys[i])}
 						<li>
 							<SidebarItem
 								href={link.href}
