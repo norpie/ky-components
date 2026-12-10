@@ -8,6 +8,7 @@
 	// Generic over `href` because TypeScript can't tell a union's members apart by a prop that was left
 	// out, and the event in a plain button's `onclick` would then have no type.
 	type Props = {
+		/** The label. A long one wraps between words; `class="wrap-anywhere"` breaks inside them too. */
 		children: Snippet;
 		/** `danger` is for an action that destroys or overwrites something; `sell` is an order side. */
 		variant?: Variant;
@@ -30,8 +31,10 @@
 
 	// No width and no margin: both are the caller's layout, and baking them in is what
 	// forced `.activity-export` and `.modal-actions .ky-button` to undo them.
+	// `min-h-fit` lets a label on several lines grow the button, whatever height the caller passes. The
+	// padding is small enough that one line still fits in `h-6`.
 	const base =
-		'inline-flex h-9.5 items-center justify-center rounded-control border border-transparent px-3 text-sm font-medium transition-colors disabled:opacity-50';
+		'inline-flex h-9.5 min-h-fit items-center justify-center rounded-control border border-transparent px-3 py-0.25 text-center text-sm font-medium transition-colors disabled:opacity-50';
 
 	const redFill = 'bg-red-fill text-white';
 	const looks: Record<Variant, string> = {
