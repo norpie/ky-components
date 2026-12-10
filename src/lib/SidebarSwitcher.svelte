@@ -21,9 +21,10 @@
 		open?: boolean;
 	}
 
-	let { label, entries, value = $bindable(), onselect, add, open = $bindable(false) }: Props = $props();
+	let { label, entries, value = $bindable(), onselect, add, open = $bindable() }: Props = $props();
 
 	const sidebar = getSidebar();
+	const isOpen = $derived(open ?? false);
 	const current = $derived(
 		value == null ? entries[0] : entries.find((entry) => entry.id === value)
 	);
@@ -34,7 +35,7 @@
 	}
 </script>
 
-<DropdownMenu.Root bind:open>
+<DropdownMenu.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<DropdownMenu.Trigger
 		aria-label={sidebar.rail ? (current ? `${label}: ${current.label}` : label) : undefined}
 		class={cn(

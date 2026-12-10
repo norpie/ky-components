@@ -29,14 +29,17 @@
 
 	let {
 		groups,
-		collapsed = $bindable(false),
-		open = $bindable(false),
+		collapsed = $bindable(),
+		open = $bindable(),
 		storageKey,
 		label = 'Main',
 		header,
 		footer,
 		class: className
 	}: Props = $props();
+
+	const isCollapsed = $derived(collapsed ?? false);
+	const isOpen = $derived(open ?? false);
 
 	let loaded = $state(false);
 
@@ -61,7 +64,7 @@
 	});
 
 	$effect(() => {
-		const value = collapsed ? 'collapsed' : 'expanded';
+		const value = isCollapsed ? 'collapsed' : 'expanded';
 		if (!loaded || !storageKey) return;
 		try {
 			localStorage.setItem(storageKey, value);
@@ -75,22 +78,22 @@
 	<aside
 		class={cn(
 			'hidden shrink-0 flex-col border-r border-line bg-chrome md:flex',
-			collapsed ? 'w-14' : 'w-56',
+			isCollapsed ? 'w-14' : 'w-56',
 			className
 		)}
 	>
 		<SidebarPanel
 			{groups}
 			{label}
-			{collapsed}
+			collapsed={isCollapsed}
 			drawer={false}
 			{header}
 			{footer}
-			ontoggle={() => (collapsed = !collapsed)}
+			ontoggle={() => (collapsed = !isCollapsed)}
 			onclose={() => (open = false)}
 		/>
 	</aside>
-	<Dialog.Root bind:open>
+	<Dialog.Root bind:open={() => isOpen, (next) => (open = next)}>
 		<Dialog.Portal>
 			<Dialog.Overlay class="fixed inset-0 z-60 bg-scrim" />
 			<Dialog.Content
@@ -104,7 +107,7 @@
 					drawer={true}
 					{header}
 					{footer}
-					ontoggle={() => (collapsed = !collapsed)}
+					ontoggle={() => (collapsed = !isCollapsed)}
 					onclose={() => (open = false)}
 				/>
 			</Dialog.Content>
