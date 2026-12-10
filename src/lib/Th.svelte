@@ -1,3 +1,24 @@
+<script module lang="ts">
+	import { getContext, setContext } from 'svelte';
+
+	const key = Symbol('ky-table');
+
+	/** Whether the table sizes its columns in pixels, so a cell can be narrower than its text. */
+	export function setSized(sized: () => boolean): void {
+		setContext(key, sized);
+	}
+
+	export function getSized(): () => boolean {
+		return getContext<(() => boolean) | undefined>(key) ?? (() => false);
+	}
+
+	/**
+	 * Cuts a body cell's text in such a table. The margin, as wide as the cell's own padding, keeps a
+	 * focus outline whole at an edge without padding.
+	 */
+	export const cut = 'overflow-clip text-ellipsis [overflow-clip-margin:content-box_--spacing(2)]';
+</script>
+
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLThAttributes } from 'svelte/elements';
@@ -15,12 +36,17 @@
 
 	let { children, align = 'left', scope = 'col', class: className, ...rest }: Props = $props();
 
+	const sized = getSized();
+
 	// Columns carry their own gutter: right-aligned figures otherwise butt straight into the
 	// next heading, which is what "Limit priceCreated" was.
 	//
 	// The header rule is an inset shadow rather than a border. `border-collapse: collapse`
 	// gives the border between the header and the first row to the table, which scrolls,
 	// so a sticky header drawn with one loses its underline the moment it starts sticking.
+	//
+	// A column heading is cut without the margin, which counts from the content box and so would
+	// clip the resize handle of the last column.
 </script>
 
 <th
@@ -33,6 +59,7 @@
 				// overlay one paints over the digits rather than taking width from them.
 				'sticky top-0 z-1 bg-surface-raised px-2 pb-2 text-2xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-0 last:pr-4',
 		align === 'right' ? 'text-right' : 'text-left',
+		sized() && (scope === 'row' ? cut : 'overflow-clip text-ellipsis'),
 		className
 	)}
 	{...rest}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
-	import Th from './Th.svelte';
+	import Th, { setSized } from './Th.svelte';
 	import type { TableColumn } from './types.js';
 
 	interface Props {
@@ -10,7 +10,8 @@
 		/**
 		 * The column model. Given one, the table sizes its columns in pixels and renders
 		 * the header row itself, so the caller supplies only `<tbody>`. An empty list
-		 * counts as none, for a host whose columns arrive later.
+		 * counts as none, for a host whose columns arrive later. Text too long for its column is
+		 * cut with "…"; `class="overflow-visible"` on a cell lets it show.
 		 */
 		columns?: TableColumn[];
 		/**
@@ -66,6 +67,8 @@
 		busy = false,
 		class: className
 	}: Props = $props();
+
+	setSized(() => !!columns?.length);
 
 	// The handles position against the header cell, which needs no `relative` of its own:
 	// `Th` is sticky, and sticky is a positioned value. Passing `relative` in would take
@@ -254,7 +257,7 @@
 								     in, so an outset one is clipped by the scroll container. -->
 								<button
 									type="button"
-									class="w-full hover:text-ink focus-visible:-outline-offset-2 {column.align ===
+									class="w-full overflow-clip text-ellipsis hover:text-ink focus-visible:-outline-offset-2 {column.align ===
 									'right'
 										? 'text-right'
 										: 'text-left'}"

@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLTdAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
+	import { cut, getSized } from './Th.svelte';
 
 	/**
 	 * Extends the cell's own attributes, so `title`, `colspan` and the aria
@@ -21,6 +22,8 @@
 
 	let { children, align, numeric = false, class: className, ...rest }: Props = $props();
 
+	const sized = getSized();
+
 	let alignment = $derived((align ?? (numeric ? 'right' : 'left')) === 'right');
 </script>
 
@@ -31,6 +34,7 @@
 		'border-t border-line px-2 py-2.25 text-ink-muted first:pl-0 last:pr-4',
 		numeric && 'font-mono text-xs text-ink tabular-nums',
 		alignment ? 'text-right' : 'text-left',
+		sized() && cut,
 		className
 	)}
 	{...rest}
