@@ -588,6 +588,28 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', fill: true, title: 'Cards with a footer' }]
 	},
 	{
+		slug: 'row-list',
+		name: 'RowList',
+		group: 'Data',
+		summary:
+			'Records that are not a table: a title link, a muted meta line, a badge and a trailing action per row, with rules between rows.',
+		components: ['RowList', 'RowItem'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'A worklist',
+				note: 'Only the title is a link; the last row has no `href`.'
+			},
+			{
+				file: 'Empty',
+				fill: true,
+				title: 'Empty',
+				note: 'An empty list draws nothing, so the caller shows an `EmptyState` instead.'
+			}
+		]
+	},
+	{
 		slug: 'description-list',
 		name: 'DescriptionList',
 		group: 'Data',
