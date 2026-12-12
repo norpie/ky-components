@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, LoadState, SegmentedControl, type LoadPhase } from 'ky-components';
+	import { Button, LoadState, Select, type LoadPhase } from 'ky-components';
 
 	const items = [
 		{ value: 'loading', label: 'Loading' },
@@ -16,7 +16,7 @@
 	let phase = $derived((choice === 'refreshing' ? 'loading' : choice) as LoadPhase);
 </script>
 
-<SegmentedControl {items} bind:value={choice} label="State" />
+<Select {items} bind:value={choice} label="State" class="w-48" />
 <div class="mt-3 rounded-panel border border-line">
 	<LoadState state={phase} refreshing={choice === 'refreshing'} onretry={() => tries++}>
 		<p class="p-6 text-sm text-ink">The page's content.</p>
