@@ -79,7 +79,7 @@
 		{#if loading}
 			{@render loading()}
 		{:else}
-			<div class="flex max-w-prose flex-col gap-3 py-5">
+			<div class="flex max-w-prose flex-col gap-3 p-6">
 				<Skeleton class="w-full" />
 				<Skeleton class="w-11/12" />
 				<Skeleton class="w-2/3" />
