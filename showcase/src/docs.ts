@@ -712,6 +712,19 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'load-state',
+		name: 'LoadState',
+		group: 'Feedback',
+		summary:
+			"Draws where a page's data stands: a placeholder while loading, the content when ready, and an `EmptyState` for failed, missing, forbidden and signed-out. The host does the fetching. With `refreshing`, a second load keeps the old content on screen, marked busy. Missing and forbidden are neutral, not errors.",
+		components: ['LoadState'],
+		examples: [
+			{ file: 'States', title: 'Every state' },
+			{ file: 'Overrides', fill: true, title: 'Own title and text' },
+			{ file: 'TableLoading', title: 'A table placeholder' }
+		]
+	},
+	{
 		slug: 'spinner',
 		name: 'Spinner',
 		group: 'Feedback',

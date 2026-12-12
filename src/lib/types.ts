@@ -196,3 +196,6 @@ export interface Stat {
 	/** A class for the value's colour, such as `text-green` for a rise. Defaults to `text-ink`. */
 	tone?: string;
 }
+
+/** Where a page's data stands, as `LoadState` draws it. */
+export type LoadPhase = 'loading' | 'ready' | 'failed' | 'missing' | 'forbidden' | 'signed-out';
