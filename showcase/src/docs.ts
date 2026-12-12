@@ -366,7 +366,7 @@ export const docs: Doc[] = [
 		name: 'Pager',
 		group: 'Navigation',
 		summary:
-			'First page and Next page, for a list read by cursor. A URL makes a control a link and a function makes it a button; without either it is disabled.',
+			'First page and Next page, for a list read by cursor, or with `page` and `pages` Previous page and a "Page 3 of 12" count. A URL makes a control a link and a function makes it a button; without either it is disabled.',
 		components: ['Pager'],
 		examples: [
 			{
@@ -378,6 +378,11 @@ export const docs: Doc[] = [
 				file: 'Links',
 				title: 'With links',
 				note: 'In SvelteKit, options such as `data-sveltekit-noscroll` go on the Pager itself.'
+			},
+			{
+				file: 'Counted',
+				title: 'With a page count',
+				note: 'With `page` and `pages` the Pager shows Previous, the count and Next, and draws nothing when there is one page.'
 			}
 		]
 	},
