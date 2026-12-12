@@ -119,6 +119,18 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'link',
+		name: 'Link',
+		group: 'Actions',
+		summary:
+			'An anchor in the link colour that underlines on hover, for navigation inside or between pages. It takes any anchor attribute. For an action that is not navigation, use a `TextAction`.',
+		components: ['Link'],
+		examples: [
+			{ file: 'Inline', title: 'Inside a sentence' },
+			{ file: 'External', title: 'External, in a new tab' }
+		]
+	},
+	{
 		slug: 'page-header',
 		name: 'PageHeader',
 		group: 'Structure',
