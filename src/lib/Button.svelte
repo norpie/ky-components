@@ -4,6 +4,7 @@
 	import { cn } from './cn.js';
 
 	type Variant = 'primary' | 'secondary' | 'ghost' | 'buy' | 'sell' | 'danger';
+	type Size = 'md' | 'sm';
 
 	// Generic over `href` because TypeScript can't tell a union's members apart by a prop that was left
 	// out, and the event in a plain button's `onclick` would then have no type.
@@ -12,6 +13,8 @@
 		children: Snippet;
 		/** `danger` is for an action that destroys or overwrites something; `sell` is an order side. */
 		variant?: Variant;
+		/** `sm` is for dense rows and toolbars. */
+		size?: Size;
 		/** Renders a link with the button's look, which then takes the attributes of an `<a>`. */
 		href?: Href;
 		/** A disabled link has no `href`, so it can't be followed or focused. */
@@ -21,6 +24,7 @@
 	let {
 		children,
 		variant = 'secondary',
+		size = 'md',
 		href,
 		disabled,
 		type,
@@ -34,7 +38,12 @@
 	// `min-h-fit` lets a label on several lines grow the button, whatever height the caller passes. The
 	// padding is small enough that one line still fits in `h-6`.
 	const base =
-		'inline-flex h-9 min-h-fit items-center justify-center rounded-control border border-transparent px-3 py-0.25 text-center text-sm font-medium transition-colors disabled:opacity-50';
+		'inline-flex min-h-fit items-center justify-center rounded-control border border-transparent py-0.25 text-center font-medium transition-colors disabled:opacity-50';
+
+	const sizes: Record<Size, string> = {
+		md: 'h-9 px-3 text-sm',
+		sm: 'h-7 px-2 text-2xs'
+	};
 
 	const redFill = 'bg-red-fill text-white';
 	const looks: Record<Variant, string> = {
@@ -65,6 +74,7 @@
 	const classes = $derived(
 		cn(
 			base,
+			sizes[size],
 			looks[variant],
 			off ? 'cursor-not-allowed opacity-50' : hovers[variant],
 			isLink &&

@@ -61,6 +61,11 @@ export const docs: Doc[] = [
 				title: 'As links',
 				note: 'The last is disabled: it has no `href`, so it cannot be followed or focused.'
 			},
+			{
+				file: 'Sizes',
+				title: 'Sizes',
+				note: '`md` is the default. `sm` is for dense rows and toolbars.'
+			},
 			{ file: 'WithIcon', title: 'With an icon' },
 			{
 				file: 'LongLabel',
