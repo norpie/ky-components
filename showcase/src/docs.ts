@@ -702,9 +702,14 @@ export const docs: Doc[] = [
 		slug: 'empty-state',
 		name: 'EmptyState',
 		group: 'Feedback',
-		summary: 'A short text where a list or table has nothing to show, with an optional action.',
+		summary:
+			'A sentence, with an optional title and action, where a list or table has nothing to show. Left-aligned. The title is a heading: `as` picks its level without changing its size.',
 		components: ['EmptyState'],
-		examples: [{ file: 'Basic', fill: true, title: 'With and without an action' }]
+		examples: [
+			{ file: 'SentenceOnly', fill: true, title: 'Sentence only' },
+			{ file: 'WithTitle', fill: true, title: 'Title, sentence and action' },
+			{ file: 'InPanel', fill: true, title: 'Inside a panel' }
+		]
 	},
 	{
 		slug: 'spinner',
