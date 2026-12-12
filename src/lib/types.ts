@@ -146,9 +146,15 @@ export interface SidebarLink {
 	 * a page that is set apart, such as a sandbox or a danger zone.
 	 */
 	tone?: SidebarTone;
+	/** Shown beside the label, or as a dot in the icon rail, when above zero; zero or undefined draws nothing. */
+	count?: number;
+	/** `attention` for a count that asks for action, such as items waiting for review. */
+	countTone?: SidebarCountTone;
 }
 
 export type SidebarTone = 'accent' | 'amber' | 'green' | 'red';
+
+export type SidebarCountTone = 'neutral' | 'attention';
 
 export interface SidebarGroup {
 	/** Heading above the links. In the icon rail it becomes a rule between groups. */

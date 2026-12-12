@@ -292,7 +292,7 @@ export const docs: Doc[] = [
 		summary:
 			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A switcher and a collapse toggle go in its header and footer.',
 		components: ['Sidebar', 'SidebarSwitcher', 'SidebarToggle'],
-		api: ['SidebarLink', 'SidebarGroup', 'SidebarTone', 'SwitcherEntry'],
+		api: ['SidebarLink', 'SidebarGroup', 'SidebarTone', 'SidebarCountTone', 'SwitcherEntry'],
 		examples: [
 			{
 				file: 'SwitcherOpen',
@@ -301,6 +301,12 @@ export const docs: Doc[] = [
 				note: 'Shown open, as it looks once triggered.',
 				open: true,
 				openHeight: 'lg'
+			},
+			{
+				file: 'Counts',
+				fill: true,
+				title: 'Counts',
+				note: 'A count at the right of the row, a dot in the icon rail; attention is amber. Zero draws nothing.'
 			},
 			{
 				file: 'Expanded',

@@ -60,6 +60,7 @@ export type {
 	SegmentedItem,
 	SidebarGroup,
 	Stat,
+	SidebarCountTone,
 	SidebarLink,
 	SidebarTone,
 	SwitcherEntry,

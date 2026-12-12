@@ -3,7 +3,7 @@
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
 	import { getSidebar, initial } from './sidebar.js';
-	import type { IconProps, SidebarTone } from './types.js';
+	import type { IconProps, SidebarCountTone, SidebarTone } from './types.js';
 
 	interface Props {
 		label: string;
@@ -16,6 +16,9 @@
 		'aria-label'?: string;
 		/** Tooltip text in the rail, where it differs from the label. */
 		tooltip?: string;
+		/** Shown when above zero. */
+		count?: number;
+		countTone?: SidebarCountTone;
 		onclick?: (event: MouseEvent) => void;
 	}
 
@@ -27,6 +30,8 @@
 		tone = 'accent',
 		'aria-label': ariaLabel,
 		tooltip,
+		count,
+		countTone = 'neutral',
 		onclick
 	}: Props = $props();
 
@@ -54,23 +59,48 @@
 			!href && 'cursor-pointer'
 		)
 	);
-	const name = $derived(sidebar.rail ? (ariaLabel ?? label) : ariaLabel);
+	const shown = $derived(count !== undefined && count > 0);
+	const countText = $derived(count !== undefined && count > 999 ? '999+' : String(count));
+	const dotClass = $derived(
+		cn(
+			'absolute -top-0.5 -right-0.5 size-1.5 rounded-full',
+			countTone === 'attention' ? 'bg-amber' : 'bg-ink-muted'
+		)
+	);
+	const name = $derived(
+		shown ? `${ariaLabel ?? label}, ${count}` : sidebar.rail ? (ariaLabel ?? label) : ariaLabel
+	);
 </script>
 
 {#snippet content()}
 	{#if Icon}
-		<span class="shrink-0"><Icon size="1.15em" weight="light" /></span>
+		<span class="relative shrink-0">
+			<Icon size="1.15em" weight="light" />
+			{#if shown && sidebar.rail}<span aria-hidden="true" class={dotClass}></span>{/if}
+		</span>
 	{:else if sidebar.rail || sidebar.icons}
 		<!-- The icon's box, kept when expanded so that the labels line up. -->
 		<span
 			aria-hidden="true"
-			class="grid size-[1.15em] shrink-0 place-items-center leading-none font-medium"
+			class="relative grid size-[1.15em] shrink-0 place-items-center leading-none font-medium"
 		>
 			{sidebar.rail ? initial(label) : ''}
+			{#if shown && sidebar.rail}<span class={dotClass}></span>{/if}
 		</span>
 	{/if}
 	{#if !sidebar.rail}
 		<span class="min-w-0 truncate">{label}</span>
+		{#if shown}
+			<span
+				aria-hidden="true"
+				class={cn(
+					'ml-auto shrink-0 pl-1 text-xs tabular-nums',
+					countTone === 'attention' && 'font-medium text-amber'
+				)}
+			>
+				{countText}
+			</span>
+		{/if}
 	{/if}
 {/snippet}
 
@@ -113,6 +143,7 @@
 			class="z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
 		>
 			{tooltip ?? label}
+			{#if shown}<span class="ml-2 text-ink-muted tabular-nums">{countText}</span>{/if}
 		</Tooltip.Content>
 	</Tooltip.Portal>
 </Tooltip.Root>
