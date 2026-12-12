@@ -131,6 +131,23 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'app-shell',
+		name: 'AppShell',
+		group: 'Structure',
+		summary:
+			'The frame of an application: a top bar with the drawer button, a breadcrumb and an account area, an optional banner, the sidebar, and a main area that scrolls on its own. A skip link comes first.',
+		components: ['AppShell'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'Sidebar, breadcrumb and account',
+				note: 'Below md the sidebar becomes a drawer, opened from the top bar.'
+			},
+			{ file: 'Banner', fill: true, title: 'With a banner' }
+		]
+	},
+	{
 		slug: 'page-header',
 		name: 'PageHeader',
 		group: 'Structure',
