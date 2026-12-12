@@ -123,7 +123,9 @@
 		onscroll={({ currentTarget: box }) =>
 			(atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 8)}
 	>
-		<div role="alert" aria-atomic="false" class="flex flex-col gap-2">
+		<!-- Live regions without the alert and status roles: these stay mounted while empty, and a role here
+		     made `getByRole('alert')` find them beside the page's own Alert. -->
+		<div aria-live="assertive" aria-atomic="false" class="flex flex-col gap-2">
 			{#each errors as item (item.id)}<div
 					in:fly={{ y: 8, duration: ms }}
 					out:fade={{ duration: ms }}
@@ -132,7 +134,7 @@
 					{@render card(item)}
 				</div>{/each}
 		</div>
-		<div role="status" aria-atomic="false" class="flex flex-col gap-2">
+		<div aria-live="polite" aria-atomic="false" class="flex flex-col gap-2">
 			{#each successes as item (item.id)}<div
 					in:fly={{ y: 8, duration: ms }}
 					out:fade={{ duration: ms }}
