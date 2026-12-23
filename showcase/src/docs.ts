@@ -127,7 +127,8 @@ export const docs: Doc[] = [
 		components: ['Link'],
 		examples: [
 			{ file: 'Inline', title: 'Inside a sentence' },
-			{ file: 'External', title: 'External, in a new tab' }
+			{ file: 'External', title: 'External, in a new tab' },
+			{ file: 'Tones', title: 'Tones', note: 'All three underline under the pointer.' }
 		]
 	},
 	{
