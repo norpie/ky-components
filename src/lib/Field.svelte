@@ -54,7 +54,7 @@
 <!-- The control is wrapped rather than paired by id: implicit association cannot go stale
      when a screen copies a field and forgets to change the id. The message sits outside the
      label so it stays out of the control's name. -->
-<div class={cn('relative grid gap-1.5 text-sm text-ink', className)}>
+<div class={cn('relative grid min-w-0 gap-1.5 text-sm text-ink', className)}>
 	<label class="contents">
 		<span id={labelId} class={hideLabel ? 'sr-only' : 'min-w-0 font-medium wrap-anywhere'}>
 			{label}{#if required}<span aria-hidden="true" class="text-red">&nbsp;*</span>{/if}
