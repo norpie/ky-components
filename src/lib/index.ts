@@ -50,6 +50,7 @@ export { default as Td } from './Td.svelte';
 export { default as Textarea } from './Textarea.svelte';
 export { default as TextAction } from './TextAction.svelte';
 export { default as Th } from './Th.svelte';
+export { default as ThemeMenuGroup } from './ThemeMenuGroup.svelte';
 export { default as Toaster } from './Toaster.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
 

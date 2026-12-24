@@ -352,6 +352,26 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'theme-menu-group',
+		name: 'ThemeMenuGroup',
+		group: 'Navigation',
+		summary:
+			'The system, dark and light choice as a radio group inside a `Menu`, bound to `theme`, so the choice is stored and applied at once.',
+		components: ['ThemeMenuGroup'],
+		api: ['theme', 'Theme', 'IconProps'],
+		examples: [
+			{
+				file: 'Open',
+				title: 'Open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
+			{ file: 'Basic', title: 'With other items' },
+			{ file: 'Icons', title: 'With icons' }
+		]
+	},
+	{
 		slug: 'service-switcher',
 		name: 'ServiceSwitcher',
 		group: 'Navigation',
