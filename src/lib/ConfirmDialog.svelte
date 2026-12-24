@@ -5,7 +5,6 @@
 	import { cn } from './cn.js';
 	import { dialogContent, dialogDescription, dialogOverlay, dialogTitle } from './dialog.js';
 	import DialogActions from './DialogActions.svelte';
-	import Spinner from './Spinner.svelte';
 
 	interface Props {
 		open?: boolean;
@@ -123,23 +122,12 @@
 				</AlertDialog.Cancel>
 				<AlertDialog.Action bind:ref={confirmButton} onclick={confirm}>
 					{#snippet child({ props })}
-						<Button
-							{...props}
-							{variant}
-							aria-disabled={busy || undefined}
-							class="gap-2 py-1.5 wrap-anywhere"
-						>
-							{#if busy}
-								<span aria-hidden="true" class="inline-flex">
-									<Spinner class="border-white/40 border-t-white" />
-								</span>
-							{/if}
+						<Button {...props} {variant} {busy} {busyText} class="py-1.5 wrap-anywhere">
 							{confirmLabel}
 						</Button>
 					{/snippet}
 				</AlertDialog.Action>
 			</DialogActions>
-			<span role="status" class="sr-only">{busy ? busyText : ''}</span>
 		</AlertDialog.Content>
 	</AlertDialog.Portal>
 </AlertDialog.Root>

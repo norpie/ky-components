@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
+	import Spinner from './Spinner.svelte';
 
 	type Variant = 'primary' | 'secondary' | 'ghost' | 'buy' | 'sell' | 'danger';
 	type Size = 'md' | 'sm';
@@ -19,6 +20,16 @@
 		href?: Href;
 		/** A disabled link has no `href`, so it can't be followed or focused. */
 		disabled?: boolean | null;
+		/**
+		 * The action is running: a spinner before the label, and clicks do nothing. The button keeps its
+		 * focus, which `disabled` would drop.
+		 */
+		busy?: boolean;
+		/**
+		 * Announced while busy. Pass `busy` from the start, as `false`, so that the region that announces
+		 * it is already there.
+		 */
+		busyText?: string;
 	} & (Href extends string ? HTMLAnchorAttributes : HTMLButtonAttributes);
 
 	let {
@@ -27,6 +38,8 @@
 		size = 'md',
 		href,
 		disabled,
+		busy,
+		busyText = 'Working…',
 		type,
 		class: className,
 		'aria-disabled': ariaDisabled,
@@ -69,8 +82,12 @@
 	};
 
 	const isLink = $derived(href !== undefined);
+	// The native attribute would drop the focus that a busy button keeps.
+	const unavailable = $derived(disabled && !busy);
 	// Off, but not by the native attribute that `disabled:` and `enabled:` read.
-	const off = $derived((isLink && disabled) || ariaDisabled === true || ariaDisabled === 'true');
+	const off = $derived(
+		busy || (isLink && disabled) || ariaDisabled === true || ariaDisabled === 'true'
+	);
 	const classes = $derived(
 		cn(
 			base,
@@ -79,33 +96,53 @@
 			off ? 'cursor-not-allowed opacity-50' : hovers[variant],
 			isLink &&
 				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+			busy && 'gap-2',
 			className
 		)
 	);
+
+	// In the capture phase, so that it also comes before the caller's own handlers. Enter in a form's
+	// field arrives here too, as a click on its submit button.
+	function ignore(event: Event) {
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
 </script>
+
+{#snippet spinner()}
+	{#if busy}
+		<span aria-hidden="true" class="inline-flex">
+			<Spinner class="border-current/40 border-t-current" />
+		</span>
+	{/if}
+{/snippet}
 
 {#if isLink}
 	{@const anchor = rest as unknown as HTMLAnchorAttributes}
 	<a
 		{type}
 		{...anchor}
-		href={disabled ? undefined : href}
-		role={disabled ? 'link' : anchor.role}
-		aria-disabled={disabled ? 'true' : ariaDisabled}
-		onclick={disabled ? undefined : anchor.onclick}
+		href={unavailable ? undefined : href}
+		role={unavailable ? 'link' : anchor.role}
+		aria-disabled={busy || unavailable ? 'true' : ariaDisabled}
+		onclick={unavailable ? undefined : anchor.onclick}
+		onclickcapture={busy ? ignore : anchor.onclickcapture}
 		class={classes}
 	>
-		{@render children()}
+		{@render spinner()}{@render children()}
 	</a>
 {:else}
 	{@const button = rest as unknown as HTMLButtonAttributes}
 	<button
 		type={(type ?? 'button') as HTMLButtonAttributes['type']}
-		{disabled}
-		aria-disabled={ariaDisabled}
+		disabled={unavailable}
+		aria-disabled={busy ? 'true' : ariaDisabled}
 		class={classes}
 		{...button}
+		onclickcapture={busy ? ignore : button.onclickcapture}
 	>
-		{@render children()}
+		{@render spinner()}{@render children()}
 	</button>
+{/if}{#if busy !== undefined}
+	<span role="status" class="sr-only">{busy ? busyText : ''}</span>
 {/if}

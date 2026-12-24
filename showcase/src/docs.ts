@@ -57,6 +57,16 @@ export const docs: Doc[] = [
 				note: 'Disabled buttons are dimmed and lose their hover change.'
 			},
 			{
+				file: 'Busy',
+				title: 'Busy',
+				note: 'A busy button keeps its focus, and clicks do nothing until it is done. The last two are shown busy all the time.'
+			},
+			{
+				file: 'BusyForm',
+				title: 'Busy in a form',
+				note: 'Enter in the field does not submit again while the button is busy.'
+			},
+			{
 				file: 'Links',
 				title: 'As links',
 				note: 'The last is disabled: it has no `href`, so it cannot be followed or focused.'
