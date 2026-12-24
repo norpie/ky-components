@@ -316,6 +316,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'popover',
+		name: 'Popover',
+		group: 'Structure',
+		summary:
+			'A floating panel opened from a button, or at an element of the host, for details and small forms. It has no width or padding of its own. For a list of actions or choices, use `Menu`.',
+		components: ['Popover'],
+		examples: [
+			{
+				file: 'Open',
+				title: 'Open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
+			{ file: 'Basic', title: 'From a button', note: 'Spread the props on the trigger.' },
+			{
+				file: 'Anchored',
+				title: 'At an element',
+				note: 'One popover for several rows, opened at the pressed one.'
+			},
+			{
+				file: 'InModal',
+				title: 'With a Modal',
+				note: 'A popover inside a `Modal`, and a `Modal` opened from a popover, which passes `keepOpen`.'
+			}
+		]
+	},
+	{
 		slug: 'tooltip-provider',
 		name: 'TooltipProvider',
 		group: 'Structure',
