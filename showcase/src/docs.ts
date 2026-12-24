@@ -224,14 +224,20 @@ export const docs: Doc[] = [
 			'A summary that opens the content under it. It is a native `<details>`, so it works before the page hydrates and find-in-page opens it.',
 		components: ['Disclosure'],
 		examples: [
-			{ file: 'Basic', title: 'Closed until asked' },
-			{ file: 'Bound', title: 'Bound', note: '`bind:open` reads and sets whether it is open.' },
+			{ file: 'Basic', fill: true, title: 'Closed until asked' },
+			{
+				file: 'Bound',
+				fill: true,
+				title: 'Bound',
+				note: '`bind:open` reads and sets whether it is open.'
+			},
 			{
 				file: 'Large',
+				fill: true,
 				title: 'A larger summary',
 				note: 'The summary can be a snippet, and `summaryClass` changes its type.'
 			},
-			{ file: 'Nested', title: 'One inside another' }
+			{ file: 'Nested', fill: true, title: 'One inside another' }
 		]
 	},
 	{
