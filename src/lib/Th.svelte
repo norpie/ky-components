@@ -12,6 +12,13 @@
 		return getContext<(() => boolean) | undefined>(key) ?? (() => false);
 	}
 
+	const surfaceKey = Symbol('ky-table-surface');
+
+	/** What the table stands on. The sticky header matches it. */
+	export function setSurface(surface: () => 'raised' | 'canvas'): void {
+		setContext(surfaceKey, surface);
+	}
+
 	/**
 	 * Cuts a body cell's text in such a table. The margin, as wide as the cell's own padding, keeps a
 	 * focus outline whole at an edge without padding.
@@ -37,6 +44,7 @@
 	let { children, align = 'left', scope = 'col', class: className, ...rest }: Props = $props();
 
 	const sized = getSized();
+	const surface = getContext<(() => 'raised' | 'canvas') | undefined>(surfaceKey);
 
 	// Columns carry their own gutter: right-aligned figures otherwise butt straight into the
 	// next heading, which is what "Limit priceCreated" was.
@@ -54,10 +62,10 @@
 	class={cn(
 		scope === 'row'
 			? 'border-t border-line px-2 py-2.25 font-normal text-ink first:pl-0 last:pr-4'
-			: // Tables sit in panels, so the sticky header matches `surface-raised`.
-				// The last column keeps its padding: a vertical scrollbar lands on that edge, and an
+			: // The last column keeps its padding: a vertical scrollbar lands on that edge, and an
 				// overlay one paints over the digits rather than taking width from them.
 				'sticky top-0 z-1 bg-surface-raised px-2 pb-2 text-2xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-0 last:pr-4',
+		scope !== 'row' && surface?.() === 'canvas' && 'bg-canvas',
 		align === 'right' ? 'text-right' : 'text-left',
 		sized() && (scope === 'row' ? cut : 'overflow-clip text-ellipsis'),
 		className

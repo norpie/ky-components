@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
-	import Th, { setSized } from './Th.svelte';
+	import Th, { setSized, setSurface } from './Th.svelte';
 	import type { TableColumn } from './types.js';
 
 	interface Props {
@@ -43,6 +43,11 @@
 		 */
 		busy?: boolean;
 		/**
+		 * What the table stands on: a panel (`raised`) or the page background (`canvas`). The sticky
+		 * header is painted in that colour.
+		 */
+		surface?: 'raised' | 'canvas';
+		/**
 		 * Applied to the scroll container, which is where a height belongs. A sticky
 		 * header sticks to this element, so it needs a height here to stick to: without
 		 * one the container never scrolls, the page scrolls instead, and the header
@@ -65,10 +70,12 @@
 		tableLabel,
 		viewport = $bindable(),
 		busy = false,
+		surface = 'raised',
 		class: className
 	}: Props = $props();
 
 	setSized(() => !!columns?.length);
+	setSurface(() => surface);
 
 	// The handles position against the header cell, which needs no `relative` of its own:
 	// `Th` is sticky, and sticky is a positioned value. Passing `relative` in would take
