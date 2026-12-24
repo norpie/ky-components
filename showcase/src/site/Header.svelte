@@ -1,6 +1,12 @@
 <script lang="ts">
 	import { MonitorIcon, MoonIcon, SunIcon } from 'phosphor-svelte';
-	import { SegmentedControl, TextAction, theme, themes, type SegmentedItem } from 'ky-components';
+	import {
+		SegmentedControl,
+		TextAction,
+		theme,
+		type SegmentedItem,
+		type Theme
+	} from 'ky-components';
 	import { router } from '../router.svelte.js';
 
 	let { menuOpen = $bindable(false) }: { menuOpen?: boolean } = $props();
@@ -10,12 +16,6 @@
 		{ value: 'dark', label: 'Dark', icon: MoonIcon },
 		{ value: 'light', label: 'Light', icon: SunIcon }
 	];
-
-	let scheme = $state<string>(theme.current);
-
-	$effect(() => {
-		theme.set(scheme as (typeof themes)[number]);
-	});
 </script>
 
 <header class="flex h-12 shrink-0 items-center gap-4 border-b border-line bg-chrome px-4">
@@ -35,6 +35,10 @@
 		>
 			Tokens
 		</a>
-		<SegmentedControl {items} bind:value={scheme} label="Colour scheme" />
+		<SegmentedControl
+			{items}
+			bind:value={() => theme.current, (next) => theme.set(next as Theme)}
+			label="Colour scheme"
+		/>
 	</nav>
 </header>
