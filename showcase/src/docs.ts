@@ -105,6 +105,21 @@ export const docs: Doc[] = [
 				file: 'Expanded',
 				title: 'Controlling something open',
 				note: '`aria-expanded` is passed through.'
+			},
+			{
+				file: 'Links',
+				title: 'As links',
+				note: 'The second is the current page. The last is disabled: it has no `href`.'
+			},
+			{
+				file: 'Counts',
+				title: 'With a count',
+				note: 'The badge stops at 99+; the accessible name and the tooltip have the full number. Zero shows none.'
+			},
+			{
+				file: 'Sizes',
+				title: 'Sizes',
+				note: '`lg` is the default. `sm` and `md` are as tall as a `Button` of that size.'
 			}
 		]
 	},
