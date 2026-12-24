@@ -925,7 +925,12 @@ export const docs: Doc[] = [
 		components: ['LoadState'],
 		examples: [
 			{ file: 'States', title: 'Every state' },
-			{ file: 'Overrides', fill: true, title: 'Own title and text' },
+			{
+				file: 'Overrides',
+				fill: true,
+				title: 'Own title and text',
+				note: 'A page that only shows a message needs no content.'
+			},
 			{ file: 'TableLoading', title: 'A table placeholder' }
 		]
 	},

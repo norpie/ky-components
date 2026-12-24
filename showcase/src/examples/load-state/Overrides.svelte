@@ -8,7 +8,5 @@
 		as="h3"
 		titles={{ missing: 'No such supplier' }}
 		texts={{ missing: 'It may have been removed, or the link may be out of date.' }}
-	>
-		<p>Unreachable</p>
-	</LoadState>
+	/>
 </div>

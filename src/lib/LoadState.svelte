@@ -11,8 +11,11 @@
 	interface Props {
 		/** Where the host's fetch stands. The host does the fetching. */
 		state: LoadPhase;
-		/** The content, drawn when `ready` and, with `refreshing`, while loading again. */
-		children: Snippet;
+		/**
+		 * The content, drawn when `ready` and, with `refreshing`, while loading again. Without it those two
+		 * draw nothing, for a page that only shows a message state.
+		 */
+		children?: Snippet;
 		/** With `state="loading"`, keep showing `children` (marked busy) instead of the placeholder. */
 		refreshing?: boolean;
 		/** The placeholder for a first load. Defaults to three lines of text. */
@@ -70,9 +73,11 @@
 {/snippet}
 
 {#if state === 'ready' || (state === 'loading' && refreshing)}
-	<div class={cn('min-w-0', className)} aria-busy={state === 'loading'}>
-		{@render children()}
-	</div>
+	{#if children}
+		<div class={cn('min-w-0', className)} aria-busy={state === 'loading'}>
+			{@render children()}
+		</div>
+	{/if}
 {:else if state === 'loading'}
 	<div class={cn('min-w-0', className)} aria-busy="true">
 		<span class="sr-only" role="status">Loading</span>
