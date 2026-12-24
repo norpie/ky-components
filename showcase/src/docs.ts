@@ -296,7 +296,12 @@ export const docs: Doc[] = [
 				title: 'An action that fails',
 				note: 'The first try fails and the second succeeds.'
 			},
-			{ file: 'Primary', title: 'Primary', note: 'Focus starts on the confirm button.' }
+			{ file: 'Primary', title: 'Primary', note: 'Focus starts on the confirm button.' },
+			{
+				file: 'RichDescription',
+				title: 'A list and a link in the description',
+				note: '`description` can be a snippet. All of it is read out when the dialog opens, so keep it short.'
+			}
 		]
 	},
 	{

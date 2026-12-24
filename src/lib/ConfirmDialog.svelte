@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { AlertDialog } from 'bits-ui';
+	import type { Snippet } from 'svelte';
 	import Alert from './Alert.svelte';
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
@@ -10,8 +11,11 @@
 		open?: boolean;
 		/** The question: "Delete this record?" */
 		title: string;
-		/** What confirming does, and whether it can be undone. */
-		description?: string;
+		/**
+		 * What confirming does, and whether it can be undone. A snippet can hold paragraphs, a list or a
+		 * link.
+		 */
+		description?: string | Snippet;
 		/** The confirm button's look. With `danger`, focus starts on Cancel. */
 		variant?: 'primary' | 'danger';
 		confirmLabel?: string;
@@ -105,7 +109,7 @@
 			<AlertDialog.Title class={dialogTitle}>{title}</AlertDialog.Title>
 			{#if description}
 				<AlertDialog.Description class={dialogDescription}>
-					{description}
+					{#if typeof description === 'string'}{description}{:else}{@render description()}{/if}
 				</AlertDialog.Description>
 			{/if}
 			{#if error}
