@@ -730,6 +730,12 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Appearing',
 				note: 'An error is announced at once when it appears. The other tones wait until the screen reader is idle; pass `role="alert"` to one that should not wait.'
+			},
+			{
+				file: 'Message',
+				fill: true,
+				title: 'From a message',
+				note: 'With `message` the alert needs no `{#if}` around it: while the message is empty or null nothing is drawn.'
 			}
 		]
 	},
