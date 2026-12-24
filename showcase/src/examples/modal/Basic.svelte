@@ -11,7 +11,7 @@
 	title="Cancel the order?"
 	description="The reserved funds are released straight away."
 >
-	<DialogActions class="mt-5">
+	<DialogActions>
 		<Button onclick={() => (open = false)}>Keep it</Button>
 		<Button variant="sell" onclick={() => (open = false)}>Cancel order</Button>
 	</DialogActions>

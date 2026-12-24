@@ -13,7 +13,7 @@
 <Button onclick={() => (open = true)}>Rename</Button>
 
 <Modal bind:open title="Rename the list">
-	<form onsubmit={save} class="mt-4">
+	<form onsubmit={save}>
 		<Field label="Name">
 			<Input bind:value={name} autocomplete="off" />
 		</Field>

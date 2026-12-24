@@ -57,7 +57,8 @@
 			{#if description}
 				<Dialog.Description class={dialogDescription}>{description}</Dialog.Description>
 			{/if}
-			{@render children()}
+			<!-- A plain block, so its margin collapses with one the content's first element already has. -->
+			<div class="mt-4">{@render children()}</div>
 		</Dialog.Content>
 	</Dialog.Portal>
 </Dialog.Root>

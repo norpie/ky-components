@@ -20,21 +20,19 @@
 </div>
 
 <Modal bind:open={editing} title="Edit the item">
-	<div class="mt-4">
-		<Popover label="About units" align="start">
-			{#snippet trigger(props)}
-				<Button {...props} size="sm">About units</Button>
-			{/snippet}
-			<p class="max-w-64 p-4 text-sm">Amounts are counted in single pieces.</p>
-		</Popover>
-	</div>
+	<Popover label="About units" align="start">
+		{#snippet trigger(props)}
+			<Button {...props} size="sm">About units</Button>
+		{/snippet}
+		<p class="max-w-64 p-4 text-sm">Amounts are counted in single pieces.</p>
+	</Popover>
 	<DialogActions class="mt-5">
 		<Button onclick={() => (editing = false)}>Close</Button>
 	</DialogActions>
 </Modal>
 
 <Modal bind:open={removing} title="Remove the item?">
-	<DialogActions class="mt-5">
+	<DialogActions>
 		<Button onclick={() => (removing = false)}>Keep it</Button>
 		<Button variant="danger" onclick={() => (removing = false)}>Remove</Button>
 	</DialogActions>
