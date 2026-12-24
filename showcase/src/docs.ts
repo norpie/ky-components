@@ -431,6 +431,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'account-menu',
+		name: 'AccountMenu',
+		group: 'Navigation',
+		summary:
+			"The menu for the signed-in account: its name or a placeholder in the trigger, the theme choice and the host's items. Signing in and out stay the host's.",
+		components: ['AccountMenu'],
+		api: ['theme', 'Theme', 'IconProps'],
+		examples: [
+			{
+				file: 'Open',
+				title: 'Open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
+			{
+				file: 'States',
+				title: 'Signed in, loading and signed out',
+				note: 'With an `icon`, the name moves into the menu on a narrow screen.'
+			},
+			{
+				file: 'CustomTrigger',
+				title: 'Own trigger',
+				note: '`trigger` replaces what the button shows, and `class` its shape.'
+			}
+		]
+	},
+	{
 		slug: 'service-switcher',
 		name: 'ServiceSwitcher',
 		group: 'Navigation',

@@ -1,0 +1,111 @@
+<script lang="ts">
+	import type { Component, Snippet } from 'svelte';
+	import { cn } from './cn.js';
+	import Menu from './Menu.svelte';
+	import MenuSeparator from './MenuSeparator.svelte';
+	import Skeleton from './Skeleton.svelte';
+	import type { Theme } from './theme.svelte.js';
+	import ThemeMenuGroup from './ThemeMenuGroup.svelte';
+	import type { IconProps } from './types.js';
+
+	interface Props {
+		/** The signed-in account. */
+		name?: string | null;
+		/** The session isn't known yet: a placeholder stands where the name will be. */
+		loading?: boolean;
+		/** The trigger's accessible name, before the account's own. */
+		label?: string;
+		/** Shown in the trigger while there is no name. An empty string shows none. */
+		signedOutText?: string;
+		/**
+		 * Drawn before the name. With one, the name is hidden below the sm breakpoint and heads the
+		 * menu there instead.
+		 */
+		icon?: Component<IconProps>;
+		/**
+		 * Replaces what the trigger shows, such as with initials. The name then heads the menu at
+		 * every width.
+		 */
+		trigger?: Snippet;
+		/** The host's items, under the theme choice. */
+		children?: Snippet;
+		/** `ThemeMenuGroup`'s `icons`. */
+		themeIcons?: Partial<Record<Theme, Component<IconProps>>>;
+		open?: boolean;
+		/** Which edge of the trigger the menu lines up with. */
+		align?: 'start' | 'center' | 'end';
+		/** Of the trigger. */
+		class?: string;
+		contentClass?: string;
+	}
+
+	let {
+		name,
+		loading = false,
+		label = 'Account',
+		signedOutText = 'Account',
+		icon: Icon,
+		trigger,
+		children,
+		themeIcons,
+		open = $bindable(),
+		align = 'end',
+		class: className,
+		contentClass
+	}: Props = $props();
+
+	const account = $derived(loading ? null : name);
+	const accessibleName = $derived.by(() => {
+		if (loading) return `${label}: loading`;
+		if (account) return `${label}: ${account}`;
+		if (!trigger && signedOutText && signedOutText !== label) return `${label}: ${signedOutText}`;
+		return label;
+	});
+	// With an icon, the icon alone stands for the account on a phone.
+	const wide = $derived(Icon ? 'hidden sm:block' : undefined);
+</script>
+
+{#snippet shown()}
+	{#if trigger}
+		{@render trigger()}
+	{:else}
+		{#if Icon}
+			<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
+		{/if}
+		{#if loading}
+			<Skeleton class={cn('h-3 w-16', wide)} />
+		{:else if account || signedOutText}
+			<span class={cn('min-w-0 truncate', wide)}>{account || signedOutText}</span>
+		{/if}
+		<svg
+			viewBox="0 0 12 12"
+			class="size-2.5 shrink-0 stroke-ink-muted"
+			fill="none"
+			stroke-width="1.6"
+			aria-hidden="true"
+		>
+			<path d="M3 4.5 6 7.5 9 4.5" />
+		</svg>
+	{/if}
+{/snippet}
+
+<Menu bind:open trigger={shown} label={accessibleName} {align} class={className} {contentClass}>
+	{#if account && (trigger || Icon)}
+		<!-- `w-0 min-w-full` keeps a long name from widening the menu. -->
+		<p
+			class={cn(
+				'w-0 min-w-full px-2 py-1.75 text-sm font-medium wrap-anywhere text-ink',
+				!trigger && 'sm:hidden'
+			)}
+		>
+			{account}
+		</p>
+		<MenuSeparator class={trigger ? undefined : 'sm:hidden'} />
+	{/if}
+	<ThemeMenuGroup icons={themeIcons} />
+	{#if children}
+		<!-- The host's `{#if}` may draw no item, and the rule would then end the menu. -->
+		<MenuSeparator class="last:hidden" />
+		{@render children()}
+	{/if}
+</Menu>

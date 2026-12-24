@@ -1,3 +1,4 @@
+export { default as AccountMenu } from './AccountMenu.svelte';
 export { default as Alert } from './Alert.svelte';
 export { default as AppShell } from './AppShell.svelte';
 export { default as Breadcrumb } from './Breadcrumb.svelte';
