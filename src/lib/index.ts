@@ -31,6 +31,7 @@ export { default as Panel } from './Panel.svelte';
 export { default as RecordList } from './RecordList.svelte';
 export { default as RowItem } from './RowItem.svelte';
 export { default as RowList } from './RowList.svelte';
+export { default as Section } from './Section.svelte';
 export { default as ServiceSwitcher } from './ServiceSwitcher.svelte';
 export { default as SegmentedControl } from './SegmentedControl.svelte';
 export { default as Select } from './Select.svelte';

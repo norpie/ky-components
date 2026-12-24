@@ -191,6 +191,24 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'section',
+		name: 'Section',
+		group: 'Structure',
+		summary:
+			'A section of a page with a heading row that takes actions. It draws no card; `Panel` does.',
+		components: ['Section'],
+		examples: [
+			{ file: 'Basic', fill: true, title: 'A heading and its content' },
+			{ file: 'Actions', fill: true, title: 'With actions', note: 'A caption or a button.' },
+			{
+				file: 'Sizes',
+				fill: true,
+				title: 'Sizes',
+				note: '`size` sets the text size and `as` the heading level. Neither follows the other.'
+			}
+		]
+	},
+	{
 		slug: 'eyebrow',
 		name: 'Eyebrow',
 		group: 'Structure',
