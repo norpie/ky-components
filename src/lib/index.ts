@@ -7,6 +7,7 @@ export { default as Combobox } from './Combobox.svelte';
 export { default as ConfirmDialog } from './ConfirmDialog.svelte';
 export { default as CopyField } from './CopyField.svelte';
 export { default as DescriptionList } from './DescriptionList.svelte';
+export { default as DialogActions } from './DialogActions.svelte';
 export { default as EmptyState } from './EmptyState.svelte';
 export { default as Eyebrow } from './Eyebrow.svelte';
 export { default as Field } from './Field.svelte';

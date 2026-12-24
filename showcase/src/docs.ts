@@ -233,6 +233,22 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'dialog-actions',
+		name: 'DialogActions',
+		group: 'Structure',
+		summary:
+			'The row of buttons at the foot of a dialog, at the right and wrapping when it is too narrow. It goes wherever the buttons have to be, often inside the form of the body. Set the space above it with `class`.',
+		components: ['DialogActions'],
+		examples: [
+			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
+			{
+				file: 'InForm',
+				title: 'Inside a form',
+				note: 'The row is inside the `<form>`, so the primary button submits it and Enter does too.'
+			}
+		]
+	},
+	{
 		slug: 'tooltip-provider',
 		name: 'TooltipProvider',
 		group: 'Structure',

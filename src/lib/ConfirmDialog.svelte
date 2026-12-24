@@ -4,6 +4,7 @@
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
 	import { dialogContent, dialogDescription, dialogOverlay, dialogTitle } from './dialog.js';
+	import DialogActions from './DialogActions.svelte';
 	import Spinner from './Spinner.svelte';
 
 	interface Props {
@@ -112,7 +113,7 @@
 				<Alert tone="error" class="mt-4">{error}</Alert>
 			{/if}
 			<!-- `aria-disabled` while busy: a natively disabled button loses the focus it holds. -->
-			<div class="mt-5 flex flex-wrap justify-end gap-2">
+			<DialogActions class="mt-5">
 				<AlertDialog.Cancel bind:ref={cancelButton}>
 					{#snippet child({ props })}
 						<Button {...props} aria-disabled={busy || undefined} class="py-1.5 wrap-anywhere">
@@ -137,7 +138,7 @@
 						</Button>
 					{/snippet}
 				</AlertDialog.Action>
-			</div>
+			</DialogActions>
 			<span role="status" class="sr-only">{busy ? busyText : ''}</span>
 		</AlertDialog.Content>
 	</AlertDialog.Portal>
