@@ -30,6 +30,8 @@ export { default as PageHeader } from './PageHeader.svelte';
 export { default as Pager } from './Pager.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as Popover } from './Popover.svelte';
+export { default as Radio } from './Radio.svelte';
+export { default as RadioGroup } from './RadioGroup.svelte';
 export { default as RecordList } from './RecordList.svelte';
 export { default as RowItem } from './RowItem.svelte';
 export { default as RowList } from './RowList.svelte';

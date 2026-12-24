@@ -700,6 +700,35 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'radio-group',
+		name: 'RadioGroup',
+		group: 'Forms',
+		summary:
+			'A choice of one, on bits-ui. `RadioGroup` holds the value and each `Radio` in it may sit anywhere inside, in table rows or list rows. Arrow keys move between the radios and, once one is chosen, choose; Space chooses; Tab enters and leaves the group.',
+		components: ['RadioGroup', 'Radio'],
+		examples: [
+			{ file: 'States', title: 'Bound, disabled, invalid, unlabelled' },
+			{ file: 'InField', title: 'In a required Field with an error' },
+			{
+				file: 'Rows',
+				fill: true,
+				title: 'Rows of text',
+				note: 'A `children` snippet is part of the label. The link beside it is not.'
+			},
+			{
+				file: 'InTable',
+				fill: true,
+				title: 'In tables',
+				note: 'One group around two tables and a field. A radio in a row is named by a `<label for>` in another cell or by `aria-label`.'
+			},
+			{
+				file: 'Form',
+				title: 'In a form',
+				note: 'Submit with nothing chosen and the browser asks for a choice.'
+			}
+		]
+	},
+	{
 		slug: 'combobox',
 		name: 'Combobox',
 		group: 'Forms',
