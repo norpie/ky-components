@@ -54,6 +54,8 @@
 		const target = event.target as Element;
 		if (target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))
 			return;
+		// An open `Select` keeps the focus on its trigger.
+		if (target.closest('[role="combobox"][aria-expanded="true"]')) return;
 		const layer = target.closest('[role="dialog"], [role="alertdialog"], [role="menu"]');
 		if (layer && !layer.contains(input)) return;
 		event.preventDefault();
