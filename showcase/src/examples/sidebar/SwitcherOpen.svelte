@@ -50,7 +50,8 @@
 	];
 
 	let workspace = $state('northwind');
-	let open = $state(true);
+	// The sidebar is hidden on a phone.
+	let open = $state(matchMedia('(min-width: 48rem)').matches);
 </script>
 
 <div class="flex h-120 overflow-hidden rounded-panel border border-line">
