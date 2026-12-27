@@ -108,7 +108,7 @@
 			<a
 				href={backHref}
 				aria-label={backLabel}
-				class="grid size-touch shrink-0 place-items-center rounded-control text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus @3xl:hidden"
+				class="grid size-touch shrink-0 place-items-center rounded-control text-ink hover:bg-surface-hover focus-visible:-outline-offset-2 active:bg-surface-active @3xl:hidden"
 			>
 				<ArrowLeftIcon size={22} weight="light" />
 			</a>

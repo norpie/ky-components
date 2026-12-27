@@ -50,7 +50,7 @@
 								href={link.href}
 								aria-current={link.active && !asList ? 'page' : undefined}
 								class={cn(
-									'flex min-h-8 min-w-0 items-center gap-3 rounded-control px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus touch:min-h-touch',
+									'flex min-h-8 min-w-0 items-center gap-3 rounded-control px-3 py-1 text-sm touch:min-h-touch',
 									'@2xs:min-h-[52px] @2xs:gap-4 @2xs:rounded-none @2xs:px-4 @2xs:text-base @2xs:focus-visible:-outline-offset-2 touch:@2xs:min-h-[52px]',
 									link.active
 										? 'bg-accent-soft font-medium text-accent-ink @2xs:bg-transparent @2xs:font-normal @2xs:text-ink'
