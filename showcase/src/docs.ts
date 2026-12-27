@@ -1080,7 +1080,7 @@ export const docs: Doc[] = [
 		name: 'Combobox',
 		group: 'Forms',
 		summary:
-			'A search-as-you-type picker, with a figure beside each row and an optional row snippet.',
+			'A search-as-you-type picker, with a figure beside each row and an optional row snippet. On a phone or a touch screen the field opens a sheet with the search in it, unless `sheet` is false.',
 		components: ['Combobox'],
 		api: ['ChoiceItem'],
 		examples: [
@@ -1102,6 +1102,11 @@ export const docs: Doc[] = [
 				file: 'HostSearch',
 				title: 'Host-side search',
 				note: 'A simulated search, debounced, ignoring stale answers. Typing "fail" shows the error state.'
+			},
+			{
+				file: 'InForm',
+				title: 'With a Select, in a form in a Modal',
+				note: 'On a phone each list is a sheet over the form’s sheet.'
 			}
 		]
 	},

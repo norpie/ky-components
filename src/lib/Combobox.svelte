@@ -1,10 +1,18 @@
 <script lang="ts">
 	import { Combobox } from 'bits-ui';
+	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
+	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import { flushSync, untrack, type Snippet } from 'svelte';
-	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { rowKeys } from './choices.js';
+	import type { HTMLButtonAttributes, HTMLInputAttributes } from 'svelte/elements';
+	import { MediaQuery } from 'svelte/reactivity';
+	import { choiceRow, focusSoon, revealRow, rowKeys, rowPress } from './choices.js';
 	import { cn } from './cn.js';
-	import { fieldAria, getField, invalidWithin } from './field.js';
+	import { fieldAria, getField, invalidLook, invalidWithin, textSizes } from './field.js';
+	import { iconButtonClass } from './iconButton.js';
+	import { createOverlay } from './overlay.svelte.js';
+	import { popupMotion } from './overlayMotion.js';
+	import SheetFrame from './SheetFrame.svelte';
 	import Spinner from './Spinner.svelte';
 	import type { ChoiceItem } from './types.js';
 
@@ -57,6 +65,15 @@
 		contentClass?: string;
 		/** Draws one row. Without it a row is its label, and its note at the right. */
 		row?: Snippet<[ChoiceItem]>;
+		/**
+		 * On a phone or a touch screen the field is a button that opens a sheet with the search and the
+		 * list. Set false to search in the field and keep the list under it.
+		 */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 	}
 
 	let {
@@ -82,9 +99,14 @@
 		oninput: callerOninput,
 		onkeydown: callerOnkeydown,
 		onclick: callerOnclick,
+		onfocus: callerOnfocus,
+		onblur: callerOnblur,
 		class: className,
 		contentClass,
 		row,
+		sheet = true,
+		history: useHistory = true,
+		closeLabel,
 		...rest
 	}: Props = $props();
 
@@ -97,6 +119,30 @@
 	let typed = $state('');
 	let box = $state<HTMLElement>();
 	let input = $state<HTMLElement | null>(null);
+	let button = $state<HTMLElement | null>(null);
+
+	const touch = new MediaQuery('(max-width: 47.99rem), (pointer: coarse)');
+	const overlay = createOverlay({
+		open: () => isOpen,
+		close: () => (open = false),
+		sheet: () => sheet,
+		history: () => useHistory
+	});
+	// An open list keeps the form it opened in.
+	let asButton = $derived(sheet && (isOpen ? overlay.sheet : touch.current));
+
+	type FocusOn<T extends HTMLElement> = FocusEvent & { currentTarget: EventTarget & T };
+	// The focus is in the sheet, which to the caller is still the field.
+	let searching = false;
+
+	let wasSheet = false;
+	$effect(() => {
+		if (isOpen) wasSheet = overlay.sheet;
+		else if (wasSheet) {
+			wasSheet = false;
+			untrack(() => focusSoon(button));
+		}
+	});
 	let viewport = $state<HTMLElement | null>(null);
 
 	// The latest label known for `value`: the host's when `selectedLabel` changes, or the one last
@@ -168,6 +214,9 @@
 	// A field nobody can fill in doesn't hold up the form, as with a native read-only input.
 	let isRequired = $derived(!readonly && (required ?? field?.required ?? false));
 	let hasHiddenInput = $derived(isRequired || !!name);
+	// bits-ui's hidden input reports an empty field at the page's corner, since the search field it hands
+	// the focus to isn't there while the sheet is closed.
+	let ownInput = $derived(asButton ? hasHiddenInput : isRequired && !name);
 	let ariaLabel = $derived(rest['aria-label'] ?? label);
 	let labelledby = $derived(rest['aria-labelledby'] ?? (ariaLabel ? undefined : field?.labelledby));
 	let clearName = $derived(
@@ -217,20 +266,116 @@
 		next(event);
 	}
 
+	function focusField() {
+		(asButton ? button : input)?.focus();
+	}
+
 	function clear() {
 		value = '';
 		typed = '';
-		input?.focus();
+		focusField();
 	}
+
+	// Text from a context menu or a drop arrives without a key. Opening calls `onsearch`.
+	function search(event: Event & { currentTarget: HTMLInputElement }) {
+		typed = event.currentTarget.value;
+		const opening = !isOpen;
+		if (opening) open = true;
+		flushSync();
+		toTop();
+		if (!opening) onsearch?.(typed);
+		callerOninput?.(event);
+	}
+
+	let showClear = $derived(clearable && current !== '' && !disabled && !readonly);
 </script>
 
 <!-- The hidden input's binding hears a reset by itself, but not every use has one. -->
 <svelte:document
 	onreset={(event) => {
 		if (hasHiddenInput || event.defaultPrevented) return;
-		if ((event.target as Node).contains(input)) value = '';
+		if ((event.target as Node).contains(box ?? null)) value = '';
 	}}
 />
+
+{#snippet list()}
+	<Combobox.Viewport bind:ref={viewport} class="grid gap-0.5">
+		{#each rows as item, i (`${remount}:${keys[i]}`)}
+			<Combobox.Item
+				value={item.value}
+				label={item.label}
+				disabled={item.disabled}
+				onHighlight={() => {
+					if (!item.disabled) highlighted = item.value;
+					if (overlay.sheet) revealRow(listId);
+				}}
+				class={choiceRow}
+			>
+				{#snippet children({ selected: chosen })}
+					<span class="min-w-0 flex-1">
+						{#if row}
+							{@render row(item)}
+						{:else}
+							<span class="flex min-w-0 items-center justify-between gap-2">
+								<span class="min-w-0 truncate">{item.label}</span>
+								{#if item.note}
+									<span class="shrink-0 text-xs text-ink-muted tabular-nums">
+										{item.note}
+									</span>
+								{/if}
+							</span>
+						{/if}
+					</span>
+					<span class={cn('flex shrink-0', !chosen && 'invisible')}>
+						<CheckIcon size="1.15em" weight="light" aria-hidden="true" />
+					</span>
+				{/snippet}
+			</Combobox.Item>
+		{/each}
+	</Combobox.Viewport>
+	{#if status}
+		<span
+			class={cn('block px-3 py-1.75 text-sm text-ink-muted', !loading && loadError && 'text-red')}
+		>
+			{#if loading}<span aria-hidden="true" class="mr-2 inline-flex align-middle">
+					<Spinner />
+				</span>{/if}{status}
+		</span>
+	{/if}
+{/snippet}
+
+<!-- bits-ui puts the chosen label in the input; a sheet's search field holds only what was typed. -->
+{#snippet searchField(className: string, attach?: (node: HTMLElement) => void)}
+	<Combobox.Input
+		bind:ref={input}
+		{...rest}
+		{...asButton ? undefined : { onfocus: callerOnfocus, onblur: callerOnblur }}
+		{...fieldAria(field, rest)}
+		id={asButton ? undefined : rest.id}
+		aria-label={ariaLabel}
+		aria-labelledby={labelledby}
+		aria-required={isRequired ? true : undefined}
+		aria-controls={isOpen ? listId : undefined}
+		{readonly}
+		{autocomplete}
+		{placeholder}
+		oninput={search}
+		onclick={(event) => {
+			callerOnclick?.(event);
+			if (!event.defaultPrevented && !readonly && !fromLabel(event)) open = true;
+		}}
+		class={className}
+	>
+		{#snippet child({ props })}
+			<input
+				{...props}
+				{@attach attach}
+				value={asButton ? typed : (props.value as string)}
+				onkeydown={(event) => onkeydown(event, props.onkeydown as (event: KeyboardEvent) => void)}
+			/>
+		{/snippet}
+	</Combobox.Input>
+{/snippet}
 
 <!-- A search field and a list, rather than `Select`'s list alone. The difference is worth a
      second component once the list runs to hundreds of rows: typeahead on a closed trigger
@@ -246,7 +391,7 @@
 		}
 	}
 	{disabled}
-	{name}
+	name={ownInput ? undefined : name}
 	required={isRequired}
 	allowDeselect={false}
 	items={rows}
@@ -258,7 +403,8 @@
 	<div
 		bind:this={box}
 		class={cn(
-			'group relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-field',
+			'group relative inline-flex min-w-0 items-center rounded-control border border-line bg-field',
+			textSizes.md,
 			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
 			'has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-focus',
 			readonly && !disabled && 'border-dashed bg-chrome',
@@ -266,151 +412,163 @@
 			className
 		)}
 	>
-		<Combobox.Input
-			bind:ref={input}
-			{...rest}
-			{...fieldAria(field, rest)}
-			aria-label={ariaLabel}
-			aria-labelledby={labelledby}
-			aria-required={isRequired ? true : undefined}
-			aria-controls={isOpen ? listId : undefined}
-			{readonly}
-			{autocomplete}
-			{placeholder}
-			oninput={(event) => {
-				typed = event.currentTarget.value;
-				// Text from a context menu or a drop arrives without a key. Opening calls `onsearch`.
-				const opening = !isOpen;
-				if (opening) open = true;
-				flushSync();
-				toTop();
-				if (!opening) onsearch?.(typed);
-				callerOninput?.(event);
-			}}
-			onclick={(event) => {
-				callerOnclick?.(event);
-				if (!event.defaultPrevented && !readonly && !fromLabel(event)) open = true;
-			}}
-			class="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint"
-		>
-			{#snippet child({ props })}
-				<input
-					{...props}
-					onkeydown={(event) => onkeydown(event, props.onkeydown as (event: KeyboardEvent) => void)}
-				/>
-			{/snippet}
-		</Combobox.Input>
-		{#if clearable && current !== '' && !disabled && !readonly}
+		{#if asButton}
+			<button
+				bind:this={button}
+				{...rest as HTMLButtonAttributes}
+				{...fieldAria(field, rest)}
+				type="button"
+				role="combobox"
+				aria-haspopup="listbox"
+				aria-expanded={isOpen}
+				aria-controls={isOpen ? listId : undefined}
+				aria-label={ariaLabel}
+				aria-labelledby={labelledby}
+				aria-required={isRequired ? true : undefined}
+				aria-readonly={readonly ? true : undefined}
+				{disabled}
+				onfocus={(event) => {
+					if (!searching) callerOnfocus?.(event as unknown as FocusOn<HTMLInputElement>);
+					searching = false;
+				}}
+				onblur={(event) => {
+					searching = isOpen;
+					if (!searching) callerOnblur?.(event as unknown as FocusOn<HTMLInputElement>);
+				}}
+				onclick={(event) => {
+					callerOnclick?.(event as unknown as Parameters<NonNullable<typeof callerOnclick>>[0]);
+					if (!event.defaultPrevented && !readonly && !fromLabel(event)) open = true;
+				}}
+				onkeydown={(event) => {
+					if (readonly || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+					event.preventDefault();
+					open = true;
+				}}
+				class={cn(
+					'h-full min-w-0 grow truncate bg-transparent pl-2 text-left text-ink outline-none disabled:cursor-not-allowed disabled:text-ink-faint',
+					// As wide as an input with its buttons, so that the choice doesn't change the width.
+					readonly
+						? 'w-[13em] pr-2'
+						: showClear
+							? 'w-[calc(13em+--spacing(14))] pr-20 touch:w-[calc(13em+2*var(--spacing-touch))]'
+							: 'w-[calc(13em+--spacing(7))] pr-8 touch:w-[calc(13em+var(--spacing-touch))]',
+					!selectedText && 'text-ink-muted'
+				)}
+			>
+				{selectedText || placeholder}
+			</button>
+		{:else}
+			{@render searchField(
+				cn(
+					textSizes.md,
+					'h-full min-w-0 flex-1 bg-transparent px-2 text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint'
+				)
+			)}
+		{/if}
+		{#if showClear}
 			<button
 				type="button"
 				aria-label={clearName}
 				onclick={clear}
-				class="mr-0.5 grid size-6 shrink-0 place-items-center rounded-control text-ink-muted hover:text-ink"
+				class={cn(
+					iconButtonClass({ size: 'sm' }),
+					asButton ? 'absolute right-8' : 'mr-0.5 shrink-0'
+				)}
 			>
-				<svg
-					viewBox="0 0 12 12"
-					class="size-3"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.4"
-					stroke-linecap="round"
-					aria-hidden="true"
-				>
-					<path d="M3 3l6 6M9 3l-6 6" />
-				</svg>
+				<XIcon size="1rem" weight="light" aria-hidden="true" />
 			</button>
 		{/if}
 		{#if !readonly}
-			<Combobox.Trigger
-				aria-label="Show the list"
-				class="grid h-full w-7 shrink-0 place-items-center text-ink-muted"
-			>
-				<!-- Drawn here for the same reason `Select` draws its own: this package depends on
-				     no icon set, and one caret is not a reason to start. -->
-				<svg
-					viewBox="0 0 12 12"
-					class="size-3 stroke-ink-muted group-has-disabled:stroke-ink-faint"
-					fill="none"
-					stroke-width="1.4"
+			{#if asButton}
+				<CaretDownIcon
+					weight="light"
 					aria-hidden="true"
+					class="pointer-events-none absolute right-2 size-4 text-ink-muted group-has-disabled:text-ink-faint"
+				/>
+			{:else}
+				<Combobox.Trigger
+					aria-label="Show the list"
+					class="grid h-full w-7 shrink-0 place-items-center text-ink-muted group-has-disabled:text-ink-faint touch:w-touch"
 				>
-					<path d="M3 4.75 6 7.75 9 4.75" />
-				</svg>
-			</Combobox.Trigger>
+					<CaretDownIcon weight="light" aria-hidden="true" class="size-4" />
+				</Combobox.Trigger>
+			{/if}
 		{/if}
 		<span class="sr-only" role="status">{isOpen ? status : ''}</span>
-		{#if isRequired && !name}
+		{#if ownInput}
 			<input
 				bind:value={() => current, (next) => (value = next)}
-				required
+				{name}
+				required={isRequired}
 				{disabled}
 				tabindex="-1"
 				aria-hidden="true"
 				class="sr-only top-0 left-0"
-				onfocus={() => input?.focus()}
+				onfocus={focusField}
 			/>
 		{/if}
 	</div>
 
 	<Combobox.Portal>
-		<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
-		     centres on it. -->
-		<Combobox.Content
-			aria-label={ariaLabel}
-			aria-labelledby={labelledby}
-			customAnchor={box}
-			align="start"
-			sideOffset={5}
-			class={cn(
-				'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
-				contentClass
-			)}
-		>
-			<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
-			{#snippet child({ props, wrapperProps })}
-				<div {...wrapperProps}>
-					<div {...props} id={listId}>
-						<Combobox.Viewport bind:ref={viewport} class="grid gap-0.5">
-							{#each rows as item, i (`${remount}:${keys[i]}`)}
-								<Combobox.Item
-									value={item.value}
-									label={item.label}
-									disabled={item.disabled}
-									onHighlight={() => {
-										if (!item.disabled) highlighted = item.value;
-									}}
-									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-accent-soft data-highlighted:text-ink data-[state=checked]:text-ink"
-								>
-									{#if row}
-										{@render row(item)}
-									{:else}
-										<span class="flex min-w-0 items-center justify-between gap-2">
-											<span class="min-w-0 truncate">{item.label}</span>
-											{#if item.note}
-												<span class="shrink-0 text-xs text-ink-muted tabular-nums">
-													{item.note}
-												</span>
-											{/if}
-										</span>
-									{/if}
-								</Combobox.Item>
-							{/each}
-						</Combobox.Viewport>
-						{#if status}
-							<span
-								class={cn(
-									'block px-2 py-1.75 text-sm text-ink-muted',
-									!loading && loadError && 'text-red'
+		{#if overlay.sheet}
+			<Combobox.ContentStatic preventScroll interactOutsideBehavior="ignore">
+				{#snippet child({ props, open: isShown })}
+					<SheetFrame
+						props={{
+							...props,
+							...rowPress(),
+							// A fixed height, so that the sheet doesn't jump as the rows are filtered.
+							style: `${props.style ?? ''}; height: var(--sheet-height)`
+						}}
+						list={{ id: listId, 'aria-label': ariaLabel, 'aria-labelledby': labelledby }}
+						open={isShown}
+						onclose={() => (open = false)}
+						title={ariaLabel ?? field?.label}
+						{closeLabel}
+						bodyClass={cn('p-2 pt-0', contentClass)}
+						layer="z-70"
+					>
+						{#snippet head()}
+							<div class="shrink-0 p-3 pb-2">
+								{@render searchField(
+									cn(
+										textSizes.md,
+										'w-full min-w-0 rounded-control border border-line bg-field px-3 text-ink placeholder:text-ink-muted',
+										invalidLook
+									),
+									// Not at once: a dialog underneath still traps the focus as this is mounted.
+									focusSoon
 								)}
-							>
-								{#if loading}<span aria-hidden="true" class="mr-2 inline-flex align-middle">
-										<Spinner />
-									</span>{/if}{status}
-							</span>
-						{/if}
+							</div>
+						{/snippet}
+						{@render list()}
+					</SheetFrame>
+				{/snippet}
+			</Combobox.ContentStatic>
+		{:else}
+			<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
+			     centres on it. -->
+			<Combobox.Content
+				aria-label={ariaLabel}
+				aria-labelledby={labelledby}
+				customAnchor={box}
+				align="start"
+				sideOffset={5}
+				class={cn(
+					'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
+					popupMotion,
+					contentClass
+				)}
+			>
+				<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
+				{#snippet child({ props, wrapperProps })}
+					<div {...wrapperProps}>
+						<div {...props} id={listId}>
+							{@render list()}
+						</div>
 					</div>
-				</div>
-			{/snippet}
-		</Combobox.Content>
+				{/snippet}
+			</Combobox.Content>
+		{/if}
 	</Combobox.Portal>
 </Combobox.Root>

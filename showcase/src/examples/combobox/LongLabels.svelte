@@ -15,5 +15,12 @@
 </script>
 
 <div class="max-w-72">
-	<Combobox {items} bind:value bind:open label="Collection" placeholder="Search collections" />
+	<Combobox
+		{items}
+		bind:value
+		bind:open
+		label="Collection"
+		placeholder="Search collections"
+		sheet={false}
+	/>
 </div>
