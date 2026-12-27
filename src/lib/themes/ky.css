@@ -15,6 +15,7 @@
 		--ky-surface-raised: light-dark(#ffffff, #1c1c1e);
 		--ky-surface-strong: light-dark(#e6e3de, #242326);
 		--ky-surface-selected: light-dark(#ffffff, #35333a);
+		--ky-surface-hover: light-dark(#f1eeea, #2a292d);
 		--ky-surface-active: light-dark(#dfdbd5, #3a383f);
 
 		--ky-ink: light-dark(#181719, #f1eff1);
@@ -31,6 +32,7 @@
 		--ky-accent-active: light-dark(#5f0f84, #7f2ba9);
 		--ky-on-accent: #ffffff;
 		--ky-accent-ink: light-dark(#7c16aa, #d590ff);
+		--ky-focus: light-dark(#7c16aa, #b55fe0);
 		--ky-link: light-dark(#245cc3, #72a3ff);
 
 		--ky-green: light-dark(#016543, #35b77e);
@@ -40,6 +42,9 @@
 		--ky-green-fill-active: light-dark(#004a30, #02613f);
 		--ky-red-fill: light-dark(#a5253d, #be3d50);
 		--ky-red-fill-active: light-dark(#80192d, #9c2f40);
+
+		--ky-amber-fill: light-dark(#734f00, #8a6100);
+		--ky-amber-fill-active: light-dark(#573b00, #6b4b00);
 
 		--ky-row-selected: light-dark(#f1e5f6, #2f1b3b);
 		--ky-row-linked: light-dark(#fbedb8, #40320f);

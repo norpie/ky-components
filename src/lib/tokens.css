@@ -65,6 +65,11 @@
 	/* The pressed segment of a control sitting on `surface-strong`. It has to stand out from
 	   `surface-strong` in both schemes, or the selected segment disappears into its track. */
 	--color-surface-selected: var(--ky-surface-selected);
+	/* The hover fill of a button that has no colour of its own. */
+	--color-surface-hover: var(
+		--ky-surface-hover,
+		color-mix(in srgb, var(--color-ink) 6%, var(--color-surface-raised))
+	);
 	/* The fill of a pressed button that has no colour of its own. */
 	--color-surface-active: var(
 		--ky-surface-active,
@@ -120,7 +125,13 @@
 		--ky-red-fill-active,
 		color-mix(in srgb, var(--color-red-fill) 78%, #000000)
 	);
-	/* Text on `green-fill` and `red-fill`. */
+	/* The fill of a warning button. */
+	--color-amber-fill: var(--ky-amber-fill, color-mix(in srgb, var(--color-amber) 60%, #000000));
+	--color-amber-fill-active: var(
+		--ky-amber-fill-active,
+		color-mix(in srgb, var(--color-amber-fill) 78%, #000000)
+	);
+	/* Text on `green-fill`, `red-fill` and `amber-fill`. */
 	--color-on-fill: var(--ky-on-fill, #ffffff);
 	/* The fill of a button that deletes or overwrites. */
 	--color-danger: var(--ky-danger, var(--color-red-fill));
@@ -231,6 +242,17 @@
 @custom-variant touch {
 	@media (max-width: 47.99rem), (pointer: coarse) {
 		@slot;
+	}
+}
+
+/* The same sizes for the library's controls. A control reads them in the one utility that sets its
+   height or text size, so that a caller's class replaces it; a `touch:` utility would win over the
+   caller's. */
+:root {
+	@variant touch {
+		--touch-size: var(--spacing-touch);
+		/* iOS zooms into a field whose text is under 16px. */
+		--touch-text: var(--text-base);
 	}
 }
 
