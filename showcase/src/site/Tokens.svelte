@@ -20,7 +20,7 @@
 		{
 			title: 'Surfaces',
 			description:
-				'Backgrounds, in order. `canvas` is the page and `chrome` is for sidebars, code blocks and read-only fields. `surface-raised` is for panels, previews and floating layers, and is drawn with a `line` border. `surface-strong` is for hover fills and tracks, `surface-selected` for the pressed segment of a segmented control and `surface-active` for a pressed button. `field` fills inputs, selects, checkboxes and radios, and `disabled` a disabled button.',
+				'Backgrounds, in order. `canvas` is the page and `chrome` is for sidebars, code blocks and read-only fields. `surface-raised` is for previews and floating layers, and is drawn with a `line` border. `surface-strong` is for hover fills and tracks, `surface-selected` for the pressed segment of a segmented control and `surface-active` for a pressed button. `field` fills inputs, selects, checkboxes and radios, and `disabled` a disabled button.',
 			match: (n) =>
 				['canvas', 'chrome', 'field', 'disabled'].includes(n) || n.startsWith('surface-')
 		},

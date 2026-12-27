@@ -57,8 +57,8 @@
 	--color-canvas: var(--ky-canvas);
 	/* Sidebars, code blocks and read-only fields: set back from the canvas. */
 	--color-chrome: var(--ky-chrome);
-	/* Panels, previews and floating layers. Always drawn with a `line` border, since in the
-	   light scheme it is the same white as the canvas. */
+	/* Previews and floating layers. Always drawn with a `line` border, since in the light
+	   scheme it is the same white as the canvas. */
 	--color-surface-raised: var(--ky-surface-raised);
 	/* Hover fills, tracks and disabled fields. */
 	--color-surface-strong: var(--ky-surface-strong);
