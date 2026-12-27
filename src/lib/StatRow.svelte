@@ -39,7 +39,7 @@
 							}
 						>
 							<Tooltip.Trigger
-								class="flex cursor-pointer items-center rounded-full text-ink-muted transition-colors hover:text-ink"
+								class="relative flex cursor-pointer items-center rounded-full text-ink-muted transition-[color] duration-fast hover:text-ink touch:after:absolute touch:after:top-1/2 touch:after:left-1/2 touch:after:size-touch touch:after:-translate-1/2"
 								aria-label="About {stat.label}"
 								onpointerdown={(event) => {
 									tapOpens = event.pointerType === 'mouse' ? undefined : opened !== stat.label;
