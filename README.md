@@ -76,7 +76,7 @@ to the store, where it wouldn't find its peers.
 | `ky-components`        | The components, `cn`, `toast`, the colour scheme (`theme`) and their types             |
 | `ky-components/market` | `OrderBook`                                                                            |
 | `ky-components/charts` | `TimeChart`, `LineChart`, `Columns`, `Donut`, `Trend`, `ChartTip` and helpers for axes |
-| `ky-components/ky`     | `Logo`, the favicon, `services`, `serviceUrl` and `ServiceSwitcher`                    |
+| `ky-components/ky`     | `Logo`, `services`, `serviceUrl`, `signInUrl`, `signOutUrl`, `ServiceSwitcher`         |
 
 `OrderBook`, `ServiceSwitcher` and `serviceUrl` can still be imported from `ky-components`; that is
 deprecated.

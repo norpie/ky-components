@@ -1766,6 +1766,23 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'sign-in-url',
+		name: 'signInUrl',
+		group: 'Helpers',
+		summary:
+			"The addresses of K/Y's sign-in service: where to send someone to sign in and come back, and where a sign-out form posts. Import them from `ky-components/ky`.",
+		components: [],
+		api: ['signInUrl', 'signOutUrl', 'PageLocation'],
+		examples: [
+			{
+				file: 'Addresses',
+				fill: true,
+				title: 'From different pages',
+				note: 'Where no origin is given and none can be derived, both are `null`.'
+			}
+		]
+	},
+	{
 		slug: 'types',
 		name: 'Types',
 		group: 'Helpers',
