@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import Menu from '../Menu.svelte';
 	import MenuItem from '../MenuItem.svelte';
 	import { cn } from '../cn.js';
@@ -53,16 +54,7 @@
 			{#if brand}<span class="font-medium text-ink">{brand}</span>{/if}
 			{currentService?.name ?? current}
 		</span>
-		<!-- Drawn here, like `Select`'s caret: this package depends on no icon set. -->
-		<svg
-			viewBox="0 0 12 12"
-			class="size-2.5 shrink-0 stroke-current"
-			fill="none"
-			stroke-width="1.6"
-			aria-hidden="true"
-		>
-			<path d="M3 4.5 6 7.5 9 4.5" />
-		</svg>
+		<CaretDownIcon size="1.1em" weight="light" class="shrink-0" aria-hidden="true" />
 	{/snippet}
 
 	{#each entries as { service, url } (service.id)}
