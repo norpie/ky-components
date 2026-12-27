@@ -323,7 +323,8 @@ export function parseVariants(css) {
 }
 
 /**
- * Exported declarations of a module, each with its JSDoc and source text.
+ * Exported declarations of a module, each with its JSDoc and source text. Of a function that is its
+ * signature.
  *
  * @param {string} source
  * @param {string} file
@@ -346,7 +347,11 @@ export function parseExports(source, file) {
 			if (ts.isIdentifier(declaration.name)) [name, kind] = [declaration.name.text, 'const'];
 		}
 		if (!name || !kind) continue;
-		found.push({ file, name, kind, doc: docOf(statement), source: statement.getText(sf) });
+		const body = ts.isFunctionDeclaration(statement) ? statement.body : undefined;
+		const text = body
+			? `${source.slice(statement.getStart(sf), body.getStart(sf)).trimEnd()};`
+			: statement.getText(sf);
+		found.push({ file, name, kind, doc: docOf(statement), source: text });
 	}
 	return found;
 }
