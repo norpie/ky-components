@@ -9,7 +9,8 @@
  * this site's own, set to `hover`, `pressed` or `focus`. The library knows nothing of it.
  */
 @custom-variant hover {
-	&[data-show='hover'] {
+	&[data-show='hover'],
+	&:where(.group\/choice):has(> [data-show='hover']) {
 		@slot;
 	}
 	@media (hover: hover) {
@@ -18,9 +19,11 @@
 		}
 	}
 }
+/* A checkbox or radio passes `data-show` to its box, and hover and press are its row's. */
 @custom-variant active {
 	&:active,
-	&[data-show='pressed'] {
+	&[data-show='pressed'],
+	&:where(.group\/choice):has(> [data-show='pressed']) {
 		@slot;
 	}
 }

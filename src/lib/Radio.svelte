@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
-	import { getField } from './field.js';
+	import { choiceHoverBorder, choiceLook, getField, loneHitArea } from './field.js';
 	import { getRadioGroup } from './radio.js';
 
 	interface Props extends Omit<
@@ -64,15 +64,17 @@
 </script>
 
 <!-- Inside a `Field` the field is the label already, and labels cannot nest. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <svelte:element
 	this={field || !hasText ? 'span' : 'label'}
 	class={cn(
-		'inline-flex items-center gap-2 text-sm text-ink',
+		'group/choice inline-grid content-center items-start gap-x-2 text-sm text-ink',
 		'has-[>:disabled]:cursor-not-allowed has-[>:disabled]:text-ink-faint',
 		// A lone circle has no text to give it a baseline, and would make a table row taller.
-		!hasText && 'align-middle',
+		hasText ? 'min-h-[var(--touch-size,auto)] grid-cols-[auto_minmax(0,1fr)]' : 'align-middle',
 		className
 	)}
+	{onclick}
 >
 	<RadioGroup.Item
 		bind:ref={box}
@@ -90,10 +92,10 @@
 			group?.focused(undefined);
 		}}
 		class={cn(
-			'group grid size-4.5 shrink-0 place-items-center rounded-full border border-ink-muted bg-field',
-			'not-disabled:data-[state=checked]:border-accent not-disabled:data-[state=checked]:bg-accent',
-			'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong',
-			group?.invalid && 'border-red ring-1 ring-red ring-inset'
+			choiceLook,
+			'rounded-full',
+			hasText ? 'mt-[calc((1lh-var(--spacing)*4.5)/2)]' : loneHitArea,
+			group?.invalid ? 'border-red ring-1 ring-red ring-inset' : choiceHoverBorder
 		)}
 	>
 		{#snippet child({ props, checked })}
@@ -113,8 +115,7 @@
 		{/snippet}
 	</RadioGroup.Item>
 	{#if hasText}
-		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-		<span id={textId} class="min-w-0 wrap-anywhere" {onclick}>
+		<span id={textId} class="min-w-0 wrap-anywhere">
 			{#if children}{@render children()}{:else}{label}{/if}
 		</span>
 	{/if}

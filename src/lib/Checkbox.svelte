@@ -3,7 +3,14 @@
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
-	import { fieldAria, getField, invalidLook } from './field.js';
+	import {
+		choiceHoverBorder,
+		choiceLook,
+		fieldAria,
+		getField,
+		invalidLook,
+		loneHitArea
+	} from './field.js';
 
 	interface Props extends Omit<
 		HTMLButtonAttributes,
@@ -14,6 +21,8 @@
 		checked?: boolean;
 		/** The text next to the box. Without it, name the box with `aria-label`. */
 		label?: string;
+		/** A second line under the label. A press on it toggles the box, and it describes it. */
+		description?: string;
 		/** Submitted with the form under this name. */
 		name?: string;
 		/** Submitted when checked. */
@@ -28,6 +37,7 @@
 	let {
 		checked = $bindable(),
 		label,
+		description,
 		name,
 		value = 'on',
 		required,
@@ -37,14 +47,23 @@
 	}: Props = $props();
 
 	const field = getField();
-	const textId = $props.id();
+	const uid = $props.id();
+	const textId = `${uid}-text`;
+	const descriptionId = `${uid}-description`;
 
 	let isRequired = $derived(required ?? field?.required ?? false);
+	let hasText = $derived(Boolean(label || description));
 	let labelledby = $derived.by(() => {
 		if (rest['aria-labelledby'] !== undefined) return rest['aria-labelledby'];
-		if (rest['aria-label'] || !field) return undefined;
+		if (rest['aria-label']) return undefined;
+		// The <label> around the box would put the description in its name.
+		if (!field) return label && description ? textId : undefined;
 		return label ? `${field.labelledby} ${textId}` : field.labelledby;
 	});
+	let aria = $derived(fieldAria(field, rest));
+	let describedby = $derived(
+		[aria['aria-describedby'], description && descriptionId].filter(Boolean).join(' ') || undefined
+	);
 	let box = $state<HTMLElement | null>(null);
 
 	function onreset(event: Event) {
@@ -59,8 +78,9 @@
 <svelte:element
 	this={field ? 'span' : 'label'}
 	class={cn(
-		'inline-flex items-center gap-2 text-sm text-ink',
-		disabled && 'cursor-not-allowed text-ink-faint',
+		'group/choice inline-grid content-center items-start gap-x-2 text-sm text-ink',
+		'has-[>:disabled]:cursor-not-allowed has-[>:disabled]:text-ink-faint',
+		hasText ? 'min-h-[var(--touch-size,auto)] grid-cols-[auto_minmax(0,1fr)]' : 'align-middle',
 		className
 	)}
 >
@@ -68,16 +88,18 @@
 		bind:ref={box}
 		bind:checked={() => checked ?? false, (next) => (checked = next)}
 		{...rest}
-		{...fieldAria(field, rest)}
+		{...aria}
 		aria-labelledby={labelledby}
+		aria-describedby={describedby}
 		{name}
 		{value}
 		required={isRequired}
 		{disabled}
 		class={cn(
-			'group grid size-4.5 shrink-0 place-items-center rounded-control border border-ink-muted bg-field',
-			'not-disabled:data-[state=checked]:border-accent not-disabled:data-[state=checked]:bg-accent',
-			'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong',
+			choiceLook,
+			choiceHoverBorder,
+			'rounded-control',
+			hasText ? 'mt-[calc((1lh-var(--spacing)*4.5)/2)]' : loneHitArea,
 			invalidLook
 		)}
 	>
@@ -91,7 +113,19 @@
 			{/if}
 		{/snippet}
 	</Checkbox.Root>
-	{#if label}<span id={textId} class="min-w-0 wrap-anywhere">{label}</span>{/if}
+	{#if hasText}
+		<span class="min-w-0 wrap-anywhere">
+			{#if label}<span id={textId} class="block">{label}</span>{/if}
+			{#if description}
+				<span
+					id={descriptionId}
+					class="block text-xs text-ink-muted group-has-[>:disabled]/choice:text-ink-faint"
+				>
+					{description}
+				</span>
+			{/if}
+		</span>
+	{/if}
 	{#if isRequired && !name}
 		<input
 			type="checkbox"

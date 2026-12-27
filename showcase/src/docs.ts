@@ -737,6 +737,17 @@ export const docs: Doc[] = [
 			'A checkbox with a label, on bits-ui, with two states. Inside a `Field` the field names it together with its own text.',
 		components: ['Checkbox'],
 		examples: [
+			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: 'Hover and press reach the box from anywhere on its row. Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library.'
+			},
+			{
+				file: 'Description',
+				title: 'Description and lone boxes',
+				note: 'A press on the `description` toggles the box. On a phone or a touch screen a box with no text is pressed over 44 px, so set such boxes 44 px apart from centre to centre (a gap of about 24 px) for each to have all of it.'
+			},
 			{ file: 'States', title: 'Bound, disabled, invalid, unlabelled' },
 			{ file: 'InField', title: 'In a required Field with an error' }
 		]
@@ -749,6 +760,12 @@ export const docs: Doc[] = [
 			'A choice of one, on bits-ui. `RadioGroup` holds the value and each `Radio` in it may sit anywhere inside, in table rows or list rows. Arrow keys move between the radios and, once one is chosen, choose; Space chooses; Tab enters and leaves the group.',
 		components: ['RadioGroup', 'Radio'],
 		examples: [
+			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: 'Hover and press reach the circle from anywhere on its row. Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library. A radio with no text is pressed over 44 px on a phone, as a `Checkbox` is, so set such radios 44 px apart from centre to centre.'
+			},
 			{ file: 'States', title: 'Bound, disabled, invalid, unlabelled' },
 			{ file: 'InField', title: 'In a required Field with an error' },
 			{
