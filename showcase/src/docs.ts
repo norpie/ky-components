@@ -1430,6 +1430,38 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'trend',
+		name: 'Trend',
+		group: 'Charts',
+		summary:
+			'A small filled line over days, with its lowest and highest value and its first and last day. `height` sets its size. Import it from `ky-components/charts`.',
+		components: ['Trend'],
+		api: ['TrendPoint'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'A month'
+			},
+			{
+				file: 'Negative',
+				fill: true,
+				title: 'Below zero'
+			},
+			{
+				file: 'Gap',
+				fill: true,
+				title: 'Days without a value',
+				note: '`formatDay` writes the days, and `noData` says what a missing value means.'
+			},
+			{
+				file: 'Few',
+				fill: true,
+				title: 'No days, one day, all zero'
+			}
+		]
+	},
+	{
 		slug: 'chart-tip',
 		name: 'ChartTip',
 		group: 'Charts',
