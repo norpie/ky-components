@@ -122,8 +122,9 @@ radii included. Text on the accent is white unless you set `--ky-on-accent`.
 [`neutral.css`](src/lib/themes/neutral.css) is a complete example. The values are plain custom
 properties, so they can also be changed on the root element at runtime.
 
-`base.css` has the rules for the whole page. A host may leave it out, but then has to set
-`color-scheme` itself, which `light-dark()` needs.
+`base.css` has the rules for the whole page. A host may leave it out, but then needs its own
+`color-scheme`, which `light-dark()` reads, its own `data-theme` rules if it uses the theme switch, and a
+focus style for buttons, inputs and tabs.
 
 ### Light and dark
 
