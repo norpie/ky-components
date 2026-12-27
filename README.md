@@ -88,8 +88,10 @@ npm ci
 npm run dev       # http://127.0.0.1:5175/
 ```
 
-The package has no icon set. Components that show an icon take any component that accepts `size` and
-`weight`, as those of [phosphor-svelte](https://github.com/haruaki07/phosphor-svelte) do.
+The components draw their own icons with
+[phosphor-svelte](https://github.com/haruaki07/phosphor-svelte), which comes with the package. One
+that shows an icon of yours takes any component that accepts `size` and `weight`, as those do. Import
+them one by one (`phosphor-svelte/lib/PlusIcon`), so that the build takes only the ones you use.
 
 ## Themes
 
