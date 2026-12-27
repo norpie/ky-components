@@ -683,9 +683,15 @@ export const docs: Doc[] = [
 		name: 'Pager',
 		group: 'Navigation',
 		summary:
-			'First page and Next page, for a list read by cursor, or with `page` and `pages` Previous page and a "Page 3 of 12" count. A URL makes a control a link and a function makes it a button; without either it is disabled.',
+			'First page and Next page, for a list read by cursor; with `page` and `pages` Previous page and a "Page 3 of 12" count; or with `offset`, `limit` and `total` "1 to 11 of 214" and icon buttons. A URL makes a control a link and a function makes it a button; without either it is disabled.',
 		components: ['Pager'],
 		examples: [
+			{
+				file: 'Offset',
+				fill: true,
+				title: 'By offset',
+				note: 'First and Last appear with more than two pages, and one page draws nothing. An offset past the end goes back to the last page.'
+			},
 			{
 				file: 'Callbacks',
 				title: 'With callbacks',
