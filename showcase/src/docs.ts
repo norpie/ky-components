@@ -1247,12 +1247,18 @@ export const docs: Doc[] = [
 		name: 'EmptyState',
 		group: 'Feedback',
 		summary:
-			'A sentence, with an optional title and action, where a list or table has nothing to show. Left-aligned. The title is a heading: `as` picks its level without changing its size.',
+			'A sentence, with an optional title, icon and actions, where a list or table has nothing to show. It has no padding at the sides, so it starts where the content around it does. The title is a heading: `as` picks its level without changing its size.',
 		components: ['EmptyState'],
 		examples: [
 			{ file: 'SentenceOnly', fill: true, title: 'Sentence only' },
 			{ file: 'WithTitle', fill: true, title: 'Title, sentence and action' },
-			{ file: 'InPanel', fill: true, title: 'Inside a panel' }
+			{ file: 'InPanel', fill: true, title: 'Inside a panel' },
+			{
+				file: 'WithIcon',
+				fill: true,
+				title: 'With an icon and two actions',
+				note: 'The actions wrap when the row is too narrow.'
+			}
 		]
 	},
 	{
