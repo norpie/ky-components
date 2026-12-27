@@ -84,13 +84,12 @@
 					<FunnelSimpleIcon size={20} weight="light" aria-hidden="true" />
 					{filterCount > 0 ? `${filterLabel} (${filterCount})` : filterLabel}
 				</Button>
-				<!-- Drawn once, so that a filter keeps its state when the window is resized. From `md`
-				     the box is gone and what is in it stands in the row. -->
+				<!-- Drawn once, so that a filter keeps its state when the window is resized. -->
 				<div
 					id={panelId}
 					class={cn(
 						open ? 'flex w-full min-w-0 flex-col gap-2' : 'hidden',
-						'max-md:*:min-h-touch max-md:*:w-full max-md:[&_[role=group]]:flex max-md:[&_[role=group]>button]:min-h-10 max-md:[&_[role=group]>button]:min-w-0 max-md:[&_[role=group]>button]:flex-1 max-md:[&_[role=group]>button]:wrap-anywhere',
+						'max-md:*:min-h-touch max-md:*:w-full max-md:[&_[role=group]]:flex max-md:[&_[role=group]>button]:min-h-touch max-md:[&_[role=group]>button]:min-w-0 max-md:[&_[role=group]>button]:flex-1 max-md:[&_[role=group]>button]:wrap-anywhere',
 						'md:contents'
 					)}
 				>
