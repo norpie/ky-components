@@ -107,6 +107,40 @@ The components draw their own icons with
 that shows an icon of yours takes any component that accepts `size` and `weight`, as those do. Import
 them one by one (`phosphor-svelte/lib/PlusIcon`), so that the build takes only the ones you use.
 
+## On a phone
+
+On a narrow window or a touch screen, `Menu`, `Select`, `Combobox`, `Popover` and `Modal` open as a sheet
+from the bottom edge. Pass `sheet={false}` to keep one as it is on a desktop. Back closes them,
+the sidebar's drawer and `CommandPalette`, which `history={false}` turns off. Pass that too where `open`
+follows an entry you added to the history yourself, as with SvelteKit's shallow routing.
+
+SvelteKit keeps its own record of the browser's history, so give the library Kit's way of adding an entry,
+once, in the root layout:
+
+```svelte
+<script>
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { backStack } from 'ky-components';
+
+	onMount(() =>
+		backStack.configure({
+			push: (state) => goto('', { shallow: true, state: { ...page.state, ...state } })
+		})
+	);
+</script>
+```
+
+SvelteKit 2 has `pushState('', { ...page.state, ...state })` for it, from `$app/navigation`.
+
+For `confirm()`, mount one `<ConfirmHost />` in the root layout, next to the `Toaster`.
+
+A bar of your own at the window's bottom edge sets its height, safe area included, as
+`--bottom-bar-height` on the root element, and removes it when it goes. Toasts and `AppShell`'s content keep
+clear of it. `SaveBar` does this by itself. The safe areas are zero unless the page's viewport tag has
+`viewport-fit=cover`.
+
 ## Themes
 
 `styles.css` is the library in K/Y's own theme. To use another, import the parts instead. The

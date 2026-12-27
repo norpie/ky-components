@@ -201,6 +201,24 @@ shrink with a theme.
 - **Reduced motion** is `base.css`'s too: only colours and opacity still transition. An animation
   that only fades stays with `data-reduced-motion="keep"`.
 
+## Overlays
+
+- **One component, two forms.** `createOverlay` decides on opening whether an overlay is a sheet, and
+  keeps that until it has closed. The sheet is bits-ui's `ContentStatic` inside `SheetFrame`, the floating
+  form its `Content`. What the two share, such as the rows, is a snippet drawn in either.
+- **Rows in a sheet** get their size from `in-data-sheet:`. `touch:` would also grow the ones in a menu
+  that was asked to stay floating.
+- **Motion is CSS transitions**, from `overlayMotion.ts`: `starting:` for entering, `data-[state=closed]:`
+  for leaving. bits-ui waits for the transitions of the content element itself, not for those inside it.
+  Under reduced motion only the fade is left.
+- **The back stack never goes back by itself.** An overlay closed some other way leaves its history entry
+  for the next one, and a later Back skips it. Going back at once could undo the navigation that the same
+  press started.
+- **`--bottom-bar-height`** on the root element is how tall the bar at the window's bottom is, set by
+  `bottomBar.ts`. Whatever sits or scrolls at the bottom reads it with a fallback of `0px`.
+- **No comments among a tag's attributes.** Svelte 5.33, the oldest the package allows, can't read them,
+  and the check here runs on a newer one.
+
 ## What does not belong here
 
 Anything that names a product, outside `ky`. An application's currency format, its member shell,

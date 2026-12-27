@@ -1831,7 +1831,7 @@ export const docs: Doc[] = [
 		name: 'backStack',
 		group: 'Helpers',
 		summary:
-			"Makes the browser's or the phone's Back close the overlay on top instead of leaving the page. `Sheet` uses it by itself. A SvelteKit app gives `backStack.configure` Kit's own way of adding an entry, once.",
+			"Makes the browser's or the phone's Back close the overlay on top instead of leaving the page. Sheets, the phone drawer and `CommandPalette` use it by themselves. A SvelteKit app gives `backStack.configure` Kit's own way of adding an entry, once.",
 		components: [],
 		api: ['backStack', 'BackStackOptions'],
 		examples: [
