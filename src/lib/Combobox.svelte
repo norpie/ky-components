@@ -260,7 +260,7 @@
 		class={cn(
 			'group relative inline-flex h-9 min-w-0 items-center rounded-control border border-line bg-field',
 			'focus-within:border-line-strong has-disabled:cursor-not-allowed has-disabled:bg-surface-strong',
-			'has-[[aria-invalid=true]:focus]:outline-2 has-[[aria-invalid=true]:focus]:outline-offset-2 has-[[aria-invalid=true]:focus]:outline-focus',
+			'has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-focus',
 			readonly && !disabled && 'border-dashed bg-chrome',
 			invalidWithin,
 			className
