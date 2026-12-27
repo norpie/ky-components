@@ -2,6 +2,7 @@
 	import { mergeProps, Tooltip } from 'bits-ui';
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
+	import { popupMotion } from './overlayMotion.js';
 	import { getSidebar, initial } from './sidebar.js';
 	import type { IconProps, SidebarCountTone, SidebarTone } from './types.js';
 
@@ -53,7 +54,7 @@
 
 	const rowClass = $derived(
 		cn(
-			'flex w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+			'flex min-h-[var(--touch-size,auto)] w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-sm',
 			sidebar.rail && 'justify-center',
 			active ? activeClass[tone] : 'text-ink-muted hover:bg-surface-strong hover:text-ink',
 			!href && 'cursor-pointer'
@@ -140,7 +141,10 @@
 		<Tooltip.Content
 			side="right"
 			sideOffset={8}
-			class="z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
+			class={cn(
+				'z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel',
+				popupMotion
+			)}
 		>
 			{tooltip ?? label}
 			{#if shown}<span class="ml-2 text-ink-muted tabular-nums">{countText}</span>{/if}

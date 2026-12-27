@@ -722,7 +722,7 @@ export const docs: Doc[] = [
 		name: 'Sidebar',
 		group: 'Navigation',
 		summary:
-			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A switcher and a collapse toggle go in its header and footer.',
+			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A switcher and a collapse toggle go in its header and footer. Back closes the drawer, unless `history` is false.',
 		components: ['Sidebar', 'SidebarSwitcher', 'SidebarToggle'],
 		api: ['SidebarLink', 'SidebarGroup', 'SidebarTone', 'SidebarCountTone', 'SwitcherEntry'],
 		examples: [

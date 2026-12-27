@@ -44,9 +44,12 @@
 </script>
 
 {#if header}
-	<div class="p-3">{@render header()}</div>
+	<div class={cn('p-3', rail && 'touch:px-1.5')}>{@render header()}</div>
 {/if}
-<nav aria-label={label} class={cn('flex-1 overflow-y-auto p-3', header && 'pt-0')}>
+<nav
+	aria-label={label}
+	class={cn('flex-1 overflow-y-auto p-3', header && 'pt-0', rail && 'touch:px-1.5')}
+>
 	<div class={cn('flex flex-col', rail ? 'gap-2' : 'gap-5')}>
 		{#each visible as group, index (index)}
 			{@const keys = rowKeys(group.links.map(({ href }) => ({ value: href })))}
@@ -80,5 +83,5 @@
 	</div>
 </nav>
 {#if footer}
-	<div class="border-t border-line p-3">{@render footer()}</div>
+	<div class={cn('border-t border-line p-3', rail && 'touch:px-1.5')}>{@render footer()}</div>
 {/if}

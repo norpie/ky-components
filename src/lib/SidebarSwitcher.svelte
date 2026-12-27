@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
+	import CaretUpDownIcon from 'phosphor-svelte/lib/CaretUpDownIcon';
+	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
 	import { cn } from './cn.js';
 	import MenuContent from './MenuContent.svelte';
 	import MenuItem from './MenuItem.svelte';
@@ -58,8 +60,8 @@
 		bind:ref={button}
 		aria-label={sidebar.rail ? (current ? `${label}: ${current.label}` : label) : undefined}
 		class={cn(
-			'flex min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
-			sidebar.rail ? 'mx-auto p-0.5' : 'w-full p-1.5'
+			'flex min-h-[var(--touch-size,auto)] min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong',
+			sidebar.rail ? 'mx-auto min-w-[var(--touch-size,auto)] justify-center p-0.5' : 'w-full p-1.5'
 		)}
 	>
 		<span
@@ -80,20 +82,7 @@
 					<span class="truncate text-xs text-ink-muted">{current.detail}</span>
 				{/if}
 			</span>
-			<svg
-				class="shrink-0 text-ink-muted"
-				width="1em"
-				height="1em"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				<path d="m8 9.5 4-4 4 4M8 14.5l4 4 4-4" />
-			</svg>
+			<CaretUpDownIcon weight="light" aria-hidden="true" class="shrink-0 text-ink-muted" />
 		{/if}
 	</DropdownMenu.Trigger>
 	<MenuContent
@@ -143,18 +132,7 @@
 				<span
 					class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink-muted in-data-sheet:size-8"
 				>
-					<svg
-						width="14"
-						height="14"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.5"
-						stroke-linecap="round"
-						aria-hidden="true"
-					>
-						<path d="M12 5v14M5 12h14" />
-					</svg>
+					<PlusIcon size={14} weight="light" aria-hidden="true" />
 				</span>
 				{add.label}
 			</MenuItem>

@@ -1,7 +1,7 @@
 <script lang="ts">
+	import SidebarSimpleIcon from 'phosphor-svelte/lib/SidebarSimpleIcon';
 	import { getSidebar } from './sidebar.js';
 	import SidebarItem from './SidebarItem.svelte';
-	import SidebarToggleIcon from './SidebarToggleIcon.svelte';
 
 	const sidebar = getSidebar();
 </script>
@@ -9,7 +9,7 @@
 {#if !sidebar.drawer}
 	<SidebarItem
 		label="Collapse"
-		icon={SidebarToggleIcon}
+		icon={SidebarSimpleIcon}
 		aria-label={sidebar.collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 		tooltip="Expand sidebar"
 		onclick={() => sidebar.toggle()}
