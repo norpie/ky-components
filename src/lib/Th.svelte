@@ -50,10 +50,18 @@
 	export function phoneCell(phone: PhoneCell | undefined, colspan: number): string {
 		if (!phone && colspan < 2) return 'max-md:hidden';
 		return cn(
-			'max-md:block max-md:h-auto max-md:border-0 max-md:p-0 max-md:font-sans max-md:tabular-nums max-md:first:pl-0 max-md:last:pr-0',
+			'max-md:block max-md:h-auto max-md:border-0 max-md:p-0 max-md:font-sans max-md:tabular-nums',
 			phone ? places[phone] : 'max-md:col-span-full'
 		);
 	}
+
+	/**
+	 * A cell's padding, wider at the table's edges. Through variables, since a `first:pl-3` would win
+	 * over a caller's `p-0`. The last column has it too: a vertical scrollbar lands on that edge, and
+	 * an overlay one paints over the digits rather than taking width from them.
+	 */
+	export const padding =
+		'py-1.5 pr-(--cell-end) pl-(--cell-start) [--cell-end:--spacing(2)] [--cell-start:--spacing(2)] first:[--cell-start:--spacing(3)] last:[--cell-end:--spacing(3)]';
 
 	/**
 	 * Cuts a body cell's text in such a table. The margin, as wide as the cell's own padding, keeps a
@@ -107,11 +115,10 @@
 <th
 	{scope}
 	class={cn(
+		padding,
 		scope === 'row'
-			? 'h-touch border-t border-line px-2 py-1.5 font-normal wrap-break-word text-ink first:pl-3 last:pr-3'
-			: // The last column keeps its padding: a vertical scrollbar lands on that edge, and an
-				// overlay one paints over the digits rather than taking width from them.
-				'sticky top-0 z-1 h-touch bg-canvas px-2 py-1.5 text-xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-3 last:pr-3 aria-[sort=ascending]:font-medium aria-[sort=ascending]:text-ink aria-[sort=descending]:font-medium aria-[sort=descending]:text-ink',
+			? 'h-touch border-t border-line font-normal wrap-break-word text-ink'
+			: 'sticky top-0 z-1 h-touch bg-canvas text-xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] aria-[sort=ascending]:font-medium aria-[sort=ascending]:text-ink aria-[sort=descending]:font-medium aria-[sort=descending]:text-ink',
 		scope !== 'row' && surface?.() === 'raised' && 'bg-surface-raised',
 		align === 'right' ? 'text-right' : 'text-left',
 		sized() && (scope === 'row' ? cut : 'overflow-clip text-ellipsis'),
