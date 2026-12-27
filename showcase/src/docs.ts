@@ -1035,6 +1035,19 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'toolbar',
+		name: 'Toolbar',
+		group: 'Data',
+		summary:
+			"A list page's head: search, filters, order and how many there are. Under the `md` breakpoint the filters and order open below the row, from a button that counts the filters.",
+		components: ['Toolbar'],
+		examples: [
+			{ file: 'Items', fill: true, page: true, title: 'A list page' },
+			{ file: 'Repairs', fill: true, title: 'A short list, with an action' },
+			{ file: 'Empty', fill: true, title: 'Nothing found' }
+		]
+	},
+	{
 		slug: 'table',
 		name: 'Table',
 		group: 'Data',

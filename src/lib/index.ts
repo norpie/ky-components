@@ -73,6 +73,7 @@ export { default as TextAction } from './TextAction.svelte';
 export { default as Th } from './Th.svelte';
 export { default as ThemeMenuGroup } from './ThemeMenuGroup.svelte';
 export { default as Toaster } from './Toaster.svelte';
+export { default as Toolbar } from './Toolbar.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { createDraft, type Draft } from './draft.svelte.js';
