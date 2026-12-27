@@ -7,6 +7,8 @@ export default {
 	compilerOptions: {
 		// Every component here is written in runes. There is no legacy mode to fall back to
 		// and no version of this package that should compile as if there were.
-		runes: true
+		runes: true,
+		// What replaces `{@const}` came long after 5.33, the oldest Svelte the package allows.
+		warningFilter: (warning) => warning.code !== 'const_tag_deprecated'
 	}
 };
