@@ -25,7 +25,7 @@
 <a
 	{...rest}
 	class={cn(
-		'rounded-control wrap-anywhere transition-colors duration-fast',
+		'rounded-control wrap-anywhere transition-[color] duration-fast',
 		tones[tone],
 		'underline-offset-2 hover:underline',
 		className

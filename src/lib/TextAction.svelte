@@ -56,7 +56,7 @@
 		disabled={disabled && !busy}
 		aria-disabled={busy ? 'true' : ariaDisabled}
 		class={cn(
-			'min-h-[var(--touch-size,auto)] rounded-control py-0.75 text-sm transition-colors duration-fast',
+			'min-h-[var(--touch-size,auto)] rounded-control py-0.75 text-sm transition-[color] duration-fast',
 			tones[tone].rest,
 			busy ? waiting : [tones[tone].live, 'disabled:text-ink-faint'],
 			className
