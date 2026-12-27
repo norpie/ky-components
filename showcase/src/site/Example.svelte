@@ -83,8 +83,12 @@
 				{#if Live}<Live />{/if}
 			</div>
 		{:else if open}
-			<!-- [contain:layout] makes the box the containing block of the overlays' position: fixed. -->
-			<div bind:this={box} class={cn('p-6 [contain:layout]', openHeights[openHeight])}>
+			<!-- [contain:layout] makes the box the containing block of the overlays' position: fixed,
+			     and what slides in from its edge stays inside it. -->
+			<div
+				bind:this={box}
+				class={cn('overflow-clip p-6 [contain:layout]', openHeights[openHeight])}
+			>
 				{#if box && Live}
 					<BitsConfig defaultPortalTo={box}><Live /></BitsConfig>
 				{/if}
