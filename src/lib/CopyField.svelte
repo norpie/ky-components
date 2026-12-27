@@ -88,7 +88,7 @@
 		label={message ?? copyLabel}
 		icon={outcome?.done ? CheckIcon : CopyIcon}
 		bind:tooltipOpen
-		class="size-9 shrink-0"
+		size="md"
 		keepTooltipOnClick
 		onclick={copy}
 	/>

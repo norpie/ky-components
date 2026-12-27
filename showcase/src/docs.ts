@@ -113,11 +113,23 @@ export const docs: Doc[] = [
 		name: 'IconButton',
 		group: 'Actions',
 		summary:
-			'A square icon button for rails and toolbars. Its label is its tooltip and its accessible name, so it needs a `TooltipProvider` above it.',
+			'A square or round icon button for rails, toolbars and, as `overlay`, pictures and videos. Its label is its tooltip and its accessible name, so it needs a `TooltipProvider` above it.',
 		components: ['IconButton'],
 		api: ['IconProps'],
 		examples: [
-			{ file: 'Basic', title: 'States', note: 'Active, inactive and disabled.' },
+			{ file: 'Basic', title: 'Active and disabled', note: 'Press one to make it the active one.' },
+			{
+				file: 'States',
+				title: 'States',
+				fill: true,
+				note: 'Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library. A busy button keeps its focus. A phone or a touch screen makes every one at least 44 px square.'
+			},
+			{
+				file: 'RoundOverlay',
+				title: 'Round and overlay',
+				fill: true,
+				note: '`round` for a circle and `variant="overlay"` on a picture or a video. The first four on the picture are Rest, Hover, Pressed and Focus, held still by `data-show`, which is the site\'s own.'
+			},
 			{ file: 'ShowLabel', title: 'With the label shown', note: 'Set the width with `class`.' },
 			{
 				file: 'Expanded',

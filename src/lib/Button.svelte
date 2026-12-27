@@ -1,7 +1,9 @@
 <script lang="ts" generics="Href extends string | undefined = undefined">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+	import { ignorePress, waiting } from './busy.js';
 	import { cn } from './cn.js';
+	import { overlayLook } from './overlayLook.js';
 	import Spinner from './Spinner.svelte';
 
 	type Variant =
@@ -146,22 +148,16 @@
 			),
 			...filled
 		},
-		// The focus ring is drawn in `on-overlay`, since the accent can vanish on a picture.
 		overlay: {
-			rest: 'border-on-overlay/40 bg-overlay-strong text-on-overlay focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-on-overlay',
-			live: 'enabled:hover:bg-[color-mix(in_srgb,var(--color-on-overlay)_15%,var(--color-overlay-strong))] [&[href]]:hover:bg-[color-mix(in_srgb,var(--color-on-overlay)_15%,var(--color-overlay-strong))] enabled:active:bg-[color-mix(in_srgb,var(--color-on-overlay)_28%,var(--color-overlay-strong))] [&[href]]:active:bg-[color-mix(in_srgb,var(--color-on-overlay)_28%,var(--color-overlay-strong))]',
-			off: 'text-on-overlay/50',
-			disabled: 'disabled:bg-overlay-strong disabled:text-on-overlay/50'
+			rest: overlayLook.rest,
+			live: cn(overlayLook.hover, overlayLook.pressed),
+			off: overlayLook.off,
+			disabled: overlayLook.disabled
 		}
 	};
 
 	const press =
 		'enabled:motion-safe:active:scale-[0.98] [&[href]]:motion-safe:active:scale-[0.98] disabled:cursor-not-allowed';
-	// The label stays in place, unseen, so that the width holds and the name is still read. Forced
-	// colours paint the text whatever its fill, so it shows there in place of the spinner.
-	const waiting =
-		'relative cursor-progress not-forced-colors:[-webkit-text-fill-color:transparent] not-forced-colors:[&>:not([data-spinner])]:opacity-0';
-
 	const isLink = $derived(href !== undefined);
 	// The native attribute would drop the focus that a busy button keeps.
 	const unavailable = $derived(disabled && !busy);
@@ -181,13 +177,6 @@
 			className
 		);
 	});
-
-	// In the capture phase, so that it also comes before the caller's own handlers. Enter in a form's
-	// field arrives here too, as a click on its submit button.
-	function ignore(event: Event) {
-		event.preventDefault();
-		event.stopImmediatePropagation();
-	}
 </script>
 
 {#snippet spinner()}
@@ -211,7 +200,7 @@
 		role={unavailable ? 'link' : anchor.role}
 		aria-disabled={busy || unavailable ? 'true' : ariaDisabled}
 		onclick={unavailable ? undefined : anchor.onclick}
-		onclickcapture={busy ? ignore : anchor.onclickcapture}
+		onclickcapture={busy ? ignorePress : anchor.onclickcapture}
 		class={classes}
 	>
 		{@render spinner()}{@render children()}
@@ -224,7 +213,7 @@
 		aria-disabled={busy ? 'true' : ariaDisabled}
 		class={classes}
 		{...button}
-		onclickcapture={busy ? ignore : button.onclickcapture}
+		onclickcapture={busy ? ignorePress : button.onclickcapture}
 	>
 		{@render spinner()}{@render children()}
 	</button>

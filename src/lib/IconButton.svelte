@@ -2,8 +2,10 @@
 	import { Tooltip } from 'bits-ui';
 	import { onMount, type Component } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+	import { ignorePress } from './busy.js';
 	import { cn } from './cn.js';
-	import { iconButtonClass } from './iconButton.js';
+	import { iconButtonLook } from './iconButton.js';
+	import Spinner from './Spinner.svelte';
 	import type { IconProps, SidebarCountTone } from './types.js';
 
 	// The name and the content come from `label` and `icon`.
@@ -18,6 +20,19 @@
 		disabled?: boolean;
 		/** `sm` and `md` are as tall as `Button`'s two sizes. */
 		size?: 'sm' | 'md' | 'lg';
+		/** `overlay` is for a button on a picture or a video. */
+		variant?: 'ghost' | 'overlay';
+		round?: boolean;
+		/**
+		 * The action is running: a spinner takes the icon's place and clicks do nothing. The button
+		 * keeps its focus, which `disabled` would drop.
+		 */
+		busy?: boolean;
+		/**
+		 * Announced while busy. Pass `busy` from the start, as `false`, so that the region that
+		 * announces it is already there.
+		 */
+		busyText?: string;
 		/** Renders a link with the button's look, which then takes the attributes of an `<a>`. */
 		href?: Href;
 		/**
@@ -50,6 +65,10 @@
 		showLabel = false,
 		disabled = false,
 		size = 'lg',
+		variant = 'ghost',
+		round = false,
+		busy,
+		busyText = 'Working…',
 		href,
 		count,
 		countLabel,
@@ -73,10 +92,12 @@
 
 	const isLink = $derived(href !== undefined);
 	const ariaDisabled = $derived(own['aria-disabled']);
+	// The native attribute would drop the focus that a busy button keeps.
+	const unavailable = $derived(disabled && !busy);
 	// Off, but not by the native attribute that `disabled:` reads.
 	const off = $derived((isLink && disabled) || ariaDisabled === true || ariaDisabled === 'true');
 	const classes = $derived(
-		cn(iconButtonClass({ active, showLabel, size, disabled: off }), className)
+		cn(iconButtonLook({ active, showLabel, size, variant, round, busy, disabled: off }), className)
 	);
 
 	const shown = $derived(count !== undefined && count > 0);
@@ -101,8 +122,17 @@
 </script>
 
 {#snippet content()}
-	<span aria-hidden="true" class={cn('shrink-0', shown && !showLabel && 'relative')}>
-		<Icon size={size === 'sm' ? 16 : 19} weight="light" />
+	<span aria-hidden="true" class="relative shrink-0">
+		<span class={cn('flex', busy && 'opacity-0')}>
+			<Icon size={size === 'sm' ? 16 : 19} weight="light" />
+		</span>
+		{#if busy}
+			<span class="absolute inset-0 flex items-center justify-center">
+				<Spinner
+					class={cn('border-current/40 border-t-current', size === 'sm' ? 'size-3.5' : 'size-4')}
+				/>
+			</span>
+		{/if}
 		{#if shown && !showLabel}
 			<span
 				aria-hidden="true"
@@ -145,28 +175,37 @@
 >
 	<!-- The `child` snippet gets the caller's attributes merged with the tooltip's, so that another
 	     trigger's handlers, id and attachments work beside them. -->
-	<Tooltip.Trigger {...own as Tooltip.TriggerProps} class={classes} {disabled} aria-label={name}>
+	<Tooltip.Trigger
+		{...own as Tooltip.TriggerProps}
+		class={classes}
+		disabled={unavailable}
+		aria-label={name}
+	>
 		{#snippet child({ props })}
 			{#if isLink}
 				{@const anchor = linkProps(props) as HTMLAnchorAttributes}
 				<a
 					{...anchor}
 					type={linkType}
-					href={disabled ? undefined : href}
-					role={disabled ? 'link' : anchor.role}
-					aria-disabled={disabled ? 'true' : anchor['aria-disabled']}
+					href={unavailable ? undefined : href}
+					role={unavailable ? 'link' : anchor.role}
+					aria-disabled={busy || unavailable ? 'true' : anchor['aria-disabled']}
 					aria-current={(own['aria-current'] as HTMLAnchorAttributes['aria-current']) ??
 						(active ? 'page' : undefined)}
 					aria-describedby={describedBy(props['aria-describedby'])}
 					data-state={own['data-state'] ?? props['data-state']}
-					tabindex={disabled ? undefined : anchor.tabindex}
-					onclick={disabled ? undefined : anchor.onclick}
+					tabindex={unavailable ? undefined : anchor.tabindex}
+					onclick={unavailable ? undefined : anchor.onclick}
+					onclickcapture={busy ? ignorePress : anchor.onclickcapture}
 				>
 					{@render content()}
 				</a>
 			{:else}
+				{@const button = props as HTMLButtonAttributes}
 				<button
-					{...props}
+					{...button}
+					aria-disabled={busy ? 'true' : button['aria-disabled']}
+					onclickcapture={busy ? ignorePress : button.onclickcapture}
 					aria-describedby={describedBy(props['aria-describedby'])}
 					data-state={own['data-state'] ?? props['data-state']}
 				>
@@ -188,4 +227,6 @@
 			</Tooltip.Content>
 		</Tooltip.Portal>
 	{/if}
-</Tooltip.Root>
+</Tooltip.Root>{#if busy !== undefined}
+	<span role="status" class="sr-only">{busy ? busyText : ''}</span>
+{/if}
