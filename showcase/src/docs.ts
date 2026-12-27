@@ -1992,6 +1992,28 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', title: 'Holding two pills', fill: true }]
 	},
 	{
+		slug: 'player-pill',
+		name: 'PlayerPill',
+		group: 'Media',
+		summary:
+			'What is playing, as a pill with buttons to pause and go on. It can take a picture’s colour and stay readable. With buttons it needs a `TooltipProvider`. Import it from `ky-components/media`.',
+		components: ['PlayerPill'],
+		examples: [
+			{ file: 'Playing', title: 'Playing' },
+			{
+				file: 'Book',
+				title: 'A book, and what goes wrong',
+				note: '`actions` sits after the play button. `error` takes the place of the line under the title and the tint, and is announced.'
+			},
+			{ file: 'Tints', title: 'Tinted' },
+			{
+				file: 'Link',
+				title: 'Without buttons',
+				note: 'Without `onplaypause` and `onnext` it is one link.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
