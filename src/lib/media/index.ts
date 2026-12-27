@@ -7,4 +7,5 @@ export { default as Equaliser } from './Equaliser.svelte';
 export { default as SkipButton } from './SkipButton.svelte';
 export { default as VolumeControl } from './VolumeControl.svelte';
 export { default as SeekBar } from './SeekBar.svelte';
+export { default as ChapterList } from './ChapterList.svelte';
 export type { Chapter, CoverShape, JumpMark, SeekImages } from './types.js';

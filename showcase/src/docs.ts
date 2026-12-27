@@ -1919,6 +1919,19 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'chapter-list',
+		name: 'ChapterList',
+		group: 'Media',
+		summary:
+			'The chapters of a film or a book, with the current one marked. Its box scrolls to it, unless the reader has scrolled away. Import it from `ky-components/media`.',
+		components: ['ChapterList'],
+		api: ['Chapter'],
+		examples: [
+			{ file: 'Basic', title: 'In a box', fill: true },
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
