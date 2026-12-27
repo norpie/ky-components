@@ -136,7 +136,7 @@
 		},
 		danger: {
 			rest: 'border-red/45 text-red',
-			live: 'enabled:hover:border-red [&[href]]:hover:border-red enabled:hover:bg-red/9 [&[href]]:hover:bg-red/9 enabled:active:bg-red/20 [&[href]]:active:bg-red/20',
+			live: 'enabled:hover:border-red [&[href]]:hover:border-red enabled:hover:bg-red/9 [&[href]]:hover:bg-red/9 enabled:active:bg-red/17 [&[href]]:active:bg-red/17',
 			...outlined
 		},
 		'danger-solid': {
