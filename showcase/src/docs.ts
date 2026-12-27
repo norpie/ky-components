@@ -1162,6 +1162,12 @@ export const docs: Doc[] = [
 		components: ['RowList', 'RowItem'],
 		examples: [
 			{
+				file: 'Figures',
+				fill: true,
+				title: 'With figures',
+				note: '`value` and `note` at the end of the row, and `pressable` rows of a `bleed` list.'
+			},
+			{
 				file: 'Basic',
 				fill: true,
 				title: 'A worklist',

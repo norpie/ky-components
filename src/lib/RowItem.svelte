@@ -2,8 +2,9 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLLiAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
+	import { isPassedOn, linkedRow, pressRow, ringRow, rowClass, unringRow } from './row.js';
 
-	interface Props extends HTMLLiAttributes {
+	interface Props extends Omit<HTMLLiAttributes, 'value'> {
 		/** The row's name. It is the only link in the row, and only when `href` is set. */
 		title: string;
 		/** Makes the title a link. */
@@ -12,22 +13,96 @@
 		meta?: string[];
 		/** Drawn after the title on its line, such as a `StatusBadge`. */
 		badge?: Snippet;
+		/** The row's figure, at its end. */
+		value?: string | Snippet;
+		/** The line under the figure. */
+		note?: string | Snippet;
+		/** Tinted until it is unset, and marked with `data-selected`. */
+		selected?: boolean;
+		/**
+		 * The row that a link led to. When it turns true, or is at mount, the row is scrolled to the
+		 * middle, takes the focus and is tinted for three seconds.
+		 */
+		linked?: boolean;
+		/**
+		 * A press anywhere in the row, but on a control or selected text, presses the title's link,
+		 * with the modifier keys held. The focus ring of that link goes round the row.
+		 */
+		pressable?: boolean;
 		/** Trailing, vertically centred and never shrunk: a button or a `TextAction`. */
 		action?: Snippet;
 		/** Extra body under the meta line. */
 		children?: Snippet;
 	}
 
-	let { title, href, meta, badge, action, children, class: className, ...rest }: Props = $props();
+	let {
+		title,
+		href,
+		meta,
+		badge,
+		value,
+		note,
+		selected = false,
+		linked = false,
+		pressable = false,
+		action,
+		children,
+		tabindex,
+		onclick,
+		onfocusin,
+		onfocusout,
+		class: className,
+		...rest
+	}: Props = $props();
+
+	// Kept once it was linked: taking `tabindex` away from a focused row would drop its focus.
+	let wasLinked = false;
+	const focusable = $derived.by(() => {
+		if (linked) wasLinked = true;
+		return wasLinked;
+	});
+
+	type RowEvent<E> = E & { currentTarget: EventTarget & HTMLLIElement };
+
+	function click(event: RowEvent<MouseEvent>) {
+		if (isPassedOn(event)) return;
+		onclick?.(event);
+		if (pressable) pressRow(event);
+	}
 </script>
 
-<li {...rest} class={cn('flex items-center gap-3 py-3', className)}>
+{#snippet text(content: string | Snippet)}
+	{#if typeof content === 'string'}{content}{:else}{@render content()}{/if}
+{/snippet}
+
+<!-- -1, so that a linked row can be focused from script; anything else is the caller's. -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<li
+	{...rest}
+	tabindex={tabindex ?? (focusable ? -1 : undefined)}
+	data-selected={selected || undefined}
+	class={cn(
+		'flex items-center gap-3 px-3 py-3',
+		rowClass({ selected, pressable, hover: pressable }),
+		className
+	)}
+	onclick={click}
+	onfocusin={(event) => {
+		if (pressable) ringRow(event);
+		onfocusin?.(event);
+	}}
+	onfocusout={(event) => {
+		unringRow(event);
+		onfocusout?.(event);
+	}}
+	{@attach linkedRow(linked)}
+>
 	<div class="flex min-w-0 flex-1 flex-col gap-1">
 		<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
 			{#if href}
 				<a
 					{href}
-					class="min-w-0 rounded-control font-medium wrap-anywhere text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+					class="min-w-0 rounded-control font-medium wrap-anywhere text-link hover:underline"
 				>
 					{title}
 				</a>
@@ -45,6 +120,16 @@
 		{/if}
 		{#if children}{@render children()}{/if}
 	</div>
+	{#if value || note}
+		<div class="max-w-1/2 text-right wrap-break-word tabular-nums">
+			{#if value}
+				<div class="text-base text-ink">{@render text(value)}</div>
+			{/if}
+			{#if note}
+				<div class="text-sm text-ink-muted">{@render text(note)}</div>
+			{/if}
+		</div>
+	{/if}
 	{#if action}
 		<div class="shrink-0">{@render action()}</div>
 	{/if}
