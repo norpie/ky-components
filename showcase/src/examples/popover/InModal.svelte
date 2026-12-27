@@ -34,6 +34,6 @@
 <Modal bind:open={removing} title="Remove the item?">
 	<DialogActions>
 		<Button onclick={() => (removing = false)}>Keep it</Button>
-		<Button variant="danger" onclick={() => (removing = false)}>Remove</Button>
+		<Button variant="danger-solid" onclick={() => (removing = false)}>Remove</Button>
 	</DialogActions>
 </Modal>
