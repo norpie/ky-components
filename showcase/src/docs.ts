@@ -233,6 +233,30 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'page',
+		name: 'Page',
+		group: 'Structure',
+		summary:
+			"The column a page's parts stand in: its width, the padding around it and the space between the parts. It is a container, so queries in it measure the column, and it keeps clear of a phone's notch and gesture bar. It works inside `AppShell` and without it.",
+		components: ['Page'],
+		examples: [
+			{
+				file: 'Widths',
+				fill: true,
+				page: true,
+				title: 'Widths',
+				note: 'The line shows the column. `narrow` is for a form or a text, `wide` for a table that wants the whole window. The full page has room to tell them apart.'
+			},
+			{
+				file: 'InAppShell',
+				fill: true,
+				page: true,
+				title: 'Inside AppShell',
+				note: '`AppShell` has the `main` element, so the page stays a `div`.'
+			}
+		]
+	},
+	{
 		slug: 'page-header',
 		name: 'PageHeader',
 		group: 'Structure',
