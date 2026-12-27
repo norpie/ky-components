@@ -4,6 +4,7 @@
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
 	import { dragToClose } from './dragToClose.js';
+	import { watchKeyboard } from './keyboard.js';
 
 	interface Props {
 		/** The props of the bits-ui content, which go on the sheet itself. */
@@ -67,23 +68,7 @@
 	const sheetHeight =
 		'max(85dvh - var(--keyboard-height), min(16rem, 100dvh - var(--keyboard-height) - var(--spacing-safe-top)))';
 
-	/** Keeps the sheet above the phone's keyboard, which covers the page without resizing it. */
-	function aboveKeyboard() {
-		const viewport = window.visualViewport;
-		if (!viewport) return;
-		const update = () => {
-			const covered = window.innerHeight - viewport.height - viewport.offsetTop;
-			// Pinch zoom shrinks the visual viewport too.
-			keyboard = viewport.scale > 1.01 || covered < 1 ? 0 : covered;
-		};
-		update();
-		viewport.addEventListener('resize', update);
-		viewport.addEventListener('scroll', update);
-		return () => {
-			viewport.removeEventListener('resize', update);
-			viewport.removeEventListener('scroll', update);
-		};
-	}
+	const aboveKeyboard = () => watchKeyboard((height) => (keyboard = height));
 </script>
 
 {#snippet text(value: string | Snippet)}
