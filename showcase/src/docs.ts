@@ -1871,6 +1871,18 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Playing', title: 'Playing and paused' }]
 	},
 	{
+		slug: 'skip-button',
+		name: 'SkipButton',
+		group: 'Media',
+		summary:
+			'A button that skips back or on by a number of seconds, written inside its arrow. Needs a `TooltipProvider`. Import it from `ky-components/media`.',
+		components: ['SkipButton'],
+		examples: [
+			{ file: 'Sizes', title: 'Sizes' },
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
