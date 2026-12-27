@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		EmptyResults,
 		Menu,
 		MenuItem,
 		MenuSeparator,
@@ -61,6 +62,11 @@
 	const filterCount = $derived([material, stock].filter(Boolean).length);
 	const count = $derived(search || material || stock === 'low' ? shown.length : 214);
 
+	function clearFilters() {
+		material = '';
+		stock = '';
+	}
+
 	const whole = new Intl.NumberFormat('en');
 	const price = (value: number) => value.toFixed(2);
 	const change = (value: number) =>
@@ -74,7 +80,7 @@
 		bind:search
 		searchLabel="Search items"
 		{filterCount}
-		count="{count} {count === 1 ? 'item' : 'items'}, most in stock first"
+		count="{count} {count === 1 ? 'item' : 'items'}{count > 1 ? ', most in stock first' : ''}"
 	>
 		{#snippet filters()}
 			<Select label="Material" items={materials} bind:value={material} />
@@ -85,55 +91,65 @@
 		{/snippet}
 	</Toolbar>
 
-	<Table surface="canvas" tableLabel="Items">
-		<thead>
-			<tr>
-				<Th>Item</Th>
-				<Th align="right" class="text-ink" aria-sort="descending">On hand ↓</Th>
-				<Th align="right" class="max-md:hidden">Reserved</Th>
-				<Th align="right">{period === '1' ? '24 h' : `${period} days`}</Th>
-				<Th align="right" class="max-md:hidden">Reorder at</Th>
-				<Th align="right">Unit cost</Th>
-				<Th class="max-md:hidden"><span class="sr-only">Actions</span></Th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each shown as [name, group, onHand, reserved, moved, reorderAt, cost] (name)}
+	{#if shown.length > 0}
+		<Table bleed tableLabel="Items">
+			<thead>
 				<tr>
-					<Td class="text-ink">
-						{name}
-						<span class="ml-2.5 text-xs text-ink-muted max-md:hidden">{group}</span>
-					</Td>
-					<Td numeric>{whole.format(onHand)}</Td>
-					<Td numeric class="max-md:hidden">{whole.format(reserved)}</Td>
-					<Td numeric class={moved > 0 ? 'text-green' : moved < 0 ? 'text-red' : 'text-ink-muted'}>
-						{change(moved)}
-					</Td>
-					<Td numeric class="max-md:hidden">{whole.format(reorderAt)}</Td>
-					<Td numeric>{price(cost)}</Td>
-					<Td align="right" class="w-px py-0.5 max-md:hidden">
-						<Menu
-							label="Actions for {name}"
-							class="size-8 justify-center border-transparent bg-transparent p-0"
-						>
-							{#snippet trigger()}<DotsThreeIcon size={20} weight="bold" />{/snippet}
-							<MenuItem>Open</MenuItem>
-							<MenuItem>Order more</MenuItem>
-							<MenuItem>Copy link</MenuItem>
-							<MenuSeparator />
-							<MenuItem class="text-red data-highlighted:text-red">Remove from stock</MenuItem>
-						</Menu>
-					</Td>
+					<Th>Item</Th>
+					<Th align="right" class="text-ink" aria-sort="descending">On hand ↓</Th>
+					<Th align="right" class="max-md:hidden">Reserved</Th>
+					<Th align="right">{period === '1' ? '24 h' : `${period} days`}</Th>
+					<Th align="right" class="max-md:hidden">Reorder at</Th>
+					<Th align="right">Unit cost</Th>
+					<Th class="max-md:hidden"><span class="sr-only top-0 left-0">Actions</span></Th>
 				</tr>
-			{/each}
-		</tbody>
-	</Table>
+			</thead>
+			<tbody>
+				{#each shown as [name, group, onHand, reserved, moved, reorderAt, cost] (name)}
+					<tr>
+						<Td class="text-ink">
+							{name}
+							<span class="ml-2.5 text-xs text-ink-muted max-md:hidden">{group}</span>
+						</Td>
+						<Td numeric>{whole.format(onHand)}</Td>
+						<Td numeric class="max-md:hidden">{whole.format(reserved)}</Td>
+						<Td
+							numeric
+							class={moved > 0 ? 'text-green' : moved < 0 ? 'text-red' : 'text-ink-muted'}
+						>
+							{change(moved)}
+						</Td>
+						<Td numeric class="max-md:hidden">{whole.format(reorderAt)}</Td>
+						<Td numeric>{price(cost)}</Td>
+						<Td align="right" class="w-px py-0.5 max-md:hidden">
+							<Menu label="Actions for {name}" variant="ghost" square class="size-8">
+								{#snippet trigger()}<DotsThreeIcon size={20} weight="bold" />{/snippet}
+								<MenuItem>Open</MenuItem>
+								<MenuItem>Order more</MenuItem>
+								<MenuItem>Copy link</MenuItem>
+								<MenuSeparator />
+								<MenuItem danger>Remove from stock</MenuItem>
+							</Menu>
+						</Td>
+					</tr>
+				{/each}
+			</tbody>
+		</Table>
 
-	<Pager
-		class="justify-end"
-		{page}
-		pages={27}
-		previous={page > 1 ? () => page-- : null}
-		next={page < 27 ? () => page++ : null}
-	/>
+		<Pager
+			class="justify-end"
+			{page}
+			pages={count === 214 ? 27 : 1}
+			previous={page > 1 ? () => page-- : null}
+			next={count === 214 && page < 27 ? () => page++ : null}
+		/>
+	{:else}
+		<EmptyResults
+			what="items"
+			query={search}
+			onclearquery={() => (search = '')}
+			onclearfilters={filterCount ? clearFilters : undefined}
+			class="border-t border-line py-12"
+		/>
+	{/if}
 </Page>

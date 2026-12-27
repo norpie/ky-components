@@ -1,10 +1,11 @@
 <script lang="ts">
 	import FunnelSimpleIcon from 'phosphor-svelte/lib/FunnelSimpleIcon';
-	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import type { Snippet } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
-	import Input from './Input.svelte';
+	import SearchField from './SearchField.svelte';
+	import Sheet from './Sheet.svelte';
 
 	interface Props {
 		/** What is typed in the search field. */
@@ -15,18 +16,28 @@
 		 */
 		searchLabel?: string;
 		/**
-		 * After the search field. Under `md` they open below the row, stacked, from a button. A
-		 * `Select` whose value is `''` is drawn as not filtering.
+		 * After the search field. Under `md` they are in a sheet that a button opens. Bind their
+		 * values, since they are drawn anew each time it opens. A `Select` whose value is `''` is drawn
+		 * as not filtering.
 		 */
 		filters?: Snippet;
-		/** At the right: a period, a sort order. Under `md` it opens with the filters. */
+		/** At the right: a period, a sort order. Under `md` it is in the sheet, after the filters. */
 		order?: Snippet;
 		/** How many filters are set, shown on the button under `md`. */
 		filterCount?: number;
-		/** The button's label under `md`. */
+		/** The button's label under `md`, and the sheet's title. */
 		filterLabel?: string;
-		/** How many there are, such as "214 items". It is announced when it changes. */
+		/**
+		 * How many there are, such as "214 items". It is announced when it changes. A string is also
+		 * shown in the sheet.
+		 */
 		count?: string | Snippet;
+		/** Of the button at the sheet's foot, which closes it. */
+		doneLabel?: string;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
 		class?: string;
 	}
 
@@ -38,68 +49,62 @@
 		filterCount = 0,
 		filterLabel = 'Filter',
 		count,
+		doneLabel = 'Done',
+		closeLabel,
+		history = true,
 		class: className
 	}: Props = $props();
 
-	const panelId = $props.id();
-	let open = $state(false);
-
+	const narrow = new MediaQuery('(max-width: 47.99rem)');
 	const folding = $derived(!!filters || !!order);
+
+	let opened = $state(false);
+	const open = $derived(opened && narrow.current);
+
+	// So that a window made narrow again doesn't open the sheet by itself.
+	$effect(() => {
+		if (!narrow.current) opened = false;
+	});
+
+	// A select that filters stands out from one that is left alone.
+	const marked =
+		'[&_button[role=combobox]:not([data-placeholder])]:border-ink-muted [&_button[role=combobox][data-placeholder]]:text-ink-muted [&_span:has(>button[role=combobox]:not([data-placeholder]))]:border-ink-muted';
 </script>
 
 <div class={cn('flex min-w-0 flex-col gap-3', className)}>
 	{#if searchLabel || folding}
 		<div
 			role={searchLabel ? 'search' : undefined}
-			class={cn(
-				'flex min-w-0 flex-wrap items-center gap-2',
-				// A select that filters stands out from one that is left alone.
-				'[&_button[role=combobox]:not([data-placeholder])]:border-ink-muted [&_button[role=combobox][data-placeholder]]:text-ink-muted [&_span:has(>button[role=combobox]:not([data-placeholder]))]:border-ink-muted'
-			)}
+			class={cn('flex min-w-0 flex-wrap items-center gap-2', marked)}
 		>
 			{#if searchLabel}
-				<div class="relative max-w-full min-w-32 flex-1 md:max-w-70 md:min-w-44">
-					<MagnifyingGlassIcon
-						size={18}
-						weight="light"
-						aria-hidden="true"
-						class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-muted"
-					/>
-					<Input
-						type="search"
-						bind:value={search}
-						aria-label={searchLabel}
-						placeholder={searchLabel}
-						class="pl-9 touch:min-h-touch touch:text-base"
-					/>
-				</div>
+				<SearchField
+					label={searchLabel}
+					placeholder={searchLabel}
+					bind:value={() => search ?? '', (next) => (search = next)}
+					class="min-w-32 flex-1 md:max-w-70 md:min-w-44"
+				/>
 			{/if}
 			{#if folding}
 				<Button
-					class="gap-2 md:hidden touch:min-h-touch"
+					class="gap-2 md:hidden"
+					aria-haspopup="dialog"
 					aria-expanded={open}
-					aria-controls={panelId}
-					onclick={() => (open = !open)}
+					onclick={() => (opened = true)}
 				>
 					<FunnelSimpleIcon size={20} weight="light" aria-hidden="true" />
 					{filterCount > 0 ? `${filterLabel} (${filterCount})` : filterLabel}
 				</Button>
-				<!-- Drawn once, so that a filter keeps its state when the window is resized. -->
-				<div
-					id={panelId}
-					class={cn(
-						open ? 'flex w-full min-w-0 flex-col gap-2' : 'hidden',
-						'max-md:*:min-h-touch max-md:*:w-full max-md:[&_[role=group]]:flex max-md:[&_[role=group]>button]:min-h-touch max-md:[&_[role=group]>button]:min-w-0 max-md:[&_[role=group]>button]:flex-1 max-md:[&_[role=group]>button]:wrap-anywhere',
-						'md:contents'
-					)}
-				>
-					{@render filters?.()}
-					{#if order}
-						<div class="flex min-w-0 flex-col gap-2 md:ml-auto md:flex-row md:flex-wrap">
-							{@render order()}
-						</div>
-					{/if}
-				</div>
+				<!-- Never in the page and in the sheet at once, or an id in them would be there twice. The
+				     server draws them here, hidden on a phone. -->
+				{#if !narrow.current}
+					<div class="hidden md:contents">
+						{@render filters?.()}
+						{#if order}
+							<div class="ml-auto flex min-w-0 flex-wrap gap-2">{@render order()}</div>
+						{/if}
+					</div>
+				{/if}
 			{/if}
 		</div>
 	{/if}
@@ -110,3 +115,24 @@
 		</p>
 	{/if}
 </div>
+
+{#if folding}
+	<Sheet
+		bind:open={() => open, (next) => (opened = next)}
+		title={filterLabel}
+		description={typeof count === 'string' ? count : undefined}
+		{history}
+		{closeLabel}
+		class={cn(
+			'flex flex-col gap-3 *:min-h-touch *:w-full',
+			'[&_[role=group]]:flex [&_[role=group]>button]:min-h-touch [&_[role=group]>button]:min-w-0 [&_[role=group]>button]:flex-1 [&_[role=group]>button]:wrap-anywhere',
+			marked
+		)}
+	>
+		{@render filters?.()}
+		{@render order?.()}
+		{#snippet footer()}
+			<Button variant="primary" class="w-full" onclick={() => (opened = false)}>{doneLabel}</Button>
+		{/snippet}
+	</Sheet>
+{/if}

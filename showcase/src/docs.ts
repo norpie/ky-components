@@ -1254,7 +1254,7 @@ export const docs: Doc[] = [
 		name: 'Toolbar',
 		group: 'Data',
 		summary:
-			"A list page's head: search, filters, order and how many there are. Under the `md` breakpoint the filters and order open below the row, from a button that counts the filters.",
+			"A list page's head: search, filters, order and how many there are. Under the `md` breakpoint the filters and order are in a sheet, opened by a button that counts the filters.",
 		components: ['Toolbar'],
 		examples: [
 			{ file: 'Items', fill: true, page: true, title: 'A list page' },

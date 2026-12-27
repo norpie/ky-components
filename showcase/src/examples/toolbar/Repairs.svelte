@@ -1,6 +1,7 @@
 <script lang="ts">
 	import {
 		Button,
+		EmptyResults,
 		PageHeader,
 		RowItem,
 		RowList,
@@ -39,6 +40,11 @@
 				(status === 'all' || state === status)
 		)
 	);
+
+	function clearFilters() {
+		depot = '';
+		status = 'all';
+	}
 </script>
 
 <div class="grid gap-4">
@@ -64,15 +70,25 @@
 		{/snippet}
 	</Toolbar>
 
-	<RowList class="border-y border-line">
-		{#each shown as [title, where, next, state] (title)}
-			<RowItem {title} href="#{title}" meta={[where, next]}>
-				{#snippet action()}
-					<StatusBadge tone={state === 'done' ? 'good' : 'neutral'}>
-						{state === 'done' ? 'Done' : 'Open'}
-					</StatusBadge>
-				{/snippet}
-			</RowItem>
-		{/each}
-	</RowList>
+	{#if shown.length > 0}
+		<RowList class="border-y border-line">
+			{#each shown as [title, where, next, state] (title)}
+				<RowItem {title} href="#{title}" meta={[where, next]}>
+					{#snippet action()}
+						<StatusBadge tone={state === 'done' ? 'good' : 'neutral'}>
+							{state === 'done' ? 'Done' : 'Open'}
+						</StatusBadge>
+					{/snippet}
+				</RowItem>
+			{/each}
+		</RowList>
+	{:else}
+		<EmptyResults
+			what="repairs"
+			query={search}
+			onclearquery={() => (search = '')}
+			onclearfilters={depot || status !== 'all' ? clearFilters : undefined}
+			class="border-t border-line py-12"
+		/>
+	{/if}
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, EmptyState, Toolbar } from 'ky-components';
+	import { EmptyResults, Toolbar } from 'ky-components';
 
 	let search = $state('granite');
 </script>
@@ -8,14 +8,12 @@
 	<Toolbar bind:search searchLabel="Search items" count={search ? '0 items' : '214 items'} />
 
 	{#if search}
-		<EmptyState
-			title="No items match “{search}”"
-			class="items-center border-t border-line py-12 text-center"
-		>
-			Only items in stock are searched.
-			{#snippet action()}
-				<Button onclick={() => (search = '')}>Clear search</Button>
-			{/snippet}
-		</EmptyState>
+		<EmptyResults
+			what="items"
+			query={search}
+			narrowed="Only items in stock are searched."
+			onclearquery={() => (search = '')}
+			class="border-t border-line py-12"
+		/>
 	{/if}
 </div>
