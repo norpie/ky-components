@@ -1,11 +1,11 @@
 <script lang="ts">
 	import {
 		Button,
-		Checkbox,
 		Input,
 		SegmentedControl,
 		Select,
 		SettingRow,
+		Switch,
 		Textarea
 	} from 'ky-components';
 
@@ -61,7 +61,7 @@
 		/>
 	</SettingRow>
 	<SettingRow label="Play a sound for new messages" description="Saved at once" {saved}>
-		<Checkbox bind:checked={sound} onclick={save} />
+		<Switch bind:checked={sound} onclick={save} />
 	</SettingRow>
 	<SettingRow label="Username" description="Only an admin can change it">robin</SettingRow>
 	<SettingRow label="Devices" description="Front desk computer, a phone and 2 more">

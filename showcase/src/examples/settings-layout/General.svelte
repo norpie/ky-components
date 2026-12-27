@@ -1,7 +1,6 @@
 <script lang="ts">
 	import {
 		Button,
-		Checkbox,
 		createDraft,
 		IconButton,
 		Input,
@@ -11,7 +10,8 @@
 		Select,
 		SettingRow,
 		SettingsLayout,
-		SettingsSection
+		SettingsSection,
+		Switch
 	} from 'ky-components';
 	import { CalendarBlankIcon, CheckCircleIcon, DotsThreeIcon } from 'phosphor-svelte';
 	import { groups } from './nav.js';
@@ -125,13 +125,10 @@
 			description="While this window is in the background"
 			saved={soundSaved}
 		>
-			<Checkbox bind:checked={sound} onclick={() => saveAtOnce((value) => (soundSaved = value))} />
+			<Switch bind:checked={sound} onclick={() => saveAtOnce((value) => (soundSaved = value))} />
 		</SettingRow>
 		<SettingRow label="Open the last page at start" saved={reopenSaved}>
-			<Checkbox
-				bind:checked={reopen}
-				onclick={() => saveAtOnce((value) => (reopenSaved = value))}
-			/>
+			<Switch bind:checked={reopen} onclick={() => saveAtOnce((value) => (reopenSaved = value))} />
 		</SettingRow>
 	</SettingsSection>
 
@@ -169,7 +166,7 @@
 			<Button>Export</Button>
 		</SettingRow>
 		<SettingRow label="Delete account" description="Removes your bookings, messages and drafts">
-			<Button class="text-red">Delete account</Button>
+			<Button variant="danger">Delete account</Button>
 		</SettingRow>
 	</SettingsSection>
 
