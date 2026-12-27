@@ -40,7 +40,7 @@
 		event.preventDefault();
 		if (busy || emailError) return;
 		// Taken before the request, so that what is typed while it runs stays a change.
-		const sent = $state.snapshot(profile.value);
+		const sent = profile.snapshot();
 		busy = true;
 		setTimeout(() => {
 			busy = false;

@@ -5,7 +5,7 @@
 	let busy = $state(false);
 
 	function save() {
-		const sent = $state.snapshot(draft.value);
+		const sent = draft.snapshot();
 		busy = true;
 		setTimeout(() => {
 			busy = false;

@@ -27,7 +27,7 @@
 		event.preventDefault();
 		if (busy) return;
 		// Taken before the request, so that what is typed while it runs stays a change.
-		const sent = $state.snapshot(draft.value);
+		const sent = draft.snapshot();
 		busy = true;
 		setTimeout(() => {
 			busy = false;
