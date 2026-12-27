@@ -116,7 +116,7 @@
 		class={cn(
 			'group relative h-5.5 w-9 shrink-0 rounded-full border border-ink-muted bg-field',
 			'transition-[background-color,border-color] duration-fast',
-			'data-[state=checked]:border-accent data-[state=checked]:bg-accent',
+			'data-[state=checked]:not-disabled:border-accent data-[state=checked]:not-disabled:bg-accent',
 			'disabled:cursor-not-allowed disabled:border-line disabled:bg-disabled',
 			// Forced colours flatten every background, a system colour's too, so on and off would
 			// look alike.
@@ -142,7 +142,7 @@
 			class={cn(
 				'absolute top-1/2 left-[calc(var(--spacing)*2.75-1px)] grid size-3.75 -translate-1/2 scale-80 place-items-center rounded-full bg-ink-muted',
 				'transition-[translate,scale,background-color] duration-base ease-move motion-reduce:transition-[background-color]',
-				'data-[state=checked]:translate-x-[calc(var(--spacing)*3.5-50%)] data-[state=checked]:scale-100 data-[state=checked]:bg-on-accent',
+				'data-[state=checked]:translate-x-[calc(var(--spacing)*3.5-50%)] data-[state=checked]:scale-100 data-[state=checked]:group-enabled:bg-on-accent',
 				'group-disabled:bg-ink-faint',
 				'forced-colors:bg-[CanvasText]! forced-colors:group-disabled:bg-[GrayText]!',
 				'forced-colors:data-[state=checked]:bg-[HighlightText]! forced-colors:data-[state=checked]:group-disabled:bg-[Canvas]!'
@@ -166,10 +166,7 @@
 		<span class="min-w-0 flex-1 wrap-anywhere">
 			{#if label}<span id={textId} class="block">{label}</span>{/if}
 			{#if description}
-				<span
-					id={descriptionId}
-					class="block text-xs text-ink-muted group-has-[>:disabled]/choice:text-ink-faint"
-				>
+				<span id={descriptionId} class="block text-xs text-ink-muted">
 					{description}
 				</span>
 			{/if}
