@@ -1004,7 +1004,7 @@ export const docs: Doc[] = [
 		name: 'SaveBar',
 		group: 'Forms',
 		summary:
-			"The bar for a group of fields that is saved together. It appears once something has changed, stays in view at the foot of the page's column and takes the window's bottom edge on a phone. When it goes, the focus returns to where it came from.",
+			"The bar for a group of fields that is saved together. It appears once something has changed, stays in view at the foot of the page's column and takes the window's bottom edge on a phone. When it goes, the focus returns to where it came from. In Chrome before 129, Firefox before 133 and Safari 18.3 and earlier, a phone shows it at the end of the page instead.",
 		components: ['SaveBar'],
 		examples: [
 			{ file: 'States', fill: true, title: 'Changed, saving and failed' },
