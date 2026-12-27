@@ -280,7 +280,7 @@
 			// Rows of two lines: the column widths, set inline, give way, and the row is a grid.
 			phone === 'rows' && [
 				'max-md:block max-md:w-full! max-md:min-w-0! max-md:[&>colgroup]:hidden max-md:[&>tbody]:block max-md:[&>tfoot]:block max-md:[&>thead]:hidden',
-				'max-md:[&>*>tr]:grid max-md:[&>*>tr]:min-h-16 max-md:[&>*>tr]:grid-cols-[minmax(0,1fr)_auto_auto] max-md:[&>*>tr]:content-center max-md:[&>*>tr]:items-baseline max-md:[&>*>tr]:border-t max-md:[&>*>tr]:border-line max-md:[&>*>tr]:px-3 max-md:[&>*>tr]:py-2',
+				'max-md:[&>*>tr]:grid max-md:[&>*>tr]:min-h-14.5 max-md:[&>*>tr]:grid-cols-[minmax(0,1fr)_auto_auto] max-md:[&>*>tr]:content-center max-md:[&>*>tr]:items-baseline max-md:[&>*>tr]:border-t max-md:[&>*>tr]:border-line max-md:[&>*>tr]:px-3 max-md:[&>*>tr]:py-2',
 				'max-md:[&>*>tr]:[grid-template-areas:"title_value_action"_"detail_note_action"]'
 			],
 			busy && '[&_tbody]:opacity-40'

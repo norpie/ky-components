@@ -66,8 +66,12 @@
 	{colspan}
 	{...rest}
 >
-	<!-- A plain space between the word and the figure is dropped from the cell's accessible name. -->
-	{#if rows() && before}<span class="text-sm text-ink-muted md:hidden">{before}&nbsp;</span>{/if}
-	{@render children?.()}
-	{#if rows() && after}<span class="text-sm text-ink-muted md:hidden">&nbsp;{after}</span>{/if}
+	<!-- The accessible name drops a plain space between the word and the figure, and a line break here
+	     would be a second space on screen. -->
+	<!-- prettier-ignore -->
+	{#if rows() && before}<span class="text-sm text-ink-muted md:hidden">{before}&nbsp;</span>{/if}{@render children?.()}{#if rows() && after}<span
+			class="text-sm text-ink-muted md:hidden"
+		>
+			&nbsp;{after}
+		</span>{/if}
 </td>
