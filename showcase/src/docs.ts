@@ -927,7 +927,7 @@ export const docs: Doc[] = [
 		name: 'Alert',
 		group: 'Feedback',
 		summary:
-			'A message that stays in the page, in info, warning and error tones, with an optional title and actions. For the passing result of an action, use a toast.',
+			'A message that stays in the page, in info, success, warning and error tones, with an optional title and actions. For the passing result of an action, use a toast.',
 		components: ['Alert'],
 		examples: [
 			{
