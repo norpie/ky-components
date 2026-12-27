@@ -24,7 +24,7 @@
 	</TextAction>
 	<a href="/" class="text-base font-semibold text-ink">
 		<span class="text-accent-ink">K/Y</span>
-		Components
+		<span class="max-md:sr-only">Components</span>
 	</a>
 	<nav class="ml-auto flex items-center gap-4">
 		<a
