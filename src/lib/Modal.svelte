@@ -67,15 +67,6 @@
 		backs: 'touch'
 	});
 
-	// The dialog opens a step after `open`, once the form is decided. Mounting one form and swapping it
-	// for the other at once can leave the page locked against taps.
-	// A writable $derived would follow `open` at once.
-	// eslint-disable-next-line svelte/prefer-writable-derived
-	let shown = $state(false);
-	$effect.pre(() => {
-		shown = isOpen;
-	});
-
 	// bits-ui focuses the first control in the next frame, right after this returns. In a dialog too tall
 	// for the window that can scroll the start of the content out of sight, so the dialog itself takes
 	// the focus instead.
@@ -109,7 +100,7 @@
 	<div class="mt-4">{@render children()}</div>
 {/snippet}
 
-<Dialog.Root bind:open={() => shown, (next) => (open = next)}>
+<Dialog.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<Dialog.Portal>
 		{#if overlay.sheet}
 			<Dialog.Content
