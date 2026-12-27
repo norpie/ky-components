@@ -1,9 +1,17 @@
 <script lang="ts">
 	import { Select } from 'bits-ui';
+	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
+	import XIcon from 'phosphor-svelte/lib/XIcon';
+	import { untrack } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
-	import { rowKeys } from './choices.js';
+	import { choiceRow, focusSoon, revealRow, rowKeys, rowPress } from './choices.js';
 	import { cn } from './cn.js';
-	import { fieldAria, getField, invalidLook, invalidWithin } from './field.js';
+	import { fieldAria, getField, invalidLook, invalidWithin, textSizes } from './field.js';
+	import { iconButtonClass } from './iconButton.js';
+	import { createOverlay } from './overlay.svelte.js';
+	import { popupMotion } from './overlayMotion.js';
+	import SheetFrame from './SheetFrame.svelte';
 
 	interface Props extends Omit<
 		HTMLButtonAttributes,
@@ -34,6 +42,15 @@
 		/** On the trigger, or on the box around the trigger and clear button when `clearable`. */
 		class?: string;
 		contentClass?: string;
+		/**
+		 * Opens the list as a sheet from the bottom edge on a phone or a touch screen. Set false to keep
+		 * it under the field.
+		 */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 	}
 
 	let {
@@ -51,6 +68,9 @@
 		onkeydown: callerOnkeydown,
 		class: className,
 		contentClass,
+		sheet = true,
+		history: useHistory = true,
+		closeLabel,
 		...rest
 	}: Props = $props();
 
@@ -73,6 +93,22 @@
 
 	let trigger = $state<HTMLElement | null>(null);
 	let box = $state<HTMLElement | null>(null);
+
+	const overlay = createOverlay({
+		open: () => isOpen,
+		close: () => (open = false),
+		sheet: () => sheet,
+		history: () => useHistory
+	});
+	let sheetTitle = $derived(ariaLabel ?? field?.label);
+
+	let wasSheet = false;
+	$effect(() => {
+		const isSheet = isOpen && overlay.sheet;
+		// The trigger hears the list's keys, so it needs the focus while the sheet is open too.
+		if (isSheet || (wasSheet && !isOpen)) untrack(() => focusSoon(trigger));
+		wasSheet = isSheet;
+	});
 
 	// Decides which keys bits-ui gets to see. While closed it adds the name of any key it doesn't open on
 	// to its search text, so Tab would pick "Tablet".
@@ -108,21 +144,39 @@
 		{...props}
 		onkeydown={(event) => onkeydown(event, props.onkeydown as (event: KeyboardEvent) => void)}
 	>
-		<span class={cn('min-w-0 truncate', showClear && 'pr-7.5')}>
+		<span class={cn('min-w-0 truncate', showClear && 'pr-7.5 touch:pr-12')}>
 			{selected?.label ?? placeholder}
 		</span>
-		<!-- Drawn here rather than taken as a prop: this package depends on no icon set, and
-		     the one caret it needs is not a reason to start. -->
-		<svg
-			viewBox="0 0 12 12"
-			class="size-3 shrink-0 stroke-ink-muted group-disabled:stroke-ink-faint"
-			fill="none"
-			stroke-width="1.4"
+		<CaretDownIcon
+			weight="light"
 			aria-hidden="true"
-		>
-			<path d="M3 4.75 6 7.75 9 4.75" />
-		</svg>
+			class="size-4 shrink-0 text-ink-muted group-disabled:text-ink-faint"
+		/>
 	</button>
+{/snippet}
+
+{#snippet rows()}
+	<Select.Viewport class="grid gap-0.5">
+		{#each items as item, i (keys[i])}
+			<Select.Item
+				value={item.value}
+				label={item.label}
+				disabled={item.disabled}
+				onHighlight={() => overlay.sheet && revealRow(listId)}
+				class={cn(choiceRow)}
+			>
+				{#snippet children({ selected: chosen })}
+					<span class="min-w-0">{item.label}</span>
+					<!-- The space is held while unchosen, so that choosing doesn't change the list's width. -->
+					<span class={cn('ml-auto flex shrink-0 pl-2', !chosen && 'invisible')}>
+						<CheckIcon size="1.15em" weight="light" aria-hidden="true" />
+					</span>
+				{/snippet}
+			</Select.Item>
+		{:else}
+			<span class="px-3 py-1.75 text-sm text-ink-muted">{empty}</span>
+		{/each}
+	</Select.Viewport>
 {/snippet}
 
 <!-- bits-ui rather than a native `<select>`. The user agent draws its own arrow and its own
@@ -142,7 +196,8 @@
 		<span
 			bind:this={box}
 			class={cn(
-				'relative inline-flex h-9 max-w-full min-w-0 items-center rounded-control border border-line bg-field text-sm text-ink',
+				'relative inline-flex max-w-full min-w-0 items-center rounded-control border border-line bg-field text-ink',
+				textSizes.md,
 				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-focus',
 				'has-disabled:cursor-not-allowed has-disabled:bg-surface-strong has-disabled:text-ink-faint',
 				invalidWithin,
@@ -167,19 +222,12 @@
 					type="button"
 					aria-label={clearName}
 					onclick={clear}
-					class="absolute top-1/2 right-7.5 grid size-6 -translate-y-1/2 place-items-center rounded-control text-ink-muted hover:text-ink disabled:hidden"
+					class={cn(
+						iconButtonClass({ size: 'sm' }),
+						'absolute top-1/2 right-7.5 -translate-y-1/2 disabled:hidden'
+					)}
 				>
-					<svg
-						viewBox="0 0 12 12"
-						class="size-3"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.4"
-						stroke-linecap="round"
-						aria-hidden="true"
-					>
-						<path d="M3 3l6 6M9 3l-6 6" />
-					</svg>
+					<XIcon size="1rem" weight="light" aria-hidden="true" />
 				</button>
 			{/if}
 		</span>
@@ -194,7 +242,8 @@
 			aria-controls={isOpen ? listId : undefined}
 			role="combobox"
 			class={cn(
-				'group inline-flex h-9 max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-field px-2 text-sm text-ink',
+				'group inline-flex max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-field px-2 text-ink',
+				textSizes.md,
 				'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
 				invalidLook,
 				className
@@ -215,37 +264,44 @@
 		/>
 	{/if}
 	<Select.Portal>
-		<Select.Content
-			aria-label={ariaLabel}
-			aria-labelledby={labelledby}
-			sideOffset={5}
-			customAnchor={clearable ? box : null}
-			class={cn(
-				'z-70 max-h-64 max-w-(--bits-floating-available-width) min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
-				contentClass
-			)}
-		>
-			<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
-			{#snippet child({ props, wrapperProps })}
-				<div {...wrapperProps}>
-					<div {...props} id={listId}>
-						<Select.Viewport class="grid gap-0.5">
-							{#each items as item, i (keys[i])}
-								<Select.Item
-									value={item.value}
-									label={item.label}
-									disabled={item.disabled}
-									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-accent-soft data-highlighted:text-ink data-[state=checked]:text-ink"
-								>
-									{item.label}
-								</Select.Item>
-							{:else}
-								<span class="px-2 py-1.75 text-sm text-ink-muted">{empty}</span>
-							{/each}
-						</Select.Viewport>
+		{#if overlay.sheet}
+			<Select.ContentStatic preventScroll interactOutsideBehavior="ignore">
+				{#snippet child({ props, open: shown })}
+					<SheetFrame
+						props={{ ...props, ...rowPress() }}
+						list={{ id: listId, 'aria-label': ariaLabel, 'aria-labelledby': labelledby }}
+						open={shown}
+						onclose={() => (open = false)}
+						title={sheetTitle}
+						{closeLabel}
+						bodyClass={cn('p-2', contentClass)}
+						layer="z-70"
+					>
+						{@render rows()}
+					</SheetFrame>
+				{/snippet}
+			</Select.ContentStatic>
+		{:else}
+			<Select.Content
+				aria-label={ariaLabel}
+				aria-labelledby={labelledby}
+				sideOffset={5}
+				customAnchor={clearable ? box : null}
+				class={cn(
+					'z-70 max-h-64 max-w-(--bits-floating-available-width) min-w-[var(--bits-floating-anchor-width)] overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
+					popupMotion,
+					contentClass
+				)}
+			>
+				<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
+				{#snippet child({ props, wrapperProps })}
+					<div {...wrapperProps}>
+						<div {...props} id={listId}>
+							{@render rows()}
+						</div>
 					</div>
-				</div>
-			{/snippet}
-		</Select.Content>
+				{/snippet}
+			</Select.Content>
+		{/if}
 	</Select.Portal>
 </Select.Root>

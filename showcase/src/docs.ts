@@ -923,7 +923,8 @@ export const docs: Doc[] = [
 		slug: 'select',
 		name: 'Select',
 		group: 'Forms',
-		summary: 'A pick-one dropdown on bits-ui.',
+		summary:
+			'A pick-one dropdown on bits-ui. On a phone or a touch screen the list is a sheet, unless `sheet` is false.',
 		components: ['Select'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },

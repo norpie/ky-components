@@ -12,6 +12,6 @@
 
 <div class="max-w-72">
 	<Field label="Item">
-		<Select {items} bind:value bind:open placeholder="Choose an item" />
+		<Select {items} bind:value bind:open placeholder="Choose an item" sheet={false} />
 	</Field>
 </div>
