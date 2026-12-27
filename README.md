@@ -71,12 +71,12 @@ to the store, where it wouldn't find its peers.
 
 ## What is in it
 
-| Import                 |                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------- |
-| `ky-components`        | The components, `cn`, `toast`, the colour scheme (`theme`) and their types                  |
-| `ky-components/market` | `OrderBook`                                                                                 |
-| `ky-components/charts` | `TimeChart`, `LineChart`, `Columns`, `Donut`, `Trend`, `ChartTip` and helpers for axes      |
-| `ky-components/ky`     | `Logo`, `KySpinner`, `services`, `serviceUrl`, `signInUrl`, `signOutUrl`, `ServiceSwitcher` |
+| Import                 |                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `ky-components`        | The components, `cn`, `toast`, the colour scheme (`theme`) and their types                                                               |
+| `ky-components/market` | `PriceChart`, `DepthChart`, `PriceLine`, `OrderBook`, their types, and `decimals`, `priceTicks`, `closes` and helpers for candle history |
+| `ky-components/charts` | `TimeChart`, `LineChart`, `Columns`, `Donut`, `Trend`, `ChartTip` and helpers for axes                                                   |
+| `ky-components/ky`     | `Logo`, `KySpinner`, `services`, `serviceUrl`, `signInUrl`, `signOutUrl`, `ServiceSwitcher`                                              |
 
 `OrderBook`, `ServiceSwitcher` and `serviceUrl` can still be imported from `ky-components`; that is
 deprecated.
