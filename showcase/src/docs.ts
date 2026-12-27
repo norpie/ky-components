@@ -595,6 +595,38 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'logo',
+		name: 'Logo',
+		group: 'Navigation',
+		summary:
+			"K/Y's mark as inline SVG in the text's colour, so it follows the theme and the scheme. It has no width or margin of its own; set its height with `class`. Import it from `ky-components/ky`.",
+		components: ['Logo'],
+		examples: [
+			{
+				file: 'Variants',
+				title: 'Variants',
+				note: '`mark` is the default. `icon` is drawn on whole pixels of a 16 px grid, for that size.'
+			},
+			{ file: 'Sizes', fill: true, title: 'Sizes' },
+			{ file: 'Colour', title: 'Colour', note: 'It takes the colour of the text around it.' },
+			{
+				file: 'InBar',
+				fill: true,
+				title: "Beside a service's name",
+				note: 'The name says it already, so an empty `label` hides the mark from screen readers.'
+			}
+		]
+	},
+	{
+		slug: 'favicon',
+		name: 'Favicon and app icons',
+		group: 'Navigation',
+		summary:
+			"The mark in light ink on a dark tile, which reads on light and dark tab bars. Import the SVG from `ky-components/ky/favicon.svg`. The package's `dist/ky/brand/` also has `apple-touch-icon.png` for an iOS home screen, `icon-192.png` and `icon-512.png` for a web app manifest, and `icon-maskable-512.png` for the manifest's maskable icon; copy those into the app's static folder.",
+		components: [],
+		examples: [{ file: 'Tab', fill: true, title: 'On a light and a dark tab bar' }]
+	},
+	{
 		slug: 'sidebar',
 		name: 'Sidebar',
 		group: 'Navigation',

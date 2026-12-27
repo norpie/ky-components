@@ -76,10 +76,23 @@ to the store, where it wouldn't find its peers.
 | `ky-components`        | The components, `cn`, `toast`, the colour scheme (`theme`) and their types             |
 | `ky-components/market` | `OrderBook`                                                                            |
 | `ky-components/charts` | `TimeChart`, `LineChart`, `Columns`, `Donut`, `Trend`, `ChartTip` and helpers for axes |
-| `ky-components/ky`     | K/Y's own services: `services`, `serviceUrl` and `ServiceSwitcher`                     |
+| `ky-components/ky`     | `Logo`, the favicon, `services`, `serviceUrl` and `ServiceSwitcher`                    |
 
 `OrderBook`, `ServiceSwitcher` and `serviceUrl` can still be imported from `ky-components`; that is
 deprecated.
+
+`Logo` draws K/Y's mark in the text's colour; give it a height, as in `<Logo class="h-5" />`. The
+favicon goes in a layout's head:
+
+```svelte
+<script>
+	import favicon from 'ky-components/ky/favicon.svg';
+</script>
+
+<svelte:head>
+	<link rel="icon" href={favicon} />
+</svelte:head>
+```
 
 The showcase has a page for every export, with live examples, their source and a table of props.
 Run it from a checkout:

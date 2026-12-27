@@ -14,6 +14,10 @@ export default defineConfig({
 		alias: [
 			{ find: /^ky-components\/styles\.css$/, replacement: `${repoRoot}/src/lib/styles.css` },
 			{ find: /^ky-components$/, replacement: `${repoRoot}/src/lib/index.ts` },
+			{
+				find: /^ky-components\/ky\/favicon\.svg$/,
+				replacement: `${repoRoot}/src/lib/ky/brand/favicon.svg`
+			},
 			{ find: /^ky-components\/([\w-]+)$/, replacement: `${repoRoot}/src/lib/$1/index.ts` }
 		]
 	},

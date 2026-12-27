@@ -28,6 +28,7 @@
 			"svelte": "./dist/ky/index.js",
 			"default": "./dist/ky/index.js"
 		},
+		"./ky/favicon.svg": "./dist/ky/brand/favicon.svg",
 		"./charts": {
 			"types": "./dist/charts/index.d.ts",
 			"svelte": "./dist/charts/index.js",

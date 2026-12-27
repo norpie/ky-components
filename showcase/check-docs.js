@@ -54,7 +54,7 @@ for (const { name, path } of componentFiles(lib)) {
 
 const { exports } = JSON.parse(readFileSync(join(import.meta.dirname, '../package.json'), 'utf8'));
 const entries = Object.keys(exports)
-	.filter((key) => key !== '.' && !key.endsWith('.css'))
+	.filter((key) => key !== '.' && !/\.\w+$/.test(key))
 	.map((key) => key.slice('./'.length));
 for (const name of modules) {
 	if (!entries.includes(name)) problems.push(`module ${name} has no exports entry in package.json`);
