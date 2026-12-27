@@ -1,10 +1,17 @@
 // Checks that the site documents the whole package: every name `src/lib/index.ts` exports is on
-// some page, and every page's components, API names and example files exist. Run by
+// some page, and every page's components, API names and example files exist. Also checks that
+// the themes set the same names and that these match what `tokens.css` reads. Run by
 // `npm run check`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { EXPORT_FILES, parseExports } from './plugins.js';
+import {
+	EXPORT_FILES,
+	THEMES,
+	parseExports,
+	parseThemeReads,
+	parseThemeValues
+} from './plugins.js';
 
 const lib = join(import.meta.dirname, '../src/lib');
 const { docs } = await import('./src/docs.ts');
@@ -65,6 +72,28 @@ for (const doc of docs) {
 }
 for (const name of exported) {
 	if (!covered.has(name)) problems.push(`exported but on no page: ${name}`);
+}
+
+const reads = parseThemeReads(readFileSync(join(lib, 'tokens.css'), 'utf8'));
+const themes = THEMES.map((name) => ({
+	file: `themes/${name}.css`,
+	values: parseThemeValues(readFileSync(join(lib, `themes/${name}.css`), 'utf8'))
+}));
+for (const { file, values } of themes) {
+	for (const other of themes) {
+		for (const name of other.values.keys()) {
+			if (!values.has(name))
+				problems.push(`${file}: does not set ${name}, which ${other.file} sets`);
+		}
+	}
+	for (const [name, { required }] of reads) {
+		if (required && !values.has(name)) {
+			problems.push(`${file}: does not set ${name}, which tokens.css reads without a fallback`);
+		}
+	}
+	for (const name of values.keys()) {
+		if (!reads.has(name)) problems.push(`${file}: sets ${name}, which tokens.css does not read`);
+	}
 }
 
 if (problems.length > 0) {

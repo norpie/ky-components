@@ -19,16 +19,34 @@ declare module 'virtual:ky-tokens' {
 	export interface Token {
 		/** Without the leading dashes: `color-surface`. */
 		name: string;
-		value: string;
+		/** The declared value, with each `var(--ky-*)` as that theme leaves it. */
+		values: Record<'ky' | 'neutral', string>;
 		/** The comment above the declaration, if any. */
 		comment: string;
-		/** The name's first segment (`color`, `font`, `text`, `radius`, `shadow`), or `spacing`. */
+		/**
+		 * The name's first segment (`color`, `font`, `text`, `spacing`, `radius`, `shadow`, `ease`),
+		 * or `duration` for `transition-duration-*`.
+		 */
 		kind: string;
 		/** For `text-*` tokens that set a line height. */
 		lineHeight?: string;
+		/** An old name, declared in `styles.css` only. */
+		deprecated?: boolean;
 	}
 	const tokens: Token[];
 	export default tokens;
+}
+
+declare module 'virtual:ky-variants' {
+	export interface Variant {
+		name: string;
+		/** The media query, without `@media`. */
+		query: string;
+		/** The comment above the declaration, if any. */
+		comment: string;
+	}
+	const variants: Variant[];
+	export default variants;
 }
 
 declare module 'virtual:ky-types' {

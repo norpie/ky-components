@@ -162,24 +162,44 @@ export function parseProps(source) {
 	return { props, extends: extended, doc };
 }
 
+/** @param {string} value */
+const tidy = (value) => collapse(value).replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
+
+/** @param {string} comment */
+const cleanComment = (comment) =>
+	comment
+		.split('\n')
+		.map((line) => line.replace(/^\s*\*?\s?/, '').trimEnd())
+		.join('\n')
+		.trim()
+		.split(/\n{2,}/)
+		.map(collapse)
+		.join('\n\n');
+
+/** @param {string} name */
+function kindOf(name) {
+	if (name.startsWith('transition-duration-')) return 'duration';
+	return name.split('-')[0] ?? 'other';
+}
+
 /**
- * The `@theme` block of styles.css: each declaration with the comment above it.
+ * Every `@theme` block of a stylesheet: each declaration with the comment above it.
  *
  * @param {string} css
  */
 export function parseTokens(css) {
-	const start = css.search(/@theme\s*\{/);
-	const open = css.indexOf('{', start);
-	let depth = 0;
-	let end = open;
-	for (let i = open; i < css.length; i++) {
-		if (css[i] === '{') depth++;
-		if (css[i] === '}' && --depth === 0) {
-			end = i;
-			break;
+	let body = '';
+	for (const theme of css.matchAll(/@theme(?:\s+[a-z]+)*\s*\{/g)) {
+		const open = theme.index + theme[0].length - 1;
+		let depth = 0;
+		for (let i = open; i < css.length; i++) {
+			if (css[i] === '{') depth++;
+			if (css[i] === '}' && --depth === 0) {
+				body += css.slice(open + 1, i);
+				break;
+			}
 		}
 	}
-	const body = css.slice(open + 1, end);
 
 	/** @type {{ name: string, value: string, comment: string, kind: string, lineHeight?: string }[]} */
 	const tokens = [];
@@ -187,18 +207,11 @@ export function parseTokens(css) {
 	let comment = '';
 	for (const match of body.matchAll(pattern)) {
 		if (match[1] !== undefined) {
-			comment = match[1]
-				.split('\n')
-				.map((line) => line.replace(/^\s*\*?\s?/, '').trimEnd())
-				.join('\n')
-				.trim()
-				.split(/\n{2,}/)
-				.map(collapse)
-				.join('\n\n');
+			comment = cleanComment(match[1]);
 			continue;
 		}
 		const name = match[2].slice(2);
-		const value = collapse(match[3]);
+		const value = tidy(match[3]);
 		if (name.endsWith('-*')) continue;
 		const lineHeight = /^(text-.+)--line-height$/.exec(name);
 		if (lineHeight) {
@@ -206,11 +219,107 @@ export function parseTokens(css) {
 			if (owner) owner.lineHeight = value;
 			continue;
 		}
-		const kind = name === 'spacing' ? 'spacing' : (name.split('-')[0] ?? 'other');
-		tokens.push({ name, value, comment, kind });
+		tokens.push({ name, value, comment, kind: kindOf(name) });
 		comment = '';
 	}
 	return tokens;
+}
+
+/** @param {string} css */
+const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+/**
+ * The `--ky-*` values a theme file sets.
+ *
+ * @param {string} css
+ */
+export function parseThemeValues(css) {
+	return new Map(
+		[...withoutComments(css).matchAll(/(--ky-[\w-]+)\s*:\s*([^;]+);/g)].map(
+			(match) => /** @type {[string, string]} */ ([match[1], tidy(match[2])])
+		)
+	);
+}
+
+/**
+ * The `var(--ky-*)` reads in `text`, outermost only: a read inside another's fallback is in
+ * that fallback.
+ *
+ * @param {string} text
+ */
+function kyReferences(text) {
+	/** @type {{ start: number, end: number, name: string, fallback?: string }[]} */
+	const found = [];
+	const pattern = /var\(\s*(--ky-[\w-]+)\s*/g;
+	for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
+		let depth = 1;
+		let end = pattern.lastIndex;
+		for (; end < text.length; end++) {
+			if (text[end] === '(') depth++;
+			if (text[end] === ')' && --depth === 0) break;
+		}
+		const rest = text.slice(pattern.lastIndex, end);
+		const fallback = rest.startsWith(',') ? rest.slice(1).trim() : undefined;
+		found.push({ start: match.index, end: end + 1, name: match[1], fallback });
+		pattern.lastIndex = end + 1;
+	}
+	return found;
+}
+
+/**
+ * Every `--ky-*` name a stylesheet reads, and whether some read of it has no fallback.
+ *
+ * @param {string} css
+ */
+export function parseThemeReads(css) {
+	/** @type {Map<string, { required: boolean }>} */
+	const reads = new Map();
+	/** @param {string} text */
+	const collect = (text) => {
+		for (const { name, fallback } of kyReferences(text)) {
+			const required = fallback === undefined || (reads.get(name)?.required ?? false);
+			reads.set(name, { required });
+			if (fallback !== undefined) collect(fallback);
+		}
+	};
+	collect(withoutComments(css));
+	return reads;
+}
+
+/**
+ * `value` as a theme leaves it: each `var(--ky-*)` replaced by the theme's value, or by the
+ * fallback where the theme sets none.
+ *
+ * @param {string} value
+ * @param {Map<string, string>} theme
+ * @returns {string}
+ */
+function applyTheme(value, theme) {
+	let result = '';
+	let last = 0;
+	for (const { start, end, name, fallback } of kyReferences(value)) {
+		const replacement =
+			theme.get(name) ??
+			(fallback === undefined ? value.slice(start, end) : applyTheme(fallback, theme));
+		result += value.slice(last, start) + replacement;
+		last = end;
+	}
+	return result + value.slice(last);
+}
+
+/**
+ * Each `@custom-variant` written as a media query, with the comment above it.
+ *
+ * @param {string} css
+ */
+export function parseVariants(css) {
+	const pattern =
+		/(?:\/\*((?:(?!\*\/)[\s\S])*)\*\/\s*)?@custom-variant\s+([\w-]+)\s*\{\s*@media\s+([^{]+)\{/g;
+	return [...css.matchAll(pattern)].map((match) => ({
+		name: match[2],
+		query: collapse(match[3]),
+		comment: cleanComment(match[1] ?? '')
+	}));
 }
 
 /**
@@ -292,7 +401,10 @@ export function highlightFiles() {
 const PROPS = 'virtual:ky-props';
 const TOKENS = 'virtual:ky-tokens';
 const TYPES = 'virtual:ky-types';
-const virtualIds = [PROPS, TOKENS, TYPES];
+const VARIANTS = 'virtual:ky-variants';
+const virtualIds = [PROPS, TOKENS, TYPES, VARIANTS];
+
+export const THEMES = /** @type {const} */ (['ky', 'neutral']);
 
 /** The non-component modules whose exports `virtual:ky-types` carries. */
 export const EXPORT_FILES = [
@@ -305,8 +417,8 @@ export const EXPORT_FILES = [
 ];
 
 /**
- * Virtual modules carrying data read from `src/lib`: component props, the `@theme` tokens and
- * the exported types. Each is reloaded when a file it read changes.
+ * Virtual modules carrying data read from `src/lib`: component props, the `@theme` tokens, the
+ * custom variants and the exported types. Each is reloaded when a file it read changes.
  *
  * @param {string} repoRoot
  * @returns {import('vite').Plugin}
@@ -328,7 +440,21 @@ export function kyData(repoRoot) {
 			}
 			return result;
 		}
-		if (id === TOKENS) return parseTokens(readFileSync(join(lib, 'styles.css'), 'utf8'));
+		const css = (/** @type {string} */ file) => readFileSync(join(lib, file), 'utf8');
+		if (id === TOKENS) {
+			const themes = THEMES.map(
+				(name) => /** @type {const} */ ([name, parseThemeValues(css(`themes/${name}.css`))])
+			);
+			const tokens = [
+				...parseTokens(css('tokens.css')),
+				...parseTokens(css('styles.css')).map((token) => ({ ...token, deprecated: true }))
+			];
+			return tokens.map(({ value, ...token }) => ({
+				...token,
+				values: Object.fromEntries(themes.map(([name, set]) => [name, applyTheme(value, set)]))
+			}));
+		}
+		if (id === VARIANTS) return parseVariants(css('tokens.css'));
 		const declarations = EXPORT_FILES.flatMap((file) =>
 			parseExports(readFileSync(join(lib, file), 'utf8'), file)
 		);
@@ -341,7 +467,9 @@ export function kyData(repoRoot) {
 	const affects = (file) => {
 		if (!file.startsWith(`${lib}/`)) return [];
 		if (file.endsWith('.svelte')) return [PROPS];
-		if (file.endsWith('/styles.css')) return [TOKENS];
+		if (file === `${lib}/tokens.css`) return [TOKENS, VARIANTS];
+		if (file === `${lib}/styles.css`) return [TOKENS];
+		if (file.startsWith(`${lib}/themes/`) && file.endsWith('.css')) return [TOKENS];
 		if (EXPORT_FILES.some((name) => file.endsWith(`/${name}`))) return [TYPES];
 		return [];
 	};
@@ -356,6 +484,7 @@ export function kyData(repoRoot) {
 			for (const entry of readdirSync(lib, { withFileTypes: true })) {
 				if (entry.isFile()) this.addWatchFile(join(lib, entry.name));
 			}
+			for (const name of THEMES) this.addWatchFile(join(lib, `themes/${name}.css`));
 			return `export default ${JSON.stringify(await generate(id.slice(1)))};`;
 		},
 		hotUpdate({ file, modules }) {
