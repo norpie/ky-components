@@ -1085,7 +1085,7 @@ export const docs: Doc[] = [
 		group: 'Data',
 		summary:
 			'A dense table. With a column model it sizes its own columns, renders a sortable header and lets columns be dragged; without one it is a plain table for `Th` and `Td`.',
-		components: ['Table', 'Th', 'Td'],
+		components: ['Table', 'Th', 'Td', 'Tr'],
 		api: ['TableColumn'],
 		examples: [
 			{
@@ -1093,6 +1093,12 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Many figures',
 				note: 'With `bleed` the text lines up with the page and the rows reach past it.'
+			},
+			{
+				file: 'States',
+				fill: true,
+				title: 'Row states',
+				note: '`Tr` takes `selected`, `linked` and `pressable`. Press a row anywhere, or go to one as a link from a notice would.'
 			},
 			{
 				file: 'Columns',
