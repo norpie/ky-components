@@ -1,12 +1,11 @@
 # Third-party notices
 
-This is about code in the repository's history. The current files and the released package don't
-contain it.
+This is about code that only older versions of this repository contain. The current files and the
+released package don't.
 
 ## BlueMap
 
-`src/lib/worldMapGl.ts`, added in commit c23b7ee and removed in 48649dd, drew
-BlueMap v5.18 map tiles with shaders derived from
+`src/lib/worldMapGl.ts`, since removed, drew BlueMap v5.18 map tiles with shaders derived from
 BlueMap's. BlueMap is licensed under the MIT License:
 
 ```text

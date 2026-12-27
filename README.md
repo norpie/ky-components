@@ -14,7 +14,7 @@ Releases are git tags that include the built files; the package isn't on npm. In
 
 ```json
 "dependencies": {
-	"ky-components": "git+https://github.com/OWNER/ky-components.git#v0.2.0"
+	"ky-components": "git+https://github.com/norpie/ky-components.git#v0.2.0"
 }
 ```
 
@@ -59,7 +59,7 @@ the commit still comes from the lock file:
 importNpmLock {
   npmRoot = ./.;
   fetcherOpts."node_modules/ky-components" = {
-    url = "https://github.com/OWNER/ky-components.git";
+    url = "https://github.com/norpie/ky-components.git";
     allRefs = true;
   };
 }
