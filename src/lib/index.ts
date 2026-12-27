@@ -39,7 +39,10 @@ export { default as RecordList } from './RecordList.svelte';
 export { default as RowItem } from './RowItem.svelte';
 export { default as RowList } from './RowList.svelte';
 export { default as Section } from './Section.svelte';
-export { default as ServiceSwitcher } from './ServiceSwitcher.svelte';
+export {
+	/** @deprecated Import it from 'ky-components/ky'. */
+	default as ServiceSwitcher
+} from './ky/ServiceSwitcher.svelte';
 export { default as SegmentedControl } from './SegmentedControl.svelte';
 export { default as Select } from './Select.svelte';
 export { default as Sidebar } from './Sidebar.svelte';
@@ -63,7 +66,14 @@ export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { iconButtonClass } from './iconButton.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
-export { serviceUrl, type PageLocation, type Service } from './services.js';
+export {
+	/** @deprecated Import it from 'ky-components/ky'. */
+	serviceUrl,
+	/** @deprecated Import it from 'ky-components/ky'. */
+	type PageLocation,
+	/** @deprecated Import it from 'ky-components/ky'. */
+	type Service
+} from './ky/services.js';
 export type {
 	/** @deprecated Import it from 'ky-components/market'. */
 	BookLevel,

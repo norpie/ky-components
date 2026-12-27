@@ -468,9 +468,9 @@ export const docs: Doc[] = [
 		name: 'ServiceSwitcher',
 		group: 'Navigation',
 		summary:
-			"A console's name at the left of its navbar, as a menu of its sibling applications on neighbouring subdomains.",
+			"A console's name at the left of its navbar, as a menu of its sibling applications on neighbouring subdomains. Import it from `ky-components/ky`, which also has `services`, the list of K/Y's applications.",
 		components: ['ServiceSwitcher'],
-		api: ['Service', 'serviceUrl'],
+		api: ['Service', 'serviceUrl', 'services'],
 		examples: [
 			{
 				file: 'Basic',
@@ -1043,7 +1043,8 @@ export const docs: Doc[] = [
 		slug: 'service-url',
 		name: 'serviceUrl',
 		group: 'Helpers',
-		summary: 'Builds the link to a sibling service from the current page, as ServiceSwitcher does.',
+		summary:
+			'Builds the link to a sibling service from the current page, as ServiceSwitcher does. Import it from `ky-components/ky`.',
 		components: [],
 		api: ['serviceUrl', 'Service', 'PageLocation'],
 		examples: [

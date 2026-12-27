@@ -5,6 +5,13 @@ export interface Service {
 	subdomain: string;
 }
 
+/** K/Y's applications, for a `ServiceSwitcher`. */
+export const services: readonly Service[] = [
+	{ id: 'bi', name: 'BI', subdomain: 'bi' },
+	{ id: 'assets', name: 'Assets', subdomain: 'assets' },
+	{ id: 'exchange', name: 'Exchange', subdomain: 'exchange' }
+];
+
 /** The parts of a `Location` or `URL` that a service link is built from. */
 export type PageLocation = Pick<Location, 'protocol' | 'hostname' | 'port'>;
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Menu from './Menu.svelte';
-	import MenuItem from './MenuItem.svelte';
-	import { cn } from './cn.js';
+	import Menu from '../Menu.svelte';
+	import MenuItem from '../MenuItem.svelte';
+	import { cn } from '../cn.js';
 	import { serviceUrl, type Service } from './services.js';
 
 	interface Props {

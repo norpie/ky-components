@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { serviceUrl, type PageLocation, type Service } from 'ky-components';
+	import { serviceUrl, type PageLocation, type Service } from 'ky-components/ky';
 
 	const services: Service[] = [
 		{ id: 'crm', name: 'CRM', subdomain: 'crm' },
