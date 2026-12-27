@@ -5,6 +5,7 @@ export const groups = [
 	'Forms',
 	'Data',
 	'Charts',
+	'Media',
 	'Feedback',
 	'Helpers'
 ] as const;
@@ -1743,6 +1744,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'cover',
+		name: 'Cover',
+		group: 'Media',
+		summary:
+			'The picture of a film, a series or an album in a frame of a fixed shape. Without one it writes the title on a gradient made from it, the same for the same title. It has no width of its own. Import it from `ky-components/media`.',
+		components: ['Cover'],
+		api: ['CoverShape'],
+		examples: [
+			{ file: 'Shapes', title: 'The four shapes' },
+			{
+				file: 'Generated',
+				title: 'Without a picture',
+				fill: true,
+				note: 'White text reads at 4.5:1 or more on the gradient of every hue.'
+			},
+			{
+				file: 'Fit',
+				title: 'Pictures of another shape',
+				note: 'A picture is cropped to the frame unless `fit` is `contain`. One that fails to load leaves the title.'
+			},
+			{
+				file: 'Mosaic',
+				title: 'A square of several',
+				note: 'For a playlist. With only two, the other two quarters show the gradient.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
@@ -2031,9 +2060,9 @@ export const docs: Doc[] = [
 		name: 'Types',
 		group: 'Helpers',
 		summary:
-			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`.",
+			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, and the media ones from `ky-components/media`.",
 		components: [],
-		apiFiles: ['types.ts', 'market/types.ts'],
+		apiFiles: ['types.ts', 'market/types.ts', 'media/types.ts'],
 		examples: []
 	}
 ];

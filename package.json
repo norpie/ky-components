@@ -23,6 +23,11 @@
 			"svelte": "./dist/market/index.js",
 			"default": "./dist/market/index.js"
 		},
+		"./media": {
+			"types": "./dist/media/index.d.ts",
+			"svelte": "./dist/media/index.js",
+			"default": "./dist/media/index.js"
+		},
 		"./ky": {
 			"types": "./dist/ky/index.d.ts",
 			"svelte": "./dist/ky/index.js",
