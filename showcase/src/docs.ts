@@ -1107,6 +1107,12 @@ export const docs: Doc[] = [
 				note: 'With `phone="rows"` and a `phone` on its cells, the same table is a list of two-line rows below `md`. Narrow the window.'
 			},
 			{
+				file: 'Dense',
+				fill: true,
+				title: 'Wide and dense',
+				note: '12 px cells in a table as wide as its figures. With `class="overflow-visible"` the page scrolls it and the header sticks to the page.'
+			},
+			{
 				file: 'Columns',
 				fill: true,
 				title: 'Column model',
