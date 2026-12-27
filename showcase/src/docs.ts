@@ -1932,6 +1932,23 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'queue-row',
+		name: 'QueueRow',
+		group: 'Media',
+		summary:
+			"One entry of a queue or a track list, with its picture, title and length, and room for actions. The `<li>` is the host's. Import it from `ky-components/media`.",
+		components: ['QueueRow'],
+		examples: [
+			{ file: 'Queue', title: 'A queue', fill: true },
+			{
+				file: 'Reorder',
+				title: 'A queue to put in order',
+				note: 'The moving is the example’s own. `aria-describedby` reaches the button, so that a screen reader gives the hint with each row.'
+			},
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
