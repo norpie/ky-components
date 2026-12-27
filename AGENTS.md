@@ -118,14 +118,19 @@ popovers, modals, tooltips), not for a panel in the page. Radius goes by role th
 floating layers, `rounded-full` on pills. `surface`, `rounded-soft` and the
 `purple` names are deprecated aliases kept for one release because the consumers use them.
 
+A button without a colour of its own is `surface-hover` under the pointer and `surface-active`
+while pressed; a disabled fill is `disabled` under `ink-faint`, never opacity.
+
 **Each colour has one role.** The accent (`accent`, `accent-soft`), purple in the K/Y theme, is for
 primary actions and selection only: the primary Button, the active tab, a highlighted menu item.
 Selection drawn as text or an icon uses `accent-ink`, which the dark scheme makes lighter: dark
 purple read at 3.81:1 as text. The focus ring is `focus`; links and TextAction's accent use `link`.
-Buy and Sell buttons are `green-fill` and `red-fill` under `on-fill`, a button that deletes is
-`danger` under `on-danger`; `green` and `red` are the text colours, which in the dark scheme are too
-light to carry white. Every text pairing is at 4.5:1 or more on the surfaces it
-sits on, in both schemes; `ink-faint` is the deliberate exception, for disabled text only.
+Buy and Sell buttons are `green-fill` and `red-fill` and a warning button `amber-fill`, all under
+`on-fill`. A button that deletes is outlined in `red` (`variant="danger"`); only the one that
+confirms it is filled, `danger` under `on-danger` (`danger-solid`). `green` and `red` are the text
+colours, which in the dark scheme are too light to carry white. Every text pairing is at 4.5:1 or
+more on the surfaces it sits on, in both schemes; `ink-faint` is the deliberate exception, for
+disabled text only.
 
 **Monospace is for figures and code.** Table numeric cells, OrderBook levels, RecordList entries
 marked `numeric` and code use `font-mono`; inputs, labels, hints and captions are sans, with
@@ -181,6 +186,13 @@ shrink with a theme.
   bits-ui's provider from its own copy of bits-ui, the context keys differ and rendering
   fails with "Context Tooltip.Provider not found". Exporting the provider makes the pair one
   module by construction rather than by the host's resolution happening to dedupe.
+- **Icons are Phosphor light**, imported one by one (`phosphor-svelte/lib/CheckIcon`), never from
+  the package's root. The tick of a checkbox is bold, since light vanishes at that size.
+- **The focus ring is drawn once**, in `base.css`. A component draws its own only where that
+  colour could vanish, as on a picture. Don't put `transition-colors` on something that takes
+  focus: it includes `outline-color`, and the ring fades in.
+- **Reduced motion** is `base.css`'s too: only colours and opacity still transition. An animation
+  that only fades stays with `data-reduced-motion="keep"`.
 
 ## What does not belong here
 
