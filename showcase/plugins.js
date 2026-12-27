@@ -415,7 +415,8 @@ const EXPORT_FILES = [
 	'draft.svelte.ts',
 	'theme.svelte.ts',
 	'toast.svelte.ts',
-	'load.svelte.ts'
+	'load.svelte.ts',
+	'form.svelte.ts'
 ];
 
 /**

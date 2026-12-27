@@ -1018,6 +1018,22 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'create-form',
+		name: 'createForm',
+		group: 'Forms',
+		summary:
+			"The state of one form: whether it is sending, what went wrong, and a message per field. `fieldOf` tells it which field an app's error belongs to. Call it while a component is being set up.",
+		components: [],
+		api: ['createForm', 'Form', 'FormOptions'],
+		examples: [
+			{
+				file: 'Fields',
+				title: 'Checks and refusals',
+				note: "`check` shows the form's own checks; `run` shows what the server refused, at the field it names or at the form. A second submit while busy does nothing."
+			}
+		]
+	},
+	{
 		slug: 'stat-row',
 		name: 'StatRow',
 		group: 'Data',
