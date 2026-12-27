@@ -18,15 +18,17 @@
 	];
 </script>
 
-<header class="flex h-12 shrink-0 items-center gap-4 border-b border-line bg-chrome px-4">
+<header
+	class="flex h-12 shrink-0 items-center gap-4 border-b border-line bg-chrome px-4 max-[20rem]:gap-2 max-[20rem]:px-3"
+>
 	<TextAction class="md:hidden" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)}>
 		Pages
 	</TextAction>
-	<a href="/" class="text-base font-semibold text-ink">
+	<a href="/" class="text-base font-semibold whitespace-nowrap text-ink max-[20rem]:hidden">
 		<span class="text-accent-ink">K/Y</span>
-		<span class="max-md:sr-only">Components</span>
+		<span class="max-md:sr-only max-md:top-0 max-md:left-0">Components</span>
 	</a>
-	<nav class="ml-auto flex items-center gap-4">
+	<nav class="ml-auto flex items-center gap-4 max-[20rem]:gap-2">
 		<a
 			href="/tokens"
 			class={router.path === '/tokens'

@@ -17,8 +17,8 @@
 
 <div class={cn('relative', className)}>
 	{#if copyable}
-		<TextAction class="absolute top-2 right-3" onclick={copier.copy}>
-			{copier.copied ? 'Copied' : 'Copy'}
+		<TextAction class="absolute top-2 right-3 touch:top-0" onclick={copier.copy}>
+			<span class="bg-chrome pl-2">{copier.copied ? 'Copied' : 'Copy'}</span>
 		</TextAction>
 	{/if}
 	<div

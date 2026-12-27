@@ -26,4 +26,4 @@
 </script>
 
 <!-- prettier-ignore -->
-{#each parts as part, i (i)}{#if part.kind === 'code'}<code class="font-mono text-xs whitespace-nowrap text-ink">{part.value}</code>{:else if part.kind === 'bold'}<strong class="font-medium text-ink">{part.value}</strong>{:else if part.kind === 'link'}<a href={part.href} class="text-link hover:underline">{part.value}</a>{:else}{part.value}{/if}{/each}
+{#each parts as part, i (i)}{#if part.kind === 'code'}<code class={['font-mono text-xs text-ink', part.value.length > 16 ? 'wrap-anywhere' : 'whitespace-nowrap']}>{part.value}</code>{:else if part.kind === 'bold'}<strong class="font-medium text-ink">{part.value}</strong>{:else if part.kind === 'link'}<a href={part.href} class="text-link hover:underline">{part.value}</a>{:else}{part.value}{/if}{/each}
