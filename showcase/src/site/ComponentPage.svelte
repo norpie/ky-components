@@ -1,16 +1,15 @@
 <script lang="ts">
 	import Prose from './Prose.svelte';
-	import type { Component } from 'svelte';
 	import type { Doc } from '../docs.js';
 	import ApiList from './ApiList.svelte';
 	import Example from './Example.svelte';
+	import { exampleLoader } from './examples.js';
 	import PropsTable from './PropsTable.svelte';
 
 	let { doc }: { doc: Doc } = $props();
 
-	// Not eager: each example is a chunk of its own, and its source and highlighted HTML are
-	// another, fetched when its code is shown or copied. Together they would pass 500 kB.
-	const live = import.meta.glob<{ default: Component }>('../examples/**/*.svelte');
+	// Not eager: each example's source and highlighted HTML are a chunk of their own, fetched when its
+	// code is shown or copied. Together they would pass 500 kB.
 	const sources = import.meta.glob<{ source: string; html: string }>('../examples/**/*.svelte', {
 		query: '?highlight&raw',
 		import: 'default'
@@ -25,7 +24,8 @@
 {/if}
 {#each doc.examples as example (example.file)}
 	{@const key = `../examples/${doc.slug}/${example.file}.svelte`}
-	{#if live[key] && sources[key] !== undefined}
+	{@const live = exampleLoader(doc.slug, example.file)}
+	{#if live && sources[key] !== undefined}
 		<Example
 			title={example.title}
 			note={example.note}
@@ -33,7 +33,7 @@
 			openHeight={example.openHeight}
 			fill={example.fill}
 			href={example.page ? `/examples/${doc.slug}/${example.file}` : undefined}
-			loadComponent={live[key]}
+			loadComponent={live}
 			load={sources[key]}
 		/>
 	{:else}
