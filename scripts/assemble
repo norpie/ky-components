@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Fills an empty or new directory with the package as an app gets it, built from the working tree.
+# Usage: scripts/assemble <directory>
+# npm, npx and node run through the words of `git config scripts.wrapper`, when that is set.
+set -euo pipefail
+
+if (($# != 1)); then
+    echo "usage: scripts/assemble <directory>" >&2
+    exit 2
+fi
+mkdir -p -- "$1"
+out=$(cd -- "$1" && pwd -P)
+if [[ -n $(ls -A -- "$out") ]]; then
+    echo "scripts/assemble: not empty: $out" >&2
+    exit 1
+fi
+
+cd "$(dirname "$(readlink -f "$0")")/.."
+read -ra wrapper <<<"$(git config --get scripts.wrapper)"
+if ! [[ node_modules/.package-lock.json -nt package-lock.json ]]; then
+    "${wrapper[@]}" npm ci --ignore-scripts
+fi
+"${wrapper[@]}" npx --no-install svelte-package -o "$out/dist"
+"${wrapper[@]}" node -e '
+    const { readFileSync, writeFileSync } = require("node:fs");
+    const { scripts, devDependencies, ...manifest } = JSON.parse(readFileSync("package.json"));
+    writeFileSync(process.argv[1], JSON.stringify(manifest, null, "\t") + "\n");
+' "$out/package.json"
+cp README.md LICENSE "$out/"
