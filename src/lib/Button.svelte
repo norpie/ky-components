@@ -103,7 +103,7 @@
 			rest: 'text-ink',
 			live: toSurface,
 			off: 'text-ink-faint',
-			disabled: 'disabled:text-ink-faint'
+			disabled: 'disabled:bg-transparent disabled:text-ink-faint'
 		},
 		buy: {
 			rest: 'bg-green-fill text-on-fill',
@@ -151,7 +151,7 @@
 			rest: 'border-on-overlay/40 bg-overlay-strong text-on-overlay focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-on-overlay',
 			live: 'enabled:hover:bg-[color-mix(in_srgb,var(--color-on-overlay)_15%,var(--color-overlay-strong))] [&[href]]:hover:bg-[color-mix(in_srgb,var(--color-on-overlay)_15%,var(--color-overlay-strong))] enabled:active:bg-[color-mix(in_srgb,var(--color-on-overlay)_28%,var(--color-overlay-strong))] [&[href]]:active:bg-[color-mix(in_srgb,var(--color-on-overlay)_28%,var(--color-overlay-strong))]',
 			off: 'text-on-overlay/50',
-			disabled: 'disabled:text-on-overlay/50'
+			disabled: 'disabled:bg-overlay-strong disabled:text-on-overlay/50'
 		}
 	};
 
@@ -174,7 +174,12 @@
 			isLink &&
 				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
 			look.rest,
-			busy ? waiting : off ? [look.off, 'cursor-not-allowed'] : [look.live, press, look.disabled],
+			busy
+				? waiting
+				: off
+					? // `disabled:` outlasts a caller's own colours, which would look enabled.
+						[look.off, disabled && !isLink && look.disabled, 'cursor-not-allowed']
+					: [look.live, press, look.disabled],
 			className
 		);
 	});
