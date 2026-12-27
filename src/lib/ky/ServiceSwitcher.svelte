@@ -16,10 +16,12 @@
 		sheet?: boolean;
 		/** Whether Back closes the sheet. */
 		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 		class?: string;
 	}
 
-	let { current, services, brand, sheet, history, class: className }: Props = $props();
+	let { current, services, brand, sheet, history, closeLabel, class: className }: Props = $props();
 
 	let open = $state(false);
 	let currentService = $derived(services.find((service) => service.id === current));
@@ -43,6 +45,7 @@
 	align="start"
 	{sheet}
 	{history}
+	{closeLabel}
 	class={cn(
 		'h-(--touch-size,auto) shrink-0 gap-1 border-0 bg-transparent px-0 text-2xs tracking-wide text-ink-muted uppercase',
 		'hover:text-ink',
