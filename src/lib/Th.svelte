@@ -61,11 +61,11 @@
 	{scope}
 	class={cn(
 		scope === 'row'
-			? 'border-t border-line px-2 py-2.25 font-normal text-ink first:pl-0 last:pr-4'
+			? 'h-touch border-t border-line px-2 py-1.5 font-normal wrap-break-word text-ink first:pl-3 last:pr-3'
 			: // The last column keeps its padding: a vertical scrollbar lands on that edge, and an
 				// overlay one paints over the digits rather than taking width from them.
-				'sticky top-0 z-1 bg-surface-raised px-2 pb-2 text-2xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-0 last:pr-4',
-		scope !== 'row' && surface?.() === 'canvas' && 'bg-canvas',
+				'sticky top-0 z-1 h-touch bg-canvas px-2 py-1.5 text-xs font-normal text-ink-muted shadow-[inset_0_-1px_0_var(--color-line)] first:pl-3 last:pr-3 aria-[sort=ascending]:font-medium aria-[sort=ascending]:text-ink aria-[sort=descending]:font-medium aria-[sort=descending]:text-ink',
+		scope !== 'row' && surface?.() === 'raised' && 'bg-surface-raised',
 		align === 'right' ? 'text-right' : 'text-left',
 		sized() && (scope === 'row' ? cut : 'overflow-clip text-ellipsis'),
 		className

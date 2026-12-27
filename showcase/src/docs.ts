@@ -1089,6 +1089,12 @@ export const docs: Doc[] = [
 		api: ['TableColumn'],
 		examples: [
 			{
+				file: 'Figures',
+				fill: true,
+				title: 'Many figures',
+				note: 'With `bleed` the text lines up with the page and the rows reach past it.'
+			},
+			{
 				file: 'Columns',
 				fill: true,
 				title: 'Column model',
@@ -1114,10 +1120,9 @@ export const docs: Doc[] = [
 			},
 			{ file: 'Busy', fill: true, title: 'Busy', note: 'The body dims while rows are stale.' },
 			{
-				file: 'OnCanvas',
-				fill: true,
-				title: 'On the page background',
-				note: 'With `surface="canvas"` the sticky header has the colour of the page instead of a panel.'
+				file: 'InDialog',
+				title: 'In a dialog',
+				note: 'A dialog is a raised layer, so the table says `surface="raised"` and its sticky header matches.'
 			}
 		]
 	},

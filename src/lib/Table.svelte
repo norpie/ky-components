@@ -1,4 +1,7 @@
 <script lang="ts">
+	import ArrowDownIcon from 'phosphor-svelte/lib/ArrowDownIcon';
+	import ArrowsDownUpIcon from 'phosphor-svelte/lib/ArrowsDownUpIcon';
+	import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import Th, { setSized, setSurface } from './Th.svelte';
@@ -10,8 +13,9 @@
 		/**
 		 * The column model. Given one, the table sizes its columns in pixels and renders
 		 * the header row itself, so the caller supplies only `<tbody>`. An empty list
-		 * counts as none, for a host whose columns arrive later. Text too long for its column is
-		 * cut with "…"; `class="overflow-visible"` on a cell lets it show.
+		 * counts as none, for a host whose columns arrive later. A word too long for its column
+		 * breaks. A cell kept on one line with `whitespace-nowrap` is cut with "…";
+		 * `class="overflow-visible"` lets it show.
 		 */
 		columns?: TableColumn[];
 		/**
@@ -43,10 +47,15 @@
 		 */
 		busy?: boolean;
 		/**
-		 * What the table stands on: a panel (`raised`) or the page background (`canvas`). The sticky
-		 * header is painted in that colour.
+		 * What the table stands on: the page background (`canvas`), or a dialog or another raised
+		 * layer (`raised`). The sticky header is painted in that colour.
 		 */
 		surface?: 'raised' | 'canvas';
+		/**
+		 * Lets the table reach past the text around it by the padding of its outer cells, so that its
+		 * text lines up with the page. Needs that much room beside it.
+		 */
+		bleed?: boolean;
 		/**
 		 * Applied to the scroll container, which is where a height belongs. A sticky
 		 * header sticks to this element, so it needs a height here to stick to: without
@@ -70,7 +79,8 @@
 		tableLabel,
 		viewport = $bindable(),
 		busy = false,
-		surface = 'raised',
+		surface = 'canvas',
+		bleed = false,
 		class: className
 	}: Props = $props();
 
@@ -215,7 +225,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	bind:this={viewport}
-	class={cn('overflow-auto', className)}
+	class={cn('overflow-auto', bleed && '-mx-3', className)}
 	role={overflowing ? 'region' : undefined}
 	tabindex={overflowing ? 0 : undefined}
 	aria-label={overflowing ? (label ?? tableLabel) : undefined}
@@ -232,6 +242,8 @@
 		aria-label={tableLabel}
 		class={cn(
 			'w-full border-collapse text-sm [&_tbody]:transition-opacity',
+			// The header draws its own rule, which the first row's border would double.
+			'[&_thead+tbody>tr:first-child>*]:border-t-0',
 			columns?.length && 'table-fixed',
 			busy && '[&_tbody]:opacity-40'
 		)}
@@ -268,19 +280,25 @@
 									'right'
 										? 'text-right'
 										: 'text-left'}"
-									class:text-ink={sort === column.key}
 									onclick={() => onsort?.(column.key)}
 								>
 									{column.label}
 									<!-- Always drawn, faint until this column is the sort, so which headers order
-									     the table is visible at rest rather than only under a pointer. The three
-									     glyphs are one width in the mono face, so the label does not shift as the
-									     sort moves. -->
+									     the table is visible at rest rather than only under a pointer. One width, so
+									     the label does not shift as the sort moves. -->
 									<span
 										aria-hidden="true"
-										class="font-mono {sort === column.key ? 'text-ink' : 'text-ink-faint'}"
+										class="inline-block w-3.5 align-[-0.125em] {sort === column.key
+											? 'text-ink'
+											: 'text-ink-faint'}"
 									>
-										{sort === column.key ? (descending ? '↓' : '↑') : '↕'}
+										{#if sort !== column.key}
+											<ArrowsDownUpIcon size="100%" weight="light" />
+										{:else if descending}
+											<ArrowDownIcon size="100%" weight="light" />
+										{:else}
+											<ArrowUpIcon size="100%" weight="light" />
+										{/if}
 									</span>
 								</button>
 							{:else}

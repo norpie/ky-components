@@ -51,6 +51,6 @@
 		</tbody>
 	</Table>
 	<div
-		class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-t from-surface to-transparent"
+		class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-t from-canvas to-transparent"
 	></div>
 </div>

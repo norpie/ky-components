@@ -31,8 +31,8 @@
 	class={cn(
 		// The last column keeps its padding: a vertical scrollbar lands on that edge, and an
 		// overlay one paints over the digits rather than taking width from them.
-		'border-t border-line px-2 py-2.25 text-ink-muted first:pl-0 last:pr-4',
-		numeric && 'font-mono text-xs text-ink tabular-nums',
+		'h-touch border-t border-line px-2 py-1.5 text-ink-muted first:pl-3 last:pr-3',
+		numeric ? 'font-mono text-xs text-ink tabular-nums' : 'wrap-break-word',
 		alignment ? 'text-right' : 'text-left',
 		sized() && cut,
 		className
