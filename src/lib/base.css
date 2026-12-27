@@ -56,12 +56,21 @@
 		outline-offset: 2px;
 	}
 
+	/* Movement goes and short fades stay: only what can't move anything still transitions, each for
+	   its own duration. `display`, `overflow` and `visibility` let a layer stay until it has faded. */
 	@media (prefers-reduced-motion: reduce) {
 		*,
 		*::before,
 		*::after {
 			scroll-behavior: auto !important;
-			transition-duration: 0.01ms !important;
+			transition-property:
+				opacity, color, background-color, border-color, outline-color, text-decoration-color, fill,
+				stroke, box-shadow, filter, display, overflow, visibility !important;
+		}
+		/* `data-reduced-motion="keep"` is for an animation that only fades. */
+		*:not([data-reduced-motion='keep']),
+		*::before,
+		*::after {
 			animation-duration: 0.01ms !important;
 			animation-iteration-count: 1 !important;
 		}

@@ -16,12 +16,13 @@
 
 <span
 	class={cn(
-		'inline-block size-[1em] shrink-0 animate-spin rounded-full',
+		'inline-block size-[1em] shrink-0 animate-spin rounded-full motion-reduce:animate-pulse',
 		// Three sides in the track colour and one in the accent is what makes the
 		// rotation visible; a ring of one colour spins and looks still.
 		'border-2 border-line-strong border-t-accent',
 		className
 	)}
+	data-reduced-motion="keep"
 	role="status"
 	aria-label={label}
 ></span>
