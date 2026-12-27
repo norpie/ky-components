@@ -411,6 +411,7 @@ const EXPORT_FILES = [
 	'types.ts',
 	'services.ts',
 	'axes.ts',
+	'candles.ts',
 	'cn.ts',
 	'iconButton.ts',
 	'draft.svelte.ts',

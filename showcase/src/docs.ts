@@ -1630,6 +1630,32 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'market-helpers',
+		name: 'Market helpers',
+		group: 'Charts',
+		summary:
+			"Candles read in pages and polled, and round prices for an axis. Prices are `bigint` in the host's smallest unit, so they stay exact. Import them from `ky-components/market`.",
+		components: [],
+		api: [
+			'Candle',
+			'CandleHistory',
+			'prependCandles',
+			'refreshCandles',
+			'closes',
+			'priceTicks',
+			'decimals'
+		],
+		examples: [
+			{
+				file: 'History',
+				fill: true,
+				title: 'Pages in front and polls at the end',
+				note: 'An interval without trades is not held; `closes` fills it at the last close.'
+			},
+			{ file: 'Ticks', fill: true, title: 'Round prices' }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
@@ -1918,7 +1944,7 @@ export const docs: Doc[] = [
 		name: 'Types',
 		group: 'Helpers',
 		summary:
-			"Every type exported from the package for describing the data its components take. The order book's, `BookLevel` and `BookSide`, are imported from `ky-components/market`.",
+			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`.",
 		components: [],
 		apiFiles: ['types.ts', 'market/types.ts'],
 		examples: []

@@ -12,3 +12,22 @@ export interface BookLevel<P extends number | bigint = number, A extends number 
 
 /** The side a picked level trades on: picking an ask buys. */
 export type BookSide = 'buy' | 'sell';
+
+/** What traded in one interval. Prices and volume are in the host's smallest unit. */
+export interface Candle {
+	/** When the interval starts, in epoch milliseconds. */
+	start: number;
+	open: bigint;
+	high: bigint;
+	low: bigint;
+	close: bigint;
+	volume?: bigint;
+}
+
+/** Candles read so far. */
+export interface CandleHistory {
+	/** Oldest first; intervals without trades left out. */
+	candles: Candle[];
+	/** The close before the first candle. `null` when nothing is older. */
+	previousClose: bigint | null;
+}
