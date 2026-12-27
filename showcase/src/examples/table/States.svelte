@@ -46,6 +46,7 @@
 					<Checkbox
 						bind:checked={() => selected.includes(item.name), (on) => select(item.name, !!on)}
 						aria-label="Select {item.name}"
+						class="align-middle"
 					/>
 				</Td>
 				<Td>

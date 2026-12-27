@@ -57,7 +57,7 @@
 				<Td align="right" class="overflow-visible py-0">
 					<Menu
 						label="Actions for {item.name}"
-						class="size-8 justify-center border-transparent bg-transparent px-0"
+						class="size-8 justify-center border-transparent bg-transparent px-0 touch:min-h-touch touch:min-w-touch"
 					>
 						{#snippet trigger()}<DotsThreeIcon size={20} weight="bold" />{/snippet}
 						<MenuItem>Open</MenuItem>
