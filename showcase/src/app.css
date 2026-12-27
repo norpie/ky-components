@@ -4,6 +4,36 @@
 /* tokens.css's own @source matches the packaged .js; the site renders the .ts source. */
 @source '../../src/lib/**/*.ts';
 
+/*
+ * So that an example can show a state without a pointer or a key on the element: `data-show` is
+ * this site's own, set to `hover`, `pressed` or `focus`. The library knows nothing of it.
+ */
+@custom-variant hover {
+	&[data-show='hover'] {
+		@slot;
+	}
+	@media (hover: hover) {
+		&:hover {
+			@slot;
+		}
+	}
+}
+@custom-variant active {
+	&:active,
+	&[data-show='pressed'] {
+		@slot;
+	}
+}
+[data-show='focus'] {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 2px;
+}
+/* As the overlay variant draws its own ring. */
+[data-show='focus'].bg-overlay-strong {
+	outline-color: var(--color-on-overlay);
+	outline-offset: 0;
+}
+
 /* The variables shiki's css-variables theme (highlightFiles in plugins.js) reads. */
 :root {
 	--code-foreground: var(--color-ink);

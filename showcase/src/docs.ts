@@ -43,7 +43,7 @@ export const docs: Doc[] = [
 		name: 'Button',
 		group: 'Actions',
 		summary:
-			'The standard action, in primary, secondary, ghost, buy, sell and danger variants. With `href` it is a link with the same look. It has no width or margin of its own; set them with `class`.',
+			'The standard action, in primary, secondary, ghost, buy, sell, warning, danger and overlay variants. With `href` it is a link with the same look. It has no width or margin of its own; set them with `class`.',
 		components: ['Button'],
 		examples: [
 			{
@@ -52,14 +52,32 @@ export const docs: Doc[] = [
 				note: 'Buy and sell are the order-side fills. Danger is for deleting and overwriting.'
 			},
 			{
+				file: 'States',
+				title: 'States',
+				fill: true,
+				note: 'Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library. A phone or a touch screen makes every button at least 44 px high.'
+			},
+			{
+				file: 'Danger',
+				title: 'Deleting beside selling',
+				fill: true,
+				note: '`danger` is outlined in the page. The solid `danger-solid` is for the button that confirms the delete.'
+			},
+			{
+				file: 'Overlay',
+				title: 'On a picture or a video',
+				fill: true,
+				note: "`overlay` keeps its own dark fill and light focus ring in both schemes. The states are held still by `data-show`, which is the site's own."
+			},
+			{
 				file: 'Disabled',
 				title: 'Disabled',
-				note: 'Disabled buttons are dimmed and lose their hover change.'
+				note: 'A disabled button has a grey fill or none, with faint text, and no hover or press. A busy one keeps its look, even in a disabled fieldset.'
 			},
 			{
 				file: 'Busy',
 				title: 'Busy',
-				note: 'A busy button keeps its focus, and clicks do nothing until it is done. The last two are shown busy all the time.'
+				note: 'A busy button keeps its width, colour and focus, with a spinner in place of the label, and clicks do nothing until it is done. The last three are shown busy all the time.'
 			},
 			{
 				file: 'BusyForm',
@@ -74,7 +92,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Sizes',
 				title: 'Sizes',
-				note: '`md` is the default. `sm` is for dense rows and toolbars.'
+				note: '`md` is the default. `sm` is for dense rows and toolbars. On a phone or a touch screen both are at least 44 px high.'
 			},
 			{ file: 'WithIcon', title: 'With an icon' },
 			{
