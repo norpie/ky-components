@@ -1,3 +1,29 @@
+<script module lang="ts">
+	// Counted and shared, because two placeholders may be leaving one parent at once.
+	const positioned = new WeakMap<HTMLElement, { count: number; inline: string }>();
+
+	/**
+	 * Makes `parent` the containing block of what is positioned in it, if it isn't, so that a
+	 * placeholder taken out of the flow is still clipped and scrolled with it. Returns the undo.
+	 */
+	function contain(parent: HTMLElement): () => void {
+		let entry = positioned.get(parent);
+		if (!entry) {
+			if (getComputedStyle(parent).position !== 'static') return () => {};
+			entry = { count: 0, inline: parent.style.position };
+			positioned.set(parent, entry);
+			parent.style.position = 'relative';
+		}
+		const held = entry;
+		held.count++;
+		return () => {
+			if (--held.count > 0) return;
+			positioned.delete(parent);
+			parent.style.position = held.inline;
+		};
+	}
+</script>
+
 <script lang="ts" generics="T = unknown">
 	import type { Snippet } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
@@ -100,6 +126,16 @@
 	/** The height of the placeholder that the content is taking over from. */
 	let replaced: number | undefined;
 
+	let uncontain: (() => void) | undefined;
+
+	function release() {
+		uncontain?.();
+		uncontain = undefined;
+	}
+
+	// The placeholder's own end, after its `out:` or with the component.
+	const released = () => release;
+
 	// The placeholder leaves the flow and fades over the content that takes its place. This returns
 	// a function because Svelte calls `leave` itself only once, even when the placeholder comes back
 	// and leaves a second time.
@@ -108,6 +144,8 @@
 			if (shown !== 'content') return { duration: 0 };
 			const at = node.getBoundingClientRect();
 			replaced = at.height;
+			release();
+			if (node.parentElement) uncontain = contain(node.parentElement);
 			Object.assign(node.style, {
 				// Or `base.css`, which under reduced motion gives everything a 0.01ms transition, leaves
 				// the old `top` in place for a frame.
@@ -130,6 +168,7 @@
 	// Svelte brings a leaving placeholder back when loading starts again before it is gone.
 	function restore(node: HTMLElement): TransitionConfig {
 		node.removeAttribute('style');
+		release();
 		return { duration: 0 };
 	}
 
@@ -186,7 +225,7 @@
 		/>
 	{/if}
 {:else if shown === 'placeholder'}
-	<div class={cn('min-w-0', className)} aria-busy="true" in:restore out:leave>
+	<div class={cn('min-w-0', className)} aria-busy="true" in:restore out:leave {@attach released}>
 		<span class="sr-only" role="status">Loading</span>
 		{#if loading}
 			{@render loading()}
