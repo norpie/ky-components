@@ -91,6 +91,8 @@ export {
 } from './load.svelte.js';
 export { createForm, type Form, type FormOptions } from './form.svelte.js';
 export { createSearch, type Search, type SearchOptions } from './search.svelte.js';
+export { backStack, type BackStackOptions } from './backStack.js';
+export { motion } from './motion.svelte.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
 export {
 	/** @deprecated Import it from 'ky-components/ky'. */

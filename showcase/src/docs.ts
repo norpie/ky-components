@@ -1751,6 +1751,34 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', title: 'On links' }]
 	},
 	{
+		slug: 'back-stack',
+		name: 'backStack',
+		group: 'Helpers',
+		summary:
+			"Makes the browser's or the phone's Back close the overlay on top instead of leaving the page. A SvelteKit app gives `backStack.configure` Kit's own way of adding an entry, once.",
+		components: [],
+		api: ['backStack', 'BackStackOptions'],
+		examples: [
+			{ file: 'OwnOverlay', title: "An app's own overlay" },
+			{
+				file: 'SvelteKit',
+				fill: true,
+				title: 'In SvelteKit',
+				note: "In the root layout. Without it Kit loses its place in the history, so the entry has to be made by Kit's own function."
+			}
+		]
+	},
+	{
+		slug: 'motion',
+		name: 'motion',
+		group: 'Helpers',
+		summary:
+			"Durations and distances for Svelte's transitions, 0 for a reader who asked for less movement.",
+		components: [],
+		api: ['motion'],
+		examples: [{ file: 'Transition', title: 'A transition that only fades under reduced motion' }]
+	},
+	{
 		slug: 'theme',
 		name: 'theme',
 		group: 'Helpers',
