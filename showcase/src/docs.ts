@@ -1382,6 +1382,54 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'columns',
+		name: 'Columns',
+		group: 'Charts',
+		summary:
+			'A bar for each period, stacked from its segments, upwards and downwards from zero. With `format` it has a value axis and its own tooltip. It is `h-40` high unless `class` says otherwise. Import it from `ky-components/charts`.',
+		components: ['Columns'],
+		api: ['Column', 'Segment'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'Values'
+			},
+			{
+				file: 'Signed',
+				fill: true,
+				title: 'Up and down, stacked'
+			},
+			{
+				file: 'CustomTip',
+				fill: true,
+				title: 'Its own tooltip, without an axis'
+			},
+			{
+				file: 'Links',
+				fill: true,
+				title: 'Bars that are links',
+				note: 'A link is as wide as its column, and a low bar can still be pressed.'
+			},
+			{
+				file: 'Ticks',
+				fill: true,
+				title: 'Other text on the axis',
+				note: '`tick` is what the axis says, here only at the start of a year. The tooltip has the `label`.'
+			},
+			{
+				file: 'Dense',
+				fill: true,
+				title: 'A year of days'
+			},
+			{
+				file: 'Empty',
+				fill: true,
+				title: 'No columns'
+			}
+		]
+	},
+	{
 		slug: 'chart-tip',
 		name: 'ChartTip',
 		group: 'Charts',
