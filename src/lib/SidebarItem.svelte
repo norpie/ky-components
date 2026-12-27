@@ -45,7 +45,7 @@
 	});
 
 	const activeClass: Record<SidebarTone, string> = {
-		accent: 'bg-purple-soft text-purple-ink',
+		accent: 'bg-accent-soft text-accent-ink',
 		amber: 'bg-amber-soft text-amber',
 		green: 'bg-green-soft text-green',
 		red: 'bg-red-soft text-red'
@@ -53,7 +53,7 @@
 
 	const rowClass = $derived(
 		cn(
-			'flex w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+			'flex w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
 			sidebar.rail && 'justify-center',
 			active ? activeClass[tone] : 'text-ink-muted hover:bg-surface-strong hover:text-ink',
 			!href && 'cursor-pointer'

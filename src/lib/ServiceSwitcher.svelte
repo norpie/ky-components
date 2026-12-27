@@ -37,7 +37,7 @@
 	align="start"
 	class={cn(
 		'h-auto shrink-0 gap-1 border-0 bg-transparent px-0 text-2xs tracking-wide text-ink-muted uppercase',
-		'hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+		'hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
 		className
 	)}
 >

@@ -26,7 +26,7 @@
 	bind:this={input}
 	bind:files
 	class={cn(
-		'h-9 w-full overflow-hidden rounded-control border border-line bg-surface-raised pr-2.25 text-sm text-ink',
+		'h-9 w-full overflow-hidden rounded-control border border-line bg-field pr-2.25 text-sm text-ink',
 		'file:mr-2.25 file:h-full file:cursor-pointer file:border-0 file:border-r file:border-line file:bg-chrome file:px-3 file:text-sm file:font-medium file:text-ink',
 		'disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint disabled:file:cursor-not-allowed disabled:file:bg-surface-strong disabled:file:text-ink-faint',
 		invalidLook,

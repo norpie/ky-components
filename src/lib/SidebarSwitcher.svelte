@@ -39,7 +39,7 @@
 	<DropdownMenu.Trigger
 		aria-label={sidebar.rail ? (current ? `${label}: ${current.label}` : label) : undefined}
 		class={cn(
-			'flex min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+			'flex min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
 			sidebar.rail ? 'mx-auto p-0.5' : 'w-full p-1.5'
 		)}
 	>

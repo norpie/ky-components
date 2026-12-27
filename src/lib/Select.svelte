@@ -142,8 +142,8 @@
 		<span
 			bind:this={box}
 			class={cn(
-				'relative inline-flex h-9 max-w-full min-w-0 items-center rounded-control border border-line bg-surface-raised text-sm text-ink',
-				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-purple',
+				'relative inline-flex h-9 max-w-full min-w-0 items-center rounded-control border border-line bg-field text-sm text-ink',
+				'hover:border-line-strong has-[[role=combobox]:focus-visible]:outline-2 has-[[role=combobox]:focus-visible]:outline-offset-2 has-[[role=combobox]:focus-visible]:outline-focus',
 				'has-disabled:cursor-not-allowed has-disabled:bg-surface-strong has-disabled:text-ink-faint',
 				invalidWithin,
 				className
@@ -194,7 +194,7 @@
 			aria-controls={isOpen ? listId : undefined}
 			role="combobox"
 			class={cn(
-				'group inline-flex h-9 max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
+				'group inline-flex h-9 max-w-full min-w-0 items-center justify-between gap-2 rounded-control border border-line bg-field px-2 text-sm text-ink',
 				'hover:border-line-strong disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-ink-faint',
 				invalidLook,
 				className
@@ -235,7 +235,7 @@
 									value={item.value}
 									label={item.label}
 									disabled={item.disabled}
-									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-purple-soft data-highlighted:text-ink data-[state=checked]:text-ink"
+									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-accent-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 								>
 									{item.label}
 								</Select.Item>

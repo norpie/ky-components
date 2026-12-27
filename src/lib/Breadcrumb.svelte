@@ -33,7 +33,7 @@
 						<span class="truncate text-ink" aria-current="page">{crumb.label}</span>
 					{:else if crumb.href}
 						<a
-							class="truncate rounded-control text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
+							class="truncate rounded-control text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 							href={crumb.href}
 						>
 							{crumb.label}

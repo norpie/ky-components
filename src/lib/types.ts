@@ -142,7 +142,7 @@ export interface SidebarLink {
 	/** The current page: drawn in the selection colours and marked `aria-current="page"`. */
 	active?: boolean;
 	/**
-	 * The colour the link takes while active. `accent` is the selection purple; the others mark
+	 * The colour the link takes while active. `accent` is the selection accent; the others mark
 	 * a page that is set apart, such as a sandbox or a danger zone.
 	 */
 	tone?: SidebarTone;

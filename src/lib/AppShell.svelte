@@ -64,7 +64,7 @@
 		<a
 			href="#main"
 			onclick={skip}
-			class="sr-only rounded-control border border-line bg-surface-raised px-3 py-1.5 text-sm text-ink shadow-panel focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
+			class="sr-only rounded-control border border-line bg-surface-raised px-3 py-1.5 text-sm text-ink shadow-panel focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 		>
 			{skipLabel}
 		</a>
@@ -74,7 +74,7 @@
 				aria-label={menuLabel}
 				aria-expanded={open ?? false}
 				onclick={() => (open = true)}
-				class="rounded-control text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple md:hidden"
+				class="rounded-control text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:hidden"
 			>
 				<svg
 					viewBox="0 0 16 16"

@@ -27,7 +27,7 @@
 			{#if href}
 				<a
 					{href}
-					class="min-w-0 rounded-control font-medium wrap-anywhere text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple"
+					class="min-w-0 rounded-control font-medium wrap-anywhere text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 				>
 					{title}
 				</a>

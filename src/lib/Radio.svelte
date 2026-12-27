@@ -90,8 +90,8 @@
 			group?.focused(undefined);
 		}}
 		class={cn(
-			'group grid size-4.5 shrink-0 place-items-center rounded-full border border-ink-muted bg-surface-raised',
-			'not-disabled:data-[state=checked]:border-purple not-disabled:data-[state=checked]:bg-purple',
+			'group grid size-4.5 shrink-0 place-items-center rounded-full border border-ink-muted bg-field',
+			'not-disabled:data-[state=checked]:border-accent not-disabled:data-[state=checked]:bg-accent',
 			'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong',
 			group?.invalid && 'border-red ring-1 ring-red ring-inset'
 		)}
@@ -107,7 +107,7 @@
 						: -1}
 			>
 				{#if checked}
-					<span class="size-1.5 rounded-full bg-white group-disabled:bg-ink-faint"></span>
+					<span class="size-1.5 rounded-full bg-on-accent group-disabled:bg-ink-faint"></span>
 				{/if}
 			</button>
 		{/snippet}

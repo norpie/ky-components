@@ -74,8 +74,8 @@
 		required={isRequired}
 		{disabled}
 		class={cn(
-			'group grid size-4.5 shrink-0 place-items-center rounded-control border border-ink-muted bg-surface-raised',
-			'not-disabled:data-[state=checked]:border-purple not-disabled:data-[state=checked]:bg-purple',
+			'group grid size-4.5 shrink-0 place-items-center rounded-control border border-ink-muted bg-field',
+			'not-disabled:data-[state=checked]:border-accent not-disabled:data-[state=checked]:bg-accent',
 			'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong',
 			invalidLook
 		)}
@@ -84,7 +84,7 @@
 			{#if checked}
 				<svg
 					viewBox="0 0 12 12"
-					class="size-3 stroke-white group-disabled:stroke-ink-faint"
+					class="size-3 stroke-on-accent group-disabled:stroke-ink-faint"
 					fill="none"
 					stroke-width="1.6"
 					stroke-linecap="round"

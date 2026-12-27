@@ -43,7 +43,7 @@
 >
 	<summary
 		class={cn(
-			'flex w-fit cursor-pointer list-none items-center gap-1 rounded-control text-2xs text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple [&::-webkit-details-marker]:hidden',
+			'flex w-fit cursor-pointer list-none items-center gap-1 rounded-control text-2xs text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden',
 			summaryClass
 		)}
 	>

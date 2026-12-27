@@ -34,6 +34,6 @@ export function iconButtonClass(
 			: 'not-disabled:hover:bg-surface-strong not-disabled:hover:text-ink',
 		'disabled:opacity-40',
 		showLabel ? 'w-full justify-start gap-2.5 px-2.5' : [width, 'justify-center'],
-		active && 'bg-purple-soft text-purple-ink'
+		active && 'bg-accent-soft text-accent-ink'
 	);
 }

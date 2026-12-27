@@ -19,7 +19,7 @@
 		'inline-block size-[1em] shrink-0 animate-spin rounded-full',
 		// Three sides in the track colour and one in the accent is what makes the
 		// rotation visible; a ring of one colour spins and looks still.
-		'border-2 border-line-strong border-t-purple',
+		'border-2 border-line-strong border-t-accent',
 		className
 	)}
 	role="status"

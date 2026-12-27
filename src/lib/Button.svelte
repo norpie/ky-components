@@ -58,22 +58,21 @@
 		sm: 'h-7 px-2 text-2xs'
 	};
 
-	const redFill = 'bg-red-fill text-white';
 	const looks: Record<Variant, string> = {
-		primary: 'bg-purple text-white',
+		primary: 'bg-accent text-on-accent',
 		secondary: 'border-line-strong text-ink',
 		ghost: 'text-ink',
-		buy: 'bg-green-fill text-white',
-		sell: redFill,
-		danger: redFill
+		buy: 'bg-green-fill text-on-fill',
+		sell: 'bg-red-fill text-on-fill',
+		danger: 'bg-danger text-on-danger'
 	};
 
 	// `enabled:` never matches an `<a>`, so a link has its own half of each pair.
-	const toPurple = 'enabled:hover:bg-purple-hover [&[href]]:hover:bg-purple-hover';
+	const toAccent = 'enabled:hover:bg-accent-hover [&[href]]:hover:bg-accent-hover';
 	const toSurface = 'enabled:hover:bg-surface-strong [&[href]]:hover:bg-surface-strong';
 	const brighter = 'enabled:hover:brightness-110 [&[href]]:hover:brightness-110';
 	const hovers: Record<Variant, string> = {
-		primary: toPurple,
+		primary: toAccent,
 		secondary: toSurface,
 		ghost: toSurface,
 		buy: brighter,
@@ -95,7 +94,7 @@
 			looks[variant],
 			off ? 'cursor-not-allowed opacity-50' : hovers[variant],
 			isLink &&
-				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple',
+				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
 			busy && 'gap-2',
 			className
 		)

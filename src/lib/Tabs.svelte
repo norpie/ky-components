@@ -70,7 +70,7 @@
 			<Tabs.Trigger
 				value={item.value}
 				class={cn(
-					'border-b-2 border-transparent text-sm text-ink-muted transition-colors data-[state=active]:border-purple data-[state=active]:text-ink',
+					'border-b-2 border-transparent text-sm text-ink-muted transition-colors data-[state=active]:border-accent data-[state=active]:text-ink',
 					variant === 'split' ? 'h-11' : 'pt-3.5 pb-2.5',
 					scrolls && 'focus-visible:-outline-offset-2'
 				)}
