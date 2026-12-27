@@ -15,16 +15,17 @@
 	let { children, tone = 'accent', class: className, ...rest }: Props = $props();
 
 	const tones = {
-		accent: 'text-link',
-		ink: 'text-ink',
-		muted: 'text-ink-muted hover:text-ink'
+		accent: 'text-link active:text-[color-mix(in_srgb,var(--color-link)_70%,var(--color-ink))]',
+		ink: 'text-ink active:text-ink-muted',
+		muted:
+			'text-ink-muted hover:text-ink active:text-[color-mix(in_srgb,var(--color-ink)_70%,var(--color-link))]'
 	};
 </script>
 
 <a
 	{...rest}
 	class={cn(
-		'rounded-control wrap-anywhere',
+		'rounded-control wrap-anywhere transition-colors duration-fast',
 		tones[tone],
 		'underline-offset-2 hover:underline',
 		className
