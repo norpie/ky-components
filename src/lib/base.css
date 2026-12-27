@@ -1,0 +1,63 @@
+/*
+ * Rules for the whole page, on the tokens in `tokens.css`. A host with its own may leave this
+ * out, but then has to set `color-scheme`, which every `light-dark()` value needs.
+ */
+@layer base {
+	/* A stored choice narrows the scheme to a single value through `data-theme`, which is
+	   `theme.svelte.ts`'s half of the same mechanism. There is no `dark:` variant in this
+	   codebase, so no utility can be dark-aware in one place and blind in another. */
+	:root {
+		color-scheme: light dark;
+		font-family: var(--font-sans);
+		font-synthesis: none;
+		background: var(--color-canvas);
+		color: var(--color-ink);
+	}
+	:root[data-theme='light'] {
+		color-scheme: light;
+	}
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+	}
+
+	body {
+		background: var(--color-canvas);
+		color: var(--color-ink);
+	}
+
+	/* Control defaults belong with the controls. Input and Select set no font of their own,
+	   and the focus ring is the one thing every primitive here relies on and none of them
+	   draws — including `[role='tab']`, which bits-ui renders as a button in some variants
+	   and not in others. */
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+	}
+	button {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	button:focus-visible,
+	input:focus-visible,
+	textarea:focus-visible,
+	select:focus-visible,
+	[role='tab']:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			scroll-behavior: auto !important;
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+		}
+	}
+}

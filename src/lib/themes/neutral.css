@@ -1,0 +1,66 @@
+/*
+ * Greys without a tint. The accent is the text colour, so the primary button is dark on light and
+ * light on dark; only links, status and chart series have a hue. It uses the system's typeface.
+ *
+ *   @import 'tailwindcss';
+ *   @import 'ky-components/tokens.css';
+ *   @import 'ky-components/base.css';
+ *   @import 'ky-components/themes/neutral.css';
+ *
+ * It sets the same names as `themes/ky.css`, which `npm run check` verifies.
+ */
+
+/* In Tailwind's layer, so that a value the host writes outside any layer wins. */
+@layer theme {
+	:root {
+		--ky-canvas: light-dark(#ffffff, #0f0f0f);
+		--ky-chrome: light-dark(#f6f6f6, #171717);
+		--ky-surface-raised: light-dark(#ffffff, #1e1e1e);
+		--ky-surface-strong: light-dark(#e6e6e6, #282828);
+		--ky-surface-selected: light-dark(#ffffff, #343434);
+		--ky-surface-active: light-dark(#dadada, #3d3d3d);
+
+		--ky-ink: light-dark(#171717, #f0f0f0);
+		--ky-ink-muted: light-dark(#616161, #a6a6a6);
+		--ky-ink-faint: light-dark(#939393, #717171);
+
+		--ky-line: light-dark(#d5d5d5, #323232);
+		--ky-line-strong: light-dark(#bababa, #494949);
+
+		--ky-accent: light-dark(#1f1f1f, #ededed);
+		--ky-accent-hover: light-dark(#3a3a3a, #ffffff);
+		--ky-accent-active: light-dark(#000000, #cfcfcf);
+		--ky-on-accent: light-dark(#ffffff, #171717);
+		--ky-accent-ink: light-dark(#171717, #ffffff);
+		--ky-link: light-dark(#245cc3, #72a3ff);
+
+		--ky-green: light-dark(#016543, #35b77e);
+		--ky-red: light-dark(#a3243c, #f7717f);
+		--ky-amber: light-dark(#734f00, #d9a441);
+		--ky-green-fill: light-dark(#016543, #037b50);
+		--ky-green-fill-active: light-dark(#004a30, #02613f);
+		--ky-red-fill: light-dark(#a5253d, #be3d50);
+		--ky-red-fill-active: light-dark(#80192d, #9c2f40);
+
+		--ky-row-selected: light-dark(#e9e9e9, #2f2f2f);
+		--ky-row-linked: light-dark(#fbedb8, #40320f);
+
+		--ky-shadow-tint: light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 26%));
+
+		--ky-series-1: light-dark(#257de0, #338ced);
+		--ky-series-2: light-dark(#f47230, #e76624);
+		--ky-series-3: light-dark(#00b894, #00a888);
+		--ky-series-4: light-dark(#f2a600, #d28e05);
+		--ky-series-5: light-dark(#ee7fac, #e24d8b);
+		--ky-series-6: light-dark(#008a17, #0aac23);
+		--ky-series-7: light-dark(#6a4ce2, #9887ef);
+		--ky-series-8: light-dark(#ec4647, #eb6263);
+
+		--ky-font-sans: system-ui, sans-serif;
+		--ky-font-mono: ui-monospace, monospace;
+
+		--ky-spacing: 0.25rem;
+		--ky-radius-control: 0.375rem;
+		--ky-radius-panel: 0.5rem;
+	}
+}

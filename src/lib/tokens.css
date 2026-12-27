@@ -1,0 +1,256 @@
+/*
+ * The tokens every component is written in, such as `bg-canvas` and `rounded-control`, without
+ * the values that make a theme. A host with its own theme imports this instead of `styles.css`:
+ *
+ *   @import 'tailwindcss';
+ *   @import 'ky-components/tokens.css';
+ *   @import 'ky-components/base.css';
+ *
+ *   :root {
+ *     --ky-canvas: #15110e;
+ *     --ky-accent: #e08a45;
+ *   }
+ *
+ * Tailwind has to come first, since this clears its scales. The host must set every `--ky-*`
+ * name read below without a fallback; one with a fallback is derived from the others or has a
+ * default. `themes/ky.css` and `themes/neutral.css` are complete examples. The values are plain
+ * custom properties, so they can also be changed on the root element at runtime. Sizes of text
+ * and the shape of the shadow aren't part of a theme; a host that wants others writes its own
+ * `@theme` block after this import.
+ *
+ * `base.css` may be left out. It holds the `color-scheme` rules that `light-dark()` needs, so a
+ * host without it, or with a single scheme, sets `color-scheme` itself.
+ */
+
+/*
+ * Tailwind's automatic source detection skips `node_modules`, so without this the utilities
+ * used only inside these components are never generated and the library ships class names
+ * that match no rule. The glob form is deliberate: a bare directory would be filtered by
+ * the same content heuristics that excluded it in the first place.
+ */
+@source './**/*.{svelte,js}';
+
+/*
+ * Every default Tailwind scale is cleared. The audit that produced this system found raw
+ * hexes bypassing the tokens, and an available `bg-slate-800` is the same hole with a
+ * nicer spelling.
+ *
+ * `static` keeps the variables that no utility happens to use: hosts read some by a name built
+ * at runtime, which Tailwind can't see. It isn't `inline`, so that setting `--color-line` on an
+ * element still recolours what is inside it.
+ */
+@theme static {
+	--color-*: initial;
+	--font-*: initial;
+	--text-*: initial;
+	--radius-*: initial;
+	--shadow-*: initial;
+
+	--color-transparent: transparent;
+	--color-current: currentColor;
+	--color-white: #ffffff;
+
+	/* Surfaces, in order. Light: the canvas and raised surfaces are both white and the chrome
+	   is one step darker. Dark: canvas, chrome, raised, strong and selected each step lighter. */
+
+	/* The page itself. */
+	--color-canvas: var(--ky-canvas);
+	/* Sidebars, code blocks and read-only fields: set back from the canvas. */
+	--color-chrome: var(--ky-chrome);
+	/* Panels, previews and floating layers. Always drawn with a `line` border, since in the
+	   light scheme it is the same white as the canvas. */
+	--color-surface-raised: var(--ky-surface-raised);
+	/* Hover fills, tracks and disabled fields. */
+	--color-surface-strong: var(--ky-surface-strong);
+	/* The pressed segment of a control sitting on `surface-strong`. It has to stand out from
+	   `surface-strong` in both schemes, or the selected segment disappears into its track. */
+	--color-surface-selected: var(--ky-surface-selected);
+	/* The fill of a pressed button that has no colour of its own. */
+	--color-surface-active: var(
+		--ky-surface-active,
+		color-mix(in srgb, var(--color-ink) 8%, var(--color-surface-strong))
+	);
+	/* Inputs, selects, checkboxes and radios. */
+	--color-field: var(--ky-field, var(--color-surface-raised));
+	/* The fill of a disabled button, under `ink-faint` text. */
+	--color-disabled: var(--ky-disabled, var(--color-surface-strong));
+
+	--color-ink: var(--ky-ink);
+	--color-ink-muted: var(--ky-ink-muted);
+	/* Disabled text and decoration only. It sits below 4.5:1 on purpose; text people need to
+	   read is `ink-muted`. */
+	--color-ink-faint: var(--ky-ink-faint);
+
+	--color-line: var(--ky-line);
+	--color-line-strong: var(--ky-line-strong);
+
+	/* The fill of primary actions and of what is selected or on. */
+	--color-accent: var(--ky-accent);
+	--color-accent-hover: var(
+		--ky-accent-hover,
+		color-mix(in srgb, var(--color-accent) 90%, var(--color-canvas))
+	);
+	--color-accent-active: var(
+		--ky-accent-active,
+		color-mix(in srgb, var(--color-accent) 80%, var(--color-canvas))
+	);
+	/* Text and marks on `accent`. */
+	--color-on-accent: var(--ky-on-accent, #ffffff);
+	/* Selection drawn as text or an icon. Has to read at 4.5:1 on every surface and on
+	   `accent-soft` over them. */
+	--color-accent-ink: var(--ky-accent-ink, var(--color-accent));
+	/* The focus ring. */
+	--color-focus: var(--ky-focus, var(--color-accent));
+	/* Links and the accent TextAction. */
+	--color-link: var(--ky-link, var(--color-accent-ink));
+
+	/* Gain, loss and warning, as text. */
+	--color-green: var(--ky-green);
+	--color-red: var(--ky-red);
+	--color-amber: var(--ky-amber);
+	/* Fills of the Buy and Sell buttons. Their text has to read at 4.5:1 even under
+	   `hover:brightness-110`, for which a dark scheme's `green` and `red` are too light. */
+	--color-green-fill: var(--ky-green-fill);
+	--color-green-fill-active: var(
+		--ky-green-fill-active,
+		color-mix(in srgb, var(--color-green-fill) 78%, #000000)
+	);
+	--color-red-fill: var(--ky-red-fill);
+	--color-red-fill-active: var(
+		--ky-red-fill-active,
+		color-mix(in srgb, var(--color-red-fill) 78%, #000000)
+	);
+	/* Text on `green-fill` and `red-fill`. */
+	--color-on-fill: var(--ky-on-fill, #ffffff);
+	/* The fill of a button that deletes or overwrites. */
+	--color-danger: var(--ky-danger, var(--color-red-fill));
+	--color-danger-active: var(--ky-danger-active, var(--color-red-fill-active));
+	/* Text on `danger`. */
+	--color-on-danger: var(--ky-on-danger, var(--color-on-fill));
+
+	--color-accent-soft: var(
+		--ky-accent-soft,
+		color-mix(in srgb, var(--color-accent) 11%, transparent)
+	);
+	--color-green-soft: var(--ky-green-soft, color-mix(in srgb, var(--color-green) 14%, transparent));
+	--color-red-soft: var(--ky-red-soft, color-mix(in srgb, var(--color-red) 14%, transparent));
+	--color-amber-soft: var(--ky-amber-soft, color-mix(in srgb, var(--color-amber) 16%, transparent));
+	--color-neutral-soft: var(
+		--ky-neutral-soft,
+		color-mix(in srgb, var(--color-ink) 8%, transparent)
+	);
+
+	/* A selected row on the page. `accent-soft` is hard to tell from a hover fill there in the
+	   dark scheme. */
+	--color-row-selected: var(--ky-row-selected, var(--color-accent-soft));
+	/* The row a link points at, for a few seconds after arriving. */
+	--color-row-linked: var(--ky-row-linked, var(--color-amber-soft));
+
+	--color-shadow-tint: var(--ky-shadow-tint, rgb(0 0 0 / 22%));
+	/* Behind a dialog. */
+	--color-scrim: var(--ky-scrim, rgb(0 0 0 / 56%));
+	/* Controls and captions on top of a picture or a video, in either scheme. `overlay-strong`
+	   is for small text, or where the picture may be white. */
+	--color-overlay: var(--ky-overlay, rgb(0 0 0 / 60%));
+	--color-overlay-strong: var(--ky-overlay-strong, rgb(0 0 0 / 80%));
+	--color-on-overlay: var(--ky-on-overlay, #ffffff);
+
+	/* Chart series, assigned in this order and never cycled. The order keeps neighbours apart
+	   for colour-blind readers. Some are under 3:1 on white, so a chart also labels its series. */
+	--color-series-1: var(--ky-series-1, light-dark(#257de0, #338ced));
+	--color-series-2: var(--ky-series-2, light-dark(#f47230, #e76624));
+	--color-series-3: var(--ky-series-3, light-dark(#00b894, #00a888));
+	--color-series-4: var(--ky-series-4, light-dark(#f2a600, #d28e05));
+	--color-series-5: var(--ky-series-5, light-dark(#ee7fac, #e24d8b));
+	--color-series-6: var(--ky-series-6, light-dark(#008a17, #0aac23));
+	--color-series-7: var(--ky-series-7, light-dark(#6a4ce2, #9887ef));
+	--color-series-8: var(--ky-series-8, light-dark(#ec4647, #eb6263));
+
+	--font-sans: var(--ky-font-sans, system-ui, sans-serif);
+	--font-mono: var(--ky-font-mono, ui-monospace, monospace);
+
+	/* The type scale. Body and controls sit at 14–16px, `2xs` and `xs` are for captions and
+	   figures, and the headings step up in clear increments from 18px to 40px.
+
+	   Written in rem, so a host that changes its root font size moves every size with it. */
+	--text-2xs: 0.75rem;
+	--text-xs: 0.8125rem;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.5;
+	--text-base: 1rem;
+	--text-base--line-height: 1.5;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.45;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 1.4;
+	--text-2xl: 1.5rem;
+	--text-2xl--line-height: 1.3;
+	--text-3xl: 1.75rem;
+	--text-3xl--line-height: 1.25;
+	--text-4xl: 2rem;
+	--text-4xl--line-height: 1.2;
+	--text-5xl: 2.5rem;
+	--text-5xl--line-height: 1.15;
+
+	/* The step every padding, gap and size is a multiple of. */
+	--spacing: var(--ky-spacing, 0.25rem);
+	/* The smallest thing a finger can press, as `min-h-touch`. In px because it is the size of a
+	   finger, whatever the spacing step and the text size are. */
+	--spacing-touch: 44px;
+	/* What a phone's notch and gesture bar cover, as `pb-safe-bottom`. Zero unless the page's
+	   viewport meta tag says `viewport-fit=cover`. */
+	--spacing-safe-top: env(safe-area-inset-top, 0px);
+	--spacing-safe-right: env(safe-area-inset-right, 0px);
+	--spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+	--spacing-safe-left: env(safe-area-inset-left, 0px);
+
+	/* Buttons, inputs, triggers, segments and the items inside a menu. */
+	--radius-control: var(--ky-radius-control, 0.375rem);
+	/* Panels, modals and the content of menus and popovers. */
+	--radius-panel: var(--ky-radius-panel, 0.5rem);
+
+	/* Floating layers only (menus, popovers, modals, tooltips). A panel in the page has a border. */
+	--shadow-panel: 0 0.8125rem 2.25rem var(--color-shadow-tint);
+
+	/* Press feedback and small layers leaving. */
+	--transition-duration-instant: 80ms;
+	/* Hover, focus, colour, and small layers entering. */
+	--transition-duration-fast: 120ms;
+	/* Dialogs, drawers, moving markers and disclosures. */
+	--transition-duration-base: 180ms;
+	/* Content that replaces a placeholder, and a full-screen sheet. */
+	--transition-duration-slow: 240ms;
+
+	/* Named by use, since `ease-in` and `ease-out` are Tailwind's own and hosts use them. */
+	--ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-leave: cubic-bezier(0.64, 0, 0.78, 0);
+	--ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sizes for fingers: any phone-width window, and any touch screen. */
+@custom-variant touch {
+	@media (max-width: 47.99rem), (pointer: coarse) {
+		@slot;
+	}
+}
+
+/* A window too low to spare padding, such as a phone held sideways. The width leaves out an
+   upright phone with its keyboard open. */
+@custom-variant short {
+	@media (max-height: 499.98px) and (min-width: 30rem) {
+		@slot;
+	}
+}
+
+/* A page of two parts: one over the other on a phone and an upright tablet, else beside each
+   other. The two are exact opposites. */
+@custom-variant stacked {
+	@media (max-width: 47.99rem), (max-width: 68.74rem) and (orientation: portrait) {
+		@slot;
+	}
+}
+@custom-variant beside {
+	@media (min-width: 68.75rem), (min-width: 48rem) and (orientation: landscape) {
+		@slot;
+	}
+}
