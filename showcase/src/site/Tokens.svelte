@@ -9,6 +9,7 @@
 	// use would otherwise render empty here.
 
 	const colors = tokens.filter((t) => t.kind === 'color');
+	const canvas = colors.find((t) => t.name === 'color-canvas');
 	const text = tokens.filter((t) => t.kind === 'text');
 	const fonts = tokens.filter((t) => t.kind === 'font');
 	const radii = tokens.filter((t) => t.kind === 'radius');
@@ -194,8 +195,9 @@
 			</div>
 			{#each sides as side (side)}
 				<div
-					class="flex items-center rounded-control border border-line bg-canvas p-2"
+					class="flex items-center rounded-control border border-line p-2"
 					style:color-scheme={side}
+					style:background={canvas && resolved(canvas)}
 				>
 					<div
 						class="h-8 w-full rounded-control border border-line"
