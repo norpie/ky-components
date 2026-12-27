@@ -10,6 +10,8 @@ plot. A phone's screen reader can't adjust a `role="slider"` that isn't one.
 		count: number;
 		/** The stop being read, or `null`. */
 		index: number | null;
+		/** The stop the keyboard starts at, the last one by default. */
+		rest?: number;
 		/** The stop in words. */
 		valueText: (index: number) => string;
 		label: string;
@@ -19,9 +21,10 @@ plot. A phone's screen reader can't adjust a `role="slider"` that isn't one.
 		onblur: () => void;
 	}
 
-	let { count, index, valueText, label, describedby, onread, onhide, onblur }: Props = $props();
+	let { count, index, rest, valueText, label, describedby, onread, onhide, onblur }: Props =
+		$props();
 
-	let shown = $derived(index ?? count - 1);
+	let shown = $derived(index ?? rest ?? count - 1);
 
 	const moves = [
 		'ArrowLeft',
