@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import { ignorePress, waiting } from './busy.js';
 	import { cn } from './cn.js';
+	import Spinner from './Spinner.svelte';
 
 	interface Props extends HTMLButtonAttributes {
 		children: Snippet;
@@ -11,21 +13,70 @@
 		 * next to it. Use it for a destructive or cancelling action, alone or beside siblings.
 		 */
 		tone?: 'accent' | 'danger';
+		/**
+		 * The action is running: a spinner takes the label's place, and clicks do nothing. The button
+		 * keeps its focus, which `disabled` would drop.
+		 */
+		busy?: boolean;
+		/**
+		 * Announced while busy. Pass `busy` from the start, as `false`, so that the region that
+		 * announces it is already there.
+		 */
+		busyText?: string;
 	}
 
-	let { children, tone = 'accent', type = 'button', class: className, ...rest }: Props = $props();
+	let {
+		children,
+		tone = 'accent',
+		type = 'button',
+		busy,
+		busyText = 'Working…',
+		disabled,
+		class: className,
+		onclickcapture,
+		'aria-disabled': ariaDisabled,
+		...rest
+	}: Props = $props();
+
+	const tones = {
+		accent: {
+			rest: 'text-link',
+			live: 'underline-offset-2 enabled:hover:underline enabled:active:text-[color-mix(in_srgb,var(--color-link)_70%,var(--color-ink))]'
+		},
+		danger: {
+			rest: 'text-ink',
+			live: 'enabled:hover:text-red enabled:active:text-[color-mix(in_srgb,var(--color-red)_70%,var(--color-ink))]'
+		}
+	};
 </script>
 
-<button
-	{type}
-	class={cn(
-		'rounded-control py-0.75 text-sm transition-colors disabled:text-ink-faint',
-		tone === 'danger'
-			? 'text-ink enabled:hover:text-red'
-			: 'text-link underline-offset-2 enabled:hover:underline',
-		className
-	)}
-	{...rest}
->
-	{@render children()}
-</button>
+{#snippet button()}
+	<button
+		{type}
+		disabled={disabled && !busy}
+		aria-disabled={busy ? 'true' : ariaDisabled}
+		class={cn(
+			'min-h-[var(--touch-size,auto)] rounded-control py-0.75 text-sm transition-colors duration-fast',
+			tones[tone].rest,
+			busy ? waiting : [tones[tone].live, 'disabled:text-ink-faint'],
+			className
+		)}
+		{...rest}
+		onclickcapture={busy ? ignorePress : onclickcapture}
+	>
+		{#if busy}
+			<span
+				data-spinner
+				aria-hidden="true"
+				class="absolute inset-0 flex items-center justify-center forced-colors:hidden"
+			>
+				<Spinner class="border-current/40 border-t-current" />
+			</span>
+		{/if}{@render children()}
+	</button>
+{/snippet}
+
+<!-- No space between the two: it would show after an action inside a sentence. -->
+{@render button()}{#if busy !== undefined}
+	<span role="status" class="sr-only">{busy ? busyText : ''}</span>
+{/if}

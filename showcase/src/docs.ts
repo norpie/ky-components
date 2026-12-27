@@ -162,6 +162,12 @@ export const docs: Doc[] = [
 		examples: [
 			{ file: 'Tones', title: 'Tones' },
 			{
+				file: 'States',
+				title: 'States',
+				fill: true,
+				note: 'Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library.'
+			},
+			{
 				file: 'Disabled',
 				title: 'Disabled',
 				note: 'A disabled action is drawn in faint ink and does not react to hover.'
