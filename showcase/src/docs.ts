@@ -623,6 +623,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'ky-spinner',
+		name: 'KySpinner',
+		group: 'Navigation',
+		summary:
+			"K/Y's mark as a loading indicator: it opens and turns while `loading`, and closes into the mark again after. It takes the text's colour. Import it from `ky-components/ky`; for anything that isn't K/Y's, use `Spinner`.",
+		components: ['KySpinner'],
+		examples: [
+			{
+				file: 'Sizes',
+				fill: true,
+				title: 'Sizes',
+				note: "At rest it is `Logo`'s mark at the same size, so one can take the other's place. While it turns, the arms reach about a third of its size past its box on every side: leave room, and don't clip it."
+			},
+			{
+				file: 'InBar',
+				fill: true,
+				title: "Beside a service's name",
+				note: '`onsettled` is called once it has closed into the mark, which is after `loading` has ended.'
+			}
+		]
+	},
+	{
 		slug: 'favicon',
 		name: 'Favicon and app icons',
 		group: 'Navigation',
