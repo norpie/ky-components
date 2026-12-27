@@ -6,4 +6,5 @@ export { default as JumpBar } from './JumpBar.svelte';
 export { default as Equaliser } from './Equaliser.svelte';
 export { default as SkipButton } from './SkipButton.svelte';
 export { default as VolumeControl } from './VolumeControl.svelte';
-export type { CoverShape, JumpMark } from './types.js';
+export { default as SeekBar } from './SeekBar.svelte';
+export type { Chapter, CoverShape, JumpMark, SeekImages } from './types.js';

@@ -12,3 +12,25 @@ export interface JumpMark {
 	/** Nothing falls under it. */
 	disabled?: boolean;
 }
+
+export interface Chapter {
+	/** In seconds. */
+	start: number;
+	title?: string;
+}
+
+/** The pictures of a `SeekBar`: sheets of equal tiles, read row by row. */
+export interface SeekImages {
+	/** The URLs of the sheets, in order. */
+	sheets: string[];
+	/** How many tiles a sheet has across, and down. */
+	columns: number;
+	rows: number;
+	/** One tile's size in pixels, which gives its shape. */
+	width: number;
+	height: number;
+	/** The seconds between one tile and the next. */
+	interval: number;
+	/** How many pictures there are, where the last sheet isn't full. A later time shows the last. */
+	count?: number;
+}

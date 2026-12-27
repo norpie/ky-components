@@ -1895,6 +1895,30 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'seek-bar',
+		name: 'SeekBar',
+		group: 'Media',
+		summary:
+			'The time of a film or a track: a slider with its chapters, its clocks, and a bubble with the time and picture under the pointer. It plays nothing; the host gives it `position` and seeks on `onseek`. All times are in seconds. Import it from `ky-components/media`.',
+		components: ['SeekBar'],
+		api: ['Chapter', 'SeekImages'],
+		examples: [
+			{
+				file: 'Preview',
+				title: 'With chapters and pictures',
+				fill: true,
+				note: 'Arrow keys move by `step`, Page Up and Page Down by a tenth. A press on the right clock switches between the length and the time left. The two buttons seek from outside the bar, which shows where with `previewAt`.'
+			},
+			{ file: 'Below', title: 'Clocks below, and an unknown length' },
+			{
+				file: 'Book',
+				title: 'A book at another speed',
+				note: 'With `rate` the time left is what it takes at that speed. `middle` goes between the clocks, and `buffered` can name the parts that are loaded.'
+			},
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
