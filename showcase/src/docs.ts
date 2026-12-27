@@ -21,6 +21,8 @@ export interface ExampleRef {
 	openHeight?: 'sm' | 'md' | 'lg';
 	/** Content that is wide by nature: kept top-left and full width instead of centred. */
 	fill?: boolean;
+	/** A whole screen, which also opens on its own at `/examples/<slug>/<file>`. */
+	page?: boolean;
 }
 
 export interface Doc {

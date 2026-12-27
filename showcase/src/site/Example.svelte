@@ -4,7 +4,7 @@
 	import { createCopier } from './clipboard.svelte.js';
 	import type { Component } from 'svelte';
 	import { BitsConfig } from 'bits-ui';
-	import { cn, TextAction } from 'ky-components';
+	import { cn, Link, TextAction } from 'ky-components';
 
 	interface Props {
 		title: string;
@@ -16,6 +16,8 @@
 		openHeight?: 'sm' | 'md' | 'lg';
 		/** Keep wide content top-left and full width instead of centring it. */
 		fill?: boolean;
+		/** Where a whole-screen example opens on its own. The preview then shows a window onto it. */
+		href?: string;
 	}
 
 	let {
@@ -25,7 +27,8 @@
 		load,
 		open = false,
 		openHeight = 'md',
-		fill = false
+		fill = false,
+		href
 	}: Props = $props();
 
 	const openHeights = { sm: 'min-h-24', md: 'min-h-64', lg: 'min-h-80' };
@@ -74,8 +77,12 @@
 	{#if note}
 		<p class="mt-1 text-sm text-ink-muted"><Prose text={note} /></p>
 	{/if}
-	<div class="mt-3 overflow-hidden rounded-panel border border-line bg-surface-raised">
-		{#if open}
+	<div class="mt-3 overflow-hidden rounded-panel border border-line bg-canvas">
+		{#if href}
+			<div class="h-120 overflow-auto">
+				{#if Live}<Live />{/if}
+			</div>
+		{:else if open}
 			<!-- [contain:layout] makes the box the containing block of the overlays' position: fixed. -->
 			<div bind:this={box} class={cn('p-6 [contain:layout]', openHeights[openHeight])}>
 				{#if box && Live}
@@ -95,7 +102,10 @@
 				<TextAction aria-expanded={shown} aria-controls={codeId} onclick={toggle}>
 					{shown ? 'Hide code' : 'Show code'}
 				</TextAction>
-				<TextAction onclick={copy}>{copier.copied ? 'Copied' : 'Copy'}</TextAction>
+				<div class="flex items-center gap-4">
+					{#if href}<Link {href} class="text-sm">Open full page</Link>{/if}
+					<TextAction onclick={copy}>{copier.copied ? 'Copied' : 'Copy'}</TextAction>
+				</div>
 			</div>
 			<div id={codeId} hidden={!shown} class="border-t border-line">
 				{#if code}<CodeBlock source={code.source} html={code.html} copyable={false} />{/if}

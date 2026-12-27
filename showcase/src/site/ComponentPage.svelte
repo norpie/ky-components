@@ -32,6 +32,7 @@
 			open={example.open}
 			openHeight={example.openHeight}
 			fill={example.fill}
+			href={example.page ? `/examples/${doc.slug}/${example.file}` : undefined}
 			loadComponent={live[key]}
 			load={sources[key]}
 		/>
