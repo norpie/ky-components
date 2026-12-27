@@ -864,6 +864,35 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'swipe-row',
+		name: 'SwipeRow',
+		group: 'Mobile',
+		summary:
+			"A row that a swipe to the left acts on: it takes the row away, or reveals one or two actions. Put it in the list's own `<li>`. A mouse, a keyboard and a screen reader do not swipe, so give each action a visible control as well, such as a remove button or a `Menu` in the row; only the app can offer it. Put `data-no-drag` on something in the row that is dragged itself. `RowItem` can't go in it, since it is an `<li>` of its own: lay the row out by hand, as here. Import it from `ky-components/mobile`.",
+		components: ['SwipeRow'],
+		api: ['SwipeAction'],
+		examples: [
+			{
+				file: 'Dismiss',
+				title: 'Swipe away',
+				fill: true,
+				note: 'The button in each row removes it too. The toast offers to undo it, and times out, so an app gives a removed thing some other way back as well.'
+			},
+			{
+				file: 'Actions',
+				title: 'Swipe for actions',
+				fill: true,
+				note: 'The menu at the end of each row has the same actions.'
+			},
+			{
+				file: 'Nested',
+				title: 'Among other gestures',
+				page: true,
+				note: 'In a `PullToRefresh`, beside things that scroll sideways and in a `Sheet`. Pulling needs the page at its top, so try it on the full page.'
+			}
+		]
+	},
+	{
 		slug: 'pull-to-refresh',
 		name: 'PullToRefresh',
 		group: 'Mobile',
@@ -2430,9 +2459,9 @@ export const docs: Doc[] = [
 		name: 'Types',
 		group: 'Helpers',
 		summary:
-			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, and the media ones from `ky-components/media`.",
+			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, and `SwipeAction` from `ky-components/mobile`.",
 		components: [],
-		apiFiles: ['types.ts', 'market/types.ts', 'media/types.ts'],
+		apiFiles: ['types.ts', 'market/types.ts', 'media/types.ts', 'mobile/types.ts'],
 		examples: []
 	}
 ];
