@@ -1794,6 +1794,29 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'shelf',
+		name: 'Shelf',
+		group: 'Media',
+		summary:
+			'A row that scrolls sideways under a heading, with arrows where the pointer is fine. Only the cards near the view are in the page. Needs a `TooltipProvider`. Import it from `ky-components/media`.',
+		components: ['Shelf'],
+		examples: [
+			{
+				file: 'Rows',
+				title: 'Rows',
+				fill: true,
+				note: 'The first has 5,000 items. `itemWidth` and `itemWidthPhone` size the others.'
+			},
+			{
+				file: 'Page',
+				title: 'Across a page',
+				page: true,
+				fill: true,
+				note: "With the page's padding as `inset`, the cards run off the edge and line up with the heading at rest."
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
