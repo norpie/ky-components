@@ -16,6 +16,14 @@ export interface PillTab {
 	current?: boolean;
 }
 
+/** One place in the middle of a `TvBar`. */
+export interface TvBarItem {
+	label: string;
+	href: string;
+	/** The one that is open: marked `aria-current="page"`. */
+	current?: boolean;
+}
+
 /** One step of a `JumpBar`, such as a letter. */
 export interface JumpMark {
 	/** A few characters, shown on the bar. */

@@ -2074,6 +2074,24 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'tv-bar',
+		name: 'TvBar',
+		group: 'Media',
+		summary:
+			'The bar at the top of a `TvScreen`: the places, search and a menu of everything else. The arrows come up to the place that is open, and Back closes the menu. Import it from `ky-components/media`.',
+		components: ['TvBar'],
+		api: ['TvBarItem'],
+		examples: [
+			{
+				file: 'Home',
+				title: 'A home screen',
+				fill: true,
+				page: true,
+				note: 'Open the full page: Up from a card goes to the bar, Down goes back to the card.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',

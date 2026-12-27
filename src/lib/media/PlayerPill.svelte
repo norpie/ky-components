@@ -86,7 +86,7 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 	{...rest}
 	data-player-pill
 	class={cn(
-		'relative flex min-h-15 w-(--player-pill-width,auto) max-w-full min-w-0 items-center gap-1 overflow-hidden rounded-full p-1.5 transition-[background-color] duration-slow',
+		'relative flex min-h-15 w-(--player-pill-width,auto) max-w-full min-w-0 items-center gap-1 overflow-hidden rounded-full p-1.5 transition-[background-color] duration-slow in-data-tv:min-h-11 in-data-tv:p-1',
 		pillGlass,
 		onplaypause || onnext || actions ? 'pe-2' : 'pe-5',
 		className
@@ -100,11 +100,11 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 		type={tag === 'button' ? 'button' : undefined}
 		onclick={tag === 'button' ? onopen : undefined}
 		class={cn(
-			'flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-full text-start',
+			'flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-full text-start in-data-tv:min-h-8.5',
 			tag !== 'div' && 'hover:bg-surface-hover'
 		)}
 	>
-		<Cover {title} {src} {srcset} {sizes} shape="round" class="w-11 shrink-0" />
+		<Cover {title} {src} {srcset} {sizes} shape="round" class="w-11 shrink-0 in-data-tv:w-8.5" />
 		<span class="min-w-0 flex-1">
 			<span class="block truncate text-sm font-medium text-ink">{title}</span>
 			{#if error}
