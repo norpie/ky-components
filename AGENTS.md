@@ -53,9 +53,10 @@ The site's own markup follows the same rules as the components below.
 ## Modules
 
 The core is `src/lib/index.ts`. A module is a folder in `src/lib/` with its own `index.ts`,
-imported as `ky-components/<folder>`: `market` for trading, `ky` for K/Y's own services. To add
-one, make the folder and add its entry to `exports` in `package.json`; the showcase, the type
-check's paths and `check-docs.js` find it by its `index.ts`.
+imported as `ky-components/<folder>`: `charts` for figures over time or by category, `market` for
+trading, `ky` for K/Y's own services. To add one, make the folder and add its entry to `exports`
+in `package.json`; the showcase, the type check's paths and `check-docs.js` find it by its
+`index.ts`.
 
 Something belongs in a module when only some applications need it, above all when it brings a
 dependency. `OrderBook`, `ServiceSwitcher` and `serviceUrl` are still exported from the core,
