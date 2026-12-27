@@ -7,6 +7,7 @@
 	import { cn } from './cn.js';
 	import { iconButtonClass } from './iconButton.js';
 	import { motion } from './motion.svelte.js';
+	import TextAction from './TextAction.svelte';
 	import { pauseToast, resumeToast, toast, toasts, type ToastItem } from './toast.svelte.js';
 
 	/**
@@ -37,14 +38,15 @@
 
 	let cameFrom: HTMLElement | null = null;
 
-	// Dismissing by keyboard moves the focus to the next toast, or after the last one back to where it was
+	// Dismissing by keyboard moves the focus to the next toast's close button, or after the last one back to where it was
 	// before. A pointer's click reports a `detail` of 1 or more, and leaves the focus alone: on the next
 	// toast it would hold up that toast's countdown.
 	function dismiss(event: MouseEvent & { currentTarget: HTMLElement }, id: number) {
 		if (event.detail === 0) {
-			const buttons = [...scroller.querySelectorAll<HTMLElement>('button:not([inert] *)')];
-			const at = buttons.indexOf(event.currentTarget);
-			(buttons[at + 1] ?? buttons[at - 1] ?? cameFrom)?.focus();
+			const cards = [...scroller.querySelectorAll('[data-toast]:not([inert] *)')];
+			const at = cards.findIndex((card) => card.contains(event.currentTarget));
+			const next = (cards[at + 1] ?? cards[at - 1])?.querySelector<HTMLElement>('[data-close]');
+			(next ?? cameFrom)?.focus();
 		}
 		toast.dismiss(id);
 	}
@@ -52,6 +54,7 @@
 
 {#snippet card(item: ToastItem)}
 	<div
+		data-toast
 		class="pointer-events-auto flex items-start gap-2.5 rounded-panel border border-line-strong bg-surface-raised p-3 text-sm text-ink shadow-panel"
 		role="presentation"
 		onmouseenter={() => pauseToast(item.id)}
@@ -76,11 +79,26 @@
 				class="mt-px size-4.5 shrink-0 text-red"
 			/>
 		{/if}
-		<div class="min-w-0 flex-1 break-words">
-			{#if item.title}<p class="font-medium">{item.title}</p>{/if}
-			<p class={item.title ? 'text-ink-muted' : 'text-ink'}>{item.message}</p>
+		<div class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1 touch:gap-y-3">
+			<div class="min-w-0 flex-1 basis-28 wrap-anywhere">
+				{#if item.title}<p class="font-medium">{item.title}</p>{/if}
+				<p class={item.title ? 'text-ink-muted' : 'text-ink'}>{item.message}</p>
+			</div>
+			{#if item.action}
+				{@const { label, onclick } = item.action}
+				<TextAction
+					class="-my-0.75 text-left font-medium wrap-anywhere touch:-mx-1.5 touch:-my-3 touch:px-1.5 touch:py-3"
+					onclick={(event) => {
+						dismiss(event, item.id);
+						onclick();
+					}}
+				>
+					{label}
+				</TextAction>
+			{/if}
 		</div>
 		<button
+			data-close
 			type="button"
 			class={cn(iconButtonClass({ size: 'sm' }), 'touch:-my-2 touch:-mr-2')}
 			aria-label={dismissLabel}

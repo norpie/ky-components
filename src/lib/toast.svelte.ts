@@ -3,6 +3,12 @@ export interface ToastOptions {
 	title?: string;
 	/** Milliseconds before the toast dismisses itself. Success defaults to 5000; an error has no timeout. */
 	duration?: number;
+	/**
+	 * A button after the message, such as "Undo", which also dismisses the toast. The toast still times
+	 * out, and a reader with a screen reader or a keyboard may not reach it before that, so it can't be
+	 * the only way to do this. A longer `duration` gives more time.
+	 */
+	action?: { label: string; onclick: () => void };
 }
 
 export type ToastKind = 'success' | 'error';
@@ -12,6 +18,7 @@ export interface ToastItem {
 	kind: ToastKind;
 	message: string;
 	title?: string;
+	action?: ToastOptions['action'];
 }
 
 const SUCCESS_DURATION = 5000;
@@ -40,7 +47,7 @@ function add(kind: ToastKind, message: string, options: ToastOptions = {}): numb
 	// render would appear in the next one.
 	if (typeof window === 'undefined') return -1;
 	const id = nextId++;
-	items.push({ id, kind, message, title: options.title });
+	items.push({ id, kind, message, title: options.title, action: options.action });
 	const duration = options.duration ?? (kind === 'success' ? SUCCESS_DURATION : undefined);
 	if (duration !== undefined && duration > 0 && duration <= LONGEST_TIMEOUT) {
 		const timer: Timer = { handle: undefined, remaining: duration, startedAt: 0 };

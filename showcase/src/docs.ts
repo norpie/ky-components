@@ -2217,6 +2217,11 @@ export const docs: Doc[] = [
 				file: 'Basic',
 				title: 'Success and error',
 				note: 'The toasts appear at the foot of the window, not in this preview: in its right corner, or across it on a phone. Errors are announced as alerts and successes as status messages.'
+			},
+			{
+				file: 'Action',
+				title: 'With an action',
+				note: 'The action also dismisses the toast. It is gone when the toast is, so there has to be another way to do the same: here an item can be added again. The `Toaster` is the one of the example above.'
 			}
 		]
 	},
