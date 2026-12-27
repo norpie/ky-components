@@ -73,9 +73,14 @@
 		if (from instanceof HTMLElement && !bar?.contains(from)) cameFrom = from;
 	}
 
-	// Before the DOM changes, while the focus is still in the bar.
+	// Before the DOM changes, while the focus is still in the bar. Only for a keyboard, since focusing
+	// a field again after a tap would open a phone's keyboard.
 	$effect.pre(() => {
-		if (!shown && bar?.contains(document.activeElement)) cameFrom?.focus({ preventScroll: true });
+		if (shown) return;
+		const active = document.activeElement;
+		if (bar?.contains(active) && active?.matches(':focus-visible')) {
+			cameFrom?.focus({ preventScroll: true });
+		}
 	});
 </script>
 
