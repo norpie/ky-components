@@ -13,11 +13,24 @@
 	let { groups, label = 'Settings', class: className }: Props = $props();
 
 	const id = $props.id();
+
+	let nav = $state<HTMLElement>();
+	let width = $state(0);
+	let asList = $state(false);
+
+	// In the list no link is the current page, since the list is what shows. Only the list has carets.
+	$effect(() => {
+		void width;
+		asList = !!nav?.querySelector('[data-caret]')?.getClientRects().length;
+	});
 </script>
 
-<!-- A rail of small rows where it is narrow, and from `@2xs` a phone's list: tall rows with a caret,
-     none of them marked as the current one. -->
-<nav aria-label={label} class={cn('@container min-w-0', className)}>
+<nav
+	bind:this={nav}
+	bind:clientWidth={width}
+	aria-label={label}
+	class={cn('@container min-w-0', className)}
+>
 	<div class="flex flex-col gap-6">
 		{#each groups as group, index (index)}
 			<div>
@@ -35,7 +48,7 @@
 						<li>
 							<a
 								href={link.href}
-								aria-current={link.active ? 'page' : undefined}
+								aria-current={link.active && !asList ? 'page' : undefined}
 								class={cn(
 									'flex min-h-8 min-w-0 items-center gap-3 rounded-control px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus touch:min-h-touch',
 									'@2xs:min-h-[52px] @2xs:gap-4 @2xs:rounded-none @2xs:px-4 @2xs:text-base @2xs:focus-visible:-outline-offset-2 touch:@2xs:min-h-[52px]',
@@ -60,7 +73,11 @@
 										{link.count}
 									</span>
 								{/if}
-								<span class="hidden shrink-0 text-ink-muted @2xs:flex" aria-hidden="true">
+								<span
+									data-caret
+									class="hidden shrink-0 text-ink-muted @2xs:flex"
+									aria-hidden="true"
+								>
 									<CaretRightIcon size={16} weight="light" />
 								</span>
 							</a>

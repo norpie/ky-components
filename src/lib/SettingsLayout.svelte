@@ -65,7 +65,6 @@
 			!wide && 'max-w-[65rem]'
 		)}
 	>
-		<!-- The list's heading comes before its links; a page's rail comes before its heading. -->
 		{#if list}
 			{@render header()}
 			{@render rail()}
