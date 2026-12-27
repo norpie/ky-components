@@ -5,7 +5,7 @@
 	let density = $state('comfortable');
 </script>
 
-<Menu bind:open label="Account menu" align="start">
+<Menu bind:open label="Account menu" align="start" sheet={false}>
 	{#snippet trigger()}Account{/snippet}
 	<MenuItem>Profile</MenuItem>
 	<MenuItem href="https://example.com">Documentation</MenuItem>

@@ -542,7 +542,8 @@ export const docs: Doc[] = [
 		slug: 'menu',
 		name: 'Menu',
 		group: 'Navigation',
-		summary: 'A dropdown menu: items, links, disabled items, separators and a radio group.',
+		summary:
+			'A dropdown menu: items, links, disabled items, separators and a radio group. On a phone and a touch screen it is a sheet at the bottom of the window.',
 		components: ['Menu', 'MenuItem', 'MenuRadioGroup', 'MenuRadioItem', 'MenuSeparator'],
 		examples: [
 			{
@@ -552,7 +553,14 @@ export const docs: Doc[] = [
 				open: true,
 				openHeight: 'lg'
 			},
-			{ file: 'Basic', title: 'Items, a link, a radio group' }
+			{ file: 'Basic', title: 'Items, a link, a radio group' },
+			{
+				file: 'Actions',
+				title: "A thing's actions",
+				note: 'An icon-only ghost trigger. In the sheet, the title names the thing.'
+			},
+			{ file: 'Current', title: 'The current one of several' },
+			{ file: 'InDialogs', title: 'Inside a modal and a sheet' }
 		]
 	},
 	{

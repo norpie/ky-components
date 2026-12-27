@@ -61,6 +61,7 @@
 				{entries}
 				bind:value={workspace}
 				bind:open
+				sheet={false}
 				add={{ label: 'Add workspace', onselect: () => {} }}
 			/>
 		{/snippet}

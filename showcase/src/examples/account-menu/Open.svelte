@@ -4,7 +4,7 @@
 	let open = $state(true);
 </script>
 
-<AccountMenu bind:open name="sam" align="start">
+<AccountMenu bind:open name="sam" align="start" sheet={false}>
 	<MenuItem>Settings</MenuItem>
 	<MenuItem>Sign out</MenuItem>
 </AccountMenu>
