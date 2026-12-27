@@ -655,6 +655,12 @@ export const docs: Doc[] = [
 		components: ['Input'],
 		examples: [
 			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: '`size="sm"` is the second row. Hover and Focus are held still by `data-show`, an attribute of this site and not of the library. A phone or a touch screen makes every one at least 44 px high, with 16 px text so that iOS does not zoom in.'
+			},
+			{
 				file: 'States',
 				title: 'Bound, read only, disabled, invalid, number',
 				note: '`aria-invalid="true"` alone gives the red border, with or without a Field.'

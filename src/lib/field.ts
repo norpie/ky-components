@@ -34,3 +34,16 @@ export const invalidLook =
 
 export const invalidWithin =
 	'has-[[aria-invalid=true]]:border-red has-[[aria-invalid=true]]:ring-1 has-[[aria-invalid=true]]:ring-inset has-[[aria-invalid=true]]:ring-red';
+
+/** The surface and states that `Input`, `Textarea` and `FileInput` share. */
+export const textLook = [
+	'rounded-control border border-line bg-field text-ink transition-[background-color,border-color] duration-fast',
+	'enabled:hover:not-aria-[invalid=true]:border-line-strong',
+	'disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-faint'
+];
+
+/** The height and text of a field on one line. */
+export const textSizes = {
+	sm: 'h-[max(--spacing(7),var(--touch-size,0px))] text-[length:var(--touch-text,var(--text-xs))]',
+	md: 'h-[max(--spacing(9),var(--touch-size,0px))] text-[length:var(--touch-text,var(--text-sm))]'
+};
