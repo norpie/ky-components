@@ -1286,6 +1286,22 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'chart-tip',
+		name: 'ChartTip',
+		group: 'Charts',
+		summary:
+			'The tooltip of a chart, for one you draw yourself. It goes in a positioned element, stays inside its width, and goes under the pointer where there is no room above.',
+		components: ['ChartTip'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'On a bar',
+				note: 'Point at a part of the bar, or tap it.'
+			}
+		]
+	},
+	{
 		slug: 'chart-axes',
 		name: 'Chart axes',
 		group: 'Charts',
