@@ -62,19 +62,16 @@
 />
 
 <div class="mt-3 min-h-32 rounded-panel border border-line">
-	<LoadState
-		state={stock.phase}
-		refreshing={stock.data !== null}
-		onretry={() => stock.reload()}
-		as="h4"
-	>
-		<ul class="px-4 py-2 text-sm text-ink">
-			{#each stock.data ?? [] as item (item.name)}
-				<li class="flex justify-between gap-4 py-1">
-					<span class="min-w-0 wrap-anywhere">{item.name}</span>
-					<span class="font-mono">{item.count}</span>
-				</li>
-			{/each}
-		</ul>
+	<LoadState loaded={stock} as="h4" class="px-4">
+		{#snippet children(rows)}
+			<ul class="py-2 text-sm text-ink">
+				{#each rows as item (item.name)}
+					<li class="flex justify-between gap-4 py-1">
+						<span class="min-w-0 wrap-anywhere">{item.name}</span>
+						<span class="font-mono">{item.count}</span>
+					</li>
+				{/each}
+			</ul>
+		{/snippet}
 	</LoadState>
 </div>

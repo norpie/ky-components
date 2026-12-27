@@ -101,23 +101,19 @@
 		{#if stock.stale}<span class="min-w-0 wrap-anywhere text-red">{stock.failure}</span>{/if}
 	</p>
 	<div class="min-h-32">
-		<LoadState
-			state={stock.phase}
-			refreshing={stock.data !== null}
-			onretry={() => stock.reload()}
-			texts={stock.failure ? { failed: stock.failure, limited: stock.failure } : undefined}
-			as="h4"
-		>
-			<Table tableLabel="Stock at {site}" resizable={false}>
-				<thead>
-					<tr><Th>Item</Th><Th align="right">In stock</Th></tr>
-				</thead>
-				<tbody>
-					{#each stock.data ?? [] as item (item.name)}
-						<tr><Td>{item.name}</Td><Td numeric>{item.count}</Td></tr>
-					{/each}
-				</tbody>
-			</Table>
+		<LoadState loaded={stock} as="h4" class="px-4">
+			{#snippet children(items)}
+				<Table tableLabel="Stock at {site}" resizable={false}>
+					<thead>
+						<tr><Th>Item</Th><Th align="right">In stock</Th></tr>
+					</thead>
+					<tbody>
+						{#each items as item (item.name)}
+							<tr><Td>{item.name}</Td><Td numeric>{item.count}</Td></tr>
+						{/each}
+					</tbody>
+				</Table>
+			{/snippet}
 		</LoadState>
 	</div>
 </div>

@@ -1288,9 +1288,21 @@ export const docs: Doc[] = [
 		name: 'LoadState',
 		group: 'Feedback',
 		summary:
-			"Draws where a page's data stands: a placeholder while loading, the content when ready, and an `EmptyState` for failed, missing, forbidden and signed-out. The host does the fetching. With `refreshing`, a second load keeps the old content on screen, marked busy. Missing and forbidden are neutral, not errors.",
+			"Draws where a page's data stands: a placeholder while loading, the content when ready, and an `EmptyState` for failed, missing, forbidden, signed-out and limited. Give it `loaded`, what `load` returned, and `children` gets the data; or give it `state` for a host that does its own fetching, where `refreshing` keeps the old content on screen during a second load. Content fades in over the placeholder, its height going from the one to the other. Missing and forbidden are neutral, not errors.",
 		components: ['LoadState'],
 		examples: [
+			{
+				file: 'Loaded',
+				fill: true,
+				title: 'With load',
+				note: "`children` is given the data, typed. `isEmpty` draws a sentence where there's nothing to list, and Try again calls `reload`."
+			},
+			{
+				file: 'Fade',
+				fill: true,
+				title: 'The change from the placeholder',
+				note: 'Read again and watch the height. Under reduced motion only the opacity changes.'
+			},
 			{ file: 'States', title: 'Every state' },
 			{
 				file: 'Overrides',

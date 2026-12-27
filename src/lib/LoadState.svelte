@@ -1,43 +1,66 @@
-<script lang="ts">
+<script lang="ts" generics="T = unknown">
 	import type { Snippet } from 'svelte';
+	import { cubicOut } from 'svelte/easing';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import type { TransitionConfig } from 'svelte/transition';
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
 	import EmptyState from './EmptyState.svelte';
+	import type { Loaded } from './load.svelte.js';
 	import Skeleton from './Skeleton.svelte';
 	import type { LoadPhase } from './types.js';
 
 	type Message = 'failed' | 'missing' | 'forbidden' | 'signed-out' | 'limited';
 
-	interface Props {
-		/** Where the host's fetch stands. The host does the fetching. */
-		state: LoadPhase;
+	// A type, not an interface: a generic component's declaration can't name a local interface.
+	type Props = {
+		/** Where the host's fetch stands, for a host that does its own. Without `loaded`. */
+		state?: LoadPhase;
+		/** What `load` returned, in place of `state`. */
+		loaded?: Loaded<T>;
 		/**
-		 * The content, drawn when `ready` and, with `refreshing`, while loading again. Without it those two
-		 * draw nothing, for a page that only shows a message state.
+		 * The content, drawn when `ready`, and while loading again with `loaded` data or `refreshing`. It
+		 * is given `loaded.data`. Without it those draw nothing, for a page that only shows a message.
 		 */
-		children?: Snippet;
+		children?: Snippet<[T]>;
 		/** With `state="loading"`, keep showing `children` (marked busy) instead of the placeholder. */
 		refreshing?: boolean;
 		/** The placeholder for a first load. Defaults to three lines of text. */
 		loading?: Snippet;
-		/** Shows a Try again button under the `failed` and `limited` messages. */
+		/** Says that the data of `loaded` has nothing to show. */
+		isEmpty?: (data: T) => boolean;
+		/** The heading where `isEmpty`. */
+		emptyTitle?: string;
+		/** The sentence where `isEmpty`. */
+		emptyText?: string;
+		/** Replaces what is drawn where `isEmpty`. */
+		empty?: Snippet;
+		/**
+		 * Shows a Try again button under the `failed` and `limited` messages. Defaults to
+		 * `loaded.reload`.
+		 */
 		onretry?: () => void;
 		/** The action under the `signed-out` message, such as a link to the sign-in page. */
 		signIn?: Snippet;
 		/** Replaces the default heading of a message state. */
 		titles?: Partial<Record<Message, string>>;
-		/** Replaces the default sentence of a message state. */
+		/** Replaces `loaded.failure` or the default sentence of a message state. */
 		texts?: Partial<Record<Message, string | Snippet>>;
 		/** The heading level of the message states' title. */
 		as?: 'h2' | 'h3' | 'h4';
 		class?: string;
-	}
+	};
 
 	let {
 		state,
+		loaded,
 		children,
 		refreshing = false,
 		loading,
+		isEmpty,
+		emptyTitle = 'Nothing here yet',
+		emptyText,
+		empty,
 		onretry,
 		signIn,
 		titles,
@@ -60,6 +83,73 @@
 		'signed-out': 'Sign in to open this page.',
 		limited: 'Try again in a moment.'
 	};
+
+	const phase = $derived(loaded ? loaded.phase : (state ?? 'loading'));
+	const drawn = $derived(
+		phase === 'ready' || (phase === 'loading' && (loaded ? loaded.data !== null : refreshing))
+	);
+	const shown = $derived.by(() => {
+		if (!drawn) return phase === 'loading' ? 'placeholder' : 'message';
+		if (loaded && loaded.data !== null && isEmpty?.(loaded.data)) return 'empty';
+		return children ? 'content' : 'nothing';
+	});
+	const retry = $derived(onretry ?? (loaded ? () => void loaded.reload() : undefined));
+	const retryable = $derived((phase === 'failed' || phase === 'limited') && retry !== undefined);
+
+	const FADE = 240;
+	/** The height of the placeholder that the content is taking over from. */
+	let replaced: number | undefined;
+
+	// The placeholder leaves the flow and fades over the content that takes its place. This returns
+	// a function because Svelte calls `leave` itself only once, even when the placeholder comes back
+	// and leaves a second time.
+	function leave(node: HTMLElement) {
+		return (): TransitionConfig => {
+			if (shown !== 'content') return { duration: 0 };
+			const at = node.getBoundingClientRect();
+			replaced = at.height;
+			Object.assign(node.style, {
+				// Or `base.css`, which under reduced motion gives everything a 0.01ms transition, leaves
+				// the old `top` in place for a frame.
+				transition: 'none',
+				position: 'absolute',
+				top: '0',
+				left: '0',
+				width: `${at.width}px`,
+				margin: '0',
+				pointerEvents: 'none'
+			});
+			// Measured rather than read from `offsetTop`, whose parent is not always the containing block.
+			const moved = node.getBoundingClientRect();
+			node.style.top = `${at.top - moved.top}px`;
+			node.style.left = `${at.left - moved.left}px`;
+			return { duration: FADE, css: (t) => `opacity: ${t}` };
+		};
+	}
+
+	// Svelte brings a leaving placeholder back when loading starts again before it is gone.
+	function restore(node: HTMLElement): TransitionConfig {
+		node.removeAttribute('style');
+		return { duration: 0 };
+	}
+
+	// Returns a function so that it runs after `leave` has measured the placeholder.
+	function enter(node: HTMLElement) {
+		return (): TransitionConfig => {
+			const from = replaced;
+			replaced = undefined;
+			if (from === undefined) return { duration: 0 };
+			if (prefersReducedMotion.current) return { duration: FADE, css: (t) => `opacity: ${t}` };
+			const to = node.offsetHeight;
+			// A grid would spread its rows over a height that is not its own.
+			const rows = getComputedStyle(node).alignContent === 'normal' ? 'align-content: start;' : '';
+			return {
+				duration: FADE,
+				easing: cubicOut,
+				css: (t) => `opacity: ${t}; height: ${from + (to - from) * t}px; overflow-y: clip; ${rows}`
+			};
+		};
+	}
 </script>
 
 {#snippet sentence(text: string | Snippet)}
@@ -67,42 +157,55 @@
 {/snippet}
 
 {#snippet action()}
-	{#if (state === 'failed' || state === 'limited') && onretry}
-		<Button onclick={onretry}>Try again</Button>
-	{:else if state === 'signed-out' && signIn}
+	{#if retryable}
+		<Button onclick={retry}>Try again</Button>
+	{:else if phase === 'signed-out' && signIn}
 		{@render signIn()}
 	{/if}
 {/snippet}
 
-{#if state === 'ready' || (state === 'loading' && refreshing)}
-	{#if children}
-		<div class={cn('min-w-0', className)} aria-busy={state === 'loading'}>
-			{@render children()}
+{#snippet nothing()}{emptyText}{/snippet}
+
+<!-- The content's `in:` is local, so no `if` may come between its element and this chain. -->
+{#if shown === 'content'}
+	<div class={cn('min-w-0', className)} aria-busy={phase === 'loading'} in:enter>
+		{@render children?.(loaded?.data as T)}
+	</div>
+{:else if shown === 'empty'}
+	{#if empty}
+		<div class={cn('min-w-0', className)} aria-busy={phase === 'loading'}>
+			{@render empty()}
 		</div>
+	{:else}
+		<EmptyState
+			class={className}
+			title={emptyTitle}
+			{as}
+			aria-busy={phase === 'loading'}
+			children={emptyText ? nothing : undefined}
+		/>
 	{/if}
-{:else if state === 'loading'}
-	<div class={cn('min-w-0', className)} aria-busy="true">
+{:else if shown === 'placeholder'}
+	<div class={cn('min-w-0', className)} aria-busy="true" in:restore out:leave>
 		<span class="sr-only" role="status">Loading</span>
 		{#if loading}
 			{@render loading()}
 		{:else}
-			<div class="flex max-w-prose flex-col gap-3 p-6">
+			<div class="flex max-w-prose flex-col gap-3 py-6">
 				<Skeleton class="w-full" />
 				<Skeleton class="w-11/12" />
 				<Skeleton class="w-2/3" />
 			</div>
 		{/if}
 	</div>
-{:else}
+{:else if shown === 'message'}
+	{@const message = phase as Message}
 	<EmptyState
 		class={className}
-		title={titles?.[state] ?? defaultTitles[state]}
+		title={titles?.[message] ?? defaultTitles[message]}
 		{as}
-		action={((state === 'failed' || state === 'limited') && onretry) ||
-		(state === 'signed-out' && signIn)
-			? action
-			: undefined}
+		action={retryable || (message === 'signed-out' && signIn) ? action : undefined}
 	>
-		{@render sentence(texts?.[state] ?? defaultTexts[state])}
+		{@render sentence(texts?.[message] ?? loaded?.failure ?? defaultTexts[message])}
 	</EmptyState>
 {/if}
