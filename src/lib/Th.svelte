@@ -1,5 +1,6 @@
 <script module lang="ts">
 	import { getContext, setContext } from 'svelte';
+	import { cn } from './cn.js';
 
 	const key = Symbol('ky-table');
 
@@ -19,6 +20,41 @@
 		setContext(surfaceKey, surface);
 	}
 
+	const rowsKey = Symbol('ky-table-rows');
+
+	/** Whether the table lays its rows out as two lines below `md`. */
+	export function setRows(rows: () => boolean): void {
+		setContext(rowsKey, rows);
+	}
+
+	export function getRows(): () => boolean {
+		return getContext<(() => boolean) | undefined>(rowsKey) ?? (() => false);
+	}
+
+	/** Where a cell goes in that form. */
+	export type PhoneCell = 'title' | 'detail' | 'value' | 'note' | 'action';
+
+	const places: Record<PhoneCell, string> = {
+		title:
+			'max-md:[grid-area:title] max-md:text-left max-md:text-base max-md:[--cell-ink:var(--color-ink)]',
+		detail:
+			'max-md:[grid-area:detail] max-md:text-left max-md:text-sm max-md:[--cell-ink:var(--color-ink-muted)]',
+		value:
+			'max-md:[grid-area:value] max-md:ml-3 max-md:text-right max-md:text-base max-md:[--cell-ink:var(--color-ink)]',
+		note: 'max-md:[grid-area:note] max-md:ml-3 max-md:text-right max-md:text-sm max-md:[--cell-ink:var(--color-ink-muted)]',
+		action:
+			'max-md:[grid-area:action] max-md:ml-2 max-md:self-center max-md:text-right max-md:text-sm max-md:[--cell-ink:var(--color-ink-muted)]'
+	};
+
+	/** A cell's classes below `md` in such a table. */
+	export function phoneCell(phone: PhoneCell | undefined, colspan: number): string {
+		if (!phone && colspan < 2) return 'max-md:hidden';
+		return cn(
+			'max-md:block max-md:h-auto max-md:border-0 max-md:p-0 max-md:font-sans max-md:tabular-nums max-md:first:pl-0 max-md:last:pr-0',
+			phone ? places[phone] : 'max-md:col-span-full'
+		);
+	}
+
 	/**
 	 * Cuts a body cell's text in such a table. The margin, as wide as the cell's own padding, keeps a
 	 * focus outline whole at an edge without padding.
@@ -29,7 +65,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLThAttributes } from 'svelte/elements';
-	import { cn } from './cn.js';
 
 	/** Extends the cell's own attributes, for the same reason `Td` does. */
 	interface Props extends HTMLThAttributes {
@@ -38,10 +73,22 @@
 		align?: 'left' | 'right';
 		/** `row` makes a row header: drawn like a `Td` in plain ink, not sticky. */
 		scope?: HTMLThAttributes['scope'];
+		/** A row header's place in a table with `phone="rows"`, as on a `Td`. */
+		phone?: PhoneCell;
 		class?: string;
 	}
 
-	let { children, align = 'left', scope = 'col', class: className, ...rest }: Props = $props();
+	let {
+		children,
+		align = 'left',
+		scope = 'col',
+		phone,
+		colspan,
+		class: className,
+		...rest
+	}: Props = $props();
+
+	const rows = getRows();
 
 	const sized = getSized();
 	const surface = getContext<(() => 'raised' | 'canvas') | undefined>(surfaceKey);
@@ -68,8 +115,10 @@
 		scope !== 'row' && surface?.() === 'raised' && 'bg-surface-raised',
 		align === 'right' ? 'text-right' : 'text-left',
 		sized() && (scope === 'row' ? cut : 'overflow-clip text-ellipsis'),
+		rows() && scope === 'row' && phoneCell(phone, Number(colspan ?? 1)),
 		className
 	)}
+	{colspan}
 	{...rest}
 >
 	{#if children}{@render children()}{/if}

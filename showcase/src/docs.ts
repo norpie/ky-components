@@ -1101,6 +1101,12 @@ export const docs: Doc[] = [
 				note: '`Tr` takes `selected`, `linked` and `pressable`. Press a row anywhere, or go to one as a link from a notice would.'
 			},
 			{
+				file: 'PhoneRows',
+				fill: true,
+				title: 'Two lines on a phone',
+				note: 'With `phone="rows"` and a `phone` on its cells, the same table is a list of two-line rows below `md`. Narrow the window.'
+			},
+			{
 				file: 'Columns',
 				fill: true,
 				title: 'Column model',

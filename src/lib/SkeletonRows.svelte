@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { cn } from './cn.js';
 	import Skeleton from './Skeleton.svelte';
 	import Td from './Td.svelte';
 	import type { TableColumn } from './types.js';
@@ -18,6 +19,14 @@
 
 	// Bars of one width read as a grid rather than as text. The widths vary by
 	// position instead of at random, so a re-render does not reshuffle them.
+	// In a table of phone rows: the first column as the title, the second under it, the last as
+	// the value.
+	function place(at: number) {
+		if (at === 0) return 'title';
+		if (at === columns.length - 1) return 'value';
+		return at === 1 ? 'detail' : undefined;
+	}
+
 	function width(row: number, column: number): string {
 		return `${[86, 62, 74, 55, 68, 79][(row * 3 + column * 5) % 6]}%`;
 	}
@@ -26,9 +35,13 @@
 {#each placeholders as row (row)}
 	<tr>
 		{#each columns as column, at (column.key)}
-			<Td align={column.align}>
+			<Td align={column.align} phone={place(at)}>
+				<!-- The value's track is as wide as its content, of which a percentage is nothing. -->
 				<Skeleton
-					class={column.align === 'right' ? 'ml-auto' : ''}
+					class={cn(
+						column.align === 'right' && 'ml-auto',
+						place(at) === 'value' && 'max-md:ml-auto max-md:w-14!'
+					)}
 					style="width: {width(row, at)}"
 				/>
 			</Td>

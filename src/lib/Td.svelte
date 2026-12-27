@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLTdAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
-	import { cut, getSized } from './Th.svelte';
+	import { cut, getRows, getSized, phoneCell, type PhoneCell } from './Th.svelte';
 
 	/**
 	 * Extends the cell's own attributes, so `title`, `colspan` and the aria
@@ -17,12 +17,33 @@
 		/** Amounts and quantities: monospaced, tabular figures, right-aligned so decimal
 		    points line up down the column. */
 		numeric?: boolean;
+		/**
+		 * The cell's place below `md` in a table with `phone="rows"`, where a row is two lines:
+		 * `title` and `value` above, `detail` and `note` below, `action` beside both. A cell without
+		 * it is hidden there, unless it spans columns.
+		 */
+		phone?: PhoneCell;
+		/** A muted word before the content, only in that form: what the hidden header said. */
+		before?: string;
+		/** The same, after the content. */
+		after?: string;
 		class?: string;
 	}
 
-	let { children, align, numeric = false, class: className, ...rest }: Props = $props();
+	let {
+		children,
+		align,
+		numeric = false,
+		phone,
+		before,
+		after,
+		colspan,
+		class: className,
+		...rest
+	}: Props = $props();
 
 	const sized = getSized();
+	const rows = getRows();
 
 	let alignment = $derived((align ?? (numeric ? 'right' : 'left')) === 'right');
 </script>
@@ -35,9 +56,18 @@
 		numeric ? 'font-mono text-xs text-ink tabular-nums' : 'wrap-break-word',
 		alignment ? 'text-right' : 'text-left',
 		sized() && cut,
+		rows() && [
+			'text-(--cell-ink)',
+			numeric ? '[--cell-ink:var(--color-ink)]' : '[--cell-ink:var(--color-ink-muted)]',
+			phoneCell(phone, Number(colspan ?? 1))
+		],
 		className
 	)}
+	{colspan}
 	{...rest}
 >
-	{#if children}{@render children()}{/if}
+	<!-- A plain space between the word and the figure is dropped from the cell's accessible name. -->
+	{#if rows() && before}<span class="text-sm text-ink-muted md:hidden">{before}&nbsp;</span>{/if}
+	{@render children?.()}
+	{#if rows() && after}<span class="text-sm text-ink-muted md:hidden">&nbsp;{after}</span>{/if}
 </td>

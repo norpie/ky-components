@@ -4,7 +4,7 @@
 	import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
-	import Th, { setSized, setSurface } from './Th.svelte';
+	import Th, { setRows, setSized, setSurface } from './Th.svelte';
 	import type { TableColumn } from './types.js';
 
 	interface Props {
@@ -57,6 +57,11 @@
 		 */
 		bleed?: boolean;
 		/**
+		 * `rows` lays each row out as two lines below `md` and hides the header. Each cell names its
+		 * place with `phone`.
+		 */
+		phone?: 'rows';
+		/**
 		 * Applied to the scroll container, which is where a height belongs. A sticky
 		 * header sticks to this element, so it needs a height here to stick to: without
 		 * one the container never scrolls, the page scrolls instead, and the header
@@ -81,11 +86,38 @@
 		busy = false,
 		surface = 'canvas',
 		bleed = false,
+		phone,
 		class: className
 	}: Props = $props();
 
 	setSized(() => !!columns?.length);
 	setSurface(() => surface);
+	setRows(() => phone === 'rows');
+
+	// The layout below `md` changes `display`, which takes a table's semantics away in some
+	// browsers. The rows are the caller's own markup, so the roles are put on from here.
+	function nameRows(table: HTMLTableElement) {
+		if (phone !== 'rows') return;
+
+		const name = () => {
+			table.role = 'table';
+			for (const group of [table.tHead, ...table.tBodies, table.tFoot]) {
+				if (!group) continue;
+				group.role = 'rowgroup';
+				for (const row of group.rows) {
+					row.role = 'row';
+					for (const cell of row.cells) {
+						if (cell.tagName === 'TD') cell.role = 'cell';
+						else cell.role = cell.scope === 'row' ? 'rowheader' : 'columnheader';
+					}
+				}
+			}
+		};
+		name();
+		const observer = new MutationObserver(name);
+		observer.observe(table, { childList: true, subtree: true });
+		return () => observer.disconnect();
+	}
 
 	// The handles position against the header cell, which needs no `relative` of its own:
 	// `Th` is sticky, and sticky is a positioned value. Passing `relative` in would take
@@ -245,9 +277,16 @@
 			// The header draws its own rule, which the first row's border would double.
 			'[&_thead+tbody>tr:first-child>*]:border-t-0',
 			columns?.length && 'table-fixed',
+			// Rows of two lines: the column widths, set inline, give way, and the row is a grid.
+			phone === 'rows' && [
+				'max-md:block max-md:w-full! max-md:min-w-0! max-md:[&>colgroup]:hidden max-md:[&>tbody]:block max-md:[&>tfoot]:block max-md:[&>thead]:hidden',
+				'max-md:[&>*>tr]:grid max-md:[&>*>tr]:min-h-16 max-md:[&>*>tr]:grid-cols-[minmax(0,1fr)_auto_auto] max-md:[&>*>tr]:content-center max-md:[&>*>tr]:items-baseline max-md:[&>*>tr]:border-t max-md:[&>*>tr]:border-line max-md:[&>*>tr]:px-3 max-md:[&>*>tr]:py-2',
+				'max-md:[&>*>tr]:[grid-template-areas:"title_value_action"_"detail_note_action"]'
+			],
 			busy && '[&_tbody]:opacity-40'
 		)}
 		style={tableStyle}
+		{@attach nameRows}
 	>
 		{#if columns?.length}
 			<colgroup>
