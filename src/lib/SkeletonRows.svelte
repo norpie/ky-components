@@ -17,8 +17,6 @@
 	let count = $derived(rows > 0 && rows < Infinity ? Math.floor(rows) : 0);
 	let placeholders = $derived([...Array(count).keys()]);
 
-	// Bars of one width read as a grid rather than as text. The widths vary by
-	// position instead of at random, so a re-render does not reshuffle them.
 	// In a table of phone rows: the first column as the title, the second under it, the last as
 	// the value.
 	function place(at: number) {
@@ -27,6 +25,8 @@
 		return at === 1 ? 'detail' : undefined;
 	}
 
+	// Bars of one width read as a grid rather than as text. The widths vary by
+	// position instead of at random, so a re-render does not reshuffle them.
 	function width(row: number, column: number): string {
 		return `${[86, 62, 74, 55, 68, 79][(row * 3 + column * 5) % 6]}%`;
 	}
