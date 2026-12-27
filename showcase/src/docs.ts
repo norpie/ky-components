@@ -1862,6 +1862,15 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'equaliser',
+		name: 'Equaliser',
+		group: 'Media',
+		summary:
+			'Three bars that move while something plays, in the colour of the text around them. They stand still when paused and under reduced motion. Import it from `ky-components/media`.',
+		components: ['Equaliser'],
+		examples: [{ file: 'Playing', title: 'Playing and paused' }]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
