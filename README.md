@@ -93,7 +93,41 @@ The package has no icon set. Components that show an icon take any component tha
 
 ## Themes
 
-Every colour has a light and a dark value, and follows the system's setting until the user chooses.
+`styles.css` is the library in K/Y's own theme. To use another, import the parts instead. The
+package has one more, `neutral`, which is grey and uses the system's typeface:
+
+```css
+@import 'tailwindcss';
+@import 'ky-components/tokens.css';
+@import 'ky-components/base.css';
+@import 'ky-components/themes/neutral.css';
+```
+
+For your own theme, leave out the last import and set the values yourself:
+
+```css
+:root {
+	--ky-canvas: light-dark(#fffdf9, #15110e);
+	--ky-accent: light-dark(#a4511a, #e08a45);
+	/* and the rest */
+}
+```
+
+`tokens.css` names every value and says what it is for. Those it reads without a fallback have to be
+set: `--ky-canvas`, `--ky-chrome`, `--ky-surface-raised`, `--ky-surface-strong`,
+`--ky-surface-selected`, `--ky-ink`, `--ky-ink-muted`, `--ky-ink-faint`, `--ky-line`,
+`--ky-line-strong`, `--ky-accent`, `--ky-green`, `--ky-red`, `--ky-amber`, `--ky-green-fill` and
+`--ky-red-fill`. The others are derived from these or have a default, fonts, spacing and corner
+radii included. Text on the accent is white unless you set `--ky-on-accent`.
+[`neutral.css`](src/lib/themes/neutral.css) is a complete example. The values are plain custom
+properties, so they can also be changed on the root element at runtime.
+
+`base.css` has the rules for the whole page. A host may leave it out, but then has to set
+`color-scheme` itself, which `light-dark()` needs.
+
+### Light and dark
+
+Each colour can have a light and a dark value, and follows the system's setting until the user chooses.
 `theme.current` reads the choice, and `theme.set('dark')` applies and stores it.
 
 A stored choice has to be applied before the first paint, or the page flashes in the other scheme.
