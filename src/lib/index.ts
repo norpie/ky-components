@@ -69,6 +69,7 @@ export { default as ThemeMenuGroup } from './ThemeMenuGroup.svelte';
 export { default as Toaster } from './Toaster.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
 
+export { createDraft, type Draft } from './draft.svelte.js';
 export { iconButtonClass } from './iconButton.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
 export {

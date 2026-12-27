@@ -1228,6 +1228,22 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', title: 'Reading and setting the scheme' }]
 	},
 	{
+		slug: 'draft',
+		name: 'createDraft',
+		group: 'Helpers',
+		summary:
+			'Keeps a group of fields apart from what is saved and knows whether they differ. Its `dirty` is what a `SaveBar` shows.',
+		components: [],
+		api: ['createDraft', 'Draft'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Changed, reset and saved',
+				note: 'The save takes two seconds. What is typed meanwhile stays, and counts as a change.'
+			}
+		]
+	},
+	{
 		slug: 'service-url',
 		name: 'serviceUrl',
 		group: 'Helpers',

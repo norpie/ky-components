@@ -412,6 +412,7 @@ const EXPORT_FILES = [
 	'services.ts',
 	'cn.ts',
 	'iconButton.ts',
+	'draft.svelte.ts',
 	'theme.svelte.ts',
 	'toast.svelte.ts'
 ];
