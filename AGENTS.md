@@ -106,7 +106,7 @@ they had already drifted. If something needs a dark value, it needs a token.
 **Every default Tailwind scale is cleared** — colours, fonts, text sizes, radii, shadows.
 `bg-slate-800` does not exist, deliberately: the audit that produced this system found raw
 hexes bypassing the tokens, and an available default palette is the same hole with a nicer
-spelling. Add a token instead.
+spelling. Add a token instead: in `tokens.css`, and its values in both files in `themes/`.
 
 **Surfaces have an order.** The page is `canvas`; `chrome` (sidebars, code, read-only fields)
 is one step from it; panels, previews and floating layers are `surface-raised` and controls you
