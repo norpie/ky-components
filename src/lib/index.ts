@@ -8,6 +8,7 @@ export { default as Chip } from './Chip.svelte';
 export { default as Combobox } from './Combobox.svelte';
 export { default as CommandPalette } from './CommandPalette.svelte';
 export { default as ConfirmDialog } from './ConfirmDialog.svelte';
+export { default as ConfirmHost } from './ConfirmHost.svelte';
 export { default as CopyField } from './CopyField.svelte';
 export { default as DescriptionList } from './DescriptionList.svelte';
 export { default as DialogActions } from './DialogActions.svelte';
@@ -94,6 +95,7 @@ export { createForm, type Form, type FormOptions } from './form.svelte.js';
 export { createSearch, type Search, type SearchOptions } from './search.svelte.js';
 export { backStack, type BackStackOptions } from './backStack.js';
 export { motion } from './motion.svelte.js';
+export { confirm, type ConfirmOptions } from './confirm.svelte.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
 export {
 	/** @deprecated Import it from 'ky-components/ky'. */

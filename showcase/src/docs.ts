@@ -450,6 +450,27 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'confirm',
+		name: 'confirm',
+		group: 'Structure',
+		summary:
+			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel.',
+		components: ['ConfirmHost'],
+		api: ['confirm', 'ConfirmOptions'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'From a button',
+				note: 'The confirm button names what it does. Questions asked together are shown one at a time.'
+			},
+			{
+				file: 'FromMenu',
+				title: 'From a menu item',
+				note: "The focus returns to the menu's trigger."
+			}
+		]
+	},
+	{
 		slug: 'dialog-actions',
 		name: 'DialogActions',
 		group: 'Structure',
