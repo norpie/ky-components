@@ -1262,6 +1262,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'empty-results',
+		name: 'EmptyResults',
+		group: 'Feedback',
+		summary:
+			'An `EmptyState` for a search or a filter that found nothing: it names the search, says what narrows it and offers to clear either.',
+		components: ['EmptyResults'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'A search and a filter',
+				note: 'Search for something that is not there, such as "granite" with the filter on.'
+			},
+			{
+				file: 'Titles',
+				fill: true,
+				title: 'Without a query, and a long one',
+				note: 'Without a query only the filters can be cleared. A long name wraps.'
+			}
+		]
+	},
+	{
 		slug: 'load-state',
 		name: 'LoadState',
 		group: 'Feedback',

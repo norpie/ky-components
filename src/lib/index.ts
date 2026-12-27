@@ -11,6 +11,7 @@ export { default as CopyField } from './CopyField.svelte';
 export { default as DescriptionList } from './DescriptionList.svelte';
 export { default as DialogActions } from './DialogActions.svelte';
 export { default as Disclosure } from './Disclosure.svelte';
+export { default as EmptyResults } from './EmptyResults.svelte';
 export { default as EmptyState } from './EmptyState.svelte';
 export { default as Eyebrow } from './Eyebrow.svelte';
 export { default as Field } from './Field.svelte';
