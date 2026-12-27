@@ -547,7 +547,13 @@ export const docs: Doc[] = [
 				title: 'Inline',
 				note: 'Tabs pack from the left. A badge follows the label.'
 			},
-			{ file: 'Split', fill: true, title: 'Split', note: 'The strip is divided evenly.' }
+			{ file: 'Split', fill: true, title: 'Split', note: 'The strip is divided evenly.' },
+			{
+				file: 'Scrolling',
+				fill: true,
+				title: 'More than fit',
+				note: 'The strip scrolls, and a tab chosen from outside is brought into view.'
+			}
 		]
 	},
 	{

@@ -2,6 +2,7 @@
 	import { Tabs } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
+	import { createMarker } from './marker.svelte.js';
 	import type { TabItem } from './types.js';
 
 	interface Props {
@@ -39,6 +40,8 @@
 	let list = $state<HTMLElement | null>(null);
 	let overflowing = $state(false);
 
+	const marker = createMarker(() => list, '[data-state="active"]');
+
 	// A scroll container cuts off the focus ring around its tabs, so the strip is one only while
 	// they don't fit.
 	$effect(() => {
@@ -51,6 +54,10 @@
 		return () => observer.disconnect();
 	});
 	const scrolls = $derived(variant === 'inline' && overflowing);
+	// The strip can be scrolled only once it is a scroll container.
+	$effect(() => {
+		if (scrolls) marker.reveal();
+	});
 </script>
 
 <!-- bits-ui supplies the roles, aria-controls pairing and arrow-key movement that the
@@ -60,17 +67,34 @@
 		bind:ref={list}
 		aria-label={label}
 		class={cn(
-			'border-b border-line',
+			'relative border-b border-line',
 			variant === 'split' ? 'grid auto-cols-fr grid-flow-col' : 'flex gap-5',
 			scrolls && '[scrollbar-width:thin] overflow-x-auto',
 			listClass
 		)}
 	>
+		{#if marker.box}
+			<span
+				data-marker
+				aria-hidden="true"
+				class={cn(
+					'pointer-events-none absolute top-0 left-0 border-b-2 border-accent',
+					marker.box.moving &&
+						'transition-[translate,width] duration-base ease-move motion-reduce:transition-none'
+				)}
+				style:width="{marker.box.width}px"
+				style:translate="{marker.box.x}px calc({marker.box.y + marker.box.height}px - 100%)"
+			></span>
+		{/if}
 		{#each items as item (item.value)}
 			<Tabs.Trigger
 				value={item.value}
 				class={cn(
-					'border-b-2 border-transparent text-sm text-ink-muted transition-colors data-[state=active]:border-accent data-[state=active]:text-ink',
+					'min-h-[var(--touch-size,auto)] border-b-2 border-transparent text-sm text-ink-muted transition-[color] data-[state=active]:text-ink',
+					// Until the marker is measured, as on a server, the tab draws its own line.
+					!marker.box && 'data-[state=active]:border-accent',
+					// As wide as a finger at least. A `min-width` would let a long label shrink below its words.
+					'before:block before:w-[var(--touch-size,0px)]',
 					variant === 'split' ? 'h-11' : 'pt-3.5 pb-2.5',
 					scrolls && 'focus-visible:-outline-offset-2'
 				)}
