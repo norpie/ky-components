@@ -359,8 +359,10 @@
 									aria-valuenow={width(column) ?? undefined}
 									aria-valuemin={floor(column)}
 									aria-valuemax={Number.MAX_SAFE_INTEGER}
-									class="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none before:absolute before:inset-y-1 before:right-[3px] before:w-px hover:before:bg-line-strong focus-visible:-outline-offset-2"
-									class:before:bg-line-strong={dragging === column.key}
+									class={[
+										'absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none before:absolute before:inset-y-1 before:right-[3px] before:w-px hover:before:bg-line-strong focus-visible:-outline-offset-2',
+										dragging === column.key && 'before:bg-line-strong'
+									]}
 									onpointerdown={(event) => startDrag(event, column)}
 									onpointermove={(event) => moveDrag(event, column)}
 									onpointerup={endDrag}

@@ -24,8 +24,10 @@
 	<ul class="min-w-40 text-sm">
 		{#each slices as slice, i (slice.id)}
 			<li
-				class="flex items-center gap-2 rounded-control px-2 py-1"
-				class:bg-surface-hover={hovered === slice.id}
+				class={[
+					'flex items-center gap-2 rounded-control px-2 py-1',
+					hovered === slice.id && 'bg-surface-hover'
+				]}
 				onpointerenter={() => (hovered = slice.id)}
 				onpointerleave={() => (hovered = null)}
 			>
