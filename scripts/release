@@ -16,6 +16,9 @@ read -ra wrapper <<<"$(git config --get scripts.wrapper)"
 
 changes=$(git status --porcelain --untracked-files=all)
 [[ -z $changes ]] || fail "uncommitted or untracked files:"$'\n'"$changes"
+# svelte-package copies every file here, ignored or not.
+ignored=$(git ls-files --others --ignored --exclude-standard -- src/lib)
+[[ -z $ignored ]] || fail "ignored files that would be packaged:"$'\n'"$ignored"
 head=$(git rev-parse HEAD)
 git merge-base --is-ancestor "$head" refs/heads/main || fail "HEAD is not on main"
 version=$("${wrapper[@]}" node -p 'require("./package.json").version')
@@ -25,6 +28,8 @@ tag=v$version
 tmp=$(mktemp -d)
 trap 'rm -rf -- "${tmp:?}"' EXIT
 scripts/assemble "$tmp/package"
+[[ $(git rev-parse HEAD) == "$head" && -z $(git status --porcelain --untracked-files=all) ]] ||
+    fail "the checkout changed during the build; run it again"
 
 gitdir=$(git rev-parse --absolute-git-dir)
 export GIT_INDEX_FILE=$tmp/index
