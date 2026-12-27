@@ -1643,6 +1643,31 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'depth-chart',
+		name: 'DepthChart',
+		group: 'Charts',
+		summary:
+			"What rests in an order book, as running totals out from each side's best price: bids to the left, asks to the right, read by pointer, finger or keyboard. Import it from `ky-components/market`.",
+		components: ['DepthChart'],
+		examples: [
+			{ file: 'Basic', fill: true, title: 'A book' },
+			{
+				file: 'Live',
+				fill: true,
+				title: 'Changing while it is read',
+				note: 'A level being read keeps its price. The prices stay where they are, unless every level has left them, and the amounts only grow until the reading ends.'
+			},
+			{ file: 'Edge', fill: true, title: 'One side, one level, crossed and empty' },
+			{
+				file: 'Header',
+				fill: true,
+				title: 'With the spread over it',
+				note: 'The page works out the spread. Its class sets a height for a phone and one from `sm` up.'
+			},
+			{ file: 'Exact', fill: true, title: '18 decimals and very large amounts' }
+		]
+	},
+	{
 		slug: 'market-helpers',
 		name: 'Market helpers',
 		group: 'Charts',

@@ -50,6 +50,50 @@ export function depthRange(
 	return { low: low < 0n ? 0n : low, high: middle + reach };
 }
 
+export interface DepthStop {
+	side: 'bid' | 'ask';
+	price: bigint;
+}
+
+/** One stop for each price of each side, lowest price first, and a bid before an ask. */
+export function depthStops(bids: DepthPoint[], asks: DepthPoint[]): DepthStop[] {
+	const stops: DepthStop[] = [];
+	for (const [side, points] of [
+		['bid', bids],
+		['ask', asks]
+	] as const) {
+		for (const price of new Set(points.map((point) => point.price))) stops.push({ side, price });
+	}
+	return stops.sort((a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : 0));
+}
+
+/**
+ * The outline of one side on a box of `width` by `height`: from its best level outwards, a step at
+ * each level, flat to `edge` after the last. `x` and `y` place a price and a total. With `area`
+ * it closes along the bottom.
+ */
+export function depthPath(
+	points: DepthPoint[],
+	x: (price: bigint) => number,
+	y: (total: bigint) => number,
+	edge: number,
+	bottom: number,
+	area = false
+): string {
+	const first = points[0];
+	if (!first) return '';
+	const place = (value: number) => Math.round(value * 100) / 100;
+	const start = place(x(first.price));
+	let path = area
+		? `M${start},${bottom}V${place(y(first.total))}`
+		: `M${start},${place(y(first.total))}`;
+	for (const point of points.slice(1)) {
+		path += `H${place(x(point.price))}V${place(y(point.total))}`;
+	}
+	path += `H${edge}`;
+	return area ? `${path}V${bottom}Z` : path;
+}
+
 /** What rests at `price` or better; `null` in the spread or when that side is empty. */
 export function depthAt(
 	bids: DepthPoint[],

@@ -13,6 +13,22 @@ export interface BookLevel<P extends number | bigint = number, A extends number 
 /** The side a picked level trades on: picking an ask buys. */
 export type BookSide = 'buy' | 'sell';
 
+/** The words of a `DepthChart`. */
+export interface DepthChartLabels {
+	bids: string;
+	asks: string;
+	noBids: string;
+	noAsks: string;
+	/** Shown when both sides are empty. */
+	empty: string;
+	/** What a bid level's total rests at; `price` is already formatted. */
+	orMore: (price: string) => string;
+	/** What an ask level's total rests at. */
+	orLess: (price: string) => string;
+	/** Says how many levels lie beyond the prices the chart spans. */
+	outside: (count: number) => string;
+}
+
 /** What traded in one interval. Prices and volume are in the host's smallest unit. */
 export interface Candle {
 	/** When the interval starts, in epoch milliseconds. */
