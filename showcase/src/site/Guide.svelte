@@ -25,6 +25,10 @@
 		{
 			term: 'A form',
 			text: '`<Page width="narrow">`, a `Field` around each control, and the buttons under the last one.'
+		},
+		{
+			term: 'A bar of places',
+			text: '`BottomNav` from `ky-components/mobile`, in the `bottom` snippet of `AppShell`. [See one](/examples/bottom-nav/InAppShell).'
 		}
 	];
 
@@ -216,6 +220,11 @@
 	<li>
 		<Prose
 			text="`Toolbar` moves its filters into a sheet and draws them only while it is open, so bind their values."
+		/>
+	</li>
+	<li>
+		<Prose
+			text="`BottomNav` keeps two to five places at the bottom, within reach of a thumb. It is not drawn from `md` up, where the sidebar shows them all."
 		/>
 	</li>
 	<li>Look at 390 px in both colour schemes, and with the keyboard open in a form.</li>

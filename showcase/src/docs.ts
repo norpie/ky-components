@@ -842,6 +842,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'bottom-nav',
+		name: 'BottomNav',
+		group: 'Mobile',
+		summary:
+			"Up to five destinations along the bottom of a phone, hidden from `md` up, while the keyboard is up and while a `SaveBar` shows. Toasts stay clear of it, but a `PillDock` would lie over it, so a page has one or the other. Put it last in a column as high as the window or in a page that scrolls as a whole, or in `AppShell`'s `bottom`. Its items are links, so a mouse, a keyboard and a screen reader use them as they are; on a wider window give the same destinations in a sidebar or a top bar. Import it from `ky-components/mobile`.",
+		components: ['BottomNav'],
+		api: ['BottomNavItem'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Five destinations',
+				note: 'Shown here at every width by `md:block`. It has a count past 99, a dot and a label too long for its place.'
+			},
+			{
+				file: 'InAppShell',
+				title: 'In AppShell',
+				page: true,
+				note: 'On a phone the bar has the places used most and the drawer has all of them.'
+			},
+			{
+				file: 'InPage',
+				title: 'Under a page that scrolls',
+				page: true,
+				note: 'The bar leaves while the keyboard is up.'
+			}
+		]
+	},
+	{
 		slug: 'long-press',
 		name: 'longPress',
 		group: 'Mobile',
@@ -2459,7 +2487,7 @@ export const docs: Doc[] = [
 		name: 'Types',
 		group: 'Helpers',
 		summary:
-			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, and `SwipeAction` from `ky-components/mobile`.",
+			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, and `BottomNavItem` and `SwipeAction` from `ky-components/mobile`.",
 		components: [],
 		apiFiles: ['types.ts', 'market/types.ts', 'media/types.ts', 'mobile/types.ts'],
 		examples: []
