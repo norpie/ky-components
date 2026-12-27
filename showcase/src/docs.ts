@@ -1034,6 +1034,22 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'create-search',
+		name: 'createSearch',
+		group: 'Forms',
+		summary:
+			'A search as its text is typed: debounced, and only the answer to the last question is used. Bind `search.query` to any input. Call it while a component is being set up.',
+		components: [],
+		api: ['createSearch', 'Search', 'SearchOptions'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'A list under an input',
+				note: 'The old results stay while the next are on their way. Type "fail" for an error.'
+			}
+		]
+	},
+	{
 		slug: 'stat-row',
 		name: 'StatRow',
 		group: 'Data',
