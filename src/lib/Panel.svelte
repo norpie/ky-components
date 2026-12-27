@@ -59,10 +59,11 @@
      of that colour. Padding and the gap under the header are the panel's, not the caller's.
      `flush` removes the panel's padding for content that meets its own edge, and the header keeps
      its inset. A panel with no header says `p-0` instead, and tailwind-merge lets that win.
-     Setting rows bring their own padding, so the panel takes less under the last one. -->
+     Setting rows bring their own padding, so the panel takes less under the last one, through a
+     property so that the caller's padding still wins. -->
 <section
 	class={cn(
-		'min-w-0 rounded-panel border border-line p-5 [&:has(>[data-setting-row]:last-child)]:pb-2',
+		'min-w-0 rounded-panel border border-line p-5 pb-(--panel-pb) [--panel-pb:--spacing(5)] [&:has(>[data-setting-row]:last-child)]:[--panel-pb:--spacing(2)]',
 		flush && 'p-0',
 		className
 	)}
