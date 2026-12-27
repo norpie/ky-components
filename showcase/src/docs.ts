@@ -1286,6 +1286,51 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'time-chart',
+		name: 'TimeChart',
+		group: 'Charts',
+		summary:
+			'A line over time, with an optional band around it, a second line and a reference. The value under the pointer or finger is shown, and the arrow keys and a screen reader step through the points. `height` sets its size. Import it from `ky-components/charts`.',
+		components: ['TimeChart'],
+		api: ['TimePoint'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'A band and a reference',
+				note: 'Drag sideways or point at it; on a phone a vertical drag still scrolls the page. With the keyboard, focus it and use the arrows.'
+			},
+			{
+				file: 'Compare',
+				fill: true,
+				title: 'Two lines',
+				note: 'Press a name under the chart to dim the other line.'
+			},
+			{ file: 'Few', fill: true, title: 'No points, one point, all equal' },
+			{ file: 'Negative', fill: true, title: 'Negative values' },
+			{
+				file: 'Gap',
+				fill: true,
+				title: 'A gap',
+				note: 'A `value` of `null` breaks the line, and a lone point between gaps is a dot.'
+			},
+			{ file: 'Ranges', fill: true, title: 'Very large and very small values' },
+			{
+				file: 'Many',
+				fill: true,
+				title: '20,000 points',
+				note: 'Only what the width can show is drawn. The lowest and highest values of each column stay.'
+			},
+			{
+				file: 'ClockChange',
+				fill: true,
+				title: 'A day with a clock change',
+				note: "Three days around 29 March 2026, when Europe's clocks move. Ticks follow the reader's clock."
+			},
+			{ file: 'Formats', fill: true, title: "The host's formats, in a narrow place" }
+		]
+	},
+	{
 		slug: 'chart-tip',
 		name: 'ChartTip',
 		group: 'Charts',
