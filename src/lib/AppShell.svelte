@@ -29,6 +29,8 @@
 		banner?: Snippet;
 		/** The page, in the scrolling main area. */
 		children: Snippet;
+		/** Under the main area, over the whole width: the place for a `BottomNav`. */
+		bottom?: Snippet;
 		/** Accessible name of the menu button, shown below the `md` breakpoint. */
 		menuLabel?: string;
 		skipLabel?: string;
@@ -49,6 +51,7 @@
 		account,
 		banner,
 		children,
+		bottom,
 		menuLabel = 'Open navigation',
 		skipLabel = 'Skip to content',
 		history = true,
@@ -120,5 +123,6 @@
 				{@render children()}
 			</main>
 		</div>
+		{@render bottom?.()}
 	</div>
 </TooltipProvider>
