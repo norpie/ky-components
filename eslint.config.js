@@ -5,6 +5,7 @@ import svelte from 'eslint-plugin-svelte';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import ts from 'typescript-eslint';
+import ky from './src/lib/eslint.js';
 
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
@@ -32,5 +33,11 @@ export default defineConfig(
 				parser: ts.parser
 			}
 		}
+	},
+	{
+		files: ['showcase/src/**/*.{svelte,ts}'],
+		extends: [ky.configs.recommended],
+		// This site is an article around the parts, with headings and tables of its own.
+		rules: { 'ky/components': 'off' }
 	}
 );

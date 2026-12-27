@@ -34,6 +34,10 @@
 			"svelte": "./dist/charts/index.js",
 			"default": "./dist/charts/index.js"
 		},
+		"./eslint.js": {
+			"types": "./dist/eslint.d.ts",
+			"default": "./dist/eslint.js"
+		},
 		"./styles.css": "./dist/styles.css",
 		"./tokens.css": "./dist/tokens.css",
 		"./base.css": "./dist/base.css",

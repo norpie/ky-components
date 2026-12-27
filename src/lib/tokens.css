@@ -29,6 +29,8 @@
  * the same content heuristics that excluded it in the first place.
  */
 @source './**/*.{svelte,js}';
+/* It names the classes it warns about. */
+@source not './eslint.js';
 
 /*
  * Every default Tailwind scale is cleared. The audit that produced this system found raw

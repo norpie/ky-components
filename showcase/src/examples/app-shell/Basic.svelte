@@ -4,6 +4,8 @@
 		Breadcrumb,
 		Menu,
 		MenuItem,
+		Page,
+		PageHeader,
 		SidebarSwitcher,
 		SidebarToggle
 	} from 'ky-components';
@@ -60,10 +62,12 @@
 			<MenuItem>Sign out</MenuItem>
 		</Menu>
 	{/snippet}
-	<div class="space-y-4 p-6 text-sm text-ink-muted">
-		<h1 class="text-lg font-medium text-ink">Overview</h1>
+	<Page>
+		<PageHeader title="Overview" />
 		{#each [...Array(12).keys()] as i (i)}
-			<p>Page content, long enough that the main area scrolls while the top bar stays.</p>
+			<p class="text-sm text-ink-muted">
+				Page content, long enough that the main area scrolls while the top bar stays.
+			</p>
 		{/each}
-	</div>
+	</Page>
 </AppShell>
