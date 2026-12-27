@@ -1,0 +1,137 @@
+<script lang="ts">
+	import WarningCircleIcon from 'phosphor-svelte/lib/WarningCircleIcon';
+	import { untrack } from 'svelte';
+	import { fade } from 'svelte/transition';
+	import { trackBottomBar } from './bottomBar.js';
+	import Button from './Button.svelte';
+	import { cn } from './cn.js';
+
+	interface Props {
+		/** Whether something has changed since it was saved, such as a draft's `dirty`. */
+		dirty: boolean;
+		/** Say which section has changed: "Unsaved changes to your profile". */
+		text?: string;
+		/** In place of `text` on a phone. */
+		shortText?: string;
+		/** The save is running: Save shows a spinner and Discard is disabled. */
+		busy?: boolean;
+		/** Announced while busy. */
+		busyText?: string;
+		/** Why the last save failed. It takes the text's place, and Save becomes `retryLabel`. */
+		error?: string | null;
+		onsave?: () => void;
+		ondiscard: () => void;
+		/** The id of a form that Save submits, in place of calling `onsave`. */
+		form?: string;
+		saveLabel?: string;
+		retryLabel?: string;
+		discardLabel?: string;
+		/** Announced after a save that succeeded. */
+		savedText?: string;
+		/** On the element around the bar. */
+		class?: string;
+	}
+
+	let {
+		dirty,
+		text = 'Unsaved changes',
+		shortText = 'Unsaved changes',
+		busy = false,
+		busyText = 'Saving…',
+		error,
+		onsave,
+		ondiscard,
+		form,
+		saveLabel = 'Save',
+		retryLabel = 'Try again',
+		discardLabel = 'Discard',
+		savedText = 'Saved',
+		class: className
+	}: Props = $props();
+
+	const shown = $derived(dirty || busy || !!error);
+
+	let announced = $state('');
+	let wasShown = false;
+	let wasBusy = false;
+
+	$effect(() => {
+		const saved = wasBusy && !busy && !dirty && !error;
+		if (saved) announced = untrack(() => savedText);
+		else if (shown && !wasShown) announced = untrack(() => text);
+		else if (!shown && wasShown) announced = '';
+		wasShown = shown;
+		wasBusy = busy;
+	});
+
+	let bar = $state<HTMLElement>();
+	let height = $state(0);
+	let cameFrom: HTMLElement | undefined;
+
+	function remember(event: FocusEvent) {
+		const from = event.relatedTarget;
+		if (from instanceof HTMLElement && !bar?.contains(from)) cameFrom = from;
+	}
+
+	// Before the DOM changes, while the focus is still in the bar.
+	$effect.pre(() => {
+		if (!shown && bar?.contains(document.activeElement)) cameFrom?.focus({ preventScroll: true });
+	});
+</script>
+
+<!--
+@component
+The bar that appears once a group of fields has changed, with Save and Discard. Put it last in the
+page's column, outside narrower sections, or on a desktop it scrolls away with its section.
+-->
+
+<span role="status" class="sr-only">{announced}</span>
+{#if shown}
+	<!-- On a phone the bar is docked to the window, and this keeps its height in the page so that
+	     the page's end can be scrolled clear of it. -->
+	<div
+		class={cn('shrink-0 max-md:h-(--save-bar-height) md:sticky md:bottom-5 md:z-10', className)}
+		style:--save-bar-height="{height}px"
+	>
+		<div
+			bind:this={bar}
+			bind:offsetHeight={height}
+			{@attach trackBottomBar}
+			role="region"
+			aria-label={shortText}
+			onfocusin={remember}
+			out:fade={{ duration: 120 }}
+			class="flex flex-wrap items-center gap-2 border-line-strong bg-surface-raised transition-[opacity,translate] duration-base ease-enter max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-10 max-md:border-t max-md:pt-3 max-md:pr-[max(--spacing(4),var(--spacing-safe-right))] max-md:pb-[calc(--spacing(3)+var(--spacing-safe-bottom))] max-md:pl-[max(--spacing(4),var(--spacing-safe-left))] md:rounded-panel md:border md:py-2.5 md:pr-2.5 md:pl-4 md:shadow-panel starting:translate-y-3 starting:opacity-0"
+		>
+			{#if error}
+				<p
+					role="alert"
+					class="flex min-w-0 flex-1 gap-1.5 text-sm wrap-anywhere text-red max-md:basis-full"
+				>
+					<span class="mt-0.5 shrink-0" aria-hidden="true">
+						<WarningCircleIcon size="1.25em" weight="light" />
+					</span>
+					<span class="min-w-0">{error}</span>
+				</p>
+			{:else}
+				<p class="min-w-0 flex-1 text-sm wrap-anywhere text-ink">
+					<span class="max-md:hidden">{text}</span>
+					<span class="md:hidden">{shortText}</span>
+				</p>
+			{/if}
+			<div class="ml-auto flex shrink-0 items-center gap-2">
+				<Button variant="ghost" disabled={busy} onclick={ondiscard}>{discardLabel}</Button>
+				<Button
+					variant="primary"
+					type={form ? 'submit' : 'button'}
+					{form}
+					{busy}
+					{busyText}
+					onclick={form ? undefined : onsave}
+				>
+					{error ? retryLabel : saveLabel}
+				</Button>
+			</div>
+		</div>
+	</div>
+{/if}

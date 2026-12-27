@@ -947,6 +947,24 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'save-bar',
+		name: 'SaveBar',
+		group: 'Forms',
+		summary:
+			"The bar for a group of fields that is saved together. It appears once something has changed, stays in view at the foot of the page's column and takes the window's bottom edge on a phone. When it goes, the focus returns to where it came from.",
+		components: ['SaveBar'],
+		examples: [
+			{ file: 'States', fill: true, title: 'Changed, saving and failed' },
+			{
+				file: 'Profile',
+				fill: true,
+				page: true,
+				title: 'A form',
+				note: 'Change a field. The save is simulated, and fails when the name is "fail". `form` makes Save submit the form, so Enter in a field does too.'
+			}
+		]
+	},
+	{
 		slug: 'stat-row',
 		name: 'StatRow',
 		group: 'Data',
