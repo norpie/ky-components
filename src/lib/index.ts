@@ -58,6 +58,7 @@ export { default as SettingsLayout } from './SettingsLayout.svelte';
 export { default as SettingsNav } from './SettingsNav.svelte';
 export { default as SettingsSection } from './SettingsSection.svelte';
 export { default as Sidebar } from './Sidebar.svelte';
+export { default as Sheet } from './Sheet.svelte';
 export { default as SidebarSwitcher } from './SidebarSwitcher.svelte';
 export { default as SidebarToggle } from './SidebarToggle.svelte';
 export { default as Skeleton } from './Skeleton.svelte';

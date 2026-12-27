@@ -388,6 +388,36 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'sheet',
+		name: 'Sheet',
+		group: 'Structure',
+		summary:
+			'A panel joined to the bottom edge, for a menu, a list or a short form on a phone. It closes by dragging it down, by a press outside, by Escape and by Back, and is at most 85% of the window high.',
+		components: ['Sheet'],
+		examples: [
+			{
+				file: 'Open',
+				title: 'Open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
+			{
+				file: 'Actions',
+				title: "A thing's actions",
+				note: 'The title names the thing. Rows are `min-h-touch-row` high.'
+			},
+			{ file: 'Form', title: 'A form with a footer', note: 'The footer stays in view.' },
+			{
+				file: 'Long',
+				title: 'Long content',
+				note: 'A drag in scrolled content scrolls; from the top it closes the sheet. Put `data-no-drag` on something in it that is dragged itself, such as a list to sort.'
+			},
+			{ file: 'Stacked', title: 'A sheet from a sheet' },
+			{ file: 'Untitled', title: 'Without a title', note: '`label` names it.' }
+		]
+	},
+	{
 		slug: 'confirm-dialog',
 		name: 'ConfirmDialog',
 		group: 'Structure',
@@ -1755,7 +1785,7 @@ export const docs: Doc[] = [
 		name: 'backStack',
 		group: 'Helpers',
 		summary:
-			"Makes the browser's or the phone's Back close the overlay on top instead of leaving the page. A SvelteKit app gives `backStack.configure` Kit's own way of adding an entry, once.",
+			"Makes the browser's or the phone's Back close the overlay on top instead of leaving the page. `Sheet` uses it by itself. A SvelteKit app gives `backStack.configure` Kit's own way of adding an entry, once.",
 		components: [],
 		api: ['backStack', 'BackStackOptions'],
 		examples: [

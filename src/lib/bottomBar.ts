@@ -53,8 +53,11 @@ export function trackBottomBar(bar: HTMLElement): () => void {
 	resized.observe(bar);
 	window.addEventListener('resize', measure);
 	window.addEventListener('scroll', measure, { capture: true, passive: true });
-	// A bar that slides in is first measured where it starts.
-	bar.addEventListener('transitionend', measure);
+	// A bar that slides in, or a sheet it is in, is first measured where it starts.
+	const slid = (event: TransitionEvent) => {
+		if ((event.target as Node).contains(bar)) measure();
+	};
+	window.addEventListener('transitionend', slid, true);
 	measure();
 
 	return () => {
@@ -62,7 +65,7 @@ export function trackBottomBar(bar: HTMLElement): () => void {
 		moved?.disconnect();
 		window.removeEventListener('resize', measure);
 		window.removeEventListener('scroll', measure, { capture: true });
-		bar.removeEventListener('transitionend', measure);
+		window.removeEventListener('transitionend', slid, true);
 		heights.delete(bar);
 		publish();
 	};

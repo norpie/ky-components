@@ -208,6 +208,8 @@
 	/* The smallest thing a finger can press, as `min-h-touch`. In px because it is the size of a
 	   finger, whatever the spacing step and the text size are. */
 	--spacing-touch: 44px;
+	/* A row of a sheet. */
+	--spacing-touch-row: 48px;
 	/* What a phone's notch and gesture bar cover, as `pb-safe-bottom`. Zero unless the page's
 	   viewport meta tag says `viewport-fit=cover`. */
 	--spacing-safe-top: env(safe-area-inset-top, 0px);

@@ -13,7 +13,7 @@ const twMerge = extendTailwindMerge({
 			radius: ['control', 'panel', 'soft'],
 			shadow: ['panel'],
 			ease: ['enter', 'leave', 'move'],
-			spacing: ['touch', 'safe-top', 'safe-right', 'safe-bottom', 'safe-left']
+			spacing: ['touch', 'touch-row', 'safe-top', 'safe-right', 'safe-bottom', 'safe-left']
 		},
 		classGroups: {
 			duration: [{ duration: ['instant', 'fast', 'base', 'slow'] }]

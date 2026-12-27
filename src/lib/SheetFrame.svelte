@@ -1,0 +1,157 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { trackBottomBar } from './bottomBar.js';
+	import Button from './Button.svelte';
+	import { cn } from './cn.js';
+	import { dragToClose } from './dragToClose.js';
+
+	interface Props {
+		/** The props of the bits-ui content, which go on the sheet itself. */
+		props: Record<string, unknown>;
+		open: boolean;
+		onclose: () => void;
+		title?: string | Snippet;
+		description?: string | Snippet;
+		/** Stays in view above the body, such as a search field. */
+		head?: Snippet;
+		/** The id and name of a list of options, whose role goes from the sheet to the box around its rows. */
+		list?: { id: string; 'aria-label'?: string; 'aria-labelledby'?: string };
+		children: Snippet;
+		/** Stays in view under the body. */
+		footer?: Snippet;
+		/** Of the close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
+		/**
+		 * The class the caller wrote for the floating form. Its widths and heights don't count in a
+		 * sheet.
+		 */
+		bodyClass?: string;
+		/** The z-index class of the scrim and the sheet, which are stacked in document order. */
+		layer: string;
+		/** False where bits-ui draws the overlay. */
+		scrim?: boolean;
+	}
+
+	let {
+		props,
+		open,
+		onclose,
+		title,
+		description,
+		head,
+		list,
+		children,
+		footer,
+		closeLabel = 'Close',
+		bodyClass,
+		layer,
+		scrim = true
+	}: Props = $props();
+
+	const drag = dragToClose(() => onclose());
+
+	// With the keyboard up on a phone held sideways, 85% of the window leaves no room for a row.
+	const sheetHeight =
+		'max(85dvh - var(--keyboard-height), min(16rem, 100dvh - var(--keyboard-height) - var(--spacing-safe-top)))';
+
+	/** Keeps the sheet above the phone's keyboard, which covers the page without resizing it. */
+	function aboveKeyboard(box: HTMLElement) {
+		const viewport = window.visualViewport;
+		if (!viewport) return;
+		const update = () => {
+			const covered = window.innerHeight - viewport.height - viewport.offsetTop;
+			// Pinch zoom shrinks the visual viewport too.
+			const height = viewport.scale > 1.01 || covered < 1 ? 0 : covered;
+			box.style.setProperty('--keyboard-height', `${height}px`);
+		};
+		update();
+		viewport.addEventListener('resize', update);
+		viewport.addEventListener('scroll', update);
+		return () => {
+			viewport.removeEventListener('resize', update);
+			viewport.removeEventListener('scroll', update);
+		};
+	}
+</script>
+
+{#snippet text(value: string | Snippet)}
+	{#if typeof value === 'string'}{value}{:else}{@render value()}{/if}
+{/snippet}
+
+{#if scrim}
+	<div
+		data-sheet-scrim
+		data-state={open ? 'open' : 'closed'}
+		class={cn(
+			'pointer-events-auto fixed inset-0 touch-none bg-scrim transition-opacity duration-slow ease-enter starting:opacity-0',
+			'data-[state=closed]:opacity-0 data-[state=closed]:duration-base data-[state=closed]:ease-leave',
+			layer
+		)}
+	></div>
+{/if}
+<div
+	{...props}
+	{...list && { id: undefined, role: undefined }}
+	{@attach drag}
+	{@attach aboveKeyboard}
+	style:--sheet-height={sheetHeight}
+	data-sheet
+	class={cn(
+		'fixed inset-x-0 bottom-(--keyboard-height,0px) mx-auto flex max-h-(--sheet-height) w-full max-w-[40rem] flex-col',
+		'rounded-t-[1rem] border border-b-0 border-line-strong bg-surface-raised text-ink shadow-panel outline-none',
+		'transition-[translate,opacity] duration-slow ease-enter data-[state=closed]:duration-base data-[state=closed]:ease-leave',
+		'motion-safe:data-[state=closed]:translate-y-full motion-safe:starting:translate-y-full',
+		'motion-reduce:transition-opacity motion-reduce:data-[state=closed]:opacity-0 motion-reduce:starting:opacity-0',
+		'data-dragging:transition-none',
+		layer
+	)}
+>
+	<div
+		data-sheet-handle
+		class={cn(
+			'shrink-0 cursor-grab touch-none pt-2 select-none',
+			title ? 'border-b border-line pb-3.5' : 'pb-2'
+		)}
+	>
+		<div
+			aria-hidden="true"
+			class="mx-auto h-[0.25rem] w-[2.25rem] rounded-full bg-line-strong"
+		></div>
+		{#if title}
+			<div class="px-5 pt-3 text-lg font-semibold wrap-anywhere">{@render text(title)}</div>
+		{/if}
+		{#if description}
+			<div class="px-5 text-sm wrap-anywhere text-ink-muted">{@render text(description)}</div>
+		{/if}
+	</div>
+	{@render head?.()}
+	<div data-sheet-body class="min-h-0 overflow-y-auto overscroll-contain">
+		<!-- Inline styles, so that a size in `bodyClass` loses whatever its specificity. -->
+		<div
+			role={list && 'listbox'}
+			{...list}
+			class={cn('px-5 py-4', bodyClass)}
+			style="width: auto; min-width: 0; max-width: none; height: auto; max-height: none"
+		>
+			{@render children()}
+		</div>
+		{#if !footer}
+			<div class="h-safe-bottom"></div>
+		{/if}
+	</div>
+	{#if footer}
+		<div {@attach trackBottomBar} class="shrink-0 border-t border-line">
+			<div class="px-5 py-3">{@render footer()}</div>
+			<div class="h-safe-bottom"></div>
+		</div>
+	{/if}
+	<!-- Last, so that the focus starts on the content's first control. A menu takes the focus itself, which
+	     bits-ui gives to anything in it that Tab can reach. -->
+	<Button
+		tabindex={props.role === 'menu' ? -1 : undefined}
+		onclick={() => onclose()}
+		class="absolute top-2 right-3 bg-surface-raised not-focus-visible:sr-only"
+	>
+		{closeLabel}
+	</Button>
+</div>
