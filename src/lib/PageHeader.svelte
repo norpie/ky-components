@@ -32,7 +32,8 @@
 
 <header class={cn('flex flex-wrap items-start justify-between gap-4', className)}>
 	<div class="min-w-0">
-		<div class="flex min-w-0 items-center gap-3">
+		<!-- As high as a button beside it, so that the title and the button's label line up. -->
+		<div class={cn('flex min-w-0 items-center gap-3', actions && 'min-h-9 touch:min-h-touch')}>
 			{#if leading}{@render leading()}{/if}
 			<h1 class="min-w-0 text-2xl font-semibold wrap-anywhere text-ink">{title}</h1>
 		</div>
