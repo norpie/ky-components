@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
 	import { cn } from './cn.js';
+	import MenuContent from './MenuContent.svelte';
 	import MenuItem from './MenuItem.svelte';
 	import MenuSeparator from './MenuSeparator.svelte';
 	import { getSidebar, initial } from './sidebar.js';
@@ -19,15 +20,32 @@
 		/** A last action under the entries, such as creating a new one. */
 		add?: { label: string; onselect: () => void };
 		open?: boolean;
+		/** On a phone and a touch screen the menu is a sheet at the bottom of the window. */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 	}
 
-	let { label, entries, value = $bindable(), onselect, add, open = $bindable() }: Props = $props();
+	let {
+		label,
+		entries,
+		value = $bindable(),
+		onselect,
+		add,
+		open = $bindable(),
+		sheet = true,
+		history = true,
+		closeLabel
+	}: Props = $props();
 
 	const sidebar = getSidebar();
 	const isOpen = $derived(open ?? false);
 	const current = $derived(
 		value == null ? entries[0] : entries.find((entry) => entry.id === value)
 	);
+	let button = $state<HTMLElement | null>(null);
 
 	function select(id: string) {
 		value = id;
@@ -37,6 +55,7 @@
 
 <DropdownMenu.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<DropdownMenu.Trigger
+		bind:ref={button}
 		aria-label={sidebar.rail ? (current ? `${label}: ${current.label}` : label) : undefined}
 		class={cn(
 			'flex min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
@@ -77,64 +96,68 @@
 			</svg>
 		{/if}
 	</DropdownMenu.Trigger>
-	<DropdownMenu.Portal>
-		<DropdownMenu.Content
-			side={sidebar.rail ? 'right' : 'bottom'}
-			align="start"
-			sideOffset={sidebar.rail ? 8 : 5}
-			class={cn(
-				'z-70 max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised p-1 wrap-anywhere shadow-panel outline-none',
-				sidebar.rail ? 'min-w-48' : 'min-w-(--bits-dropdown-menu-anchor-width)'
-			)}
-		>
-			<DropdownMenu.Group class="grid gap-0.5">
-				<DropdownMenu.GroupHeading
-					class="px-2 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase"
-				>
-					{label}
-				</DropdownMenu.GroupHeading>
-				{#each entries as entry (entry.id)}
-					{@const Icon = entry.icon}
-					{@const isCurrent = entry.id === current?.id}
-					<MenuItem
-						onSelect={() => select(entry.id)}
-						class={cn('relative', isCurrent && 'text-ink')}
-					>
-						<span
-							class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink"
-						>
-							<Icon size={14} weight="light" />
-						</span>
-						<span class="min-w-0">{entry.label}</span>
-						{#if isCurrent}<span class="sr-only">(current)</span>{/if}
-						{#if entry.shortcut}
-							<span class="ml-auto shrink-0 text-xs text-ink-muted">{entry.shortcut}</span>
-						{/if}
-					</MenuItem>
-				{/each}
-			</DropdownMenu.Group>
-			{#if add}
-				<MenuSeparator />
-				<MenuItem onSelect={add.onselect} class="text-ink-muted">
+	<MenuContent
+		open={isOpen}
+		onclose={() => (open = false)}
+		trigger={button}
+		title={label}
+		{sheet}
+		{history}
+		{closeLabel}
+		side={sidebar.rail ? 'right' : 'bottom'}
+		align="start"
+		sideOffset={sidebar.rail ? 8 : 5}
+		class={cn(
+			'wrap-anywhere',
+			sidebar.rail ? 'min-w-48' : 'min-w-(--bits-dropdown-menu-anchor-width)'
+		)}
+	>
+		<DropdownMenu.Group class="grid gap-0.5 in-data-sheet:gap-0">
+			<!-- The sheet is headed by the label, and the heading still names the group there. -->
+			<DropdownMenu.GroupHeading
+				class="px-3 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase in-data-sheet:sr-only"
+			>
+				{label}
+			</DropdownMenu.GroupHeading>
+			{#each entries as entry (entry.id)}
+				{@const Icon = entry.icon}
+				{@const isCurrent = entry.id === current?.id}
+				<MenuItem onSelect={() => select(entry.id)} current={isCurrent} class="relative">
 					<span
-						class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink-muted"
+						class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink in-data-sheet:size-8"
 					>
-						<svg
-							width="14"
-							height="14"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.5"
-							stroke-linecap="round"
-							aria-hidden="true"
-						>
-							<path d="M12 5v14M5 12h14" />
-						</svg>
+						<Icon size={14} weight="light" />
 					</span>
-					{add.label}
+					<span class="min-w-0">{entry.label}</span>
+					{#if entry.shortcut}
+						<span class="ml-auto shrink-0 text-xs text-ink-muted [&+*]:ml-0">
+							{entry.shortcut}
+						</span>
+					{/if}
 				</MenuItem>
-			{/if}
-		</DropdownMenu.Content>
-	</DropdownMenu.Portal>
+			{/each}
+		</DropdownMenu.Group>
+		{#if add}
+			<MenuSeparator />
+			<MenuItem onSelect={add.onselect} class="text-ink-muted">
+				<span
+					class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink-muted in-data-sheet:size-8"
+				>
+					<svg
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="M12 5v14M5 12h14" />
+					</svg>
+				</span>
+				{add.label}
+			</MenuItem>
+		{/if}
+	</MenuContent>
 </DropdownMenu.Root>

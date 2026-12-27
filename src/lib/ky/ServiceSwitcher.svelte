@@ -11,10 +11,14 @@
 		services: readonly Service[];
 		/** The suite's name, shown in front of every service's; empty for none. */
 		brand: string;
+		/** On a phone and a touch screen the menu is a sheet at the bottom of the window. */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
 		class?: string;
 	}
 
-	let { current, services, brand, class: className }: Props = $props();
+	let { current, services, brand, sheet, history, class: className }: Props = $props();
 
 	let open = $state(false);
 	let currentService = $derived(services.find((service) => service.id === current));
@@ -34,10 +38,13 @@
 <Menu
 	bind:open
 	label="Switch service"
+	title="Switch service"
 	align="start"
+	{sheet}
+	{history}
 	class={cn(
-		'h-auto shrink-0 gap-1 border-0 bg-transparent px-0 text-2xs tracking-wide text-ink-muted uppercase',
-		'hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+		'h-(--touch-size,auto) shrink-0 gap-1 border-0 bg-transparent px-0 text-2xs tracking-wide text-ink-muted uppercase',
+		'hover:text-ink',
 		className
 	)}
 >
@@ -60,30 +67,17 @@
 
 	{#each entries as { service, url } (service.id)}
 		{@const isCurrent = service.id === current}
-		<MenuItem
-			disabled={!isCurrent && !url}
-			class={cn(isCurrent && 'text-ink')}
-			href={url ?? undefined}
-		>
-			<svg
-				viewBox="0 0 12 12"
-				class="size-3 shrink-0 stroke-ink"
-				class:invisible={!isCurrent}
-				fill="none"
-				stroke-width="1.6"
-				aria-hidden="true"
-			>
-				<path d="M2.5 6.25 5 8.75 9.5 3.75" />
-			</svg>
+		<MenuItem disabled={!isCurrent && !url} current={isCurrent} href={url ?? undefined}>
 			<span class="min-w-0 truncate">
-				{#if brand}<span class="text-ink">{brand}</span>{/if}
+				{brand}
 				{service.name}
-				{#if isCurrent}<span class="sr-only">(current)</span>{/if}
 			</span>
 		</MenuItem>
 	{/each}
 	{#if unreachable}
-		<p class="max-w-56 px-2 pt-1 pb-1.5 text-2xs text-ink-muted">
+		<p
+			class="max-w-56 px-3 pt-1 pb-1.5 text-2xs text-ink-muted in-data-sheet:max-w-none in-data-sheet:text-xs"
+		>
 			Other services need a subdomain; this page has none.
 		</p>
 	{/if}
