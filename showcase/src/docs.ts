@@ -278,17 +278,23 @@ export const docs: Doc[] = [
 		name: 'Panel',
 		group: 'Structure',
 		summary:
-			'The bordered surface that holds a section of a page, with an optional eyebrow, title, icon and action.',
+			'A bordered box for one object or part of a page, with an optional heading, and a foot for its status and buttons. It has no fill of its own.',
 		components: ['Panel'],
 		api: ['IconProps'],
 		examples: [
 			{ file: 'Basic', fill: true, title: 'Eyebrow, title and action' },
+			{
+				file: 'Status',
+				fill: true,
+				title: 'With a logo, a status and buttons',
+				note: 'For a separate object with its own state. The status is announced when it changes. On a phone it takes a line of its own and the buttons share the width.'
+			},
 			{ file: 'WithIcon', fill: true, title: 'With an icon' },
 			{
 				file: 'Nested',
 				fill: true,
 				title: 'Panels inside a panel',
-				note: 'The inner titles are `h3`, one level under the outer `h2`.'
+				note: 'The inner titles are `h3`, one level under the outer `h2`, and `size="sm"`.'
 			},
 			{
 				file: 'NoPadding',

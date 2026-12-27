@@ -109,10 +109,11 @@ hexes bypassing the tokens, and an available default palette is the same hole wi
 spelling. Add a token instead: in `tokens.css`, and its values in both files in `themes/`.
 
 **Surfaces have an order.** The page is `canvas`; `chrome` (sidebars, code, read-only fields)
-is one step from it; panels, previews and floating layers are `surface-raised` and controls you
-fill in are `field`, the same colour unless a theme sets it apart, both with a
-1px `line` border. In light, canvas and raised are both white, so the border is what separates a
-panel; in dark each layer is a step lighter. `shadow-panel` is for floating layers only (menus,
+is one step from it; previews and floating layers are `surface-raised` and controls you fill in
+are `field`, the same colour unless a theme sets it apart, both with a 1px `line` border. A panel
+has that border and no fill: in dark, `surface-raised` controls would disappear on one filled with
+their own colour. In light, canvas and raised are both white, so the border is what separates a
+layer; in dark each is a step lighter. `shadow-panel` is for floating layers only (menus,
 popovers, modals, tooltips), not for a panel in the page. Radius goes by role the same way:
 `rounded-control` (6px) on anything you press or type in, `rounded-panel` (8px) on panels and
 floating layers, `rounded-full` on pills. `surface`, `rounded-soft` and the
