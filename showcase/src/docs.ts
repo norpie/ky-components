@@ -607,7 +607,12 @@ export const docs: Doc[] = [
 				title: 'Variants',
 				note: '`mark` is the default. `icon` is drawn on whole pixels of a 16 px grid, for that size.'
 			},
-			{ file: 'Sizes', fill: true, title: 'Sizes' },
+			{
+				file: 'Sizes',
+				fill: true,
+				title: 'Sizes',
+				note: 'Give `icon` its 16 px exactly: `h-4` is 17.6 px in the K/Y theme, which blurs it.'
+			},
 			{ file: 'Colour', title: 'Colour', note: 'It takes the colour of the text around it.' },
 			{
 				file: 'InBar',
