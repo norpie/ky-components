@@ -170,4 +170,6 @@ This Source Code Form is subject to the terms of the Mozilla Public License, v. 
 the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 The text is in [LICENSE](LICENSE). It doesn't cover K/Y Group's logo, wordmark and other brand
-assets, which are in [brand/](brand/) under [their own terms](brand/LICENSE).
+assets, which are in `src/lib/ky/brand/`, `dist/ky/brand/` in the package, under their own terms in
+the `LICENSE` file there. The package therefore holds files that the MPL doesn't cover; an app that
+isn't K/Y Group's leaves them out.
