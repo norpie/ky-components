@@ -193,6 +193,27 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'chip',
+		name: 'Chip',
+		group: 'Actions',
+		summary:
+			'A round button for a filter or a quick choice. With `pressed` it is a toggle that says whether it is on.',
+		components: ['Chip'],
+		examples: [
+			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: 'The second row is pressed. Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library. A phone or a touch screen presses a chip over at least 44 px.'
+			},
+			{
+				file: 'Filters',
+				title: 'A row of filters',
+				note: 'The row wraps. `Clear all` does something once, so it has no `pressed`.'
+			}
+		]
+	},
+	{
 		slug: 'app-shell',
 		name: 'AppShell',
 		group: 'Structure',
