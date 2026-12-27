@@ -186,3 +186,6 @@ The text is in [LICENSE](LICENSE). It doesn't cover K/Y Group's logo, wordmark a
 assets, which are in `src/lib/ky/brand/`, `dist/ky/brand/` in the package, under their own terms in
 the `LICENSE` file there. The package therefore holds files that the MPL doesn't cover; an app that
 isn't K/Y Group's leaves them out.
+
+The K/Y theme's interface font, KY Sans, is in `src/lib/fonts/`, `dist/fonts/` in the package. It is
+based on Gidole and is under the SIL Open Font License 1.1, in the `OFL.txt` beside it.

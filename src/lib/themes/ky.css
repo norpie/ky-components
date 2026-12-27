@@ -2,9 +2,7 @@
 
 /* The values below name these families, so the theme carries them. A consumer that had to
    remember to install the fonts would get a page that looks nearly right and is not. */
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
+@import '../fonts/ky-sans.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 
 /* In Tailwind's layer, so that a value the host writes outside any layer wins. */
@@ -60,7 +58,7 @@
 		--ky-series-7: light-dark(#ee7fac, #e24d8b);
 		--ky-series-8: light-dark(#008a17, #0aac23);
 
-		--ky-font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+		--ky-font-sans: 'KY Sans', system-ui, sans-serif;
 		--ky-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
 		/* 10% over Tailwind's 0.25rem, to grow with the type. */

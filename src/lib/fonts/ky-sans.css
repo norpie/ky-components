@@ -1,0 +1,20 @@
+@font-face {
+	font-family: 'KY Sans';
+	font-weight: 400;
+	font-display: swap;
+	src: url('./KYSans-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'KY Sans';
+	font-weight: 500;
+	font-display: swap;
+	src: url('./KYSans-Medium.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'KY Sans';
+	font-weight: 600;
+	font-display: swap;
+	src: url('./KYSans-SemiBold.woff2') format('woff2');
+}
