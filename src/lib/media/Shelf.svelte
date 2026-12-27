@@ -194,7 +194,10 @@
 	function reveal(event: FocusEvent) {
 		const target = event.target as HTMLElement;
 		const entry = target.closest('li');
-		if (!entry || !scroller || !target.matches(':focus-visible')) return;
+		// A `TvScreen` scrolls to what it focuses.
+		if (!entry || !scroller || !target.matches(':focus-visible') || entry.closest('[data-tv]')) {
+			return;
+		}
 		const box = scroller.getBoundingClientRect();
 		const own = entry.getBoundingClientRect();
 		if (own.left >= box.left - 1 && own.right <= box.right + 1) return;
@@ -244,7 +247,7 @@ they need a `TooltipProvider`, as every `IconButton` does.
 			</a>
 		{/if}
 		{#if overflows}
-			<div class="flex shrink-0 gap-1 pointer-coarse:hidden">
+			<div class="flex shrink-0 gap-1 in-data-tv:hidden pointer-coarse:hidden">
 				<IconButton
 					label="Scroll back"
 					icon={CaretLeftIcon}
@@ -268,23 +271,24 @@ they need a `TooltipProvider`, as every `IconButton` does.
 	<div
 		bind:this={scroller}
 		onscroll={scrolled}
-		class="snap-x snap-proximity [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain py-1"
-		style:margin-inline="calc(-1 * max(0px, var(--spacing) - {inset}))"
-		style:scroll-padding-inline="max({inset}, var(--spacing)) max({inset}, var(--spacing) * 2.5)"
+		class="snap-x snap-proximity [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 [--shelf-room:var(--spacing)] in-data-tv:pt-3 in-data-tv:pb-9 in-data-tv:[--shelf-room:calc(var(--spacing)*2.5)]"
+		style:margin-inline="calc(-1 * max(0px, var(--shelf-room) - {inset}))"
+		style:scroll-padding-inline="max({inset}, var(--shelf-room)) max({inset}, var(--spacing) * 2.5)"
 	>
 		<!-- The end has more room, for the ring of a menu that reaches past the last card. -->
 		<ul
 			bind:this={list}
 			role="list"
 			aria-labelledby={headingId}
+			data-tv-row
 			class="flex w-max items-start gap-(--shelf-gap) [--shelf-item:var(--shelf-wide)] max-md:[--shelf-item:var(--shelf-phone)]"
 			style:--shelf-wide={itemWidth ?? 'calc(var(--spacing) * 36)'}
 			style:--shelf-phone={itemWidthPhone ?? itemWidth ?? 'calc(var(--spacing) * 28)'}
 			style:--shelf-gap={gap}
-			style:padding-inline-start="max({inset}, var(--spacing))"
+			style:padding-inline-start="max({inset}, var(--shelf-room))"
 			style:padding-inline-end="max({inset}, var(--spacing) * 2.5)"
 			style:min-width="calc({count} * (var(--shelf-item) + var(--shelf-gap)) - var(--shelf-gap) + max({inset},
-			var(--spacing)) + max({inset}, var(--spacing) * 2.5))"
+			var(--shelf-room)) + max({inset}, var(--spacing) * 2.5))"
 			style:min-height={height ? `${height}px` : undefined}
 			{...focus}
 			onfocusin={(event) => {

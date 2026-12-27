@@ -98,7 +98,7 @@ or the host's grid gives it one.
 <div
 	{...rest}
 	class={cn(
-		'group relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] content-start',
+		'group relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] content-start in-data-tv:has-focus-visible:z-10',
 		className
 	)}
 >
@@ -111,9 +111,16 @@ or the host's grid gives it one.
 		type={element === 'button' ? 'button' : undefined}
 		onclick={pressable ? onclick : undefined}
 		aria-current={current ? 'true' : undefined}
-		class="col-span-full row-span-full grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-control text-start"
+		data-tv-card
+		class="group/link col-span-full row-span-full grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-control text-start in-data-tv:focus-visible:outline-none"
 	>
-		<span class="relative col-span-full block min-w-0">
+		<!-- On a TV the picture is what shows the focus: it grows, with a ring round it. -->
+		<span
+			class={cn(
+				'relative col-span-full block min-w-0 outline-accent-ink in-data-tv:transition-[scale] in-data-tv:duration-fast in-data-tv:group-focus-visible/link:scale-105 in-data-tv:group-focus-visible/link:outline-[length:calc(var(--spacing)*0.75)] in-data-tv:group-focus-visible/link:outline-offset-[calc(var(--spacing)*0.75)] in-data-tv:group-focus-visible/link:outline-solid',
+				corners
+			)}
+		>
 			<Cover
 				{title}
 				{src}
@@ -190,11 +197,20 @@ or the host's grid gives it one.
 				></span>
 			{/if}
 		</span>
-		<span class={cn('col-start-1 row-start-2 block min-w-0 pt-2', round && !menu && 'text-center')}>
+		<!-- On a TV the height is set, so that a focused card can show its whole title, over what is
+		     below, without moving anything. -->
+		<span
+			class={cn(
+				'col-start-1 row-start-2 block min-w-0 pt-2 in-data-tv:h-[calc(var(--spacing)*2+var(--title-lines)*1.5*var(--text-sm)+var(--sub-lines)*1.5*var(--text-xs))] in-data-tv:group-focus-visible/link:translate-y-1.5',
+				round && !menu && 'text-center'
+			)}
+			style:--title-lines={titleLines}
+			style:--sub-lines={lines.length}
+		>
 			<span
 				{title}
 				class={cn(
-					'text-sm font-medium',
+					'text-sm font-medium in-data-tv:leading-[1.5] in-data-tv:group-focus-visible/link:line-clamp-none in-data-tv:group-focus-visible/link:bg-canvas in-data-tv:group-focus-visible/link:wrap-break-word in-data-tv:group-focus-visible/link:whitespace-normal',
 					titleLines === 2 ? 'line-clamp-2 wrap-break-word' : 'block truncate',
 					current ? 'text-accent-ink' : 'text-ink',
 					pressable && 'group-hover:underline'
@@ -203,7 +219,11 @@ or the host's grid gives it one.
 				{title}
 			</span>
 			{#each lines as line, i (i)}
-				<span class="block truncate text-xs text-ink-muted">{line}</span>
+				<span
+					class="block truncate text-xs text-ink-muted in-data-tv:leading-[1.5] in-data-tv:group-focus-visible/link:bg-canvas"
+				>
+					{line}
+				</span>
 			{/each}
 			<span class="sr-only top-0 left-0">
 				{[

@@ -161,6 +161,7 @@ takes its height from its container, and thins the labels to dots where that is 
 	role="group"
 	aria-label={label}
 	{...rest}
+	data-tv-stretch
 	class={cn(
 		'relative flex h-full min-h-0 w-[max(--spacing(7),var(--touch-size,0px))] touch-none flex-col items-stretch select-none',
 		className

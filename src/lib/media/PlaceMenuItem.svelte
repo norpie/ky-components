@@ -70,6 +70,7 @@ One row of a `PlaceMenu`: a link to a place. Put it in a `PlaceMenuGroup`.
 		{#if counted}
 			<span
 				aria-hidden="true"
+				data-tv-keep
 				class="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-2xs font-semibold text-on-accent tabular-nums"
 			>
 				{(count as number) > 99 ? '99+' : count}

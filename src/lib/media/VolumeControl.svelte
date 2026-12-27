@@ -99,6 +99,7 @@ A speaker button that mutes, and a slider. Moving the slider ends the mute. It n
 
 <div
 	{...rest}
+	data-tv-first
 	class={cn(
 		'flex min-w-0 items-center gap-1',
 		tone === 'overlay' && `rounded-full pr-3 ring-1 ring-on-overlay/40 ${overlayPlate}`,

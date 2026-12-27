@@ -2049,6 +2049,31 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'tv-screen',
+		name: 'TvScreen',
+		group: 'Media',
+		summary:
+			'A screen for a TV, worked with the arrow keys: everything inside is larger, what has the focus is clearly marked, and Back leads to the bar. A `Shelf` and a `VirtualGrid` work in it. Import it from `ky-components/media`.',
+		components: ['TvScreen'],
+		examples: [
+			{
+				file: 'Library',
+				title: '5,000 films',
+				fill: true,
+				page: true,
+				note: 'Open the full page and use the arrow keys. Escape goes back to the tabs.'
+			},
+			{ file: 'Rows', title: 'Rows', fill: true, page: true },
+			{
+				file: 'Controls',
+				title: 'Fields and sliders',
+				fill: true,
+				page: true,
+				note: '`onback` is called for a Back with no bar to go to.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',

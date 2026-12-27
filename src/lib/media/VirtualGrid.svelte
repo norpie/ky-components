@@ -274,6 +274,7 @@ through `bind:this`. Rendered on a server it is empty, since its columns have to
 		bind:this={list}
 		role="list"
 		aria-label={label}
+		data-tv-grid
 		class="col-span-full grid grid-cols-subgrid content-start"
 		style:row-gap={rowGap}
 		style:grid-auto-rows="{row}px"

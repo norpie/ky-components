@@ -101,6 +101,7 @@ gradient made from it. It is decoration, so the title has to be written beside i
 
 <span
 	aria-hidden="true"
+	data-tv-keep
 	{...rest}
 	class={cn(
 		'@container relative block w-full overflow-hidden rounded-control bg-surface-strong',
