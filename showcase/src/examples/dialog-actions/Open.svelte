@@ -12,7 +12,7 @@
 
 <Button onclick={() => (open = true)}>Rename</Button>
 
-<Modal bind:open trapFocus={false} title="Rename the list">
+<Modal bind:open trapFocus={false} sheet={false} title="Rename the list">
 	<form onsubmit={save}>
 		<Field label="Name">
 			<Input bind:value={name} autocomplete="off" />

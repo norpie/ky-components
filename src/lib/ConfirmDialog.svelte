@@ -6,6 +6,7 @@
 	import { cn } from './cn.js';
 	import { dialogContent, dialogDescription, dialogOverlay, dialogTitle } from './dialog.js';
 	import DialogActions from './DialogActions.svelte';
+	import { createOverlay } from './overlay.svelte.js';
 
 	interface Props {
 		open?: boolean;
@@ -16,8 +17,12 @@
 		 * link.
 		 */
 		description?: string | Snippet;
-		/** The confirm button's look. With `danger`, focus starts on Cancel. */
+		/** The confirm button's look. With `danger`, focus starts on Cancel, unless `focus` says otherwise. */
 		variant?: 'primary' | 'danger';
+		/** The button the focus starts on. */
+		focus?: 'cancel' | 'confirm';
+		/** Whether Back closes it on a phone or a touch screen. */
+		history?: boolean;
 		confirmLabel?: string;
 		cancelLabel?: string;
 		/**
@@ -31,7 +36,7 @@
 		errorText?: string;
 		/**
 		 * Set false only for a dialog shown open as an illustration: it then neither takes focus nor holds
-		 * it, and does not lock the page's scroll.
+		 * it, does not lock the page's scroll and leaves Back alone.
 		 */
 		trapFocus?: boolean;
 	}
@@ -41,6 +46,8 @@
 		title,
 		description,
 		variant = 'primary',
+		focus,
+		history: useHistory = true,
 		confirmLabel = 'Confirm',
 		cancelLabel = 'Cancel',
 		onconfirm,
@@ -55,11 +62,22 @@
 	let cancelButton = $state<HTMLElement | null>(null);
 	let confirmButton = $state<HTMLElement | null>(null);
 
+	createOverlay({
+		open: () => isOpen,
+		close: () => {
+			if (!busy) open = false;
+		},
+		sheet: () => false,
+		history: () => useHistory && trapFocus,
+		backs: 'touch'
+	});
+
 	// The host can close the dialog while its action runs, and ask another question. Each opening starts
 	// clean, and a result that belongs to an earlier one is dropped.
 	let opening = 0;
 	$effect(() => {
-		if (isOpen) opening++;
+		if (!isOpen) return;
+		opening++;
 		busy = false;
 		error = undefined;
 	});
@@ -83,7 +101,10 @@
 		event.preventDefault();
 		if (!trapFocus) return;
 		requestAnimationFrame(() =>
-			(variant === 'danger' ? cancelButton : confirmButton)?.focus({ preventScroll: true })
+			((focus ?? (variant === 'danger' ? 'cancel' : 'confirm')) === 'cancel'
+				? cancelButton
+				: confirmButton
+			)?.focus({ preventScroll: true })
 		);
 	}
 </script>
@@ -104,7 +125,7 @@
 			{trapFocus}
 			preventScroll={trapFocus}
 			onOpenAutoFocus={focusFirst}
-			class={cn(dialogContent, 'z-63')}
+			class={cn(dialogContent, 'z-63 w-[min(26.25rem,calc(100vw-2rem))] overflow-y-auto p-6')}
 		>
 			<AlertDialog.Title class={dialogTitle}>{title}</AlertDialog.Title>
 			{#if description}
@@ -116,7 +137,7 @@
 				<Alert tone="error" class="mt-4">{error}</Alert>
 			{/if}
 			<!-- `aria-disabled` while busy: a natively disabled button loses the focus it holds. -->
-			<DialogActions class="mt-5">
+			<DialogActions class="mt-6">
 				<AlertDialog.Cancel bind:ref={cancelButton}>
 					{#snippet child({ props })}
 						<Button {...props} aria-disabled={busy || undefined} class="py-1.5 wrap-anywhere">
@@ -126,7 +147,13 @@
 				</AlertDialog.Cancel>
 				<AlertDialog.Action bind:ref={confirmButton} onclick={confirm}>
 					{#snippet child({ props })}
-						<Button {...props} {variant} {busy} {busyText} class="py-1.5 wrap-anywhere">
+						<Button
+							{...props}
+							variant={variant === 'danger' ? 'danger-solid' : variant}
+							{busy}
+							{busyText}
+							class="py-1.5 wrap-anywhere"
+						>
 							{confirmLabel}
 						</Button>
 					{/snippet}

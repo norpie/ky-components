@@ -11,6 +11,13 @@
 	let { children, class: className, ...rest }: Props = $props();
 </script>
 
-<div {...rest} class={cn('flex flex-wrap justify-end gap-2', className)}>
+<!-- On a phone the buttons share the width. A busy `Button`'s hidden status is left alone. -->
+<div
+	{...rest}
+	class={cn(
+		'flex flex-wrap justify-end gap-2.5 touch:[&>:not(.sr-only)]:min-w-fit touch:[&>:not(.sr-only)]:flex-1',
+		className
+	)}
+>
 	{@render children()}
 </div>

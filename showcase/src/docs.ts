@@ -380,11 +380,16 @@ export const docs: Doc[] = [
 		name: 'Modal',
 		group: 'Structure',
 		summary:
-			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes. It puts space between its title or description and the content; a larger top margin on the first element replaces that space.',
+			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes. On a phone or a touch screen it is a sheet at the bottom edge, unless `sheet` is false. The content scrolls under the title and above the `footer`. It puts space between its title or description and the content; a larger top margin on the first element replaces that space.',
 		components: ['Modal'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
-			{ file: 'Basic', title: 'Opened by a button' }
+			{ file: 'Basic', title: 'Opened by a button' },
+			{
+				file: 'Form',
+				title: 'A form with a footer',
+				note: 'The footer stays in view and its submit button names the form. On a phone the dialog is a sheet.'
+			}
 		]
 	},
 	{
@@ -449,7 +454,7 @@ export const docs: Doc[] = [
 		name: 'DialogActions',
 		group: 'Structure',
 		summary:
-			'The row of buttons at the foot of a dialog, at the right and wrapping when it is too narrow. It goes wherever the buttons have to be, often inside the form of the body. As the first thing in a `Modal` it needs no space of its own; below other content, set it with `class`.',
+			'The row of buttons at the foot of a dialog, at the right and wrapping when it is too narrow. On a phone or a touch screen the buttons share the width. It goes wherever the buttons have to be, often inside the form of the body. As the first thing in a `Modal` it needs no space of its own; below other content, set it with `class`.',
 		components: ['DialogActions'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
