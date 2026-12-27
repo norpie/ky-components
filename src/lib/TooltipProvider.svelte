@@ -16,6 +16,6 @@
 	come from one module: a host that installed its own bits-ui would otherwise mount a
 	provider under a different context key, and the error only appears once something renders.
 -->
-<Tooltip.Provider>
+<Tooltip.Provider ignoreNonKeyboardFocus>
 	{@render children()}
 </Tooltip.Provider>

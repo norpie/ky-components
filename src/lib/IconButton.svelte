@@ -5,6 +5,7 @@
 	import { ignorePress } from './busy.js';
 	import { cn } from './cn.js';
 	import { iconButtonLook } from './iconButton.js';
+	import { popupMotion } from './overlayMotion.js';
 	import Spinner from './Spinner.svelte';
 	import type { IconProps, SidebarCountTone } from './types.js';
 
@@ -220,7 +221,10 @@
 			<Tooltip.Content
 				side="right"
 				sideOffset={8}
-				class="z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel"
+				class={cn(
+					'z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel',
+					popupMotion
+				)}
 			>
 				{label}
 				{#if shown}<span class="ml-2 text-ink-muted tabular-nums">{counted}</span>{/if}
