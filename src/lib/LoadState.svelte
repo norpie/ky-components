@@ -226,7 +226,8 @@
 	{/if}
 {:else if shown === 'placeholder'}
 	<div class={cn('min-w-0', className)} aria-busy="true" in:restore out:leave {@attach released}>
-		<span class="sr-only" role="status">Loading</span>
+		<!-- Placed at the top: at its own place it lengthens the page of an app that scrolls inside. -->
+		<span class="sr-only top-0 left-0" role="status">Loading</span>
 		{#if loading}
 			{@render loading()}
 		{:else}
