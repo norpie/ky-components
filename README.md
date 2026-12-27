@@ -1,18 +1,28 @@
 # ky-components
 
-K/Y Group's Svelte component library: the primitives, the design tokens they are written in,
-and the colour-scheme mechanism that resolves them. Svelte 5 runes, Tailwind CSS 4, bits-ui
-for behaviour. No SvelteKit — a host supplies the framework.
+K/Y Group's Svelte component library: buttons, forms, menus, dialogs, tables and page frames,
+the design tokens they are drawn with, and light and dark colour schemes. It is written for
+Svelte 5 and Tailwind CSS 4, with [bits-ui](https://bits-ui.com) for behaviour. It doesn't need
+SvelteKit.
 
-It names no product, so any Svelte 5 and Tailwind 4 host can use it.
+It is made for K/Y Group's own applications, and changes when they need it to. Before 1.0 a
+minor version can break an API.
 
-## Using it
+## Install
 
-```sh
-npm install ../path/to/ky-components
+Releases are git tags that include the built files; the package isn't on npm. In `package.json`:
+
+```json
+"dependencies": {
+	"ky-components": "git+https://github.com/OWNER/ky-components.git#v0.2.0"
+}
 ```
 
-Two things have to happen in the host. Import the stylesheet after Tailwind:
+Then run `npm install` or `pnpm install`. Nothing is built on install. `svelte`, `tailwindcss` and
+`bits-ui` are peer dependencies, so the app and the library share one copy of each; list
+`bits-ui` in your own `package.json` if you import from it.
+
+Import the stylesheet after Tailwind:
 
 ```css
 /* app.css */
@@ -25,6 +35,8 @@ and put the tooltip provider above anything that renders an `IconButton`:
 ```svelte
 <script>
 	import { TooltipProvider } from 'ky-components';
+
+	let { children } = $props();
 </script>
 
 <TooltipProvider>
@@ -32,85 +44,90 @@ and put the tooltip provider above anything that renders an `IconButton`:
 </TooltipProvider>
 ```
 
-The stylesheet is not optional and is not a theme. Every component here is written in token
-utilities — `bg-surface-raised`, `text-ink-muted`, `rounded-control` — so without it they render as
-unstyled markup. It carries the palette, the type scale, the fonts, the control defaults,
-and the `@source` glob Tailwind needs to find class names inside `node_modules`.
+Without the stylesheet the components have no styles: it defines the colours, type sizes, fonts
+and radii their classes use, and tells Tailwind to look for those classes inside the package. It
+also clears Tailwind's default colours, fonts, text sizes, radii and shadows, so
+`bg-slate-800` doesn't exist in an app that imports it.
+
+### In a Nix build
+
+`fetchPnpmDeps` needs nothing special. With `importNpmLock`, npm has written the package's address
+into the lock file as `git+ssh`, which a build without a key can't fetch. Give it the public one;
+the commit still comes from the lock file:
+
+```nix
+importNpmLock {
+  npmRoot = ./.;
+  fetcherOpts."node_modules/ky-components" = {
+    url = "https://github.com/OWNER/ky-components.git";
+    allRefs = true;
+  };
+}
+```
+
+and set `install-links=true` in the app's `.npmrc`, so that npm copies the package instead of linking
+to the store, where it wouldn't find its peers.
 
 ## What is in it
 
-|            |                                                                                                                                            |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Actions    | `Button`, `IconButton`, `TextAction`                                                                                                       |
-| Structure  | `Panel`, `Eyebrow`, `Modal`, `ConfirmDialog`, `TooltipProvider`                                                                            |
-| Navigation | `Tabs`, `TabPanel`, `SegmentedControl`, `Menu`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuSeparator`, `Pager`, `ServiceSwitcher` |
-| Forms      | `Field`, `Input`, `Textarea`, `FileInput`, `Select`, `Checkbox`, `Combobox`                                                                |
-| Data       | `Table`, `Th`, `Td`, `RecordList`, `DescriptionList`, `Meter`, `StatusBadge`, `OrderBook`                                                  |
-| Feedback   | `Alert`, `EmptyState`, `Spinner`, `Skeleton`, `SkeletonRows`                                                                               |
-| Helpers    | `cn`, `iconButtonClass`, `theme`, `themes`, `themeBootScript`, `THEME_STORAGE_KEY`, `serviceUrl`                                           |
+| Import                 |                                                                            |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `ky-components`        | The components, `cn`, `toast`, the colour scheme (`theme`) and their types |
+| `ky-components/market` | `OrderBook`                                                                |
+| `ky-components/ky`     | K/Y's own services: `services`, `serviceUrl` and `ServiceSwitcher`         |
 
-Icons are not a dependency. `IconButton` and `SegmentedControl` take a component matching
-`IconProps`, which phosphor-svelte's icons satisfy, so a host picks its own icon set.
+`OrderBook`, `ServiceSwitcher` and `serviceUrl` can still be imported from `ky-components`; that is
+deprecated.
 
-## The service switcher
-
-`ServiceSwitcher` is a console's name at the left of its navbar, as a menu of its sibling
-applications. A host passes the list, its own service's id and the suite's name:
-
-```svelte
-<ServiceSwitcher
-	current="crm"
-	brand="Acme"
-	services={[{ id: 'crm', name: 'CRM', subdomain: 'crm' }]}
-/>
-```
-
-Each link is built by `serviceUrl` from the current page: the service's subdomain on the
-page's parent domain, with the same protocol and port, so `assets.ky.test` links to
-`https://bi.ky.test/`. A page on a host with fewer than three labels or on an IP address
-(`localhost`, `myhost.local:5173`) has no sibling services, and the menu shows them
-disabled with a note. The list is of the exported `Service` type; the package keeps none of
-its own.
-
-## The theme
-
-`theme` is the colour-scheme holder: `theme.current` reads it, `theme.set('dark')` writes
-`data-theme` on the document and stores the choice. The palette resolves through
-`light-dark()`, so `data-theme` is the only lever and nothing outside this package needs to
-know the attribute's name.
-
-`themeBootScript` is the inline script that applies the stored choice before first paint. It
-has to run in `<head>` before any module loads, which no import can reach, so it is handed
-out as a string for a host to substitute into its HTML. Doing that rather than letting each
-host write its own copy is what keeps the `ky-theme` storage key stated once — when two
-copies disagree the OS palette flashes over the member's choice on every load and nothing
-errors.
-
-## Commands
+The showcase has a page for every export, with live examples, their source and a table of props.
+Run it from a checkout:
 
 ```sh
-npm run dev       # the showcase site on http://127.0.0.1:5175/
-npm run build     # svelte-package (src/lib -> dist), then the showcase site
-npm run check     # svelte-check, then the showcase's page coverage; must be clean
-npm run lint      # prettier --check and eslint, must be clean
-npm run format    # prettier --write
+npm ci
+npm run dev       # http://127.0.0.1:5175/
 ```
 
-`prepare` runs `build`, so a host that installs this by path gets `dist/` built as part of
-its own `npm install`. While editing the library, run `npm run build` here — a host's dev
-server reads `dist/`, not `src/`.
+The package has no icon set. Components that show an icon take any component that accepts `size` and
+`weight`, as those of [phosphor-svelte](https://github.com/haruaki07/phosphor-svelte) do.
 
-## The showcase
+## Themes
 
-`npm run dev` serves a documentation site for the package on `http://127.0.0.1:5175/`, and
-at `https://components.ky.test/` through a local proxy: a page per export with live
-examples, their source and a props table, a tokens page, and the theme switch in its header.
-It is a Vite app in `showcase/` that imports `ky-components` from `src/lib` directly, so an
-edit to a component shows up without a build. The props tables and the tokens page are read
-from the source files as they are served, and `npm run check` fails when an export has no
-page.
+Every colour has a light and a dark value, and follows the system's setting until the user chooses.
+`theme.current` reads the choice, and `theme.set('dark')` applies and stores it.
 
-The site is development tooling. Its dependencies are dev dependencies, and `dist/` and the
-package's `exports` are the same with or without it.
+A stored choice has to be applied before the first paint, or the page flashes in the other scheme.
+`themeBootScript` is the script for that, as a string to put in an inline `<script>` in the page's
+`<head>`. In SvelteKit, `transformPageChunk` in `hooks.server.ts` can do it.
 
-Conventions are in [AGENTS.md](AGENTS.md).
+## Working on it
+
+```sh
+npm run check     # svelte-check, and that every export has a showcase page
+npm run lint      # prettier and eslint
+npm run build     # the package into dist/, then the showcase
+npm run format
+```
+
+To try a change in an app before it is released, build it into the app's installed copy, and put the
+released one back afterwards:
+
+```sh
+scripts/try ../some-app
+scripts/try --undo ../some-app
+```
+
+The app's `package.json` and lock file stay as they are. Restart its dev server after each.
+
+To release, raise `version` in `package.json`, commit, and run `scripts/release` on `main`. It builds
+the package, commits the result beside `main` and tags that commit; its parent is the source it was
+built from. Pushing the tag is a separate step, which it prints.
+
+[AGENTS.md](AGENTS.md) has the conventions the components follow.
+
+## Licence
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of
+the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+The text is in [LICENSE](LICENSE). It doesn't cover K/Y Group's logo, wordmark and other brand
+assets, which are in [brand/](brand/) under [their own terms](brand/LICENSE).

@@ -2,50 +2,78 @@
 
 K/Y Group's Svelte component library, for any project that wants it. Svelte 5 runes,
 Tailwind CSS 4, bits-ui, packaged by `@sveltejs/package`. What the code will not tell you is
-below. [README.md](README.md) covers what the package is and how a host wires it up.
+below. [README.md](README.md) covers what the package is, how an app installs it, and how to
+try and release a change.
+
+What only applies on the maintainers' machines (the applications that use the library and how
+to check them, the running showcase, how branches land) is not in this repository: read
+`LOCAL.md` in the project's notes folder, where there is one.
 
 ## Commands
 
 The dev shell is `flake.nix` (Node 24), loaded by direnv through `.envrc`; outside direnv,
-prefix commands with `nix develop -c`. Run them from the repository root, or the worktree's
-root.
+prefix commands with `nix develop -c`. Run them from the repository root.
 
-| What                             | Command          |
-| -------------------------------- | ---------------- |
-| Install dependencies             | `npm ci`         |
-| Type check (before every commit) | `npm run check`  |
-| Lint (before every commit)       | `npm run lint`   |
-| Build (before every commit)      | `npm run build`  |
-| Format                           | `npm run format` |
-| Showcase site on 127.0.0.1:5175  | `npm run dev`    |
+| What                                                    | Command                             |
+| ------------------------------------------------------- | ----------------------------------- |
+| Install dependencies                                    | `npm ci`                            |
+| Type check (before every commit)                        | `npm run check`                     |
+| Lint (before every commit)                              | `npm run lint`                      |
+| Build (before every commit)                             | `npm run build`                     |
+| Format                                                  | `npm run format`                    |
+| Showcase site on 127.0.0.1:5175                         | `npm run dev`                       |
+| Run the checks a branch's committed changes need        | `scripts/check`                     |
+| Try the working tree's build in an app, and take it out | `scripts/try [--undo] <app folder>` |
+| Build and tag a release, without pushing it             | `scripts/release`                   |
 
-There is no test suite; check, lint and build are the gate.
-They pass clean; any error or warning is real. `check` ends with `showcase/check-docs.js`,
-which fails when an export of `src/lib/index.ts` has no showcase page, and `build` builds the
-showcase after `dist/`.
+There is no test suite; check, lint and build are the gate. They pass clean; any error or
+warning is real. `check` ends with `showcase/check-docs.js`, which fails when an export has no
+showcase page, and `build` builds the showcase after `dist/`.
 
 They are for changes to `src/`, `showcase/`, `package.json`, `package-lock.json`, `flake.nix`,
 `flake.lock` and the tool configs (`svelte.config.js`, `tsconfig.json`, `eslint.config.js`,
-`prettier.config.js`). A change that touches none of these (notes, scripts) skips them, except that `npm run lint` also runs Prettier over Markdown. `scripts/check`
-picks them by the files changed, and installs the packages when they are missing or older than the
-lock file.
+`prettier.config.js`). A change that touches none of these skips them, except that
+`npm run lint` also runs Prettier over Markdown. `scripts/check` picks them by the files changed,
+and installs the packages when they are missing or older than the lock file.
 
-A worktree has no `node_modules`; run `npm ci` in it before running one of these by hand.
+A worktree has no `node_modules`; run `npm ci` in it. Don't share one `node_modules` or `dist/`
+between checkouts.
 
 ## The showcase
 
-`showcase/` is a Vite + Svelte site documenting the package (`npm run dev`, port 5175,
-`https://components.ky.test/` through a local proxy). It is not SvelteKit: a `kit` block in
-`svelte.config.js` would be read by svelte-package too, and the site's routing is a sidebar of
-pages, which `showcase/src/router.svelte.ts` does in fifty lines. `ky-components` is aliased to `src/lib/index.ts` in its Vite config and
-in `tsconfig.json`'s `paths`, so examples import it the way a host does while rendering the
-source live. A new export needs a page in `showcase/src/docs.ts` or `npm run check` fails;
-props tables and the tokens page are parsed from the source by `showcase/plugins.js`, so they
-need no upkeep. The site's own markup follows the same rules as the components below.
+`showcase/` is a Vite + Svelte site documenting the package (`npm run dev`, port 5175). It is not
+SvelteKit: a `kit` block in `svelte.config.js` would be read by svelte-package too, and the site's
+routing is a sidebar of pages, which `showcase/src/router.svelte.ts` does in fifty lines.
+`ky-components` and its modules are aliased to `src/lib` in its Vite config and in
+`tsconfig.json`'s `paths`, so examples import them the way a host does while rendering the source
+live. A new export needs a page in `showcase/src/docs.ts` or `npm run check` fails; props tables
+and the tokens page are parsed from the source by `showcase/plugins.js`, so they need no upkeep.
+The site's own markup follows the same rules as the components below.
 
-## Before calling anything done
+## Modules
 
-`scripts/check`, with everything committed, must pass.
+The core is `src/lib/index.ts`. A module is a folder in `src/lib/` with its own `index.ts`,
+imported as `ky-components/<folder>`: `market` for trading, `ky` for K/Y's own services. To add
+one, make the folder and add its entry to `exports` in `package.json`; the showcase, the type
+check's paths and `check-docs.js` find it by its `index.ts`.
+
+Something belongs in a module when only some applications need it, above all when it brings a
+dependency. `OrderBook`, `ServiceSwitcher` and `serviceUrl` are still exported from the core,
+marked deprecated, until the applications import them from their modules.
+
+## Releases
+
+A release is a tag whose commit holds only the package: `dist/`, `README.md`, `LICENSE`, and
+`package.json` without `scripts` and `devDependencies`. `dist/` is never committed on `main`.
+
+- **The released `package.json` has no scripts.** npm installs a git dependency's dev dependencies
+  and runs its `prepare`, `build` or `install` scripts when it names one, and pnpm refuses such a
+  package unless the app allows it to build.
+- **`svelte` and `bits-ui` are peer dependencies.** Both hold context keys and module state, so a
+  second copy breaks components at run time and gives TypeScript two unrelated `Snippet` types.
+  Declare a new dependency as a peer when it has either.
+- **`scripts/try` moves the released copy aside instead of writing into it**, since pnpm's files
+  are hard links into a store that every project shares.
 
 ## The palette is written once, and there is no `dark:` variant
 
@@ -156,10 +184,10 @@ shrink with a theme.
 
 ## What does not belong here
 
-Anything that names a product. An application's currency format, its member shell,
-its navigation and its fixtures stay in the application, and a second K/Y application should
-not inherit them. The test is whether a component would mean anything to an application of
-another kind.
+Anything that names a product, outside `ky`. An application's currency format, its member shell,
+its navigation and its fixtures stay in the application. The test for the core is whether a
+component would mean anything to an application of another kind; `market` holds what only makes
+sense to one that trades, and `ky` what names K/Y's own services.
 
 ## Imports are relative and carry `.js`
 
@@ -169,5 +197,5 @@ the extension has to say for the output to resolve as ESM.
 
 ## The Svelte MCP server
 
-Available and worth using: `list-sections` to find documentation, `get-documentation` to
+Worth using where it is available: `list-sections` to find documentation, `get-documentation` to
 read it, `svelte-autofixer` on any Svelte code before you hand it over.
