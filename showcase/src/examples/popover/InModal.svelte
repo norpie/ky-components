@@ -12,7 +12,7 @@
 		{#snippet trigger(props)}
 			<Button {...props}>Modal from a popover</Button>
 		{/snippet}
-		<div class="grid w-56 gap-3 p-4 text-sm">
+		<div class="grid w-56 gap-3 p-4 text-sm in-data-sheet:w-auto">
 			<p>Steel bolts</p>
 			<Button variant="danger" size="sm" onclick={() => (removing = true)}>Remove</Button>
 		</div>
@@ -24,7 +24,9 @@
 		{#snippet trigger(props)}
 			<Button {...props} size="sm">About units</Button>
 		{/snippet}
-		<p class="max-w-64 p-4 text-sm">Amounts are counted in single pieces.</p>
+		<p class="max-w-64 p-4 text-sm in-data-sheet:max-w-none">
+			Amounts are counted in single pieces.
+		</p>
 	</Popover>
 	<DialogActions class="mt-5">
 		<Button onclick={() => (editing = false)}>Close</Button>

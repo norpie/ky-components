@@ -3,6 +3,9 @@
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import { ignoreToaster } from './dialog.js';
+	import { createOverlay } from './overlay.svelte.js';
+	import { popupMotion } from './overlayMotion.js';
+	import SheetFrame from './SheetFrame.svelte';
 
 	interface Props {
 		/** The content's accessible name. */
@@ -30,6 +33,15 @@
 		 * holds it.
 		 */
 		trapFocus?: boolean;
+		/**
+		 * Opens as a sheet from the bottom edge on a phone or a touch screen, titled with `label`. Set
+		 * false to keep it beside its trigger.
+		 */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 		/** Of the content. */
 		class?: string;
 	}
@@ -44,7 +56,10 @@
 		keepOpen = false,
 		collisionPadding = 8,
 		trapFocus = true,
-		class: className
+		class: className,
+		sheet = true,
+		history: useHistory = true,
+		closeLabel
 	}: Props = $props();
 
 	let isOpen = $derived(open ?? false);
@@ -54,10 +69,28 @@
 	// The others stay below that, so that a Modal opened later from their content covers them.
 	const inDialog = $derived(isOpen && Boolean((anchor ?? triggerNode)?.closest('[role="dialog"]')));
 
+	const overlay = createOverlay({
+		open: () => isOpen,
+		close: () => (open = false),
+		sheet: () => sheet && trapFocus,
+		history: () => useHistory && trapFocus
+	});
+
 	function returnFocus(event: Event) {
-		if (!anchor) return;
+		// A sheet's trigger never had the focus after a touch.
+		const node = anchor ?? (overlay.sheet ? triggerNode : null);
+		if (!node) return;
 		event.preventDefault();
-		anchor.focus({ preventScroll: true });
+		node.focus({ preventScroll: true });
+	}
+
+	function openAutoFocus(event: Event) {
+		if (!trapFocus) event.preventDefault();
+	}
+
+	function interactOutside(event: Event) {
+		ignoreToaster(event as PointerEvent);
+		if (keepOpen) event.preventDefault();
 	}
 </script>
 
@@ -70,29 +103,50 @@
 		</Popover.Trigger>
 	{/if}
 	<Popover.Portal>
-		<Popover.Content
-			{align}
-			sideOffset={5}
-			{collisionPadding}
-			customAnchor={anchor}
-			{trapFocus}
-			role="dialog"
-			aria-label={label}
-			onOpenAutoFocus={(event) => {
-				if (!trapFocus) event.preventDefault();
-			}}
-			onCloseAutoFocus={returnFocus}
-			onInteractOutside={(event) => {
-				ignoreToaster(event);
-				if (keepOpen) event.preventDefault();
-			}}
-			class={cn(
-				'max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel outline-none',
-				inDialog ? 'z-61' : 'z-60',
-				className
-			)}
-		>
-			{@render children()}
-		</Popover.Content>
+		{#if overlay.sheet}
+			<Popover.ContentStatic
+				{trapFocus}
+				preventScroll={trapFocus}
+				onOpenAutoFocus={openAutoFocus}
+				onCloseAutoFocus={returnFocus}
+				interactOutsideBehavior="ignore"
+			>
+				{#snippet child({ props, open: shown })}
+					<SheetFrame
+						props={{ ...props, role: 'dialog', 'aria-label': label }}
+						open={shown}
+						onclose={() => (open = false)}
+						title={label}
+						dismissible={!keepOpen}
+						{closeLabel}
+						bodyClass={cn('p-1', className)}
+						layer={inDialog ? 'z-61' : 'z-60'}
+					>
+						{@render children()}
+					</SheetFrame>
+				{/snippet}
+			</Popover.ContentStatic>
+		{:else}
+			<Popover.Content
+				{align}
+				sideOffset={5}
+				{collisionPadding}
+				customAnchor={anchor}
+				{trapFocus}
+				role="dialog"
+				aria-label={label}
+				onOpenAutoFocus={openAutoFocus}
+				onCloseAutoFocus={returnFocus}
+				onInteractOutside={interactOutside}
+				class={cn(
+					'max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel outline-none',
+					popupMotion,
+					inDialog ? 'z-61' : 'z-60',
+					className
+				)}
+			>
+				{@render children()}
+			</Popover.Content>
+		{/if}
 	</Popover.Portal>
 </Popover.Root>

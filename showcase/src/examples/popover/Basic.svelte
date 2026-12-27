@@ -16,13 +16,15 @@
 		{#snippet trigger(props)}
 			<IconButton {...props} label="About this list" icon={InfoIcon} />
 		{/snippet}
-		<p class="max-w-64 p-4 text-sm">Items are listed with the newest first.</p>
+		<p class="max-w-64 p-4 text-sm in-data-sheet:max-w-none">
+			Items are listed with the newest first.
+		</p>
 	</Popover>
 	<Popover bind:open={renaming} label="Rename" align="start">
 		{#snippet trigger(props)}
 			<Button {...props}>Rename {name}</Button>
 		{/snippet}
-		<form class="grid w-64 justify-items-end gap-3 p-4" onsubmit={rename}>
+		<form class="grid w-64 justify-items-end gap-3 p-4 in-data-sheet:w-auto" onsubmit={rename}>
 			<Field label="Name" class="w-full">
 				<Input bind:value={name} />
 			</Field>

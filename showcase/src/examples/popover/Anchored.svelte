@@ -26,7 +26,7 @@
 </ul>
 
 <Popover bind:open {anchor} label={item}>
-	<div class="grid w-56 gap-1 p-4 text-sm">
+	<div class="grid w-56 gap-1 p-4 text-sm in-data-sheet:w-auto">
 		<p class="font-medium">{item}</p>
 		<p class="text-ink-muted">Stored in the main warehouse.</p>
 	</div>

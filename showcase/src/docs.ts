@@ -491,7 +491,7 @@ export const docs: Doc[] = [
 		name: 'Popover',
 		group: 'Structure',
 		summary:
-			'A floating panel opened from a button, or at an element of the host, for details and small forms. It has no width or padding of its own. For a list of actions or choices, use `Menu`.',
+			'A floating panel opened from a button, or at an element of the host, for details and small forms. It has no width or padding of its own. For a list of actions or choices, use `Menu`. On a phone or a touch screen it is a sheet titled with `label`, unless `sheet` is false.',
 		components: ['Popover'],
 		examples: [
 			{
