@@ -117,10 +117,7 @@
 		<span class="min-w-0 wrap-anywhere">
 			{#if label}<span id={textId} class="block">{label}</span>{/if}
 			{#if description}
-				<span
-					id={descriptionId}
-					class="block text-xs text-ink-muted group-has-[>:disabled]/choice:text-ink-faint"
-				>
+				<span id={descriptionId} class="block text-xs text-ink-muted">
 					{description}
 				</span>
 			{/if}
