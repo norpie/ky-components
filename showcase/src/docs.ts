@@ -2,6 +2,7 @@ export const groups = [
 	'Actions',
 	'Structure',
 	'Navigation',
+	'Mobile',
 	'Forms',
 	'Data',
 	'Charts',
@@ -837,6 +838,28 @@ export const docs: Doc[] = [
 				file: 'Counted',
 				title: 'With a page count',
 				note: 'With `page` and `pages` the Pager shows Previous, the count and Next, and draws nothing when there is one page.'
+			}
+		]
+	},
+	{
+		slug: 'long-press',
+		name: 'longPress',
+		group: 'Mobile',
+		summary:
+			'An attachment that reports a finger or a pen held still on an element, and keeps the click, the text selection and the menu of the browser that the same touch would bring. A mouse, a keyboard and a screen reader never hold, so give what a hold does a visible control as well, such as a `Menu` in the row. A press on a text field in the element, or on something in it with `data-no-drag`, is left alone. Import it from `ky-components/mobile`.',
+		components: [],
+		api: ['longPress', 'LongPressOptions'],
+		examples: [
+			{
+				file: 'Basic',
+				title: "A row's actions",
+				fill: true,
+				note: 'Hold a row on a phone for a sheet of its actions, or tap it to follow its link. The button at the end of the row has the same actions for everyone else.'
+			},
+			{
+				file: 'Haptic',
+				title: 'With a vibration',
+				note: "The pin button does what a hold does. `haptic` is the app's own: this one calls `navigator.vibrate`, which a browser may refuse until the page has been tapped, and an app in a native shell passes its own function."
 			}
 		]
 	},
