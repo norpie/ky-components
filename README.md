@@ -94,7 +94,16 @@ favicon goes in a layout's head:
 </svelte:head>
 ```
 
-The showcase has a page for every export, with live examples, their source and a table of props.
+`ky-components/eslint.js` has ESLint rules that warn where a page draws by hand what the library has a
+part or a token for. They go after `eslint-plugin-svelte`'s config:
+
+```js
+import ky from 'ky-components/eslint.js';
+
+export default defineConfig(svelte.configs.recommended, ky.configs.recommended);
+```
+
+The showcase has a guide to composing pages, and a page for every export, with live examples, their source and a table of props.
 Run it from a checkout:
 
 ```sh

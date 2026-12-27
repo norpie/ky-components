@@ -375,7 +375,7 @@ let highlighter;
 async function highlight(code, lang) {
 	highlighter ??= createHighlighter({
 		themes: [codeTheme],
-		langs: ['svelte', 'ts', 'css', 'sh']
+		langs: ['svelte', 'ts', 'js', 'css', 'sh']
 	});
 	return (await highlighter).codeToHtml(code, { lang, theme: 'ky-code' });
 }

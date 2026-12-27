@@ -1,0 +1,213 @@
+<script lang="ts">
+	import CodeBlock from './CodeBlock.svelte';
+	import Pairs from './Pairs.svelte';
+	import Prose from './Prose.svelte';
+	import lint from './snippets/eslint.js?highlight&raw';
+	import page from './snippets/page.svelte?highlight&raw';
+
+	const screens = [
+		{
+			term: 'A page of an app',
+			text: '`Page`, then `PageHeader`, then the parts. [See one](/examples/page/InAppShell).'
+		},
+		{
+			term: 'A list',
+			text: '`<Page gap="tight">` with `PageHeader`, `Toolbar`, `Table` or `RowList`, and `Pager`. [See one](/examples/toolbar/Items).'
+		},
+		{
+			term: 'One record',
+			text: "`PageHeader` with the record's name as its title and its kind in the `Breadcrumb`, then `StatRow` or `DescriptionList`, then a `Section` for each part."
+		},
+		{
+			term: 'Settings',
+			text: '`SettingsLayout` in place of `Page`, with a `SettingsSection` for each group. [See one](/examples/settings-layout/General).'
+		},
+		{
+			term: 'A form',
+			text: '`<Page width="narrow">`, a `Field` around each control, and the buttons under the last one.'
+		}
+	];
+
+	const headings = [
+		{ term: 'Page title, 24 px', text: '`PageHeader`, or `SettingsLayout`. One on each page.' },
+		{
+			term: 'Section, 18 px',
+			text: '`Section`, `SettingsSection`, `Modal` and `Sheet`. A dashboard with many small sections may use `size="sm"`.'
+		},
+		{ term: 'Object, 16 px', text: '`Panel` and `EmptyState`.' },
+		{ term: 'Label, 14 px', text: '`Field` and `SettingRow`.' }
+	];
+
+	const states = [
+		{
+			term: 'Nothing exists yet',
+			text: '"No shipments yet", and what makes the first one appear, or a button that makes it. `EmptyState`, or `emptyTitle` and `emptyText` on `LoadState`.'
+		},
+		{
+			term: 'Nothing matches',
+			text: 'What was searched for, with a way to clear it. `EmptyResults`.'
+		},
+		{
+			term: 'It could not be read',
+			text: 'What could not be loaded and a way to try again. `LoadState` draws this from what `load` caught.'
+		},
+		{
+			term: 'It is out of date',
+			text: 'The old content stays, with an `Alert` above it that says so.'
+		}
+	];
+
+	const messages = [
+		{
+			term: 'A field is wrong',
+			text: 'The `error` of its `Field` or `SettingRow`, never a toast.'
+		},
+		{ term: 'One setting was saved', text: '`SavedMark`, or `saved` on the `SettingRow`.' },
+		{
+			term: 'An action worked',
+			text: '`toast.success`, unless the page already shows the result.'
+		},
+		{
+			term: 'An action failed',
+			text: 'Beside what was pressed if that is still in view: `SaveBar`, `ConfirmDialog` and `createForm` keep the error. Otherwise `toast.error`, which stays until it is dismissed.'
+		},
+		{ term: 'Something holds for the page', text: '`Alert`, above what it is about.' },
+		{
+			term: 'Something will be lost',
+			text: '`confirm()` or `ConfirmDialog`, which name what is deleted and what is kept. The button that opens it is `variant="danger"`.'
+		}
+	];
+
+	const layers = [
+		{ term: 'Actions on one thing', text: '`Menu`.' },
+		{ term: 'A choice', text: '`Select`, or `Combobox` where the list is long enough to search.' },
+		{ term: 'Details or a few fields', text: '`Popover`.' },
+		{ term: 'A short task', text: '`Modal`, with its buttons in `footer`.' },
+		{ term: 'A long task', text: 'A page of its own, which has an address and survives a reload.' }
+	];
+
+	const rules = [
+		{
+			term: '`ky/classes`',
+			text: "Old token names, Tailwind's own colours, colours and text sizes in brackets, `dark:`, and `text-ink-faint` on text that isn't disabled."
+		},
+		{
+			term: '`ky/components`',
+			text: 'Form controls, tables, dialogs, page titles, sized headings and page wrappers written by hand. A `<button>` is reported only when it draws a fill, a border or a fixed size; a row or a card that can be pressed is yours to draw.'
+		},
+		{ term: '`ky/browser-dialogs`', text: "The browser's `alert()`, `confirm()` and `prompt()`." },
+		{
+			term: '`ky/imports`',
+			text: 'Names that moved to a module, and `svelte-sonner` in place of `toast`.'
+		}
+	];
+
+	const heading = 'mt-10 text-2xl font-semibold text-ink';
+	const text = 'mt-2 text-sm text-ink-muted';
+</script>
+
+<h1 class="text-4xl font-semibold text-ink">Composing pages</h1>
+<p class="mt-2 text-base text-ink-muted">
+	Which parts a page is made of, and in what order, so that the pages of every app are built alike.
+</p>
+
+<h2 id="screens" class={heading}>Screens</h2>
+<p class={text}>
+	<Prose
+		text="An app has one `AppShell` in its root layout. `Page` brings the padding, the width and the space between its parts, so a part needs no margin."
+	/>
+</p>
+<Pairs items={screens} />
+<CodeBlock {...page} class="mt-4 rounded-panel border border-line bg-chrome" />
+
+<h2 id="headings" class={heading}>Headings</h2>
+<p class={text}>
+	The parts draw their own headings at four sizes. <Prose
+		text="`as` sets a heading's level where the order needs it, and leaves its size alone."
+	/>
+</p>
+<Pairs items={headings} />
+
+<h2 id="boxes" class={heading}>Sections and boxes</h2>
+<p class={text}>
+	<Prose
+		text="Most of a page is `Section`s, which have space around them and no box. `Panel` is for one object with a status or buttons of its own, such as a connection. A list needs no panel: its rows have lines between them, and `bleed` on a `Table` lines the text up with the page. Floating layers have the only shadow."
+	/>
+</p>
+
+<h2 id="data" class={heading}>Loading, empty and failed</h2>
+<p class={text}>
+	<Prose
+		text="Read the data with `load` and draw it with `LoadState`. Keep `PageHeader` outside, so that the title is there from the start."
+	/>
+</p>
+<Pairs items={states} />
+
+<h2 id="messages" class={heading}>Telling what happened</h2>
+<Pairs items={messages} />
+
+<h2 id="layers" class={heading}>Menus and dialogs</h2>
+<p class={text}>
+	On a phone or a touch screen most of these open as a sheet by themselves. A confirmation stays in
+	the middle of the window.
+</p>
+<Pairs items={layers} />
+
+<h2 id="settings" class={heading}>Settings</h2>
+<ul class="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-ink-muted">
+	<li>
+		<Prose
+			text="A `Switch` or a choice saves as it is changed, and `saved` on its `SettingRow` says so."
+		/>
+	</li>
+	<li>
+		<Prose
+			text="Fields that belong together are saved together: `createDraft` knows whether they changed, and `SaveBar` appears when they have. It goes last in the column."
+		/>
+	</li>
+	<li>Warn before leaving with unsaved changes. The app does this, in its router.</li>
+	<li>
+		<Prose
+			text="Put a dialog beside a `SettingRow`, not in it: the row names the controls inside it."
+		/>
+	</li>
+	<li>
+		<Prose
+			text="Deleting goes last, as a row with a sentence about what is lost and a `danger` button. Signing out isn't deleting, and has no red."
+		/>
+	</li>
+</ul>
+
+<h2 id="phones" class={heading}>On a phone</h2>
+<ul class="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-ink-muted">
+	<li>
+		<Prose
+			text="The library's controls grow to 44 px under a finger. Give your own `touch:min-h-touch`."
+		/>
+	</li>
+	<li>
+		<Prose
+			text="A `Table` with `phone` set to `rows` is a list of two-line rows, for which each cell says its place. Leave the least needed columns out."
+		/>
+	</li>
+	<li>
+		<Prose
+			text="`Toolbar` moves its filters into a sheet and draws them only while it is open, so bind their values."
+		/>
+	</li>
+	<li>Look at 390 px in both colour schemes, and with the keyboard open in a form.</li>
+</ul>
+
+<h2 id="lint" class={heading}>Lint rules</h2>
+<p class={text}>
+	<Prose
+		text="The package has rules for ESLint that find what a page draws by hand where the library has a part for it. They need `eslint-plugin-svelte`, and are warnings."
+	/>
+</p>
+<CodeBlock {...lint} class="mt-3 rounded-panel border border-line bg-chrome" />
+<Pairs items={rules} />
+<p class={text}>
+	<Prose
+		text="A class built from pieces at run time isn't seen. Where a rule is wrong about a line, turn it off there with a comment that says why."
+	/>
+</p>

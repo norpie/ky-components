@@ -4,6 +4,7 @@
 	import { navigate, router, startRouter } from './router.svelte.js';
 	import ComponentPage from './site/ComponentPage.svelte';
 	import ExamplePage from './site/ExamplePage.svelte';
+	import Guide from './site/Guide.svelte';
 	import Header from './site/Header.svelte';
 	import Contents from './site/Contents.svelte';
 	import Home from './site/Home.svelte';
@@ -40,7 +41,9 @@
 				? 'Overview'
 				: router.path === '/tokens'
 					? 'Tokens'
-					: doc?.name
+					: router.path === '/guide'
+						? 'Composing pages'
+						: doc?.name
 	);
 
 	$effect(() => {
@@ -76,6 +79,8 @@
 								<Home />
 							{:else if router.path === '/tokens'}
 								<Tokens />
+							{:else if router.path === '/guide'}
+								<Guide />
 							{:else if doc}
 								{#key doc.slug}<ComponentPage {doc} />{/key}
 							{:else}

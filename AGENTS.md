@@ -51,6 +51,10 @@ live. A new export needs a page in `showcase/src/docs.ts` or `npm run check` fai
 and the tokens page are parsed from the source by `showcase/plugins.js`, so they need no upkeep.
 The site's own markup follows the same rules as the components below.
 
+`/guide` (`showcase/src/site/Guide.svelte`) says which parts a page of an app is made of. Change it with a
+part that changes how pages are put together, and with `src/lib/eslint.js`, the lint rules that the package
+gives its applications. Those run in the application's Node, so the file imports nothing.
+
 ## Modules
 
 The core is `src/lib/index.ts`. A module is a folder in `src/lib/` with its own `index.ts`,
