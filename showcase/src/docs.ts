@@ -1883,6 +1883,18 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'volume-control',
+		name: 'VolumeControl',
+		group: 'Media',
+		summary:
+			'A speaker button that mutes, and a slider. Moving the slider ends the mute. Needs a `TooltipProvider`. Import it from `ky-components/media`.',
+		components: ['VolumeControl'],
+		examples: [
+			{ file: 'Basic', title: 'With bound volume' },
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
