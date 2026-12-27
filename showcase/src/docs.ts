@@ -2014,6 +2014,15 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'place-menu',
+		name: 'PlaceMenu',
+		group: 'Media',
+		summary:
+			'Everywhere there is to go, as links in groups: two columns where it is wide, one where it is narrow. It is made for the menu of a `PlacePill`. Import it from `ky-components/media`.',
+		components: ['PlaceMenu', 'PlaceMenuGroup', 'PlaceMenuItem'],
+		examples: [{ file: 'Places', title: 'Places in groups', fill: true }]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',

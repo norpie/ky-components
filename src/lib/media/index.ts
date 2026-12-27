@@ -13,4 +13,7 @@ export { default as UpNext } from './UpNext.svelte';
 export { default as SyncedLyrics } from './SyncedLyrics.svelte';
 export { default as PillDock } from './PillDock.svelte';
 export { default as PlayerPill } from './PlayerPill.svelte';
+export { default as PlaceMenu } from './PlaceMenu.svelte';
+export { default as PlaceMenuGroup } from './PlaceMenuGroup.svelte';
+export { default as PlaceMenuItem } from './PlaceMenuItem.svelte';
 export type { Chapter, CoverShape, JumpMark, LyricLine, SeekImages } from './types.js';
