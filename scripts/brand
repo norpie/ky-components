@@ -3,10 +3,8 @@
  * Writes the brand assets in src/lib/ky/brand/ from built SVGs: shapes.ts, favicon.svg and the app
  * icons. Nothing in that folder but LICENSE is edited by hand; run this again instead.
  *
- * Reads mark-light.svg, icon-light.svg and standalone-light.svg from <folder>/svg, and needs resvg on
- * PATH:
- *
- *     nix shell nixpkgs#resvg -c scripts/brand <folder>
+ * Usage: scripts/brand <folder>, which has mark-light.svg, icon-light.svg and standalone-light.svg
+ * in its svg/. The dev shell has the resvg it needs.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

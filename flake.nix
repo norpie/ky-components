@@ -16,7 +16,7 @@
         pkgs = import nixpkgs {inherit system;};
       in {
         devShells.default = pkgs.mkShell {
-          buildInputs = [pkgs.nodejs_24];
+          buildInputs = [pkgs.nodejs_24 pkgs.resvg];
         };
       }
     );

@@ -11,7 +11,7 @@ to check them, the running showcase, how branches land) is not in this repositor
 
 ## Commands
 
-The dev shell is `flake.nix` (Node 24), loaded by direnv through `.envrc`; outside direnv,
+The dev shell is `flake.nix` (Node 24, resvg), loaded by direnv through `.envrc`; outside direnv,
 prefix commands with `nix develop -c`. Run them from the repository root.
 
 | What                                                    | Command                             |
@@ -24,6 +24,7 @@ prefix commands with `nix develop -c`. Run them from the repository root.
 | Showcase site on 127.0.0.1:5175                         | `npm run dev`                       |
 | Run the checks a branch's committed changes need        | `scripts/check`                     |
 | Try the working tree's build in an app, and take it out | `scripts/try [--undo] <app folder>` |
+| Regenerate the logo and app icons from built SVGs       | `scripts/brand <folder>`            |
 | Build and tag a release, without pushing it             | `scripts/release`                   |
 
 There is no test suite; check, lint and build are the gate. They pass clean; any error or
