@@ -9,6 +9,7 @@ The Mozilla Public License in the LICENSE file at the root of this repository an
 ky-components package does not cover them, and no other licence to them is granted. Without written
 permission from K/Y Group you may not use them in your own application, site or product, change
 them, or use them in a way that suggests K/Y Group made or endorses something it did not. You may
-keep unmodified copies of them as part of a copy or fork of this repository.
+keep unmodified copies of them as part of a copy or fork of this repository or of the ky-components
+package.
 
 If you build something of your own from this repository, leave them out or replace them.
