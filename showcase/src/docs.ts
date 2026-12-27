@@ -1630,6 +1630,19 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'price-line',
+		name: 'PriceLine',
+		group: 'Charts',
+		summary:
+			"A price's course as a small line, for a table cell or beside a figure. A dashed line marks the first price. `label` is all of its accessible name. Import it from `ky-components/market`.",
+		components: ['PriceLine'],
+		examples: [
+			{ file: 'Basic', title: 'Up, down and unchanged' },
+			{ file: 'Edge', title: 'One price, all equal, none and very large ones' },
+			{ file: 'Table', fill: true, title: 'In a table', note: '`class` sets another size.' }
+		]
+	},
+	{
 		slug: 'market-helpers',
 		name: 'Market helpers',
 		group: 'Charts',
