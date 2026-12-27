@@ -49,10 +49,27 @@ need no upkeep. The site's own markup follows the same rules as the components b
 
 ## The palette is written once, and there is no `dark:` variant
 
-`src/lib/styles.css` defines every colour with `light-dark()`, so `--color-chrome` holds
-both values and `bg-chrome` is correct in either scheme. `:root` carries `color-scheme:
-light dark`; a stored choice narrows it to one value through `data-theme`, which is
-`theme.svelte.ts`'s half of the same mechanism.
+The CSS is in four parts, and `src/lib/styles.css` imports them for a K/Y application:
+
+- `tokens.css` declares every token the components use, clears Tailwind's scales and derives the
+  colours that follow from others. It reads the values from `--ky-*` properties. A token read
+  without a fallback is one every theme must set.
+- `themes/ky.css` and `themes/neutral.css` set the `--ky-*` values, fonts and spacing included.
+  Both set the same names, which `npm run check` verifies.
+- `base.css` has the rules for the whole page, which a host may leave out.
+- `styles.css` itself holds only the deprecated names.
+
+A theme writes each colour with `light-dark()`, so `--color-chrome` holds both values and
+`bg-chrome` is correct in either scheme. `base.css` puts `color-scheme: light dark` on `:root`; a
+stored choice narrows it to one value through `data-theme`, which is `theme.svelte.ts`'s half of
+the same mechanism.
+
+`tokens.css` uses `@theme static`, not `inline`: consumers set `--color-line` on an element to
+recolour what is inside it, and build variable names at runtime that Tailwind can't see.
+
+A component never names `purple` or `white`: it is `text-on-accent` on `bg-accent`, since the
+neutral theme's accent is light in the dark scheme. Look at a changed component in both themes;
+the showcase's sidebar switches between them.
 
 Do not add a `dark:` utility. A colour that is theme-aware in one place and blind in another
 is how the stylesheet this replaced ended up maintaining two copies of the dark palette, and
@@ -64,20 +81,22 @@ hexes bypassing the tokens, and an available default palette is the same hole wi
 spelling. Add a token instead.
 
 **Surfaces have an order.** The page is `canvas`; `chrome` (sidebars, code, read-only fields)
-is one step from it; panels, inputs, previews and floating layers are `surface-raised` with a
+is one step from it; panels, previews and floating layers are `surface-raised` and controls you
+fill in are `field`, the same colour unless a theme sets it apart, both with a
 1px `line` border. In light, canvas and raised are both white, so the border is what separates a
 panel; in dark each layer is a step lighter. `shadow-panel` is for floating layers only (menus,
 popovers, modals, tooltips), not for a panel in the page. Radius goes by role the same way:
 `rounded-control` (6px) on anything you press or type in, `rounded-panel` (8px) on panels and
-floating layers, `rounded-full` on pills. `surface` and `rounded-soft` are deprecated aliases kept
-for one release because the consumers use them.
+floating layers, `rounded-full` on pills. `surface`, `rounded-soft` and the
+`purple` names are deprecated aliases kept for one release because the consumers use them.
 
-**Each colour has one role.** Purple (`purple`, `purple-soft`) is for primary actions and
-selection only: the primary Button, the focus ring, the active tab, a highlighted menu item.
-Selection drawn as text or an icon uses `purple-ink`, which the dark scheme makes lighter: dark
-`purple` read at 3.81:1 as text. Links and TextAction's accent use `link`. Buy and Sell buttons are
-`green-fill` and `red-fill` under white text; `green` and `red` are the text colours, which in the
-dark scheme are too light to carry white. Every text pairing is at 4.5:1 or more on the surfaces it
+**Each colour has one role.** The accent (`accent`, `accent-soft`), purple in the K/Y theme, is for
+primary actions and selection only: the primary Button, the active tab, a highlighted menu item.
+Selection drawn as text or an icon uses `accent-ink`, which the dark scheme makes lighter: dark
+purple read at 3.81:1 as text. The focus ring is `focus`; links and TextAction's accent use `link`.
+Buy and Sell buttons are `green-fill` and `red-fill` under `on-fill`, a button that deletes is
+`danger` under `on-danger`; `green` and `red` are the text colours, which in the dark scheme are too
+light to carry white. Every text pairing is at 4.5:1 or more on the surfaces it
 sits on, in both schemes; `ink-faint` is the deliberate exception, for disabled text only.
 
 **Monospace is for figures and code.** Table numeric cells, OrderBook levels, RecordList entries
@@ -88,7 +107,7 @@ marked `numeric` and code use `font-mono`; inputs, labels, hints and captions ar
 
 Tailwind's automatic source detection skips `node_modules`, so a host that imported only its
 own sources would generate none of the utilities used inside these components and the package
-would ship class names matching no rule. `styles.css` declares `@source './**/*.{svelte,js}'`
+would ship class names matching no rule. `tokens.css` declares `@source './**/*.{svelte,js}'`
 against its own directory, which is `dist/` once packaged.
 
 The glob form is deliberate. A bare directory is filtered by the same content heuristics that
@@ -96,14 +115,16 @@ excluded `node_modules` in the first place.
 
 ## Spacing comes from the scale
 
-`--spacing` is `0.275rem` (4.4px), not Tailwind's 4px: one change made the whole design 10%
+`--spacing` is `0.275rem` (4.4px) in the K/Y theme, not Tailwind's 4px: one change made the whole design 10%
 bigger in its own numbers rather than through a root font-size, and the type scale moved with
 it. Fractional multipliers are real utilities, so `p-4.5` is 19.8px and `gap-1.25` is 5.5px.
 There is no whole-pixel grid; values land on fractions of a pixel.
 
 Odd steps such as `gap-1.25` and `pt-1.75` are still here because dense trading chrome wants
 them. The rule is **reach for the scale, not for `p-[13px]`**, so a value is a multiplier of
-`--spacing` and changing `--spacing` still moves everything at once.
+`--spacing` and changing `--spacing` still moves everything at once. The exception is
+`--spacing-touch` (`min-h-touch`), a fixed 44px for the `touch` variant, since a finger doesn't
+shrink with a theme.
 
 ## Component rules
 
