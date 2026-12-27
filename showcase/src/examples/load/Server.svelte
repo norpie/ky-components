@@ -101,9 +101,9 @@
 		{#if stock.stale}<span class="min-w-0 wrap-anywhere text-red">{stock.failure}</span>{/if}
 	</p>
 	<div class="min-h-32">
-		<LoadState loaded={stock} as="h4" class="px-4">
+		<LoadState loaded={stock} as="h4" class="px-3">
 			{#snippet children(items)}
-				<Table tableLabel="Stock at {site}" resizable={false}>
+				<Table bleed tableLabel="Stock at {site}" resizable={false}>
 					<thead>
 						<tr><Th>Item</Th><Th align="right">In stock</Th></tr>
 					</thead>
