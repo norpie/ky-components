@@ -4,6 +4,7 @@ export const groups = [
 	'Navigation',
 	'Forms',
 	'Data',
+	'Charts',
 	'Feedback',
 	'Helpers'
 ] as const;
@@ -1281,6 +1282,23 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Amounts past 2^53',
 				note: 'Levels can be `bigint`. The totals are then summed in `bigint` and stay exact, where a `number` sum loses the last digits. Each formatter receives the type it was given.'
+			}
+		]
+	},
+	{
+		slug: 'chart-axes',
+		name: 'Chart axes',
+		group: 'Charts',
+		summary:
+			'The ticks, time labels and series colours the charts are drawn with, for a chart of your own. Import them from `ky-components/charts`.',
+		components: [],
+		api: ['valueTicks', 'timeTicks', 'timeLabel', 'seriesColour'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'Ticks for a few ranges',
+				note: "Times follow the reader's clock."
 			}
 		]
 	},

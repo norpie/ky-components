@@ -410,6 +410,7 @@ export const THEMES = /** @type {const} */ (['ky', 'neutral']);
 const EXPORT_FILES = [
 	'types.ts',
 	'services.ts',
+	'axes.ts',
 	'cn.ts',
 	'iconButton.ts',
 	'draft.svelte.ts',
