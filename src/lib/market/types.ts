@@ -29,6 +29,29 @@ export interface DepthChartLabels {
 	outside: (count: number) => string;
 }
 
+/** The words of a `PriceChart`. */
+export interface PriceChartLabels {
+	open: string;
+	high: string;
+	low: string;
+	close: string;
+	volume: string;
+	up: string;
+	down: string;
+	noTrades: string;
+	/** Shown when there is no price at all. */
+	empty: string;
+	earlier: string;
+	latest: string;
+	zoomIn: string;
+	zoomOut: string;
+	loadingOlder: string;
+	olderFailed: string;
+	retry: string;
+	/** Shown once nothing is older than what shows. */
+	start: string;
+}
+
 /** What traded in one interval. Prices and volume are in the host's smallest unit. */
 export interface Candle {
 	/** When the interval starts, in epoch milliseconds. */

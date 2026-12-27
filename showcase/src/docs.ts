@@ -1643,6 +1643,55 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'price-chart',
+		name: 'PriceChart',
+		group: 'Charts',
+		summary:
+			'Candles over time with a volume strip, that pan, zoom and ask for older history as you go back. The host passes the candles and formats them; the chart fetches nothing. For another market, recreate it with `{#key}`. Its buttons need a `TooltipProvider` above it. Import it from `ky-components/market`.',
+		components: ['PriceChart'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'A choice of interval',
+				note: 'While the candles of a new interval are fetched, pass `loading`. Drag sideways to pan, Ctrl or Cmd with the wheel to zoom, or pinch. On a phone a tap reads a candle, holding and sliding reads one after another, and a vertical drag scrolls the page.'
+			},
+			{
+				file: 'Older',
+				fill: true,
+				title: 'Older history',
+				note: '`onolder` is called as the view nears the first candle. The second request fails once.'
+			},
+			{
+				file: 'Live',
+				fill: true,
+				title: 'New trades',
+				note: 'While a candle is read or pressed, the view and the price scale stay, and a latest price off the scale is marked at its edge. A mouse left lying lets go after five seconds.'
+			},
+			{
+				file: 'Header',
+				fill: true,
+				title: 'Figures over the chart',
+				note: '`onread` says which candle is read; the page shows the newest one otherwise. Its class sets a height for a phone and one from `sm` up.'
+			},
+			{ file: 'Few', fill: true, title: 'No trades, one candle, all equal' },
+			{
+				file: 'Gap',
+				fill: true,
+				title: 'Intervals without trades',
+				note: '`now` draws the intervals since the last candle.'
+			},
+			{ file: 'Scales', fill: true, title: 'Very large and very small prices, no volume' },
+			{
+				file: 'Many',
+				fill: true,
+				title: '20,000 candles',
+				note: 'With `wheelZoom`, the plain wheel zooms.'
+			},
+			{ file: 'States', fill: true, title: 'Loading and failed' }
+		]
+	},
+	{
 		slug: 'depth-chart',
 		name: 'DepthChart',
 		group: 'Charts',
