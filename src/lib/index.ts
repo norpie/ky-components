@@ -44,6 +44,7 @@ export { default as RowItem } from './RowItem.svelte';
 export { default as RowList } from './RowList.svelte';
 export { default as SaveBar } from './SaveBar.svelte';
 export { default as SavedMark } from './SavedMark.svelte';
+export { default as SearchField } from './SearchField.svelte';
 export { default as Section } from './Section.svelte';
 export {
 	/** @deprecated Import it from 'ky-components/ky'. */

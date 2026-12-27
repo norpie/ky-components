@@ -1056,6 +1056,21 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'search-field',
+		name: 'SearchField',
+		group: 'Forms',
+		summary:
+			'A search input with its icon and a button that clears it. `label` is its name. With `shortcut`, `/` focuses it from elsewhere on the page. Takes every attribute of a native input; `class` sizes the box around it.',
+		components: ['SearchField'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Over a list',
+				note: 'Press / while not typing. The key is drawn only on a desktop, and not while the field is focused or filled.'
+			}
+		]
+	},
+	{
 		slug: 'stat-row',
 		name: 'StatRow',
 		group: 'Data',
