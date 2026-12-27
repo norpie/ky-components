@@ -10,11 +10,13 @@
 		within: number;
 		/** How far over `y` the tooltip ends, in px. A finger needs more than a mouse. */
 		above?: number;
+		/** Puts it this many px beside `x` instead of over it, where it would cover what it describes. */
+		beside?: number;
 		children: Snippet;
 		class?: string;
 	}
 
-	let { x, y, within, above = 10, children, class: className }: Props = $props();
+	let { x, y, within, above = 10, beside, children, class: className }: Props = $props();
 
 	/** Between the pointer and a tooltip under it. */
 	const BELOW = 16;
@@ -56,7 +58,12 @@
 			}
 		}
 		// Clamped, not flipped to a side: a tooltip that jumps across the pointer is hard to follow.
-		return { left: Math.max(least, Math.min(x - width / 2, most)), below, widest };
+		let from = x - width / 2;
+		if (beside !== undefined) {
+			const right = x + beside;
+			from = right <= most || x < within / 2 ? right : x - beside - width;
+		}
+		return { left: Math.max(least, Math.min(from, most)), below, widest };
 	});
 </script>
 
