@@ -690,7 +690,7 @@ export const docs: Doc[] = [
 				file: 'Offset',
 				fill: true,
 				title: 'By offset',
-				note: 'First and Last appear with more than two pages, and one page draws nothing. An offset past the end goes back to the last page.'
+				note: 'First and Last appear with more than two pages, and one page draws nothing. An offset past the end goes back to the last page through `onpage`; with `pageHref` the links lead there.'
 			},
 			{
 				file: 'Callbacks',

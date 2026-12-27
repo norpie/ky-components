@@ -45,7 +45,10 @@
 		 * `total`, so set `busy` while `total` still counts the rows of the query before.
 		 */
 		onpage?: (offset: number) => void;
-		/** The URL of the page that starts at `offset`, for links in place of buttons. */
+		/**
+		 * The URL of the page that starts at `offset`, for links in place of buttons. With an offset
+		 * past the end the Pager doesn't navigate: the app follows a link or redirects.
+		 */
 		pageHref?: (offset: number) => string;
 		firstLabel?: string;
 		previousLabel?: string;
@@ -108,13 +111,14 @@
 	const figure = (value: number) => value.toLocaleString('en');
 
 	// Rows went away under this page, or an old URL names one too far. A total that is loading
-	// belongs to the query before, so it is not acted on.
+	// belongs to the query before, so it is not acted on. With links the app redirects, as only its
+	// router can do that without loading the page again.
 	$effect(() => {
-		if (!ranged || !past || busy) return;
+		if (!ranged || !past || busy || pageHref) return;
 		const target = lastOffset!;
-		if (pageHref) location.replace(pageHref(target));
-		else untrack(() => onpage?.(target));
+		untrack(() => onpage?.(target));
 	});
+
 	function to(target: number, there: boolean): Target {
 		if (!there) return null;
 		return pageHref ? pageHref(target) : () => onpage?.(target);
@@ -172,7 +176,7 @@
 					{@render control(to(0, offset > 0), firstLabel, CaretDoubleLeftIcon)}
 				{/if}
 				{@render control(
-					to(Math.max(offset - limit!, 0), offset > 0),
+					to(past ? lastOffset! : Math.max(offset - limit!, 0), offset > 0),
 					previousLabel,
 					CaretLeftIcon
 				)}
@@ -183,7 +187,7 @@
 				)}
 				{#if ends}
 					{@render control(
-						to(lastOffset ?? 0, total !== null && offset + limit! < total),
+						to(lastOffset ?? 0, past || (total !== null && offset + limit! < total)),
 						lastLabel,
 						CaretDoubleRightIcon
 					)}
