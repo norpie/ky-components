@@ -233,6 +233,25 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'settings-layout',
+		name: 'SettingsLayout',
+		group: 'Structure',
+		summary:
+			"A settings screen: the pages' rail beside a column of sections. In a narrow place it is one column, with the list of pages at one address and each page under a bar with a way back. It takes `Page`'s place.",
+		components: ['SettingsLayout'],
+		api: ['SettingsLink', 'SettingsGroup'],
+		examples: [
+			{ file: 'General', fill: true, page: true, title: 'A page of settings' },
+			{
+				file: 'List',
+				fill: true,
+				page: true,
+				title: 'The list of pages',
+				note: 'On a wide screen the rail stands beside a page as usual.'
+			}
+		]
+	},
+	{
 		slug: 'page',
 		name: 'Page',
 		group: 'Structure',
