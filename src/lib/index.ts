@@ -50,6 +50,8 @@ export {
 } from './ky/ServiceSwitcher.svelte';
 export { default as SegmentedControl } from './SegmentedControl.svelte';
 export { default as Select } from './Select.svelte';
+export { default as SettingRow } from './SettingRow.svelte';
+export { default as SettingsSection } from './SettingsSection.svelte';
 export { default as Sidebar } from './Sidebar.svelte';
 export { default as SidebarSwitcher } from './SidebarSwitcher.svelte';
 export { default as SidebarToggle } from './SidebarToggle.svelte';

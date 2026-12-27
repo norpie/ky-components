@@ -947,6 +947,31 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'setting-row',
+		name: 'SettingRow',
+		group: 'Forms',
+		summary:
+			'One setting: its label and description at the left, its control at the right, under a line. It names the control, a click on the label focuses or toggles it, and the control goes under the text where it does not fit.',
+		components: ['SettingRow'],
+		examples: [
+			{
+				file: 'Kinds',
+				fill: true,
+				title: 'Fields, choices, buttons and values',
+				note: '`wide` is for a text field or segments. `saved` shows a passing mark beside a control that saves at once.'
+			}
+		]
+	},
+	{
+		slug: 'settings-section',
+		name: 'SettingsSection',
+		group: 'Forms',
+		summary:
+			'A titled group of setting rows. Something with its own status and test goes in a `Panel` inside it.',
+		components: ['SettingsSection'],
+		examples: [{ file: 'Basic', fill: true, title: 'Rows, and an object with its own box' }]
+	},
+	{
 		slug: 'save-bar',
 		name: 'SaveBar',
 		group: 'Forms',
