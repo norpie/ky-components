@@ -753,6 +753,32 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'switch',
+		name: 'Switch',
+		group: 'Forms',
+		summary:
+			'An on or off setting that takes effect as it is flipped, on bits-ui. Inside a `Field` the field names it together with its own text.',
+		components: ['Switch'],
+		examples: [
+			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: 'Hover and press reach the switch from anywhere on its row. Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library. A busy switch keeps its focus. A phone or a touch screen presses a switch over at least 44 px.'
+			},
+			{
+				file: 'Rows',
+				title: 'Settings in rows',
+				note: 'With `w-full`, `flex-row-reverse` and `justify-between` as its `class`, the switch is at the end of its row. The second one is saved first and flipped when the save answers.'
+			},
+			{
+				file: 'InField',
+				title: 'In a Field and a form',
+				note: 'It is submitted while on, and a reset turns it off.'
+			}
+		]
+	},
+	{
 		slug: 'radio-group',
 		name: 'RadioGroup',
 		group: 'Forms',
