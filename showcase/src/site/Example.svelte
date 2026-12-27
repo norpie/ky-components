@@ -77,7 +77,7 @@
 	{#if note}
 		<p class="mt-1 text-sm text-ink-muted"><Prose text={note} /></p>
 	{/if}
-	<div class="mt-3 overflow-hidden rounded-panel border border-line bg-canvas">
+	<div data-example class="mt-3 overflow-hidden rounded-panel border border-line bg-canvas">
 		{#if href}
 			<div class="h-120 overflow-auto">
 				{#if Live}<Live />{/if}

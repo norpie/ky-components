@@ -19,11 +19,17 @@
 	let headings = $state<Heading[]>([]);
 	let active = $state('');
 
+	// Those inside an example belong to it, not to the page.
+	const find = (page: HTMLElement) =>
+		[...page.querySelectorAll<HTMLElement>('h2[id], h3[id]')].filter(
+			(heading) => !heading.closest('[data-example]')
+		);
+
 	const main = () => document.getElementById('main');
 
 	function collect() {
 		if (!article) return;
-		headings = [...article.querySelectorAll<HTMLElement>('h2[id], h3[id]')].map((h) => ({
+		headings = find(article).map((h) => ({
 			id: h.id,
 			label: h.dataset.contentsLabel ?? h.textContent?.trim() ?? h.id,
 			level: h.tagName === 'H2' ? 2 : 3
@@ -39,7 +45,7 @@
 		const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
 		let current = '';
 		let last = '';
-		for (const h of article.querySelectorAll<HTMLElement>('h2[id], h3[id]')) {
+		for (const h of find(article)) {
 			if (h.getBoundingClientRect().top <= line) current = h.id;
 			last = h.id;
 		}
