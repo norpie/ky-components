@@ -243,21 +243,24 @@ export function pressTargets(
 }
 
 /** Labels for a time axis: as many round times as fit, and two wherever two do. */
-export function timeAxis(format: (time: number, spacing: number) => string) {
+export function timeAxis(
+	format: (time: number, spacing: number, utc: boolean) => string,
+	utc = false
+) {
 	return (first: number, last: number, width: number): XLabel[] => {
 		const fraction = (x: number) => (x - first) / (last - first);
 		let thinned: XLabel[] | undefined;
 		for (let most = Math.max(2, Math.min(7, Math.floor(width / 40))); most > 0; most--) {
-			const ticks = timeTicks(first, last, most);
+			const ticks = timeTicks(first, last, most, utc);
 			const spacing = ticks.length > 1 ? ticks[1] - ticks[0] : 0;
-			const labels = ticks.map((x) => ({ x, text: format(x, spacing) }));
+			const labels = ticks.map((x) => ({ x, text: format(x, spacing, utc) }));
 			const fitted = fitLabels(labels, fraction, width);
 			if (fitted.length < 2) continue;
 			if (fitted.length === labels.length) return labels;
 			thinned ??= fitted;
 		}
 		if (thinned) return thinned;
-		const [only = first] = timeTicks(first, last, 1);
-		return [{ x: only, text: format(only, 0) }];
+		const [only = first] = timeTicks(first, last, 1, utc);
+		return [{ x: only, text: format(only, 0, utc) }];
 	};
 }
