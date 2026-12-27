@@ -1331,6 +1331,30 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'line-chart',
+		name: 'LineChart',
+		group: 'Charts',
+		summary:
+			'Several series over time on one value axis, with a legend. Times where a series has no point say so in the tooltip. `height` sets its size. Import it from `ky-components/charts`.',
+		components: ['LineChart'],
+		api: ['LineSeries', 'TimePoint'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'Four series, one with a gap',
+				note: 'Press a name to dim the others, and press it again to bring them back. `maxGap` leaves a hole where points are missing.'
+			},
+			{
+				file: 'Many',
+				fill: true,
+				title: 'Ten series',
+				note: 'There are eight series colours. The ninth series and on are faint ink.'
+			},
+			{ file: 'Seconds', fill: true, title: 'Ninety seconds' }
+		]
+	},
+	{
 		slug: 'chart-tip',
 		name: 'ChartTip',
 		group: 'Charts',
