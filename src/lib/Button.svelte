@@ -67,8 +67,8 @@
 		'inline-flex min-h-fit items-center justify-center rounded-control border border-transparent py-0.25 text-center font-medium transition-[color,background-color,border-color,filter,scale] duration-fast';
 
 	const sizes: Record<Size, string> = {
-		md: 'h-9 px-3 text-sm touch:h-auto touch:min-h-touch',
-		sm: 'h-7 px-2 text-xs touch:h-auto touch:min-h-touch'
+		md: 'h-[max(--spacing(9),var(--touch-size,0px))] px-3 text-sm',
+		sm: 'h-[max(--spacing(7),var(--touch-size,0px))] px-2 text-xs'
 	};
 
 	// `enabled:` never matches an `<a>`, so a link has its own half of each pair. `disabled:` is for
