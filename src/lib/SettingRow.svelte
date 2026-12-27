@@ -67,6 +67,8 @@
 		'input:not([type=hidden], [aria-hidden=true]), textarea, select, [role=switch], [role=checkbox], [role=combobox]';
 
 	let controlId = $state<string>();
+	// A set of segments or radios takes the row's label as its own name, so the row is no group as well.
+	let group = $state.raw<HTMLElement | null>(null);
 
 	// `Input` and `Textarea` take no name from a field, so the row finds the control and labels it.
 	function findControl(box: HTMLElement) {
@@ -74,18 +76,29 @@
 			const found = box.querySelector<HTMLElement>(fields);
 			if (found && !found.id) found.id = `${id}-control`;
 			controlId = found?.id;
+			group = found ? null : box.querySelector<HTMLElement>(`[aria-labelledby~="${labelId}"]`);
 		}
 		const observer = new MutationObserver(find);
 		observer.observe(box, { childList: true, subtree: true });
 		find();
 		return () => observer.disconnect();
 	}
+
+	// As a click on a native label does, but without choosing anything.
+	function focusGroupOnClick(text: HTMLElement) {
+		const focus = () => {
+			const stop = group?.querySelector<HTMLElement>('[tabindex="0"]');
+			stop?.focus({ focusVisible: true } as FocusOptions);
+		};
+		text.addEventListener('click', focus);
+		return () => text.removeEventListener('click', focus);
+	}
 </script>
 
 <div
 	data-setting-row
-	role={controlId ? undefined : 'group'}
-	aria-labelledby={controlId ? undefined : labelId}
+	role={controlId || group ? undefined : 'group'}
+	aria-labelledby={controlId || group ? undefined : labelId}
 	class={cn('@container min-w-0 border-t border-line', className)}
 >
 	<div
@@ -101,6 +114,7 @@
 				this={controlId ? 'label' : 'p'}
 				id={labelId}
 				for={controlId}
+				{@attach focusGroupOnClick}
 				class="block text-sm wrap-anywhere text-ink"
 			>
 				{label}
