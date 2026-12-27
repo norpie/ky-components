@@ -221,7 +221,7 @@ export const docs: Doc[] = [
 		name: 'AppShell',
 		group: 'Structure',
 		summary:
-			'The frame of an application: a top bar with the drawer button, a breadcrumb and an account area, an optional banner, the sidebar, and a main area that scrolls on its own. A skip link comes first.',
+			'The frame of an application: a top bar with the drawer button, a breadcrumb and an account area, an optional banner, the sidebar, and a main area that scrolls on its own. A skip link comes first. Back closes the drawer, unless `history` is false.',
 		components: ['AppShell'],
 		examples: [
 			{
