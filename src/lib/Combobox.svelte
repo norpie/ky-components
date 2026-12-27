@@ -376,7 +376,9 @@
 									value={item.value}
 									label={item.label}
 									disabled={item.disabled}
-									onHighlight={() => (highlighted = item.value)}
+									onHighlight={() => {
+										if (!item.disabled) highlighted = item.value;
+									}}
 									class="min-w-0 cursor-pointer rounded-control px-2 py-1.75 text-sm text-ink-muted data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-accent-soft data-highlighted:text-ink data-[state=checked]:text-ink"
 								>
 									{#if row}
