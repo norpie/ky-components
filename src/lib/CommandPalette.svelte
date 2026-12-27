@@ -1,9 +1,12 @@
 <script lang="ts" generics="I extends PaletteItem">
 	import { Command, Dialog } from 'bits-ui';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import { dialogOverlay, ignoreToaster } from './dialog.js';
+	import { watchKeyboard } from './keyboard.js';
+	import { createOverlay } from './overlay.svelte.js';
+	import { dialogMotion } from './overlayMotion.js';
 	import Spinner from './Spinner.svelte';
 	import type { PaletteGroup, PaletteItem } from './types.js';
 
@@ -35,6 +38,8 @@
 		empty?: string;
 		/** The app's own panel, in place of the list. */
 		children?: Snippet;
+		/** Whether Back closes it on a phone or a touch screen. */
+		history?: boolean;
 		/** Merged onto the dialog. */
 		class?: string;
 	};
@@ -52,8 +57,22 @@
 		hint,
 		empty = 'No results',
 		children,
+		history: useHistory = true,
 		class: className
 	}: Props = $props();
+
+	createOverlay({
+		open: () => open,
+		close: () => (open = false),
+		sheet: () => false,
+		history: () => useHistory,
+		backs: 'touch'
+	});
+
+	let keyboard = $state(0);
+	$effect(() => {
+		if (open) return watchKeyboard((height) => (keyboard = height));
+	});
 
 	const shown = $derived(groups.filter((group) => group.items.length > 0 || group.note));
 	const typed = $derived(query.trim() !== '');
@@ -65,14 +84,19 @@
 			.join(' ')
 	);
 
-	let wasOpen = false;
+	// Once it has faded out, so that the whole list doesn't come back in the meantime.
+	let used = false;
+	function reset() {
+		if (!used) return;
+		used = false;
+		query = '';
+		highlighted = '';
+		movedAt = undefined;
+	}
 	$effect.pre(() => {
-		if (wasOpen && !open) {
-			query = '';
-			highlighted = '';
-			movedAt = undefined;
-		}
-		wasOpen = open;
+		if (!open) return;
+		untrack(reset);
+		used = true;
 	});
 
 	let highlighted = $state('');
@@ -221,15 +245,22 @@
 	{/if}
 {/snippet}
 
-<Dialog.Root bind:open={() => open ?? false, (next) => (open = next)}>
+<Dialog.Root
+	bind:open={() => open ?? false, (next) => (open = next)}
+	onOpenChangeComplete={(isOpen) => !isOpen && reset()}
+>
 	<Dialog.Portal>
 		<Dialog.Overlay class={dialogOverlay} />
 		<Dialog.Content
 			class={cn(
 				'fixed top-[12vh] left-1/2 z-61 flex max-h-[min(32rem,76vh)] w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel',
-				'max-md:top-0 max-md:left-0 max-md:h-dvh max-md:max-h-none max-md:w-full max-md:translate-x-0 max-md:rounded-none max-md:border-0 max-md:pt-safe-top max-md:pb-safe-bottom',
+				'max-md:top-0 max-md:left-0 max-md:h-[calc(100dvh-var(--keyboard-height,0px))] max-md:max-h-none max-md:w-full max-md:translate-x-0 max-md:rounded-none max-md:border-0 max-md:pt-safe-top max-md:pb-safe-bottom',
+				dialogMotion,
+				// Shrinking a full screen would show the page at its edges.
+				'max-md:motion-safe:data-[state=closed]:scale-100 max-md:motion-safe:starting:scale-100',
 				className
 			)}
+			style="--keyboard-height: {keyboard}px"
 			bind:ref={dialog}
 			onOpenAutoFocus={opened}
 			onCloseAutoFocus={returnFocus}

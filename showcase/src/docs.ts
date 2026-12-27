@@ -1211,7 +1211,7 @@ export const docs: Doc[] = [
 		name: 'CommandPalette',
 		group: 'Forms',
 		summary:
-			'A dialog to jump or search from, opened by `shortcut` (`mod+k`) or by binding `open`. The app fills `groups` for `query` and does the matching. Arrows, Home, End and Enter work from the input. An item with `href` is a link. On a phone it takes the whole screen.',
+			'A dialog to jump or search from, opened by `shortcut` (`mod+k`) or by binding `open`. The app fills `groups` for `query` and does the matching. Arrows, Home, End and Enter work from the input. An item with `href` is a link. On a phone it takes the whole screen, and Back closes it unless `history` is false.',
 		components: ['CommandPalette'],
 		api: ['PaletteItem', 'PaletteGroup'],
 		examples: [
