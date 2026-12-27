@@ -9,7 +9,8 @@ export interface Service {
 export const services: readonly Service[] = [
 	{ id: 'bi', name: 'BI', subdomain: 'bi' },
 	{ id: 'assets', name: 'Assets', subdomain: 'assets' },
-	{ id: 'exchange', name: 'Exchange', subdomain: 'exchange' }
+	{ id: 'exchange', name: 'Exchange', subdomain: 'exchange' },
+	{ id: 'legal', name: 'Legal', subdomain: 'legal' }
 ];
 
 /** The parts of a `Location` or `URL` that a service link is built from. */
