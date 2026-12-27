@@ -8,11 +8,15 @@ export const router = {
 	}
 };
 
+// The site scrolls `#main`; an example on a page of its own scrolls the window.
 function scrollTarget(hash: string) {
 	const main = document.getElementById('main');
 	const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
 	if (target) target.scrollIntoView();
-	else main?.scrollTo(0, 0);
+	else {
+		main?.scrollTo(0, 0);
+		window.scrollTo(0, 0);
+	}
 }
 
 export function navigate(href: string, replace = false) {
