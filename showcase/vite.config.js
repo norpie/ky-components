@@ -13,7 +13,8 @@ export default defineConfig({
 		// The package renders from source, so examples import it the way a host does.
 		alias: [
 			{ find: /^ky-components\/styles\.css$/, replacement: `${repoRoot}/src/lib/styles.css` },
-			{ find: /^ky-components$/, replacement: `${repoRoot}/src/lib/index.ts` }
+			{ find: /^ky-components$/, replacement: `${repoRoot}/src/lib/index.ts` },
+			{ find: /^ky-components\/([\w-]+)$/, replacement: `${repoRoot}/src/lib/$1/index.ts` }
 		]
 	},
 	build: { outDir: 'dist', emptyOutDir: true },

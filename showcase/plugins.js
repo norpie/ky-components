@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, join, relative } from 'node:path';
 import ts from 'typescript';
 import { runnerImport } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -406,8 +406,8 @@ const virtualIds = [PROPS, TOKENS, TYPES, VARIANTS];
 
 export const THEMES = /** @type {const} */ (['ky', 'neutral']);
 
-/** The non-component modules whose exports `virtual:ky-types` carries. */
-export const EXPORT_FILES = [
+/** The non-component files whose exports `virtual:ky-types` carries, in any library folder. */
+const EXPORT_FILES = [
 	'types.ts',
 	'services.ts',
 	'cn.ts',
@@ -415,6 +415,46 @@ export const EXPORT_FILES = [
 	'theme.svelte.ts',
 	'toast.svelte.ts'
 ];
+
+/**
+ * The names of the package's modules: the folders of `src/lib` with an `index.ts`.
+ *
+ * @param {string} lib
+ */
+export function libModules(lib) {
+	return readdirSync(lib, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory() && existsSync(join(lib, entry.name, 'index.ts')))
+		.map((entry) => entry.name);
+}
+
+/** @param {string} lib */
+const libFolders = (lib) => [lib, ...libModules(lib).map((name) => join(lib, name))];
+
+/**
+ * Every component of the core and the modules.
+ *
+ * @param {string} lib
+ */
+export function componentFiles(lib) {
+	return libFolders(lib).flatMap((folder) =>
+		readdirSync(folder)
+			.filter((file) => file.endsWith('.svelte'))
+			.map((file) => ({ name: basename(file, '.svelte'), path: join(folder, file) }))
+	);
+}
+
+/**
+ * Every file of `EXPORT_FILES` in the core and the modules, relative to `lib`.
+ *
+ * @param {string} lib
+ */
+export function exportFiles(lib) {
+	return libFolders(lib).flatMap((folder) =>
+		EXPORT_FILES.map((name) => join(folder, name))
+			.filter((path) => existsSync(path))
+			.map((path) => relative(lib, path))
+	);
+}
 
 /**
  * Virtual modules carrying data read from `src/lib`: component props, the `@theme` tokens, the
@@ -431,11 +471,11 @@ export function kyData(repoRoot) {
 		if (id === PROPS) {
 			/** @type {Record<string, unknown>} */
 			const result = {};
-			for (const file of readdirSync(lib).filter((f) => f.endsWith('.svelte'))) {
+			for (const { name, path } of componentFiles(lib)) {
 				try {
-					result[basename(file, '.svelte')] = parseProps(readFileSync(join(lib, file), 'utf8'));
+					result[name] = parseProps(readFileSync(path, 'utf8'));
 				} catch (error) {
-					result[basename(file, '.svelte')] = { error: String(error) };
+					result[name] = { error: String(error) };
 				}
 			}
 			return result;
@@ -455,7 +495,7 @@ export function kyData(repoRoot) {
 			}));
 		}
 		if (id === VARIANTS) return parseVariants(css('tokens.css'));
-		const declarations = EXPORT_FILES.flatMap((file) =>
+		const declarations = exportFiles(lib).flatMap((file) =>
 			parseExports(readFileSync(join(lib, file), 'utf8'), file)
 		);
 		return Promise.all(
@@ -481,8 +521,10 @@ export function kyData(repoRoot) {
 		},
 		async load(id) {
 			if (!id.startsWith('\0') || !virtualIds.includes(id.slice(1))) return undefined;
-			for (const entry of readdirSync(lib, { withFileTypes: true })) {
-				if (entry.isFile()) this.addWatchFile(join(lib, entry.name));
+			for (const folder of libFolders(lib)) {
+				for (const entry of readdirSync(folder, { withFileTypes: true })) {
+					if (entry.isFile()) this.addWatchFile(join(folder, entry.name));
+				}
 			}
 			for (const name of THEMES) this.addWatchFile(join(lib, `themes/${name}.css`));
 			return `export default ${JSON.stringify(await generate(id.slice(1)))};`;

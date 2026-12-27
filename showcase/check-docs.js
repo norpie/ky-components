@@ -1,13 +1,16 @@
-// Checks that the site documents the whole package: every name `src/lib/index.ts` exports is on
-// some page, and every page's components, API names and example files exist. Also checks that
+// Checks that the site documents the whole package: every name `src/lib/index.ts` or a module's
+// `index.ts` exports is on some page, and every page's components, API names and example files
+// exist. Also that the module folders and package.json's `exports` name the same modules, and that
 // the themes set the same names and that these match what `tokens.css` reads. Run by
 // `npm run check`.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import ts from 'typescript';
 import {
-	EXPORT_FILES,
 	THEMES,
+	componentFiles,
+	exportFiles,
+	libModules,
 	parseExports,
 	parseThemeReads,
 	parseThemeValues
@@ -15,40 +18,59 @@ import {
 
 const lib = join(import.meta.dirname, '../src/lib');
 const { docs } = await import('./src/docs.ts');
+const modules = libModules(lib);
 
-const indexSource = ts.createSourceFile(
-	'index.ts',
-	readFileSync(join(lib, 'index.ts'), 'utf8'),
-	ts.ScriptTarget.Latest,
-	true
-);
-/** @type {string[]} */
-const exported = [];
-for (const statement of indexSource.statements) {
-	if (
+/** @param {string} file */
+function exportedNames(file) {
+	const source = ts.createSourceFile(
+		file,
+		readFileSync(join(lib, file), 'utf8'),
+		ts.ScriptTarget.Latest,
+		true
+	);
+	return source.statements.flatMap((statement) =>
 		ts.isExportDeclaration(statement) &&
 		statement.exportClause &&
 		ts.isNamedExports(statement.exportClause)
-	) {
-		exported.push(...statement.exportClause.elements.map((element) => element.name.text));
-	}
+			? statement.exportClause.elements.map((element) => element.name.text)
+			: []
+	);
 }
 
-const components = new Set(
-	readdirSync(lib)
-		.filter((file) => file.endsWith('.svelte'))
-		.map((file) => file.slice(0, -'.svelte'.length))
+const exported = new Set(
+	['index.ts', ...modules.map((name) => `${name}/index.ts`)].flatMap(exportedNames)
 );
+
+/** @type {string[]} */
+const problems = [];
+
+/** @type {Map<string, string>} */
+const components = new Map();
+for (const { name, path } of componentFiles(lib)) {
+	const other = components.get(name);
+	if (other) problems.push(`two components named ${name}: ${other} and ${relative(lib, path)}`);
+	components.set(name, relative(lib, path));
+}
+
+const { exports } = JSON.parse(readFileSync(join(import.meta.dirname, '../package.json'), 'utf8'));
+const entries = Object.keys(exports)
+	.filter((key) => key !== '.' && !key.endsWith('.css'))
+	.map((key) => key.slice('./'.length));
+for (const name of modules) {
+	if (!entries.includes(name)) problems.push(`module ${name} has no exports entry in package.json`);
+}
+for (const name of entries) {
+	if (!modules.includes(name)) problems.push(`exports entry ${name} has no module folder`);
+}
+
 /** @type {Map<string, string>} */
 const declarations = new Map();
-for (const file of EXPORT_FILES) {
+for (const file of exportFiles(lib)) {
 	for (const declaration of parseExports(readFileSync(join(lib, file), 'utf8'), file)) {
 		declarations.set(declaration.name, file);
 	}
 }
 
-/** @type {string[]} */
-const problems = [];
 const covered = new Set();
 const slugs = new Set();
 for (const doc of docs) {
@@ -100,4 +122,4 @@ if (problems.length > 0) {
 	console.error(problems.join('\n'));
 	process.exit(1);
 }
-console.log(`docs: ${exported.length} exports on ${docs.length} pages`);
+console.log(`docs: ${exported.size} exports on ${docs.length} pages`);

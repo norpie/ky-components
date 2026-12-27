@@ -19,6 +19,7 @@
 		"verbatimModuleSyntax": true,
 		"paths": {
 			"ky-components": ["./src/lib/index.ts"],
+			"ky-components/*": ["./src/lib/*/index.ts"],
 			"ky-components/styles.css": ["./src/lib/styles.css"]
 		}
 	},
