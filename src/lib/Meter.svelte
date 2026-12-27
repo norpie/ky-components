@@ -28,7 +28,7 @@
 	)}
 >
 	<div
-		class="h-full rounded-full bg-ink-muted forced-colors:bg-[Highlight]"
+		class="h-full rounded-full bg-ink-muted transition-[width] duration-base ease-move forced-colors:bg-[Highlight]"
 		style="width: {percent}%"
 	></div>
 </Meter.Root>
