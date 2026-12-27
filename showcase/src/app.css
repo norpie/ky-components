@@ -31,6 +31,11 @@
 	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
 }
+/* A slider's input is unseen, and its ring is on the thumb drawn after it. */
+input[type='range'][data-show='focus'] ~ [data-slider-thumb] {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 2px;
+}
 /* As the overlay variant draws its own ring. */
 [data-show='focus'].bg-overlay-strong {
 	outline-color: var(--color-on-overlay);

@@ -814,6 +814,29 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'slider',
+		name: 'Slider',
+		group: 'Forms',
+		summary:
+			'A value picked along a line, on a native range input. `onslide` follows the thumb and `oncommit` comes once when it is let go.',
+		components: ['Slider'],
+		examples: [
+			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: 'The `accent` and `ink` tones. Hover, Pressed and Focus are held still by `data-show`, an attribute of this site and not of the library. A phone or a touch screen makes every one 44 px high.'
+			},
+			{
+				file: 'Overlay',
+				title: 'A seek bar on a picture',
+				fill: true,
+				note: 'The position keeps going while the thumb is dragged; the slider shows the dragged value until it is let go.'
+			},
+			{ file: 'InField', title: 'In a Field and a form', note: 'A reset puts the values back.' }
+		]
+	},
+	{
 		slug: 'combobox',
 		name: 'Combobox',
 		group: 'Forms',
