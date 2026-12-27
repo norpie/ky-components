@@ -730,6 +730,32 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'native-select',
+		name: 'NativeSelect',
+		group: 'Forms',
+		summary:
+			'The native `<select>` with the look of an Input. A phone opens its own picker for it; `Select` draws its own list.',
+		components: ['NativeSelect'],
+		examples: [
+			{
+				file: 'Table',
+				title: 'States',
+				fill: true,
+				note: '`size="sm"` is the second row. Hover and Focus are held still by `data-show`, an attribute of this site and not of the library. A phone or a touch screen makes every one at least 44 px high, with 16 px text so that iOS does not zoom in.'
+			},
+			{
+				file: 'Basic',
+				title: 'Items, a placeholder and option groups',
+				note: 'Pass `items`, or `<option>`s and `<optgroup>`s as children.'
+			},
+			{
+				file: 'InField',
+				title: 'In a required Field with an error',
+				note: 'A required select cannot go back to its placeholder, and the browser asks for a choice on submit.'
+			}
+		]
+	},
+	{
 		slug: 'checkbox',
 		name: 'Checkbox',
 		group: 'Forms',

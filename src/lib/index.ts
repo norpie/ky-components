@@ -29,6 +29,7 @@ export {
 	/** @deprecated Import it from 'ky-components/market'. */
 	default as OrderBook
 } from './market/OrderBook.svelte';
+export { default as NativeSelect } from './NativeSelect.svelte';
 export { default as PageHeader } from './PageHeader.svelte';
 export { default as Pager } from './Pager.svelte';
 export { default as Panel } from './Panel.svelte';
