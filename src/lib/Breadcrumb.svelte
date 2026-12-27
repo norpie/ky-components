@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import { cn } from './cn.js';
 	import type { Crumb } from './types.js';
 
@@ -19,24 +20,18 @@
 				<!-- Below sm only the current page shows, so a top bar keeps room for its actions. -->
 				<li class={cn('flex min-w-0 items-center gap-1.5', !last && 'hidden sm:flex')}>
 					{#if index > 0}
-						<svg
-							viewBox="0 0 12 12"
-							class="hidden size-2.75 shrink-0 stroke-ink-muted sm:block"
-							fill="none"
-							stroke-width="1.4"
-							aria-hidden="true"
-						>
-							<path d="M4.5 3 7.5 6 4.5 9" />
-						</svg>
+						<span class="hidden shrink-0 text-ink-muted sm:flex" aria-hidden="true">
+							<CaretRightIcon size="0.875em" weight="light" />
+						</span>
 					{/if}
 					{#if last}
 						<span class="truncate text-ink" aria-current="page">{crumb.label}</span>
 					{:else if crumb.href}
 						<a
-							class="truncate rounded-control text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+							class="flex min-w-0 items-center rounded-control text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus touch:min-h-touch"
 							href={crumb.href}
 						>
-							{crumb.label}
+							<span class="truncate">{crumb.label}</span>
 						</a>
 					{:else}
 						<span class="truncate text-ink-muted">{crumb.label}</span>
