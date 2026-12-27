@@ -1817,6 +1817,29 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'virtual-grid',
+		name: 'VirtualGrid',
+		group: 'Media',
+		summary:
+			'A grid of thousands of items, all of one height, with only those near the view in the page. It follows the nearest ancestor that scrolls, or the window, and `scrollToIndex(index)` jumps to an item. Import it from `ky-components/media`.',
+		components: ['VirtualGrid'],
+		examples: [
+			{
+				file: 'InBox',
+				title: 'In a box that scrolls',
+				fill: true,
+				note: 'The focused card stays in the page when it scrolls away, so Tab goes on from it.'
+			},
+			{
+				file: 'Page',
+				title: 'Following the window',
+				page: true,
+				fill: true,
+				note: '`onrange` says which items are drawn, to load them by the page.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
