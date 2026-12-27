@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { OrderBook, type BookLevel, type BookSide } from 'ky-components';
+	import { OrderBook, type BookLevel, type BookSide } from 'ky-components/market';
 
 	const asks: BookLevel[] = [
 		{ price: 41.6, amount: 12 },

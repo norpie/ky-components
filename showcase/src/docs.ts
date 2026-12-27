@@ -886,7 +886,7 @@ export const docs: Doc[] = [
 		name: 'OrderBook',
 		group: 'Data',
 		summary:
-			'Two sides of price levels with cumulative depth bars, and a row between them for the spread or last price.',
+			'Two sides of price levels with cumulative depth bars, and a row between them for the spread or last price. Import it from `ky-components/market`.',
 		components: ['OrderBook'],
 		api: ['BookLevel', 'BookSide'],
 		examples: [
@@ -1058,9 +1058,10 @@ export const docs: Doc[] = [
 		slug: 'types',
 		name: 'Types',
 		group: 'Helpers',
-		summary: 'Every type exported from the package for describing the data its components take.',
+		summary:
+			"Every type exported from the package for describing the data its components take. The order book's, `BookLevel` and `BookSide`, are imported from `ky-components/market`.",
 		components: [],
-		apiFiles: ['types.ts'],
+		apiFiles: ['types.ts', 'market/types.ts'],
 		examples: []
 	}
 ];

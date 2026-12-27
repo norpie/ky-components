@@ -17,6 +17,11 @@
 			"svelte": "./dist/index.js",
 			"default": "./dist/index.js"
 		},
+		"./market": {
+			"types": "./dist/market/index.d.ts",
+			"svelte": "./dist/market/index.js",
+			"default": "./dist/market/index.js"
+		},
 		"./styles.css": "./dist/styles.css",
 		"./tokens.css": "./dist/tokens.css",
 		"./base.css": "./dist/base.css",

@@ -25,7 +25,10 @@ export { default as MenuRadioItem } from './MenuRadioItem.svelte';
 export { default as MenuSeparator } from './MenuSeparator.svelte';
 export { default as Meter } from './Meter.svelte';
 export { default as Modal } from './Modal.svelte';
-export { default as OrderBook } from './OrderBook.svelte';
+export {
+	/** @deprecated Import it from 'ky-components/market'. */
+	default as OrderBook
+} from './market/OrderBook.svelte';
 export { default as PageHeader } from './PageHeader.svelte';
 export { default as Pager } from './Pager.svelte';
 export { default as Panel } from './Panel.svelte';
@@ -62,8 +65,12 @@ export { iconButtonClass } from './iconButton.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
 export { serviceUrl, type PageLocation, type Service } from './services.js';
 export type {
+	/** @deprecated Import it from 'ky-components/market'. */
 	BookLevel,
-	BookSide,
+	/** @deprecated Import it from 'ky-components/market'. */
+	BookSide
+} from './market/types.js';
+export type {
 	ChoiceItem,
 	Crumb,
 	DescriptionItem,

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { OrderBook, type BookLevel } from 'ky-components';
+	import { OrderBook, type BookLevel } from 'ky-components/market';
 
 	const SCALE = 10;
 	const UNIT = 10n ** BigInt(SCALE);

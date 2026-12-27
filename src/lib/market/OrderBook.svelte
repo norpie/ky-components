@@ -1,6 +1,6 @@
 <script lang="ts" generics="P extends number | bigint = number, A extends number | bigint = P">
 	import { tick, type Snippet } from 'svelte';
-	import { cn } from './cn.js';
+	import { cn } from '../cn.js';
 	import type { BookLevel, BookSide } from './types.js';
 
 	type Props = {
