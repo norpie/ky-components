@@ -864,6 +864,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'pull-to-refresh',
+		name: 'PullToRefresh',
+		group: 'Mobile',
+		summary:
+			"Goes around the content of something that scrolls, and refreshes it when a finger pulls down from the top. A mouse, a keyboard and a screen reader do not pull, so give them a refresh button as well, which only the app can place: have it call the component's `start`, through `bind:this`, which does what a pull does. Tell the reader why a refresh failed, as with a toast: the indicator only says that it did. Put `data-no-drag` on something in the content that is dragged itself, such as a list to sort. Import it from `ky-components/mobile`.",
+		components: ['PullToRefresh'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'With a button',
+				page: true,
+				note: 'The button calls `start`, so it shows the same indicator and announces the same as a pull. Pulling works when everything around the list is at its top, so try it on the full page.'
+			},
+			{
+				file: 'Outcomes',
+				title: 'Slow and failing',
+				page: true,
+				note: 'A quick refresh still shows for half a second.'
+			}
+		]
+	},
+	{
 		slug: 'field',
 		name: 'Field',
 		group: 'Forms',
