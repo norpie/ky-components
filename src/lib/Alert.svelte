@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
 	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
 	import WarningIcon from 'phosphor-svelte/lib/WarningIcon';
 	import WarningOctagonIcon from 'phosphor-svelte/lib/WarningOctagonIcon';
@@ -6,7 +7,7 @@
 	import type { AriaRole, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 
-	type Tone = 'info' | 'warning' | 'error';
+	type Tone = 'info' | 'success' | 'warning' | 'error';
 
 	interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'role'> {
 		tone?: Tone;
@@ -20,7 +21,7 @@
 		children?: Snippet;
 		/** Buttons or links beside the message, under it when the row is too narrow. */
 		actions?: Snippet;
-		/** The icon's accessible name. Defaults to "Information", "Warning" or "Error". */
+		/** The icon's accessible name. Defaults to "Information", "Success", "Warning" or "Error". */
 		toneLabel?: string;
 		/**
 		 * The role of the message, without the actions. By default an error is an `alert`, read at once
@@ -46,21 +47,25 @@
 
 	const boxes: Record<Tone, string> = {
 		info: 'border-line-strong bg-neutral-soft',
+		success: 'border-green/40 bg-green-soft',
 		warning: 'border-amber/40 bg-amber-soft',
 		error: 'border-red/40 bg-red-soft'
 	};
 	const colours: Record<Tone, string> = {
 		info: 'text-ink-muted',
+		success: 'text-green',
 		warning: 'text-amber',
 		error: 'text-red'
 	};
 	const icons = {
 		info: InfoIcon,
+		success: CheckCircleIcon,
 		warning: WarningIcon,
 		error: WarningOctagonIcon
 	};
 	const labels: Record<Tone, string> = {
 		info: 'Information',
+		success: 'Success',
 		warning: 'Warning',
 		error: 'Error'
 	};
