@@ -1275,6 +1275,29 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Toggle', title: 'Beside a checkbox', note: 'The save is simulated.' }]
 	},
 	{
+		slug: 'load',
+		name: 'load',
+		group: 'Feedback',
+		summary:
+			"Reads an app's data and keeps where it stands: phase, data and failure, read again when an input changes, polled if asked, and aborted when the component goes. `LoadState` draws the phase.",
+		components: [],
+		api: ['load', 'classifyLoadError', 'Loaded', 'LoadOptions', 'LoadFailure'],
+		examples: [
+			{
+				file: 'Server',
+				fill: true,
+				title: 'Against a fake server',
+				note: 'A late answer to a dropped read is ignored. A failed poll keeps the data and marks it stale, and after a 429 no poll runs before the wait is over.'
+			},
+			{
+				file: 'Kept',
+				fill: true,
+				title: 'Keeping data',
+				note: '`keep` holds the rows while a new order is read, and `keepStale` says whose failure leaves them on screen. Polls every 3 seconds.'
+			}
+		]
+	},
+	{
 		slug: 'skeleton',
 		name: 'Skeleton',
 		group: 'Feedback',

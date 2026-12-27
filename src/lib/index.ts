@@ -78,6 +78,13 @@ export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { createDraft, type Draft } from './draft.svelte.js';
 export { iconButtonClass } from './iconButton.js';
+export {
+	classifyLoadError,
+	load,
+	type Loaded,
+	type LoadFailure,
+	type LoadOptions
+} from './load.svelte.js';
 export { toast, type ToastOptions } from './toast.svelte.js';
 export {
 	/** @deprecated Import it from 'ky-components/ky'. */
