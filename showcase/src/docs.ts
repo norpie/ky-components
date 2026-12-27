@@ -1840,6 +1840,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'jump-bar',
+		name: 'JumpBar',
+		group: 'Media',
+		summary:
+			'A column of letters, years or other marks beside a long list. A press or a drag jumps, and the arrow keys move along it. Import it from `ky-components/media`.',
+		components: ['JumpBar'],
+		api: ['JumpMark'],
+		examples: [
+			{
+				file: 'Library',
+				title: 'Beside 5,000 cards',
+				fill: true,
+				note: 'The bar follows the grid through `onview`. Letters with nothing under them are disabled.'
+			},
+			{
+				file: 'Short',
+				title: 'Short, and other marks',
+				note: 'Where the labels would overlap, only some are written and the rest are dots. The second bar groups its years by what `oncapacity` says fits.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
