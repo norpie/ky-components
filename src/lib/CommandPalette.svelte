@@ -304,7 +304,11 @@
 						aria-label={label}
 						class="min-h-0 flex-initial scroll-py-1.25 overflow-y-auto overscroll-contain"
 					>
-						<Command.Viewport class={cn(shown.length > 0 && 'p-1.25')}>
+						<!-- A press leaves the focus in the input, where typing goes on when the palette stays open. -->
+						<Command.Viewport
+							class={cn(shown.length > 0 && 'p-1.25')}
+							onmousedown={(event: MouseEvent) => event.preventDefault()}
+						>
 							{#each shown as group (group.label)}
 								<!-- A constant changes only with its text, where the item's own field would register the
 								     row again each time the app passes new objects. -->
