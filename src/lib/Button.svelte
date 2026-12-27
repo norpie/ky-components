@@ -4,7 +4,7 @@
 	import { cn } from './cn.js';
 	import Spinner from './Spinner.svelte';
 
-	type Variant = 'primary' | 'secondary' | 'ghost' | 'buy' | 'sell' | 'danger';
+	type Variant = 'primary' | 'secondary' | 'ghost' | 'buy' | 'sell' | 'danger' | 'danger-solid';
 	type Size = 'md' | 'sm';
 
 	// Generic over `href` because TypeScript can't tell a union's members apart by a prop that was left
@@ -12,7 +12,10 @@
 	type Props = {
 		/** The label. A long one wraps between words; `class="wrap-anywhere"` breaks inside them too. */
 		children: Snippet;
-		/** `danger` is for an action that destroys or overwrites something; `sell` is an order side. */
+		/**
+		 * `danger` is for an action that destroys or overwrites something, and `danger-solid` for the
+		 * button that confirms it; `sell` is an order side.
+		 */
 		variant?: Variant;
 		/** `sm` is for dense rows and toolbars. */
 		size?: Size;
@@ -64,7 +67,8 @@
 		ghost: 'text-ink',
 		buy: 'bg-green-fill text-on-fill',
 		sell: 'bg-red-fill text-on-fill',
-		danger: 'bg-danger text-on-danger'
+		danger: 'bg-danger text-on-danger',
+		'danger-solid': 'bg-danger text-on-danger'
 	};
 
 	// `enabled:` never matches an `<a>`, so a link has its own half of each pair.
@@ -77,7 +81,8 @@
 		ghost: toSurface,
 		buy: brighter,
 		sell: brighter,
-		danger: brighter
+		danger: brighter,
+		'danger-solid': brighter
 	};
 
 	const isLink = $derived(href !== undefined);
