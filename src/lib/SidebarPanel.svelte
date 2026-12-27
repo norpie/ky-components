@@ -83,5 +83,8 @@
 	</div>
 </nav>
 {#if footer}
-	<div class={cn('border-t border-line p-3', rail && 'touch:px-1.5')}>{@render footer()}</div>
+	<!-- Empty in the drawer when it holds only a `SidebarToggle`. -->
+	<div class={cn('border-t border-line p-3 empty:hidden', rail && 'touch:px-1.5')}>
+		{@render footer()}
+	</div>
 {/if}
