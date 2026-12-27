@@ -60,7 +60,7 @@
 			{label}{#if required}<span aria-hidden="true" class="text-red">&nbsp;*</span>{/if}
 		</span>
 		{#if hint}
-			<span id={hintId} class="min-w-0 text-2xs font-normal wrap-anywhere text-ink-muted">
+			<span id={hintId} class="min-w-0 text-xs font-normal wrap-anywhere text-ink-muted">
 				{hint}
 			</span>
 		{/if}
