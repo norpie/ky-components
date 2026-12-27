@@ -1741,14 +1741,14 @@ export const docs: Doc[] = [
 		name: 'Toaster',
 		group: 'Feedback',
 		summary:
-			'Short messages about the result of an action. Mount one `Toaster` near the root of the app and call `toast.success` or `toast.error` from anywhere. A success closes itself after five seconds, paused while the pointer or focus is on it. An error stays until it is dismissed.',
+			'Short messages about the result of an action. Mount one `Toaster` near the root of the app and call `toast.success` or `toast.error` from anywhere. A success closes itself after five seconds, paused while the pointer or focus is on it. An error stays until it is dismissed. Toasts stay above a bar that sets `--bottom-bar-height` on the root element, as `SaveBar` does.',
 		components: ['Toaster'],
 		api: ['toast', 'ToastOptions'],
 		examples: [
 			{
 				file: 'Basic',
 				title: 'Success and error',
-				note: 'The toasts appear in the bottom-right corner of the window, not in this preview. Errors are announced as alerts and successes as status messages.'
+				note: 'The toasts appear at the foot of the window, not in this preview: in its right corner, or across it on a phone. Errors are announced as alerts and successes as status messages.'
 			}
 		]
 	},

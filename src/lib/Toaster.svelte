@@ -1,8 +1,12 @@
 <script lang="ts">
+	import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
+	import WarningCircleIcon from 'phosphor-svelte/lib/WarningCircleIcon';
+	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import { fade, fly } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
-	import { prefersReducedMotion } from 'svelte/motion';
 	import { cn } from './cn.js';
+	import { iconButtonClass } from './iconButton.js';
+	import { motion } from './motion.svelte.js';
 	import { pauseToast, resumeToast, toast, toasts, type ToastItem } from './toast.svelte.js';
 
 	/**
@@ -22,7 +26,6 @@
 
 	let errors = $derived(toasts().filter((item) => item.kind === 'error'));
 	let successes = $derived(toasts().filter((item) => item.kind === 'success'));
-	let ms = $derived(prefersReducedMotion.current ? 0 : 160);
 
 	let scroller: HTMLElement;
 	let atEnd = true;
@@ -60,45 +63,30 @@
 			if (!card.matches(':hover')) resumeToast(item.id);
 		}}
 	>
-		<svg
-			class={cn('mt-px size-4.5 shrink-0', item.kind === 'success' ? 'text-green' : 'text-red')}
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.5"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"
-		>
-			{#if item.kind === 'success'}
-				<circle cx="12" cy="12" r="9" />
-				<path d="M8 12.5l3 3 5-6" />
-			{:else}
-				<circle cx="12" cy="12" r="9" />
-				<path d="M12 7.5v5.5M12 16.2v.3" />
-			{/if}
-		</svg>
+		{#if item.kind === 'success'}
+			<CheckCircleIcon
+				weight="light"
+				aria-hidden="true"
+				class="mt-px size-4.5 shrink-0 text-green"
+			/>
+		{:else}
+			<WarningCircleIcon
+				weight="light"
+				aria-hidden="true"
+				class="mt-px size-4.5 shrink-0 text-red"
+			/>
+		{/if}
 		<div class="min-w-0 flex-1 break-words">
 			{#if item.title}<p class="font-medium">{item.title}</p>{/if}
 			<p class={item.title ? 'text-ink-muted' : 'text-ink'}>{item.message}</p>
 		</div>
 		<button
 			type="button"
-			class="grid size-7 shrink-0 place-items-center rounded-control text-ink-muted hover:bg-surface-strong hover:text-ink"
+			class={cn(iconButtonClass({ size: 'sm' }), 'touch:-my-2 touch:-mr-2')}
 			aria-label={dismissLabel}
 			onclick={(event) => dismiss(event, item.id)}
 		>
-			<svg
-				class="size-4"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				aria-hidden="true"
-			>
-				<path d="M6 6l12 12M18 6L6 18" />
-			</svg>
+			<XIcon size="1rem" weight="light" aria-hidden="true" />
 		</button>
 	</div>
 {/snippet}
@@ -107,7 +95,11 @@
 	data-toaster
 	aria-label={label}
 	class={cn(
-		'pointer-events-none fixed right-4 bottom-4 z-80 flex max-h-[calc(100dvh-2rem)] w-[min(24rem,calc(100vw-2rem))] flex-col gap-2',
+		'pointer-events-none fixed right-4 z-80 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2',
+		// Above a bar at the window's bottom, which sets `--bottom-bar-height`, and a phone's gesture bar.
+		'bottom-[calc(1rem+max(var(--bottom-bar-height,0px),var(--spacing-safe-bottom)))]',
+		'max-h-[calc(100dvh-2rem-max(var(--bottom-bar-height,0px),var(--spacing-safe-bottom))-var(--spacing-safe-top))]',
+		'touch:inset-x-0 touch:mx-auto touch:w-[min(40rem,calc(100vw-1rem))]',
 		className
 	)}
 >
@@ -127,18 +119,18 @@
 		     made `getByRole('alert')` find them beside the page's own Alert. -->
 		<div aria-live="assertive" aria-atomic="false" class="flex flex-col gap-2">
 			{#each errors as item (item.id)}<div
-					in:fly={{ y: 8, duration: ms }}
-					out:fade={{ duration: ms }}
-					animate:flip={{ duration: ms }}
+					in:fly={{ y: motion.distance(12), duration: 180 }}
+					out:fade={{ duration: 120 }}
+					animate:flip={{ duration: motion.duration(180) }}
 				>
 					{@render card(item)}
 				</div>{/each}
 		</div>
 		<div aria-live="polite" aria-atomic="false" class="flex flex-col gap-2">
 			{#each successes as item (item.id)}<div
-					in:fly={{ y: 8, duration: ms }}
-					out:fade={{ duration: ms }}
-					animate:flip={{ duration: ms }}
+					in:fly={{ y: motion.distance(12), duration: 180 }}
+					out:fade={{ duration: 120 }}
+					animate:flip={{ duration: motion.duration(180) }}
 				>
 					{@render card(item)}
 				</div>{/each}
