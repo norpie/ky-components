@@ -205,3 +205,22 @@ export interface Stat {
 /** Where a page's data stands, as `LoadState` draws it. */
 export type LoadPhase =
 	'loading' | 'ready' | 'failed' | 'missing' | 'forbidden' | 'signed-out' | 'limited';
+
+export interface PaletteItem {
+	id: string;
+	label: string;
+	/** Muted text at the end of the row. */
+	detail?: string;
+	/** Makes the row a link. */
+	href?: string;
+	icon?: Component<IconProps>;
+	disabled?: boolean;
+}
+
+export interface PaletteGroup<I extends PaletteItem = PaletteItem> {
+	/** The group's heading, unique among the groups. */
+	label: string;
+	items: readonly I[];
+	/** A line under the items, such as "Searching…" or what went wrong. */
+	note?: string;
+}

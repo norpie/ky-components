@@ -1071,6 +1071,32 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'command-palette',
+		name: 'CommandPalette',
+		group: 'Forms',
+		summary:
+			'A dialog to jump or search from, opened by `shortcut` (`mod+k`) or by binding `open`. The app fills `groups` for `query` and does the matching. Arrows, Home, End and Enter work from the input. An item with `href` is a link. On a phone it takes the whole screen.',
+		components: ['CommandPalette'],
+		api: ['PaletteItem', 'PaletteGroup'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Pages and actions',
+				note: '"Pin this page" returns false from `onselect`, so the palette stays open. Ctrl or Command opens a link in a new tab.'
+			},
+			{
+				file: 'Search',
+				title: 'Results from a server',
+				note: '`createSearch` asks, `loading` shows that it is, and a group\'s `note` says what is still coming. The second group answers later than the first. Type "fail".'
+			},
+			{
+				file: 'Panel',
+				title: 'Its own rows and panel',
+				note: '`row` draws each result, and `children` takes the place of the list for the next step.'
+			}
+		]
+	},
+	{
 		slug: 'stat-row',
 		name: 'StatRow',
 		group: 'Data',

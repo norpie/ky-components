@@ -6,6 +6,7 @@ export { default as Button } from './Button.svelte';
 export { default as Checkbox } from './Checkbox.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as Combobox } from './Combobox.svelte';
+export { default as CommandPalette } from './CommandPalette.svelte';
 export { default as ConfirmDialog } from './ConfirmDialog.svelte';
 export { default as CopyField } from './CopyField.svelte';
 export { default as DescriptionList } from './DescriptionList.svelte';
@@ -111,6 +112,8 @@ export type {
 	DescriptionItem,
 	IconProps,
 	LoadPhase,
+	PaletteGroup,
+	PaletteItem,
 	RecordEntry,
 	RecordItem,
 	SegmentedItem,
