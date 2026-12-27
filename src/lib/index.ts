@@ -41,6 +41,7 @@ export { default as RadioGroup } from './RadioGroup.svelte';
 export { default as RecordList } from './RecordList.svelte';
 export { default as RowItem } from './RowItem.svelte';
 export { default as RowList } from './RowList.svelte';
+export { default as SavedMark } from './SavedMark.svelte';
 export { default as Section } from './Section.svelte';
 export {
 	/** @deprecated Import it from 'ky-components/ky'. */

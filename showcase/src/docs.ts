@@ -1182,6 +1182,15 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'saved-mark',
+		name: 'SavedMark',
+		group: 'Feedback',
+		summary:
+			'A passing "Saved" beside a control that saves at once. It is a check and the word for two seconds, only the check on a phone, and a screen reader announces it.',
+		components: ['SavedMark'],
+		examples: [{ file: 'Toggle', title: 'Beside a checkbox', note: 'The save is simulated.' }]
+	},
+	{
 		slug: 'skeleton',
 		name: 'Skeleton',
 		group: 'Feedback',
