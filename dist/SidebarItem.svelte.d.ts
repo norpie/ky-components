@@ -1,0 +1,21 @@
+import type { Component } from 'svelte';
+import type { IconProps, SidebarCountTone, SidebarTone } from './types.js';
+interface Props {
+    label: string;
+    icon?: Component<IconProps>;
+    /** Renders a link; without it, a button. */
+    href?: string;
+    active?: boolean;
+    tone?: SidebarTone;
+    /** Accessible name where it differs from the visible label. In the rail the label is used. */
+    'aria-label'?: string;
+    /** Tooltip text in the rail, where it differs from the label. */
+    tooltip?: string;
+    /** Shown when above zero. */
+    count?: number;
+    countTone?: SidebarCountTone;
+    onclick?: (event: MouseEvent) => void;
+}
+declare const SidebarItem: Component<Props, {}, "">;
+type SidebarItem = ReturnType<typeof SidebarItem>;
+export default SidebarItem;
