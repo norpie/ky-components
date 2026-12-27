@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Button, IconButton } from 'ky-components';
-	import { GearIcon } from 'phosphor-svelte';
+	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 </script>
 
 <div class="flex flex-wrap items-center gap-6">

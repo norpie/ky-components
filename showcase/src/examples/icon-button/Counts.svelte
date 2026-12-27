@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { IconButton } from 'ky-components';
-	import { BellIcon, ChatIcon, EnvelopeIcon, FlagIcon, TrayIcon } from 'phosphor-svelte';
+	import BellIcon from 'phosphor-svelte/lib/BellIcon';
+	import ChatIcon from 'phosphor-svelte/lib/ChatIcon';
+	import EnvelopeIcon from 'phosphor-svelte/lib/EnvelopeIcon';
+	import FlagIcon from 'phosphor-svelte/lib/FlagIcon';
+	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
 </script>
 
 <div class="flex flex-col gap-4">

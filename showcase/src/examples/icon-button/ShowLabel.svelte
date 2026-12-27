@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { IconButton } from 'ky-components';
-	import { BellIcon, GearIcon, HouseIcon } from 'phosphor-svelte';
+	import BellIcon from 'phosphor-svelte/lib/BellIcon';
+	import GearIcon from 'phosphor-svelte/lib/GearIcon';
+	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
 </script>
 
 <div class="flex w-48 flex-col gap-1">

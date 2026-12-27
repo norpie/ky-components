@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Button } from 'ky-components';
-	import { TrashIcon } from 'phosphor-svelte';
+	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 
 	let saving = $state(false);
 	let checking = $state(false);
@@ -22,7 +22,7 @@
 	<Button size="sm" busy>Refresh</Button>
 	<Button variant="danger" busy>Delete</Button>
 	<Button variant="danger-solid" class="gap-2" busy>
-		<TrashIcon size={16} />
+		<TrashIcon weight="light" size={16} aria-hidden="true" />
 		Delete
 	</Button>
 </div>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { IconButton } from 'ky-components';
-	import { SidebarSimpleIcon } from 'phosphor-svelte';
+	import SidebarSimpleIcon from 'phosphor-svelte/lib/SidebarSimpleIcon';
 
 	let expanded = $state(false);
 </script>
