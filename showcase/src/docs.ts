@@ -1949,6 +1949,19 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'up-next',
+		name: 'UpNext',
+		group: 'Media',
+		summary:
+			'What plays after this, with the seconds left and buttons to start it now or to stay. The host counts. Needs no live region around it: it announces its title once. Import it from `ky-components/media`.',
+		components: ['UpNext'],
+		api: ['CoverShape'],
+		examples: [
+			{ file: 'Counting', title: 'Counting down' },
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',

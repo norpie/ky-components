@@ -9,4 +9,5 @@ export { default as VolumeControl } from './VolumeControl.svelte';
 export { default as SeekBar } from './SeekBar.svelte';
 export { default as ChapterList } from './ChapterList.svelte';
 export { default as QueueRow } from './QueueRow.svelte';
+export { default as UpNext } from './UpNext.svelte';
 export type { Chapter, CoverShape, JumpMark, SeekImages } from './types.js';
