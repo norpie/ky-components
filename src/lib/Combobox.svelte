@@ -494,7 +494,7 @@
 				</Combobox.Trigger>
 			{/if}
 		{/if}
-		<span class="sr-only" role="status">{isOpen ? status : ''}</span>
+		<span class="sr-only top-0 left-0" role="status">{isOpen ? status : ''}</span>
 		{#if ownInput}
 			<input
 				bind:value={() => current, (next) => (value = next)}

@@ -56,7 +56,10 @@
      label so it stays out of the control's name. -->
 <div class={cn('relative grid min-w-0 gap-1.5 text-sm text-ink', className)}>
 	<label class="contents">
-		<span id={labelId} class={hideLabel ? 'sr-only' : 'min-w-0 font-medium wrap-anywhere'}>
+		<span
+			id={labelId}
+			class={hideLabel ? 'sr-only top-0 left-0' : 'min-w-0 font-medium wrap-anywhere'}
+		>
 			{label}{#if required}<span aria-hidden="true" class="text-red">&nbsp;*</span>{/if}
 		</span>
 		{#if hint}

@@ -104,7 +104,7 @@
 		<DropdownMenu.Group class="grid gap-0.5 in-data-sheet:gap-0">
 			<!-- The sheet is headed by the label, and the heading still names the group there. -->
 			<DropdownMenu.GroupHeading
-				class="px-3 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase in-data-sheet:sr-only"
+				class="top-0 left-0 px-3 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase in-data-sheet:sr-only"
 			>
 				{label}
 			</DropdownMenu.GroupHeading>

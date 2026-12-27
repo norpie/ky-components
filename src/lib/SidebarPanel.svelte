@@ -55,7 +55,7 @@
 			{@const keys = rowKeys(group.links.map(({ href }) => ({ value: href })))}
 			<div class={cn(rail && index > 0 && 'border-t border-line pt-2')}>
 				{#if group.label}
-					<div id="{id}-{index}" class={cn(rail && 'sr-only')}>
+					<div id="{id}-{index}" class={cn(rail && 'sr-only top-0 left-0')}>
 						<Eyebrow class="px-2 pb-1">{group.label}</Eyebrow>
 					</div>
 				{/if}

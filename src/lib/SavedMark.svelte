@@ -34,7 +34,7 @@
 			out:fade={{ duration: saved ? 240 : 0 }}
 		>
 			<span class="flex" aria-hidden="true"><CheckIcon size={14} weight="light" /></span>
-			<span class="max-md:sr-only">{text}</span>
+			<span class="top-0 left-0 max-md:sr-only">{text}</span>
 		</span>
 	{/if}
 </span>

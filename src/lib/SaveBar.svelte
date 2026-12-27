@@ -99,7 +99,7 @@ On a phone it is fixed to the window's bottom edge. In Chrome before 129, Firefo
 Safari 18.3 and earlier, a container such as `Page` holds it, so it shows at the end of the page.
 -->
 
-<span role="status" class="sr-only">{announced}</span>
+<span role="status" class="sr-only top-0 left-0">{announced}</span>
 {#if shown}
 	<!-- On a phone the bar is docked to the window, and this keeps its height in the page so that
 	     the page's end can be scrolled clear of it. -->

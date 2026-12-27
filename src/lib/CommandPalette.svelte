@@ -268,7 +268,7 @@
 			onkeydown={afterMove}
 			preventScroll
 		>
-			<Dialog.Title class="sr-only">{label}</Dialog.Title>
+			<Dialog.Title class="sr-only top-0 left-0">{label}</Dialog.Title>
 			<Command.Root
 				{label}
 				bind:value={() => highlighted, highlight}
@@ -358,7 +358,7 @@
 						{#if nothing}
 							<p class="px-3.25 py-3 text-sm text-ink-muted">{empty}</p>
 						{/if}
-						<span class="sr-only">{notes}</span>
+						<span class="sr-only top-0 left-0">{notes}</span>
 					</div>
 				{/if}
 			</Command.Root>

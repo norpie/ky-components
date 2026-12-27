@@ -69,7 +69,7 @@
 						menuOpen ? 'block' : 'hidden md:block'
 					)}
 				/>
-				<main id="main" class="min-w-0 flex-1 overflow-y-auto">
+				<main id="main" class="relative min-w-0 flex-1 overflow-y-auto">
 					<div class="mx-auto flex max-w-6xl gap-10 px-6 py-8">
 						<article bind:this={article} class="mx-auto max-w-4xl min-w-0 flex-1">
 							{#if router.path === '/'}

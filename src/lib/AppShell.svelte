@@ -69,7 +69,7 @@
 		<a
 			href="#main"
 			onclick={skip}
-			class="sr-only rounded-control border border-line bg-surface-raised px-3 py-1.5 text-sm text-ink shadow-panel focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-80"
+			class="sr-only top-0 left-0 rounded-control border border-line bg-surface-raised px-3 py-1.5 text-sm text-ink shadow-panel focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-80"
 		>
 			{skipLabel}
 		</a>
@@ -115,7 +115,7 @@
 				bind:this={main}
 				id="main"
 				tabindex="-1"
-				class="min-w-0 flex-1 scroll-pb-[calc(var(--bottom-bar-height,0px)+1rem)] overflow-y-auto outline-none"
+				class="relative min-w-0 flex-1 scroll-pb-[calc(var(--bottom-bar-height,0px)+1rem)] overflow-y-auto outline-none"
 			>
 				{@render children()}
 			</main>

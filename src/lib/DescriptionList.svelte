@@ -33,7 +33,7 @@
 			{:else}
 				<dd class="text-ink-muted sm:col-span-2">
 					<span aria-hidden="true">–</span>
-					<span class="sr-only">{emptyText}</span>
+					<span class="sr-only top-0 left-0">{emptyText}</span>
 				</dd>
 			{/if}
 		</div>

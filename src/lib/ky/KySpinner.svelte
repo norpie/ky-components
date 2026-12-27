@@ -132,7 +132,7 @@
 			<path d={stemPath} transform="rotate({angle} {cx} {cy})" />
 		{/if}
 	</svg>
-	<span role="status" class="sr-only">{loading ? label : ''}</span>
+	<span role="status" class="sr-only top-0 left-0">{loading ? label : ''}</span>
 </span>
 
 <style>

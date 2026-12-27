@@ -92,5 +92,5 @@
 		keepTooltipOnClick
 		onclick={copy}
 	/>
-	<span class="sr-only" role="status">{message ?? ''}</span>
+	<span class="sr-only top-0 left-0" role="status">{message ?? ''}</span>
 </div>

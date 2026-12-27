@@ -33,7 +33,7 @@
 <Table bleed tableLabel="Items" class="mt-3">
 	<thead>
 		<tr>
-			<Th><span class="sr-only">Select</span></Th>
+			<Th><span class="sr-only top-0 left-0">Select</span></Th>
 			<Th>Item</Th>
 			<Th align="right">7 days</Th>
 			<Th align="right">Buy</Th>

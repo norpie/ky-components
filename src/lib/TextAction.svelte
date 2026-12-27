@@ -78,5 +78,5 @@
 
 <!-- No space between the two: it would show after an action inside a sentence. -->
 {@render button()}{#if busy !== undefined}
-	<span role="status" class="sr-only">{busy ? busyText : ''}</span>
+	<span role="status" class="sr-only top-0 left-0">{busy ? busyText : ''}</span>
 {/if}

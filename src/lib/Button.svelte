@@ -218,5 +218,5 @@
 		{@render spinner()}{@render children()}
 	</button>
 {/if}{#if busy !== undefined}
-	<span role="status" class="sr-only">{busy ? busyText : ''}</span>
+	<span role="status" class="sr-only top-0 left-0">{busy ? busyText : ''}</span>
 {/if}

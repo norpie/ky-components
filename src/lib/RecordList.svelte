@@ -82,7 +82,7 @@
 					{:else if entry.value === null || entry.value === undefined}
 						<dd class="m-0 text-sm text-ink-muted">
 							<span aria-hidden="true">–</span>
-							<span class="sr-only">{emptyText}</span>
+							<span class="sr-only top-0 left-0">{emptyText}</span>
 						</dd>
 					{:else}
 						<dd
