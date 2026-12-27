@@ -20,7 +20,8 @@ Releases are git tags that include the built files; the package isn't on npm. In
 
 Then run `npm install` or `pnpm install`. Nothing is built on install. `svelte`, `tailwindcss` and
 `bits-ui` are peer dependencies, so the app and the library share one copy of each; list
-`bits-ui` in your own `package.json` if you import from it.
+`bits-ui` in your own `package.json` if you import from it. With TypeScript, keep `skipLibCheck` on, as
+the Svelte templates do: bits-ui's type files don't pass without it.
 
 Import the stylesheet after Tailwind:
 
