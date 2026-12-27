@@ -114,9 +114,9 @@ gradient made from it. It is decoration, so the title has to be written beside i
 	{#if missing}
 		<span
 			class={cn(
-				'absolute inset-0 flex flex-col justify-end p-[9cqw] @max-[5rem]:hidden',
+				'absolute inset-0 flex flex-col justify-end p-[9cqw] pb-[max(9cqw,var(--cover-foot,0px))] @max-[5rem]:hidden',
 				// The corners of a circle are cut off.
-				round && 'items-center justify-center p-[17cqw] text-center'
+				round && 'items-center justify-center p-[17cqw] pb-[17cqw] text-center'
 			)}
 		>
 			<span

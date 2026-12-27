@@ -1772,6 +1772,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'media-card',
+		name: 'MediaCard',
+		group: 'Media',
+		summary:
+			'A `Cover` with a title, a line or two under it and marks on the picture: progress, a tick, a count, a badge. The whole card is one link; a `menu` beside the title stays outside it. It has no width of its own. Import it from `ky-components/media`.',
+		components: ['MediaCard'],
+		examples: [
+			{ file: 'Cards', title: 'Cards', fill: true },
+			{
+				file: 'Marks',
+				title: 'Marks',
+				fill: true,
+				note: 'Every mark reads on a white picture. A screen reader hears them after the title and the lines under it.'
+			},
+			{
+				file: 'Menu',
+				title: 'With a menu',
+				note: 'These cards act through `onclick` instead of linking.'
+			}
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',
