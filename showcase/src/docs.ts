@@ -1355,6 +1355,33 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'donut',
+		name: 'Donut',
+		group: 'Charts',
+		summary:
+			'Parts of a whole as a ring, with something in the middle. A slice can be a link, and `hovered` can light the same one in a legend beside it. `class` sets its size. Import it from `ky-components/charts`.',
+		components: ['Donut'],
+		api: ['Slice'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'With a legend',
+				note: 'Point at the ring or at a name. The ring takes the size its `class` gives it.'
+			},
+			{
+				file: 'Links',
+				fill: true,
+				title: 'Slices that are links'
+			},
+			{
+				file: 'Edge',
+				fill: true,
+				title: 'One slice, none and a tiny one'
+			}
+		]
+	},
+	{
 		slug: 'chart-tip',
 		name: 'ChartTip',
 		group: 'Charts',
