@@ -6,7 +6,7 @@
 	import Skeleton from './Skeleton.svelte';
 	import type { LoadPhase } from './types.js';
 
-	type Message = 'failed' | 'missing' | 'forbidden' | 'signed-out';
+	type Message = 'failed' | 'missing' | 'forbidden' | 'signed-out' | 'limited';
 
 	interface Props {
 		/** Where the host's fetch stands. The host does the fetching. */
@@ -20,7 +20,7 @@
 		refreshing?: boolean;
 		/** The placeholder for a first load. Defaults to three lines of text. */
 		loading?: Snippet;
-		/** Shows a Try again button under the `failed` message. */
+		/** Shows a Try again button under the `failed` and `limited` messages. */
 		onretry?: () => void;
 		/** The action under the `signed-out` message, such as a link to the sign-in page. */
 		signIn?: Snippet;
@@ -50,13 +50,15 @@
 		failed: 'Could not load this',
 		missing: 'Not found',
 		forbidden: 'Not permitted',
-		'signed-out': 'Sign in to see this'
+		'signed-out': 'Sign in to see this',
+		limited: 'Too many requests'
 	};
 	const defaultTexts: Record<Message, string> = {
 		failed: 'Something went wrong while loading. Try again in a moment.',
 		missing: 'Nothing exists at this address.',
 		forbidden: 'This account may not open this page.',
-		'signed-out': 'Sign in to open this page.'
+		'signed-out': 'Sign in to open this page.',
+		limited: 'Try again in a moment.'
 	};
 </script>
 
@@ -65,7 +67,7 @@
 {/snippet}
 
 {#snippet action()}
-	{#if state === 'failed' && onretry}
+	{#if (state === 'failed' || state === 'limited') && onretry}
 		<Button onclick={onretry}>Try again</Button>
 	{:else if state === 'signed-out' && signIn}
 		{@render signIn()}
@@ -96,7 +98,8 @@
 		class={className}
 		title={titles?.[state] ?? defaultTitles[state]}
 		{as}
-		action={(state === 'failed' && onretry) || (state === 'signed-out' && signIn)
+		action={((state === 'failed' || state === 'limited') && onretry) ||
+		(state === 'signed-out' && signIn)
 			? action
 			: undefined}
 	>

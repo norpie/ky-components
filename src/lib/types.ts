@@ -203,4 +203,5 @@ export interface Stat {
 }
 
 /** Where a page's data stands, as `LoadState` draws it. */
-export type LoadPhase = 'loading' | 'ready' | 'failed' | 'missing' | 'forbidden' | 'signed-out';
+export type LoadPhase =
+	'loading' | 'ready' | 'failed' | 'missing' | 'forbidden' | 'signed-out' | 'limited';
