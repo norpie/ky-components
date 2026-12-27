@@ -34,6 +34,15 @@
 		open?: boolean;
 		/** Which edge of the trigger the menu lines up with. */
 		align?: 'start' | 'center' | 'end';
+		/**
+		 * On a phone and a touch screen the menu is a sheet at the bottom of the window, headed by the
+		 * account's name.
+		 */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 		/** Of the trigger. */
 		class?: string;
 		contentClass?: string;
@@ -50,6 +59,9 @@
 		themeIcons,
 		open = $bindable(),
 		align = 'end',
+		sheet,
+		history,
+		closeLabel,
 		class: className,
 		contentClass
 	}: Props = $props();
@@ -89,18 +101,29 @@
 	{/if}
 {/snippet}
 
-<Menu bind:open trigger={shown} label={accessibleName} {align} class={className} {contentClass}>
+<Menu
+	bind:open
+	trigger={shown}
+	label={accessibleName}
+	title={account ?? undefined}
+	{align}
+	{sheet}
+	{history}
+	{closeLabel}
+	class={className}
+	{contentClass}
+>
 	{#if account && (trigger || Icon)}
 		<!-- `w-0 min-w-full` keeps a long name from widening the menu. -->
 		<p
 			class={cn(
-				'w-0 min-w-full px-2 py-1.75 text-sm font-medium wrap-anywhere text-ink',
+				'w-0 min-w-full px-3 py-1.75 text-sm font-medium wrap-anywhere text-ink in-data-sheet:hidden',
 				!trigger && 'sm:hidden'
 			)}
 		>
 			{account}
 		</p>
-		<MenuSeparator class={trigger ? undefined : 'sm:hidden'} />
+		<MenuSeparator class={cn('in-data-sheet:hidden', !trigger && 'sm:hidden')} />
 	{/if}
 	<ThemeMenuGroup icons={themeIcons} />
 	{#if children}

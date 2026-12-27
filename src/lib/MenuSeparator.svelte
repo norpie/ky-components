@@ -5,4 +5,6 @@
 	let { class: className }: { class?: string } = $props();
 </script>
 
-<DropdownMenu.Separator class={cn('my-1 h-px bg-line', className)} />
+<DropdownMenu.Separator
+	class={cn('my-1 h-px bg-line in-data-sheet:-mx-2 in-data-sheet:my-2', className)}
+/>

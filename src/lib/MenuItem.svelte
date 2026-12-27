@@ -2,6 +2,7 @@
 	import { DropdownMenu } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
+	import { menuRow } from './MenuContent.svelte';
 
 	interface Props {
 		children: Snippet;
@@ -14,13 +15,7 @@
 
 	let { children, onSelect, href, disabled = false, class: className }: Props = $props();
 
-	const itemClass = $derived(
-		cn(
-			'flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.75 text-sm wrap-anywhere text-ink-muted outline-none',
-			'data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-highlighted:bg-accent-soft data-highlighted:text-ink',
-			className
-		)
-	);
+	const itemClass = $derived(cn(menuRow, className));
 </script>
 
 {#if href && !disabled}

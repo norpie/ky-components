@@ -26,9 +26,9 @@
 	{#each themes as choice (choice)}
 		{@const Icon = icons?.[choice]}
 		<MenuRadioItem value={choice}>
-			<span class="flex min-w-0 items-center gap-2">
+			<span class="flex min-w-0 items-center gap-3 in-data-sheet:gap-4">
 				{#if Icon}
-					<span class="shrink-0 text-ink-faint" aria-hidden="true">
+					<span class="shrink-0" aria-hidden="true">
 						<Icon size="1.15em" weight="light" />
 					</span>
 				{/if}

@@ -2,6 +2,7 @@
 	import { DropdownMenu } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
+	import MenuContent from './MenuContent.svelte';
 
 	interface Props {
 		/** What opens the menu. Rendered inside the trigger button. */
@@ -12,6 +13,20 @@
 		label?: string;
 		/** Which edge of the trigger the menu lines up with. */
 		align?: 'start' | 'center' | 'end';
+		/** The trigger's look. `ghost` has no border or fill until it is under the pointer or open. */
+		variant?: 'secondary' | 'ghost';
+		/** As wide as it is high, for a trigger that is only an icon. */
+		square?: boolean;
+		/** Names the thing the menu is for, at the top of the sheet. */
+		title?: string;
+		/** A muted line under the title. */
+		description?: string;
+		/** On a phone and a touch screen the menu is a sheet at the bottom of the window. */
+		sheet?: boolean;
+		/** Whether Back closes the sheet. */
+		history?: boolean;
+		/** Of the sheet's close button, which shows when it has the keyboard focus. */
+		closeLabel?: string;
 		class?: string;
 		contentClass?: string;
 	}
@@ -22,32 +37,50 @@
 		open = $bindable(),
 		label,
 		align = 'end',
+		variant = 'secondary',
+		square = false,
+		title,
+		description,
+		sheet = true,
+		history = true,
+		closeLabel,
 		class: className,
 		contentClass
 	}: Props = $props();
+
+	const isOpen = $derived(open ?? false);
+	let button = $state<HTMLElement | null>(null);
 </script>
 
-<DropdownMenu.Root bind:open={() => open ?? false, (next) => (open = next)}>
+<DropdownMenu.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<DropdownMenu.Trigger
+		bind:ref={button}
 		aria-label={label}
 		class={cn(
-			'inline-flex h-9 min-w-0 items-center gap-2 rounded-control border border-line bg-surface-raised px-2 text-sm text-ink',
-			'hover:border-line-strong',
+			'inline-flex h-[max(--spacing(9),var(--touch-size,0px))] min-w-(--touch-size,0px) items-center gap-2 rounded-control text-sm text-ink',
+			variant === 'secondary'
+				? 'border border-line bg-surface-raised hover:border-line-strong'
+				: 'bg-transparent hover:bg-surface-hover active:bg-surface-active data-[state=open]:bg-surface-hover',
+			square ? 'w-[max(--spacing(9),var(--touch-size,0px))] shrink-0 justify-center' : 'px-2',
 			className
 		)}
 	>
 		{@render trigger()}
 	</DropdownMenu.Trigger>
-	<DropdownMenu.Portal>
-		<DropdownMenu.Content
-			{align}
-			sideOffset={5}
-			class={cn(
-				'z-70 max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) min-w-48 overflow-y-auto rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel outline-none',
-				contentClass
-			)}
-		>
-			{@render children()}
-		</DropdownMenu.Content>
-	</DropdownMenu.Portal>
+	<MenuContent
+		open={isOpen}
+		onclose={() => (open = false)}
+		trigger={button}
+		{title}
+		{description}
+		{sheet}
+		{history}
+		{closeLabel}
+		{align}
+		sideOffset={5}
+		class="min-w-48"
+		{contentClass}
+	>
+		{@render children()}
+	</MenuContent>
 </DropdownMenu.Root>
