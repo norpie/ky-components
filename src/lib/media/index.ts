@@ -16,4 +16,5 @@ export { default as PlayerPill } from './PlayerPill.svelte';
 export { default as PlaceMenu } from './PlaceMenu.svelte';
 export { default as PlaceMenuGroup } from './PlaceMenuGroup.svelte';
 export { default as PlaceMenuItem } from './PlaceMenuItem.svelte';
-export type { Chapter, CoverShape, JumpMark, LyricLine, SeekImages } from './types.js';
+export { default as PlacePill } from './PlacePill.svelte';
+export type { Chapter, CoverShape, JumpMark, LyricLine, PillTab, SeekImages } from './types.js';

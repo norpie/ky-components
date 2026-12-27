@@ -1989,7 +1989,16 @@ export const docs: Doc[] = [
 		summary:
 			'Holds the pills that float at the bottom of the window, one over the other on a phone and side by side where there is room. They go while a `SaveBar` shows. Import it from `ky-components/media`.',
 		components: ['PillDock'],
-		examples: [{ file: 'Basic', title: 'Holding two pills', fill: true }]
+		examples: [
+			{ file: 'Basic', title: 'Holding two pills', fill: true },
+			{
+				file: 'Whole',
+				title: 'With a save bar',
+				fill: true,
+				page: true,
+				note: 'Change a field: the pills go while the `SaveBar` shows.'
+			}
+		]
 	},
 	{
 		slug: 'player-pill',
@@ -2021,6 +2030,23 @@ export const docs: Doc[] = [
 			'Everywhere there is to go, as links in groups: two columns where it is wide, one where it is narrow. It is made for the menu of a `PlacePill`. Import it from `ky-components/media`.',
 		components: ['PlaceMenu', 'PlaceMenuGroup', 'PlaceMenuItem'],
 		examples: [{ file: 'Places', title: 'Places in groups', fill: true }]
+	},
+	{
+		slug: 'place-pill',
+		name: 'PlacePill',
+		group: 'Media',
+		summary:
+			'The pill that names where the reader is, holds the tabs and search, and opens a menu. On a phone it is the tabs alone, or the place where there are none. Needs a `TooltipProvider`. Import it from `ky-components/media`.',
+		components: ['PlacePill'],
+		api: ['PillTab'],
+		examples: [
+			{
+				file: 'Stepping',
+				title: 'Tabs, a menu and stepping',
+				note: 'On a touch screen, swipe the pill sideways for the next place.'
+			},
+			{ file: 'Alone', title: 'Without tabs' }
+		]
 	},
 	{
 		slug: 'alert',

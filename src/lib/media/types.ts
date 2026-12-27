@@ -1,5 +1,20 @@
+import type { Component } from 'svelte';
+import type { IconProps } from '../types.js';
+
 /** The frame of a `Cover`: `portrait` is 2:3, `landscape` 16:9, `round` a circle. */
 export type CoverShape = 'portrait' | 'square' | 'landscape' | 'round';
+
+/** One tab of a `PlacePill`. */
+export interface PillTab {
+	label: string;
+	/** Drawn filled while current. */
+	icon: Component<IconProps>;
+	/** Where it goes. Without it the tab is a button that calls `onclick`. */
+	href?: string;
+	onclick?: (event: MouseEvent) => void;
+	/** The one that is open: marked `aria-current="page"`. */
+	current?: boolean;
+}
 
 /** One step of a `JumpBar`, such as a letter. */
 export interface JumpMark {
