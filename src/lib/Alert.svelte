@@ -1,4 +1,7 @@
 <script lang="ts">
+	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
+	import WarningIcon from 'phosphor-svelte/lib/WarningIcon';
+	import WarningOctagonIcon from 'phosphor-svelte/lib/WarningOctagonIcon';
 	import type { Snippet } from 'svelte';
 	import type { AriaRole, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
@@ -46,10 +49,15 @@
 		warning: 'border-amber/40 bg-amber-soft',
 		error: 'border-red/40 bg-red-soft'
 	};
-	const icons: Record<Tone, string> = {
+	const colours: Record<Tone, string> = {
 		info: 'text-ink-muted',
 		warning: 'text-amber',
 		error: 'text-red'
+	};
+	const icons = {
+		info: InfoIcon,
+		warning: WarningIcon,
+		error: WarningOctagonIcon
 	};
 	const labels: Record<Tone, string> = {
 		info: 'Information',
@@ -59,6 +67,7 @@
 </script>
 
 {#if !given || message}
+	{@const Icon = icons[tone]}
 	<div
 		{...attributes}
 		class={cn(
@@ -72,28 +81,11 @@
 			role={role ?? (tone === 'error' ? 'alert' : 'status')}
 			class="flex min-w-0 flex-1 basis-60 items-start gap-2.5"
 		>
-			<svg
-				class={cn('mt-px size-4.5 shrink-0', icons[tone])}
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				role="img"
+			<Icon
+				class={cn('mt-px size-4.5 shrink-0', colours[tone])}
+				weight="light"
 				aria-label={toneLabel ?? labels[tone]}
-			>
-				{#if tone === 'info'}
-					<circle cx="12" cy="12" r="9" />
-					<path d="M12 11v5.5M12 7.5v.3" />
-				{:else if tone === 'warning'}
-					<path d="M12 3.5 21.5 20h-19z" />
-					<path d="M12 10v4.5M12 17.2v.3" />
-				{:else}
-					<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z" />
-					<path d="M12 7.5v5.5M12 16.2v.3" />
-				{/if}
-			</svg>
+			/>
 			<div class="min-w-0 wrap-anywhere">
 				{#if title}<p class="font-medium">{title}</p>{/if}
 				{#if message}<div>{message}</div>{/if}

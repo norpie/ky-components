@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Tooltip } from 'bits-ui';
+	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
 	import { cn } from './cn.js';
 	import TooltipProvider from './TooltipProvider.svelte';
 	import type { Stat } from './types.js';
@@ -51,18 +52,7 @@
 									tapOpens = undefined;
 								}}
 							>
-								<svg
-									viewBox="0 0 16 16"
-									class="size-3.25 shrink-0"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.1"
-									aria-hidden="true"
-								>
-									<circle cx="8" cy="8" r="6.5" />
-									<path d="M8 7.25V11.25" stroke-linecap="round" />
-									<circle cx="8" cy="5" r="0.4" fill="currentColor" />
-								</svg>
+								<InfoIcon weight="light" class="size-3.25 shrink-0" aria-hidden="true" />
 							</Tooltip.Trigger>
 							<Tooltip.Portal>
 								<Tooltip.Content

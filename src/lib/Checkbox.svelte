@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Checkbox } from 'bits-ui';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import { fieldAria, getField, invalidLook } from './field.js';
@@ -82,17 +83,11 @@
 	>
 		{#snippet children({ checked })}
 			{#if checked}
-				<svg
-					viewBox="0 0 12 12"
-					class="size-3 stroke-on-accent group-disabled:stroke-ink-faint"
-					fill="none"
-					stroke-width="1.6"
-					stroke-linecap="round"
-					stroke-linejoin="round"
+				<CheckIcon
+					weight="bold"
+					class="size-3.5 text-on-accent group-disabled:text-ink-faint"
 					aria-hidden="true"
-				>
-					<path d="M2.5 6.25l2.5 2.5 4.5-5" />
-				</svg>
+				/>
 			{/if}
 		{/snippet}
 	</Checkbox.Root>

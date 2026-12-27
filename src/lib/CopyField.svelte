@@ -4,8 +4,8 @@
 	import { getField } from './field.js';
 	import IconButton from './IconButton.svelte';
 	import Input from './Input.svelte';
-	import CheckIcon from './CheckIcon.svelte';
-	import CopyIcon from './CopyIcon.svelte';
+	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
+	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
 
 	/**
 	 * A read-only value with a button that copies it. Needs a `TooltipProvider` above it,

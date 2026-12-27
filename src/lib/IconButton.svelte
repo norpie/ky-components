@@ -106,7 +106,7 @@
 </script>
 
 {#snippet content()}
-	<span class={cn('shrink-0', shown && !showLabel && 'relative')}>
+	<span aria-hidden="true" class={cn('shrink-0', shown && !showLabel && 'relative')}>
 		<Icon size={size === 'sm' ? 16 : 19} weight="light" />
 		{#if shown && !showLabel}
 			<span
