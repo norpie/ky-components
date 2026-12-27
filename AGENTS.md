@@ -121,6 +121,10 @@ floating layers, `rounded-full` on pills. `surface`, `rounded-soft` and the
 A button without a colour of its own is `surface-hover` under the pointer and `surface-active`
 while pressed; a disabled fill is `disabled` under `ink-faint`, never opacity.
 
+**Headings have four sizes.** A page title is 24px (`text-2xl`), a section's 18px (`text-lg`),
+an object's or panel's 16px (`text-base`) and a label 14px (`text-sm`), all semibold but the
+label. A dense dashboard may set its section titles in `sm`.
+
 **Each colour has one role.** The accent (`accent`, `accent-soft`), purple in the K/Y theme, is for
 primary actions and selection only: the primary Button, the active tab, a highlighted menu item.
 Selection drawn as text or an icon uses `accent-ink`, which the dark scheme makes lighter: dark

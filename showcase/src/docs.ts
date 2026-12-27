@@ -307,12 +307,13 @@ export const docs: Doc[] = [
 		components: ['Section'],
 		examples: [
 			{ file: 'Basic', fill: true, title: 'A heading and its content' },
+			{ file: 'Description', fill: true, title: 'With a description' },
 			{ file: 'Actions', fill: true, title: 'With actions', note: 'A caption or a button.' },
 			{
 				file: 'Sizes',
 				fill: true,
 				title: 'Sizes',
-				note: '`size` sets the text size and `as` the heading level. Neither follows the other.'
+				note: '`lg` is the default and `sm` is for dense dashboards. `as` sets the heading level; neither follows the other.'
 			}
 		]
 	},
