@@ -171,8 +171,6 @@
 		return cn(
 			base,
 			sizes[size],
-			isLink &&
-				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
 			look.rest,
 			busy
 				? waiting

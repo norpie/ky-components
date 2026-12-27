@@ -123,8 +123,9 @@ radii included. Text on the accent is white unless you set `--ky-on-accent`.
 properties, so they can also be changed on the root element at runtime.
 
 `base.css` has the rules for the whole page. A host may leave it out, but then needs its own
-`color-scheme`, which `light-dark()` reads, its own `data-theme` rules if it uses the theme switch, and a
-focus style for buttons, inputs and tabs.
+`color-scheme`, which `light-dark()` reads, its own `data-theme` rules if it uses the theme switch and its
+own handling of reduced motion. The components keep the browser's focus ring, so a host that wants the
+theme's draws it itself.
 
 ### Light and dark
 

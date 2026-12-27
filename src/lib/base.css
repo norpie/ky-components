@@ -1,6 +1,7 @@
 /*
  * Rules for the whole page, on the tokens in `tokens.css`. A host with its own may leave this
- * out, but then has to set `color-scheme`, which every `light-dark()` value needs.
+ * out, but then has to set `color-scheme`, which every `light-dark()` value needs. It keeps the
+ * browser's own focus ring unless it draws one, and has to see to reduced motion itself.
  */
 @layer base {
 	/* A stored choice narrows the scheme to a single value through `data-theme`, which is
@@ -25,10 +26,7 @@
 		color: var(--color-ink);
 	}
 
-	/* Control defaults belong with the controls. Input and Select set no font of their own,
-	   and the focus ring is the one thing every primitive here relies on and none of them
-	   draws — including `[role='tab']`, which bits-ui renders as a button in some variants
-	   and not in others. */
+	/* Control defaults belong with the controls. Input and Select set no font of their own. */
 	button,
 	input,
 	textarea,
@@ -41,11 +39,19 @@
 	button:disabled {
 		cursor: not-allowed;
 	}
-	button:focus-visible,
-	input:focus-visible,
-	textarea:focus-visible,
-	select:focus-visible,
-	[role='tab']:focus-visible {
+	/* The ring the components rely on. bits-ui renders `[role='tab']` as a button in some variants
+	   and not in others. `tabindex="-1"` is left out: a dialog or `<main>` that a script focuses
+	   must not get a ring. */
+	:is(
+		a,
+		button,
+		input,
+		textarea,
+		select,
+		summary,
+		[role='tab'],
+		[tabindex]:not([tabindex='-1'])
+	):focus-visible {
 		outline: 2px solid var(--color-focus);
 		outline-offset: 2px;
 	}

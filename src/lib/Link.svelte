@@ -26,7 +26,7 @@
 	class={cn(
 		'rounded-control wrap-anywhere',
 		tones[tone],
-		'underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+		'underline-offset-2 hover:underline',
 		className
 	)}
 >

@@ -76,12 +76,7 @@
 	// Off, but not by the native attribute that `disabled:` reads.
 	const off = $derived((isLink && disabled) || ariaDisabled === true || ariaDisabled === 'true');
 	const classes = $derived(
-		cn(
-			iconButtonClass({ active, showLabel, size, disabled: off }),
-			isLink &&
-				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
-			className
-		)
+		cn(iconButtonClass({ active, showLabel, size, disabled: off }), className)
 	);
 
 	const shown = $derived(count !== undefined && count > 0);
