@@ -76,7 +76,7 @@
 							class={cn(
 								'block py-0.5 text-xs text-ink-muted hover:text-ink',
 								heading.level === 3 ? 'pl-5' : 'pl-3',
-								active === heading.id && 'text-purple-ink hover:text-purple-ink'
+								active === heading.id && 'text-accent-ink hover:text-accent-ink'
 							)}
 						>
 							{heading.label}

@@ -23,14 +23,14 @@
 		Pages
 	</TextAction>
 	<a href="/" class="text-base font-semibold text-ink">
-		<span class="text-purple-ink">K/Y</span>
+		<span class="text-accent-ink">K/Y</span>
 		Components
 	</a>
 	<nav class="ml-auto flex items-center gap-4">
 		<a
 			href="/tokens"
 			class={router.path === '/tokens'
-				? 'text-sm text-purple-ink'
+				? 'text-sm text-accent-ink'
 				: 'text-sm text-ink-muted transition-colors hover:text-ink'}
 		>
 			Tokens

@@ -4,7 +4,7 @@
 	const dim = false;
 	const examples = [
 		cn('p-4', 'p-2'),
-		cn('text-ink-muted', dim && 'opacity-60', 'text-purple'),
+		cn('text-ink-muted', dim && 'opacity-60', 'text-accent'),
 		cn('text-2xs', 'text-ink-muted')
 	];
 </script>
