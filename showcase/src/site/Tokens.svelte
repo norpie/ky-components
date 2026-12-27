@@ -4,10 +4,6 @@
 	import { libraryTheme } from '../libraryTheme.svelte.js';
 	import Prose from './Prose.svelte';
 
-	// The swatches and samples use each token's own value rather than `var(--token)`: Tailwind
-	// emits a theme variable only when a utility uses it, so a token no component happens to
-	// use would otherwise render empty here.
-
 	const colors = tokens.filter((t) => t.kind === 'color');
 	const canvas = colors.find((t) => t.name === 'color-canvas');
 	const text = tokens.filter((t) => t.kind === 'text');

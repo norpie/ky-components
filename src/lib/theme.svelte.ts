@@ -38,7 +38,7 @@ let current = $state<Theme>(stored());
  * The member's colour scheme choice. There is one holder so that a theme menu and anything
  * else that follows the scheme, such as toasts, read the same value.
  *
- * The palette in `styles.css` resolves through `light-dark()`, so this sets `color-scheme`
+ * The palettes in `themes/` resolve through `light-dark()`, so this sets `color-scheme`
  * by way of `data-theme` and nothing else has to know that attribute's name.
  */
 export const theme = {

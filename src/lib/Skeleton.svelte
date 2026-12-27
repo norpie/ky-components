@@ -13,7 +13,7 @@
 
 <!-- `aria-hidden`, and never given a label: a reader should be told the region is busy by
      the `aria-busy` on whatever holds these, not read a bar per cell. The global
-     reduced-motion rule in styles.css settles the pulse. -->
+     reduced-motion rule in base.css settles the pulse. -->
 <span
 	class={cn('block h-[1em] w-full animate-pulse rounded-control bg-surface-strong', className)}
 	{style}

@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import 'ky-components/styles.css';
 
-/* styles.css's own @source matches the packaged .js; the site renders the .ts source. */
+/* tokens.css's own @source matches the packaged .js; the site renders the .ts source. */
 @source '../../src/lib/**/*.ts';
 
 /* The variables shiki's css-variables theme (highlightFiles in plugins.js) reads. */
