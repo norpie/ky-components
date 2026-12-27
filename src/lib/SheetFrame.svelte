@@ -30,6 +30,8 @@
 		layer: string;
 		/** False where bits-ui draws the overlay. */
 		scrim?: boolean;
+		/** Whether a press on the scrim closes it. */
+		dismissible?: boolean;
 	}
 
 	let {
@@ -45,24 +47,34 @@
 		closeLabel = 'Close',
 		bodyClass,
 		layer,
-		scrim = true
+		scrim = true,
+		dismissible = true
 	}: Props = $props();
 
 	const drag = dragToClose(() => onclose());
+
+	// The scrim closes the sheet, unless the press began before it was there. bits-ui's own press outside
+	// misses a quick tap, so what is drawn in here turns that off with `interactOutsideBehavior`.
+	let pressed = false;
+	function press() {
+		if (pressed && dismissible) onclose();
+		pressed = false;
+	}
+
+	let keyboard = $state(0);
 
 	// With the keyboard up on a phone held sideways, 85% of the window leaves no room for a row.
 	const sheetHeight =
 		'max(85dvh - var(--keyboard-height), min(16rem, 100dvh - var(--keyboard-height) - var(--spacing-safe-top)))';
 
 	/** Keeps the sheet above the phone's keyboard, which covers the page without resizing it. */
-	function aboveKeyboard(box: HTMLElement) {
+	function aboveKeyboard() {
 		const viewport = window.visualViewport;
 		if (!viewport) return;
 		const update = () => {
 			const covered = window.innerHeight - viewport.height - viewport.offsetTop;
 			// Pinch zoom shrinks the visual viewport too.
-			const height = viewport.scale > 1.01 || covered < 1 ? 0 : covered;
-			box.style.setProperty('--keyboard-height', `${height}px`);
+			keyboard = viewport.scale > 1.01 || covered < 1 ? 0 : covered;
 		};
 		update();
 		viewport.addEventListener('resize', update);
@@ -81,9 +93,12 @@
 {#if scrim}
 	<div
 		data-sheet-scrim
+		role="presentation"
+		onpointerdown={() => (pressed = true)}
+		onclick={press}
 		data-state={open ? 'open' : 'closed'}
 		class={cn(
-			'pointer-events-auto fixed inset-0 touch-none bg-scrim transition-opacity duration-slow ease-enter starting:opacity-0',
+			'pointer-events-auto fixed inset-0 bg-scrim transition-opacity duration-slow ease-enter starting:opacity-0',
 			'data-[state=closed]:opacity-0 data-[state=closed]:duration-base data-[state=closed]:ease-leave',
 			layer
 		)}
@@ -94,11 +109,12 @@
 	{...list && { id: undefined, role: undefined }}
 	{@attach drag}
 	{@attach aboveKeyboard}
+	style:--keyboard-height="{keyboard}px"
 	style:--sheet-height={sheetHeight}
 	data-sheet
 	class={cn(
 		'fixed inset-x-0 bottom-(--keyboard-height,0px) mx-auto flex max-h-(--sheet-height) w-full max-w-[40rem] flex-col',
-		'rounded-t-[1rem] border border-b-0 border-line-strong bg-surface-raised text-ink shadow-panel outline-none',
+		'rounded-t-[1rem] border-t border-line-strong bg-surface-raised text-ink shadow-panel outline-none sm:border-x',
 		'transition-[translate,opacity] duration-slow ease-enter data-[state=closed]:duration-base data-[state=closed]:ease-leave',
 		'motion-safe:data-[state=closed]:translate-y-full motion-safe:starting:translate-y-full',
 		'motion-reduce:transition-opacity motion-reduce:data-[state=closed]:opacity-0 motion-reduce:starting:opacity-0',

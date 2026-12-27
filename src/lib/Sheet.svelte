@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
 	import type { Snippet } from 'svelte';
-	import { ignoreToaster } from './dialog.js';
 	import { createOverlay } from './overlay.svelte.js';
 	import SheetFrame from './SheetFrame.svelte';
 
@@ -51,7 +50,7 @@
 		close: () => (open = false),
 		sheet: () => true,
 		history: () => useHistory && trapFocus,
-		always: true
+		backs: 'always'
 	});
 </script>
 
@@ -72,7 +71,7 @@
 			onOpenAutoFocus={(event) => {
 				if (!trapFocus) event.preventDefault();
 			}}
-			onInteractOutside={ignoreToaster}
+			interactOutsideBehavior="ignore"
 		>
 			{#snippet child({ props, open: shown })}
 				<SheetFrame
