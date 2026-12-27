@@ -34,3 +34,10 @@ export interface SeekImages {
 	/** How many pictures there are, where the last sheet isn't full. A later time shows the last. */
 	count?: number;
 }
+
+export interface LyricLine {
+	/** Empty for a break. */
+	text: string;
+	/** In seconds. Lines without one are plain text. */
+	start?: number;
+}

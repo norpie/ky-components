@@ -1915,7 +1915,14 @@ export const docs: Doc[] = [
 				title: 'A book at another speed',
 				note: 'With `rate` the time left is what it takes at that speed. `middle` goes between the clocks, and `buffered` can name the parts that are loaded.'
 			},
-			{ file: 'OnPicture', title: 'On a picture', fill: true }
+			{ file: 'OnPicture', title: 'On a picture', fill: true },
+			{
+				file: 'VideoPlayer',
+				title: 'The parts as a video player',
+				fill: true,
+				note: "The picture, the timer and what a button does are the example's own. Choose the Credits chapter for `UpNext`."
+			},
+			{ file: 'MusicPlayer', title: 'The parts as a music player', fill: true }
 		]
 	},
 	{
@@ -1958,6 +1965,20 @@ export const docs: Doc[] = [
 		api: ['CoverShape'],
 		examples: [
 			{ file: 'Counting', title: 'Counting down' },
+			{ file: 'OnPicture', title: 'On a picture', fill: true }
+		]
+	},
+	{
+		slug: 'synced-lyrics',
+		name: 'SyncedLyrics',
+		group: 'Media',
+		summary:
+			'The words of a song, following the playing where the lines have times. Scrolling stops the following until the reader goes back to the current line, by hand or with the button. Import it from `ky-components/media`.',
+		components: ['SyncedLyrics'],
+		api: ['LyricLine'],
+		examples: [
+			{ file: 'Synced', title: 'Following', fill: true },
+			{ file: 'Plain', title: 'Without times', fill: true },
 			{ file: 'OnPicture', title: 'On a picture', fill: true }
 		]
 	},
