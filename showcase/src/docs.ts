@@ -1983,6 +1983,15 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'pill-dock',
+		name: 'PillDock',
+		group: 'Media',
+		summary:
+			'Holds the pills that float at the bottom of the window, one over the other on a phone and side by side where there is room. They go while a `SaveBar` shows. Import it from `ky-components/media`.',
+		components: ['PillDock'],
+		examples: [{ file: 'Basic', title: 'Holding two pills', fill: true }]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',

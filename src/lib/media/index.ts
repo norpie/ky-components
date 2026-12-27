@@ -11,4 +11,5 @@ export { default as ChapterList } from './ChapterList.svelte';
 export { default as QueueRow } from './QueueRow.svelte';
 export { default as UpNext } from './UpNext.svelte';
 export { default as SyncedLyrics } from './SyncedLyrics.svelte';
+export { default as PillDock } from './PillDock.svelte';
 export type { Chapter, CoverShape, JumpMark, LyricLine, SeekImages } from './types.js';
