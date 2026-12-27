@@ -51,6 +51,7 @@ export {
 export { default as SegmentedControl } from './SegmentedControl.svelte';
 export { default as Select } from './Select.svelte';
 export { default as SettingRow } from './SettingRow.svelte';
+export { default as SettingsNav } from './SettingsNav.svelte';
 export { default as SettingsSection } from './SettingsSection.svelte';
 export { default as Sidebar } from './Sidebar.svelte';
 export { default as SidebarSwitcher } from './SidebarSwitcher.svelte';
@@ -99,6 +100,8 @@ export type {
 	RecordEntry,
 	RecordItem,
 	SegmentedItem,
+	SettingsGroup,
+	SettingsLink,
 	SidebarGroup,
 	Stat,
 	SidebarCountTone,

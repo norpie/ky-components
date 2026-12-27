@@ -147,6 +147,26 @@ export interface SidebarGroup {
 	links: SidebarLink[];
 }
 
+/** One page in a `SettingsNav` or a `SettingsLayout`. A `SidebarLink` fits it. */
+export interface SettingsLink {
+	/** Already resolved by the caller, as a `SidebarLink`'s is. */
+	href: string;
+	label: string;
+	icon?: Component<IconProps>;
+	/** The current page: marked `aria-current="page"`. */
+	active?: boolean;
+	/** A number, or a few words such as "1 warning". Zero draws nothing. */
+	count?: number | string;
+	/** `attention` for a count that asks for action. */
+	countTone?: SidebarCountTone;
+}
+
+export interface SettingsGroup {
+	/** Heading above the links. */
+	label?: string;
+	links: SettingsLink[];
+}
+
 /** One choice in a `SidebarSwitcher`, such as a workspace or an account. */
 export interface SwitcherEntry {
 	id: string;

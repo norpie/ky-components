@@ -651,6 +651,15 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'settings-nav',
+		name: 'SettingsNav',
+		group: 'Navigation',
+		summary:
+			"The pages of an app's settings, in groups and with counts. Where it is narrow it is a rail; wider, as on a phone, it is a list of tall rows.",
+		components: ['SettingsNav'],
+		examples: [{ file: 'Widths', fill: true, title: 'As a rail and as a list' }]
+	},
+	{
 		slug: 'pager',
 		name: 'Pager',
 		group: 'Navigation',
