@@ -112,7 +112,7 @@ Safari 18.3 and earlier, a container such as `Page` holds it, so it shows at the
 			bind:offsetHeight={height}
 			{@attach trackBottomBar}
 			role="region"
-			data-save-bar
+			data-save-bar={height ? '' : undefined}
 			aria-label={shortText}
 			onfocusin={remember}
 			out:fade={{ duration: 120 }}
