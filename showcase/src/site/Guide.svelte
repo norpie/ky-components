@@ -104,6 +104,10 @@
 			text: '`VirtualGrid`, which draws only what is near the view, with a `JumpBar` where the order is by letter or year. [See one](/examples/virtual-grid/Page).'
 		},
 		{
+			term: 'A picture over the whole window',
+			text: '`ImageViewer`, opened from a thumbnail: one picture or several, with zoom. [See one](/components/image-viewer).'
+		},
+		{
 			term: 'A player',
 			text: '`SeekBar`, `SkipButton` and `VolumeControl`, with `ChapterList`, `QueueRow`s or `SyncedLyrics` beside them. On a video or a picture they take `tone="overlay"`.'
 		},
