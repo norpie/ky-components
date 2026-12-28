@@ -8,7 +8,7 @@ export interface ViewerStage {
 	open: () => boolean;
 	index: () => number;
 	count: () => number;
-	/** False for an illustration, which leaves the wheel, Tab and a moving finger to the page. */
+	/** False for an illustration, which leaves the wheel and a moving finger to the page. */
 	modal: () => boolean;
 	go: (index: number) => void;
 	/** The pictures follow a finger sideways by `x`, or are let go with `null`. */
@@ -33,7 +33,6 @@ const ZOOM_STEP = 1.5;
 
 const CONTROL = 'button, a, input, select, textarea, [data-viewer-own]';
 const OPEN_POPUP = '[aria-haspopup][aria-expanded="true"]';
-const STOP = 'button:enabled, a[href], input:enabled, select:enabled, textarea:enabled, [tabindex]';
 
 type Mode = 'press' | 'pan' | 'swipe' | 'pull' | 'pinch' | 'none';
 
@@ -287,29 +286,9 @@ export function viewerGestures(stage: ViewerStage) {
 			view.settle();
 		}
 
-		// bits-ui keeps Tab inside a dialog, but no longer once a tooltip has opened in it.
-		function tab(event: KeyboardEvent) {
-			const stops = [...node.querySelectorAll<HTMLElement>(STOP)].filter(
-				(stop) => stop.tabIndex >= 0 && !stop.closest('[inert]') && stop.getClientRects().length > 0
-			);
-			const first = stops[0];
-			const last = stops[stops.length - 1];
-			const focused = document.activeElement;
-			let next: HTMLElement | undefined;
-			if (event.shiftKey && (focused === first || focused === node)) next = last;
-			else if (!event.shiftKey && focused === last) next = first;
-			if (!next) return;
-			event.preventDefault();
-			next.focus();
-		}
-
 		function keydown(event: KeyboardEvent) {
 			stage.showControls();
 			if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
-			if (event.key === 'Tab') {
-				if (stage.modal()) tab(event);
-				return;
-			}
 			if ((event.target as Element).closest('input, textarea, select, [contenteditable]')) return;
 			const view = stage.view();
 			const usable = view && !view.failed ? view : undefined;
