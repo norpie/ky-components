@@ -290,10 +290,9 @@
 	let showClear = $derived(clearable && current !== '' && !disabled && !readonly);
 </script>
 
-<!-- The hidden input's binding hears a reset by itself, but not every use has one. -->
 <svelte:document
 	onreset={(event) => {
-		if (hasHiddenInput || event.defaultPrevented) return;
+		if (event.defaultPrevented) return;
 		if ((event.target as Node).contains(box ?? null)) value = '';
 	}}
 />
