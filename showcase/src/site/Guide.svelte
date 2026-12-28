@@ -86,6 +86,29 @@
 		{ term: 'A long task', text: 'A page of its own, which has an address and survives a reload.' }
 	];
 
+	const media = [
+		{
+			term: 'A page to browse',
+			text: 'A `Shelf` of `MediaCard`s for each group, whose heading leads to all of it. [See one](/examples/shelf/Page).'
+		},
+		{
+			term: 'Everything of one kind',
+			text: '`VirtualGrid`, which draws only what is near the view, with a `JumpBar` where the order is by letter or year. [See one](/examples/virtual-grid/Page).'
+		},
+		{
+			term: 'A player',
+			text: '`SeekBar`, `SkipButton` and `VolumeControl`, with `ChapterList`, `QueueRow`s or `SyncedLyrics` beside them. On a video or a picture they take `tone="overlay"`.'
+		},
+		{
+			term: 'Moving around',
+			text: '`PillDock` at the bottom, with `PlacePill` for where you are and `PlayerPill` for what plays, in an app that has no sidebar. [See one](/examples/pill-dock/Whole).'
+		},
+		{
+			term: 'On a television',
+			text: '`TvScreen` with a `TvBar`, around the same parts. It enlarges them and moves the focus by the arrow keys. [See one](/examples/tv-screen/Library).'
+		}
+	];
+
 	const rules = [
 		{
 			term: '`ky/classes`',
@@ -197,6 +220,14 @@
 	</li>
 	<li>Look at 390 px in both colour schemes, and with the keyboard open in a form.</li>
 </ul>
+
+<h2 id="media" class={heading}>Films, series and music</h2>
+<p class={text}>
+	<Prose
+		text="These parts are in `ky-components/media`. They take values and callbacks and play nothing themselves, and their times are in seconds."
+	/>
+</p>
+<Pairs items={media} />
 
 <h2 id="lint" class={heading}>Lint rules</h2>
 <p class={text}>
