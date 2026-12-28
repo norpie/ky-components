@@ -59,7 +59,8 @@ gives its applications. Those run in the application's Node, so the file imports
 
 The core is `src/lib/index.ts`. A module is a folder in `src/lib/` with its own `index.ts`,
 imported as `ky-components/<folder>`: `charts` for figures over time or by category, `market` for
-trading, `media` for films, series and music, `ky` for K/Y's own services. To add one, make the
+trading, `media` for films, series and music, `mobile` for touch (`BottomNav`, `SplitView`,
+`PullToRefresh`, `SwipeRow`, `longPress`), `ky` for K/Y's own services. To add one, make the
 folder and add its entry to `exports` in `package.json`; the showcase, the type check's paths and
 `check-docs.js` find it by its `index.ts`.
 
@@ -220,6 +221,8 @@ shrink with a theme.
   press started.
 - **`--bottom-bar-height`** on the root element is how tall the bar at the window's bottom is, set by
   `bottomBar.ts`. Whatever sits or scrolls at the bottom reads it with a fallback of `0px`.
+- **A drag that shares its finger with scrolling** (a sheet, a pull, a swiped row) goes through
+  `trackDrag` in `src/lib/drag.ts`, which decides between the two. `data-no-drag` keeps it off an element.
 - **No comments among a tag's attributes.** Svelte 5.33, the oldest the package allows, can't read them,
   and the check here runs on a newer one.
 
