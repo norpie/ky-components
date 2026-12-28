@@ -118,9 +118,10 @@
 		'bottom-[calc(1rem+max(var(--bottom-bar-height,0px),var(--spacing-safe-bottom)))]',
 		'max-h-[calc(100dvh-2rem-max(var(--bottom-bar-height,0px),var(--spacing-safe-bottom))-var(--spacing-safe-top))]',
 		'touch:inset-x-0 touch:mx-auto touch:w-[min(40rem,calc(100vw-1rem))]',
-		// At the window's top while a sheet is open, whose title or buttons it would cover.
-		'touch:[:root:has([data-sheet][data-state=open])_&]:top-[calc(0.5rem+var(--spacing-safe-top))]',
-		'touch:[:root:has([data-sheet][data-state=open])_&]:bottom-auto',
+		// At the window's top while a sheet is open, whose title or buttons it would cover, unless a layer
+		// over the whole window hides that sheet and has its own buttons at the top.
+		'touch:[:root:has([data-sheet][data-state=open]):not(:has([data-full-window][data-state=open]))_&]:top-[calc(0.5rem+var(--spacing-safe-top))]',
+		'touch:[:root:has([data-sheet][data-state=open]):not(:has([data-full-window][data-state=open]))_&]:bottom-auto',
 		className
 	)}
 >

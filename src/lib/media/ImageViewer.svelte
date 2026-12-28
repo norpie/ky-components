@@ -243,6 +243,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 				{#snippet child({ props })}
 					<div
 						{...props}
+						data-full-window={trapFocus ? '' : undefined}
 						{@attach gestures}
 						bind:clientWidth={width}
 						bind:clientHeight={height}
