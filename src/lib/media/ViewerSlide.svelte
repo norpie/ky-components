@@ -180,6 +180,7 @@
 		)}
 	>
 		{#if caption}
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<div
 				data-viewer-own="caption"
 				bind:clientHeight={captionRoom}
