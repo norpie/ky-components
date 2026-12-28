@@ -943,6 +943,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'split-view',
+		name: 'SplitView',
+		group: 'Mobile',
+		summary:
+			"A list with what is open beside it, or one of the two at a time where the space is narrower than 44rem. It fills its parent, and each pane scrolls by itself. With one pane, the phone's or the browser's Back leaves the detail, and a mouse, a keyboard and a screen reader also have the back button above it. Opening is up to the app, so make each row a button or a link. Import it from `ky-components/mobile`.",
+		components: ['SplitView'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'A list and a letter',
+				fill: true,
+				note: 'Both panes where the example has 44rem, as in a wide window; one at a time where it is narrower.'
+			},
+			{
+				file: 'Screen',
+				title: 'A whole screen',
+				page: true,
+				note: 'In `AppShell` with a `BottomNav`, with a `PullToRefresh` in the list and a refresh button in the top bar.'
+			},
+			{
+				file: 'Routed',
+				title: 'Opened by the address',
+				page: true,
+				note: "The address says what is open. In SvelteKit, take `open` from `page.params`, have `onclose` call `goto` with the list's address and `{ reset: false }`, so that the focus returns to the row (in SvelteKit 2, `{ keepFocus: true, noScroll: true }`), and set `history={false}`, since the address already gives Back its step."
+			}
+		]
+	},
+	{
 		slug: 'field',
 		name: 'Field',
 		group: 'Forms',

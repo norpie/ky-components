@@ -15,6 +15,10 @@
 			text: '`<Page gap="tight">` with `PageHeader`, `Toolbar`, `Table` or `RowList`, and `Pager`. [See one](/examples/toolbar/Items).'
 		},
 		{
+			term: 'A list and what is open',
+			text: '`SplitView` from `ky-components/mobile`, which fills the main area. [See one](/examples/split-view/Screen).'
+		},
+		{
 			term: 'One record',
 			text: "`PageHeader` with the record's name as its title and its kind in the `Breadcrumb`, then `StatRow` or `DescriptionList`, then a `Section` for each part."
 		},
@@ -225,6 +229,11 @@
 	<li>
 		<Prose
 			text="`BottomNav` keeps two to five places at the bottom, within reach of a thumb. It is not drawn from `md` up, where the sidebar shows them all."
+		/>
+	</li>
+	<li>
+		<Prose
+			text="`SplitView` shows one of the list and the detail at a time, with a way back that the phone's Back also takes. Don't add one of your own."
 		/>
 	</li>
 	<li>Look at 390 px in both colour schemes, and with the keyboard open in a form.</li>
