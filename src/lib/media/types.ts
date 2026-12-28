@@ -64,3 +64,33 @@ export interface LyricLine {
 	/** In seconds. Lines without one are plain text. */
 	start?: number;
 }
+
+/** One picture of an `ImageViewer`. */
+export interface ViewerImage {
+	/** While it is empty the picture counts as loading. */
+	src: string;
+	alt: string;
+	name?: string;
+	caption?: string;
+	/** The address of a small one, shown until `src` is in. */
+	preview?: string;
+	/** In pixels, with `height`: gives the frame its size before anything has loaded. */
+	width?: number;
+	height?: number;
+}
+
+/** The words of an `ImageViewer`, English when left out. */
+export interface ViewerLabels {
+	close: string;
+	previous: string;
+	next: string;
+	zoomIn: string;
+	zoomOut: string;
+	/** The way back to the whole picture. */
+	whole: string;
+	loading: string;
+	failed: string;
+	retry: string;
+	/** Which picture of how many, such as "2 of 5". */
+	count: (n: number, total: number) => string;
+}

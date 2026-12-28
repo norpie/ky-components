@@ -2222,6 +2222,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'image-viewer',
+		name: 'ImageViewer',
+		group: 'Media',
+		summary:
+			'A picture over the whole window, or several with previous and next. Pinch, wheel, double press or `+` zoom, a swipe changes picture, and Back closes it. Import it from `ky-components/media`.',
+		components: ['ImageViewer'],
+		api: ['ViewerImage', 'ViewerLabels'],
+		examples: [
+			{
+				file: 'Open',
+				title: 'Open',
+				note: 'Shown open, as it looks once triggered.',
+				open: true,
+				openHeight: 'lg'
+			},
+			{ file: 'Gallery', title: 'From thumbnails' },
+			{ file: 'One', title: 'A single picture' },
+			{
+				file: 'Actions',
+				title: 'With actions',
+				note: 'The viewer saves nothing itself: what can be done with a picture is the caller’s.'
+			},
+			{ file: 'Shapes', title: 'Tall, wide, tiny and white' },
+			{ file: 'Loading', title: 'Loading and failing' },
+			{ file: 'Nested', title: 'From a modal and a sheet' }
+		]
+	},
+	{
 		slug: 'alert',
 		name: 'Alert',
 		group: 'Feedback',

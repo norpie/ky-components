@@ -19,6 +19,7 @@ export { default as PlaceMenuItem } from './PlaceMenuItem.svelte';
 export { default as PlacePill } from './PlacePill.svelte';
 export { default as TvScreen } from './TvScreen.svelte';
 export { default as TvBar } from './TvBar.svelte';
+export { default as ImageViewer } from './ImageViewer.svelte';
 export type {
 	Chapter,
 	CoverShape,
@@ -26,5 +27,7 @@ export type {
 	LyricLine,
 	PillTab,
 	SeekImages,
-	TvBarItem
+	TvBarItem,
+	ViewerImage,
+	ViewerLabels
 } from './types.js';
