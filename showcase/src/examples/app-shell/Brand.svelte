@@ -90,7 +90,7 @@
 		/>
 	{/snippet}
 	{#snippet account()}
-		<AccountMenu name="Ada Lindqvist">
+		<AccountMenu name="Ada Lindqvist" variant="icon">
 			<MenuItem>Sign out</MenuItem>
 		</AccountMenu>
 	{/snippet}

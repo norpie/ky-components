@@ -1,4 +1,5 @@
 <script lang="ts">
+	import UserIcon from 'phosphor-svelte/lib/UserIcon';
 	import type { Component, Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import Menu from './Menu.svelte';
@@ -17,6 +18,11 @@
 		label?: string;
 		/** Shown in the trigger while there is no name. An empty string shows none. */
 		signedOutText?: string;
+		/**
+		 * `icon` is the icon alone, with no border or fill until it is under the pointer: for a top
+		 * bar. The name then heads the menu at every width.
+		 */
+		variant?: 'button' | 'icon';
 		/**
 		 * Drawn before the name. With one, the name is hidden below the sm breakpoint and heads the
 		 * menu there instead.
@@ -53,7 +59,8 @@
 		loading = false,
 		label = 'Account',
 		signedOutText = 'Account',
-		icon: Icon,
+		variant = 'button',
+		icon,
 		trigger,
 		children,
 		themeIcons,
@@ -70,9 +77,12 @@
 	const accessibleName = $derived.by(() => {
 		if (loading) return `${label}: loading`;
 		if (account) return `${label}: ${account}`;
-		if (!trigger && signedOutText && signedOutText !== label) return `${label}: ${signedOutText}`;
+		if (!headed && signedOutText && signedOutText !== label) return `${label}: ${signedOutText}`;
 		return label;
 	});
+	const iconOnly = $derived(variant === 'icon' && !trigger);
+	const Icon = $derived(icon ?? (iconOnly ? UserIcon : undefined));
+	const headed = $derived(Boolean(trigger) || iconOnly);
 	// With an icon, the icon alone stands for the account on a phone.
 	const wide = $derived(Icon ? 'hidden sm:block' : undefined);
 </script>
@@ -80,6 +90,8 @@
 {#snippet shown()}
 	{#if trigger}
 		{@render trigger()}
+	{:else if iconOnly && Icon}
+		<Icon size="1.25em" weight="light" />
 	{:else}
 		{#if Icon}
 			<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
@@ -107,10 +119,12 @@
 	label={accessibleName}
 	title={account ?? undefined}
 	{align}
+	variant={iconOnly ? 'ghost' : 'secondary'}
+	square={iconOnly}
 	{sheet}
 	{history}
 	{closeLabel}
-	class={className}
+	class={cn(iconOnly && 'text-ink-muted hover:text-ink data-[state=open]:text-ink', className)}
 	{contentClass}
 >
 	{#if account && (trigger || Icon)}
@@ -118,12 +132,12 @@
 		<p
 			class={cn(
 				'w-0 min-w-full px-3 py-1.75 text-sm font-medium wrap-anywhere text-ink in-data-sheet:hidden',
-				!trigger && 'sm:hidden'
+				!headed && 'sm:hidden'
 			)}
 		>
 			{account}
 		</p>
-		<MenuSeparator class={cn('in-data-sheet:hidden', !trigger && 'sm:hidden')} />
+		<MenuSeparator class={cn('in-data-sheet:hidden', !headed && 'sm:hidden')} />
 	{/if}
 	<ThemeMenuGroup icons={themeIcons} />
 	{#if children}

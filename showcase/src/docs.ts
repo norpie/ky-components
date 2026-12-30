@@ -656,6 +656,11 @@ export const docs: Doc[] = [
 				file: 'CustomTrigger',
 				title: 'Own trigger',
 				note: '`trigger` replaces what the button shows, and `class` its shape.'
+			},
+			{
+				file: 'Icon',
+				title: 'The icon alone',
+				note: 'For the top bar of `AppShell`. The name heads the menu.'
 			}
 		]
 	},

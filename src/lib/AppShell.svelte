@@ -97,9 +97,10 @@
 			/>
 			<div class="flex min-w-0 flex-1 flex-col">
 				<!-- What a phone's notch covers is added around the bar's own height and padding. Its
-				     height is the corner cell's, so the line under both is one line. -->
+				     height is the corner cell's, so the line under both is one line. `--bar-gap` is the
+				     space above and below a control in the bar, and so the space to its right. -->
 				<header
-					class="flex h-[calc(--spacing(12)+var(--spacing-safe-top))] shrink-0 items-center gap-3 border-b border-line pt-safe-top pr-[calc(--spacing(4)+var(--spacing-safe-right))] pl-[calc(--spacing(4)+var(--spacing-safe-left))] md:pr-[max(--spacing(8),var(--spacing-safe-right))] md:pl-8"
+					class="flex h-[calc(--spacing(12)+var(--spacing-safe-top))] shrink-0 items-center gap-3 border-b border-line pt-safe-top pr-[calc(var(--bar-gap)+var(--spacing-safe-right))] pl-[calc(--spacing(4)+var(--spacing-safe-left))] [--bar-gap:calc((--spacing(12)-max(--spacing(9),var(--touch-size,0px)))/2)] md:pl-8"
 				>
 					<button
 						type="button"
