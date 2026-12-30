@@ -69,11 +69,8 @@
 	aria-labelledby={field?.labelledby}
 	aria-describedby={field?.describedby}
 	class={cn(
-		// The padding gives up the border's pixel, so the control is as high as a Button beside it.
-		'relative rounded-control border border-line-strong',
-		size === 'prominent'
-			? 'grid auto-cols-fr grid-flow-col gap-1 p-[calc(--spacing(0.75)-1px)]'
-			: 'inline-flex gap-0.5 p-[calc(--spacing(0.5)-1px)]',
+		'relative overflow-hidden rounded-control border border-line-strong',
+		size === 'prominent' ? 'grid auto-cols-fr grid-flow-col' : 'inline-flex',
 		className
 	)}
 >
@@ -87,7 +84,7 @@
 			data-marker
 			aria-hidden="true"
 			class={cn(
-				'pointer-events-none absolute top-0 left-0 rounded-[calc(var(--radius-control)-2px)] bg-surface-selected',
+				'pointer-events-none absolute top-0 left-0 bg-surface-selected',
 				marker.box.moving &&
 					'transition-[translate,width] duration-base ease-move motion-reduce:transition-none'
 			)}
@@ -102,20 +99,21 @@
 			value={key}
 			aria-label={Icon ? item.label : undefined}
 			class={cn(
-				// Above the marker, which comes before the items.
-				'relative min-h-[max(--spacing(8),var(--touch-size,0px))] rounded-[calc(var(--radius-control)-2px)] text-ink-muted transition-[color] hover:text-ink',
+				// Above the marker, which comes before the items. With the border the control is as high
+				// as a Button beside it, and the focus ring is inside, where the control doesn't cut it off.
+				'relative min-h-[max(calc(--spacing(9)-2px),var(--touch-size,0px))] border-line text-ink-muted transition-[color] not-first-of-type:border-l hover:text-ink focus-visible:-outline-offset-2',
 				!marker.box && 'data-[state=on]:bg-surface-selected',
-				toneOn[item.tone ?? (Icon ? 'accent' : 'neutral')],
+				toneOn[item.tone ?? 'neutral'],
 				size === 'prominent'
-					? 'px-3 py-0.5 text-base font-medium wrap-break-word'
+					? 'min-h-[max(calc(--spacing(10)-2px),var(--touch-size,0px))] px-3 py-0.5 text-base font-medium wrap-break-word'
 					: Icon
 						? 'grid w-[max(--spacing(9),var(--touch-size,0px))] place-items-center'
-						: 'px-2.25 py-0.5 text-sm',
+						: 'px-3 py-0.5 text-sm',
 				// As wide as a finger at least. A `min-width` would let a long label shrink below its words.
 				!Icon &&
 					(size === 'prominent'
-						? 'before:block before:w-[calc(var(--touch-size,0px)-2px)]'
-						: 'before:block before:w-[calc(var(--touch-size,0px)-2*--spacing(2.25)-2px)]')
+						? 'before:block before:w-[calc(var(--touch-size,0px)-2*--spacing(3)-1px)]'
+						: 'before:block before:w-[calc(var(--touch-size,0px)-2*--spacing(3)-1px)]')
 			)}
 		>
 			{#snippet child({ props })}
