@@ -142,9 +142,8 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 	     already. -->
 	<span role="status" class="sr-only top-0 left-0">{error}</span>
 	{#if percent !== undefined}
-		<!-- Inside the corners, which would cut off the start and the end. -->
-		<span aria-hidden="true" class="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-ink/15">
-			<span class="block h-full rounded-full bg-accent-ink" style:width="{percent}%"></span>
+		<span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-0.5 bg-ink/15">
+			<span class="block h-full bg-accent-ink" style:width="{percent}%"></span>
 		</span>
 	{/if}
 </section>
