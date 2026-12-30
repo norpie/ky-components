@@ -58,6 +58,7 @@
 
 	let loaded = $state(false);
 	let animate = $state(false);
+	let drawerScroll = $state(0);
 
 	createOverlay({
 		open: () => isOpen,
@@ -146,6 +147,7 @@
 					{label}
 					collapsed={false}
 					drawer={true}
+					bind:scrollTop={drawerScroll}
 					{corner}
 					{header}
 					{footer}
