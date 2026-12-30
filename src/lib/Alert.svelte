@@ -46,10 +46,10 @@
 	const { message, ...attributes } = $derived(rest);
 
 	const boxes: Record<Tone, string> = {
-		info: 'border-line-strong bg-neutral-soft',
-		success: 'border-green/40 bg-green-soft',
-		warning: 'border-amber/40 bg-amber-soft',
-		error: 'border-red/40 bg-red-soft'
+		info: 'border-line-strong',
+		success: 'border-green/50',
+		warning: 'border-amber/50',
+		error: 'border-red/50'
 	};
 	const colours: Record<Tone, string> = {
 		info: 'text-ink-muted',
