@@ -24,7 +24,8 @@
 	let { current, services, brand, sheet, history, closeLabel, class: className }: Props = $props();
 
 	let open = $state(false);
-	let currentService = $derived(services.find((service) => service.id === current));
+	let currentName = $derived(services.find((service) => service.id === current)?.name ?? current);
+	let name = $derived([brand, currentName].filter(Boolean).join(' '));
 
 	// Read only while the menu is open, which is always in the browser.
 	let entries = $derived(
@@ -40,7 +41,7 @@
 
 <Menu
 	bind:open
-	label="Switch service"
+	label="Switch service, {name}"
 	title="Switch service"
 	align="start"
 	caret={false}
@@ -56,7 +57,7 @@
 	{#snippet trigger()}
 		<span>
 			{#if brand}<span class="font-medium text-ink">{brand}</span>{/if}
-			{currentService?.name ?? current}
+			{currentName}
 		</span>
 		<CaretDownIcon size="1.1em" weight="light" class="shrink-0" aria-hidden="true" />
 	{/snippet}
