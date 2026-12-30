@@ -224,7 +224,7 @@ export const docs: Doc[] = [
 		name: 'AppShell',
 		group: 'Structure',
 		summary:
-			'The frame of an application: the sidebar over the whole height, and beside it a top bar with a breadcrumb and an account area, an optional banner and a main area that scrolls on its own. One line runs under the top bar and the corner, the cell above the sidebar that holds the wordmark or a switcher; another runs down the sidebar. A skip link comes first. Back closes the drawer, unless `history` is false.',
+			"The frame of an application: the sidebar over the whole height, and beside it a top bar with a breadcrumb and an account area, an optional banner and a main area that scrolls on its own. One line runs under the top bar and the corner, the cell above the sidebar that holds the wordmark or a switcher; another runs down the sidebar. A skip link comes first. Back closes the drawer, unless `history` is false. The window doesn't scroll, so SvelteKit doesn't reset or restore the scroll position; the README has the code for the root layout.",
 		components: ['AppShell'],
 		examples: [
 			{
@@ -397,7 +397,7 @@ export const docs: Doc[] = [
 		name: 'Modal',
 		group: 'Structure',
 		summary:
-			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes. On a phone or a touch screen it is a sheet at the bottom edge, unless `sheet` is false. The content scrolls under the title and above the `footer`. It puts space between its title or description and the content; a larger top margin on the first element replaces that space.',
+			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes. On a phone or a touch screen it is a sheet at the bottom edge, unless `sheet` is false. The content scrolls under the title and above the `footer`. It puts space between its title or description and the content; a larger top margin on the first element replaces that space. An `id` and `data-` attributes go on the dialog itself.',
 		components: ['Modal'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
@@ -444,7 +444,7 @@ export const docs: Doc[] = [
 		name: 'ConfirmDialog',
 		group: 'Structure',
 		summary:
-			'Asks before an action, on the bits-ui alert dialog. It runs the action itself: while that is under way neither Escape nor Cancel closes it, on success it closes, and on failure it stays open with the error. A click outside never closes it.',
+			'Asks before an action, on the bits-ui alert dialog. It runs the action itself: while that is under way neither Escape nor Cancel closes it, on success it closes, and on failure it stays open with the error. A click outside never closes it. An `id` and `data-` attributes go on the dialog itself.',
 		components: ['ConfirmDialog'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
@@ -2504,7 +2504,7 @@ export const docs: Doc[] = [
 		name: 'theme',
 		group: 'Helpers',
 		summary:
-			"The colour-scheme holder and the inline script that applies the stored choice before first paint. The switch in this site's header uses both.",
+			"The colour-scheme holder and the inline script that applies the stored choice before first paint. The switch in this site's header uses both. An app without server rendering also needs the `color-scheme` rules in its `<head>`, which are in the README, or a dark page starts out white.",
 		components: [],
 		api: ['theme', 'themes', 'themeBootScript', 'THEME_STORAGE_KEY', 'Theme'],
 		examples: [{ file: 'Basic', title: 'Reading and setting the scheme' }]

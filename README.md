@@ -14,13 +14,15 @@ Releases are git tags that include the built files; the package isn't on npm. In
 
 ```json
 "dependencies": {
+	"bits-ui": "^2.24.1",
 	"ky-components": "git+https://github.com/norpie/ky-components.git#v0.3.0"
 }
 ```
 
 Then run `npm install` or `pnpm install`. Nothing is built on install. `svelte`, `tailwindcss` and
-`bits-ui` are peer dependencies, so the app and the library share one copy of each; list
-`bits-ui` in your own `package.json` if you import from it. With TypeScript, keep `skipLibCheck` on, as
+`bits-ui` are peer dependencies, so the app and the library share one copy of each. List
+`bits-ui` in your own `package.json` even if you never import from it: SvelteKit's dev server compiles
+Svelte files only in the packages an app lists, and answers 500 without it. With TypeScript, keep `skipLibCheck` on, as
 the Svelte templates do: bits-ui's type files don't pass without it.
 
 Import the stylesheet after Tailwind:
@@ -118,6 +120,31 @@ The components draw their own icons with
 that shows an icon of yours takes any component that accepts `size` and `weight`, as those do. Import
 them one by one (`phosphor-svelte/lib/PlusIcon`), so that the build takes only the ones you use.
 
+## `AppShell` in SvelteKit
+
+`AppShell` scrolls its `main`, not the window, so SvelteKit neither starts a new page at its top nor
+returns to the old place on Back. The root layout has to do both:
+
+```svelte
+<script>
+	import { afterNavigate } from '$app/navigation';
+
+	const scroller = () => document.getElementById('main');
+
+	export const snapshot = {
+		capture: () => scroller()?.scrollTop ?? 0,
+		restore: (top) => scroller()?.scrollTo({ top, behavior: 'instant' })
+	};
+
+	afterNavigate(({ from, to, type }) => {
+		if (type === 'enter' || type === 'popstate') return;
+		if (from?.url.pathname !== to?.url.pathname) {
+			scroller()?.scrollTo({ top: 0, behavior: 'instant' });
+		}
+	});
+</script>
+```
+
 ## On a phone
 
 On a narrow window or a touch screen, `Menu`, `Select`, `Combobox`, `Popover` and `Modal` open as a sheet
@@ -196,6 +223,23 @@ Each colour can have a light and a dark value, and follows the system's setting 
 A stored choice has to be applied before the first paint, or the page flashes in the other scheme.
 `themeBootScript` is the script for that, as a string to put in an inline `<script>` in the page's
 `<head>`. In SvelteKit, `transformPageChunk` in `hooks.server.ts` can do it.
+
+In an app without server rendering the stylesheet can arrive with the scripts, and a dark page is white
+until then. Put the rules for `color-scheme` in the page's `<head>` as well:
+
+```html
+<style>
+	:root {
+		color-scheme: light dark;
+	}
+	:root[data-theme='light'] {
+		color-scheme: light;
+	}
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+	}
+</style>
+```
 
 ## Working on it
 

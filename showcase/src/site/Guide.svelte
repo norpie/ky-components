@@ -149,7 +149,7 @@
 <h2 id="screens" class={heading}>Screens</h2>
 <p class={text}>
 	<Prose
-		text="An app has one `AppShell` in its root layout. `Page` brings the padding, the width and the space between its parts, so a part needs no margin."
+		text="An app has one `AppShell` in its root layout. Its main area scrolls, not the window, so SvelteKit needs the README's few lines to keep the scroll position. `Page` brings the padding, the width and the space between its parts, so a part needs no margin."
 	/>
 </p>
 <Pairs items={screens} />
