@@ -69,7 +69,8 @@
 	aria-labelledby={field?.labelledby}
 	aria-describedby={field?.describedby}
 	class={cn(
-		'relative overflow-hidden rounded-control border border-line-strong',
+		// `overflow-hidden` would let a flex row shrink it below its words.
+		'relative overflow-clip rounded-control border border-line-strong',
 		size === 'prominent' ? 'grid auto-cols-fr grid-flow-col' : 'inline-flex',
 		className
 	)}
