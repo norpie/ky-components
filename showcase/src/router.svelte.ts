@@ -1,6 +1,7 @@
 import { SvelteURL } from 'svelte/reactivity';
 
 let path = $state(location.pathname);
+let hash = location.hash;
 
 export const router = {
 	get path(): string {
@@ -24,6 +25,7 @@ export function navigate(href: string, replace = false) {
 	if (replace) history.replaceState(null, '', url);
 	else history.pushState(null, '', url);
 	path = url.pathname;
+	hash = url.hash;
 	scrollTarget(url.hash);
 }
 
@@ -41,8 +43,11 @@ export function startRouter(): () => void {
 		navigate(url.pathname + url.search + url.hash);
 	};
 	const onPop = () => {
+		// The history entry of an overlay has the address of the page it opened on.
+		if (location.pathname === path && location.hash === hash) return;
 		path = location.pathname;
-		scrollTarget(location.hash);
+		hash = location.hash;
+		scrollTarget(hash);
 	};
 	document.addEventListener('click', onClick);
 	window.addEventListener('popstate', onPop);
