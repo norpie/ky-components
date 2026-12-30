@@ -77,7 +77,7 @@ export function parseProps(source) {
 			}
 		}
 	}
-	if (!propsDeclaration) return { error: 'no $props() declaration' };
+	if (!propsDeclaration) return { props: [], extends: [], doc: '' };
 	if (!propsDeclaration.type) return { error: '$props() has no type annotation' };
 
 	/** @type {ts.TypeElement[]} */

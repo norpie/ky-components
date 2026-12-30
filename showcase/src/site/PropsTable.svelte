@@ -12,6 +12,8 @@
 	<p class="text-sm text-red">No props found for {component}.</p>
 {:else if 'error' in entry}
 	<p class="text-sm text-red">Could not read the props of {component}: {entry.error}</p>
+{:else if entry.props.length === 0 && entry.extends.length === 0}
+	<p class="text-sm text-ink-muted">It takes no props.</p>
 {:else}
 	{#if entry.props.length > 0}
 		<!-- The columns are the same in every table on a page, and the table scrolls rather than
