@@ -83,6 +83,10 @@
 		{
 			term: 'Something will be lost',
 			text: '`confirm()` or `ConfirmDialog`, which name what is deleted and what is kept. The button that opens it is `variant="danger"`.'
+		},
+		{
+			term: 'A button waits for its dialog or its action',
+			text: '`busy`, which ignores presses and keeps the focus. A `disabled` button loses it, and closing the dialog then leaves the focus on nothing.'
 		}
 	];
 

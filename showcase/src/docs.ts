@@ -471,7 +471,7 @@ export const docs: Doc[] = [
 		name: 'confirm',
 		group: 'Structure',
 		summary:
-			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel.',
+			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel. It goes back to the button that asked, unless that is `disabled` by then: use `busy` there.',
 		components: ['ConfirmHost'],
 		api: ['confirm', 'ConfirmOptions'],
 		examples: [
