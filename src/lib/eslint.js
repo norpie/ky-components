@@ -92,6 +92,18 @@ const classes = {
 		}
 	},
 	create(context) {
+		/**
+		 * Whether a class is for a disabled state chosen in script, as in `disabled ? '…' : '…'`.
+		 * @param {any} node
+		 */
+		function forDisabled(node) {
+			const { parent } = node;
+			let test;
+			if (node.type === 'SvelteDirective') test = node.expression;
+			else if (parent?.type === 'ConditionalExpression') test = parent.test;
+			else if (parent?.type === 'LogicalExpression') test = parent.left;
+			return Boolean(test) && /disabled|enabled/i.test(context.sourceCode.getText(test));
+		}
 		/** @param {any} node @param {string} text */
 		function check(node, text) {
 			// One report per string, or a long class list repeats itself.
@@ -100,7 +112,8 @@ const classes = {
 				if (seen.has(token)) continue;
 				seen.add(token);
 				const problem = checkClass(token);
-				if (problem) context.report({ node, ...problem });
+				if (!problem || (problem.messageId === 'faint' && forDisabled(node))) continue;
+				context.report({ node, ...problem });
 			}
 		}
 		return /** @type {any} */ ({
