@@ -17,7 +17,7 @@
 		--ky-chrome: light-dark(#f6f6f6, #171717);
 		--ky-surface-raised: light-dark(#ffffff, #1e1e1e);
 		--ky-surface-strong: light-dark(#e6e6e6, #282828);
-		--ky-surface-selected: light-dark(#ffffff, #343434);
+		--ky-surface-selected: light-dark(#e6e6e6, #343434);
 		--ky-surface-hover: light-dark(#f0f0f0, #2c2c2c);
 		--ky-surface-active: light-dark(#dadada, #3d3d3d);
 

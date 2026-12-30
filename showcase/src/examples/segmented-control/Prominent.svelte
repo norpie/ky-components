@@ -8,4 +8,4 @@
 	let value = $state('buy');
 </script>
 
-<SegmentedControl {items} bind:value size="prominent" label="Side" class="max-w-72" />
+<SegmentedControl {items} bind:value size="prominent" label="Side" class="w-72" />

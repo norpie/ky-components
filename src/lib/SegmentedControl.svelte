@@ -25,9 +25,7 @@
 	let group = $state<HTMLElement | null>(null);
 	const marker = createMarker(() => group, '[data-state="on"]');
 
-	// The pressed fill is `surface-selected`, which exists for this: `surface-raised` on
-	// `surface-strong` is #1c1c1e on #242326 in the dark scheme, so which segment was pressed
-	// was close to unreadable. Tone colours the label on top of that fill.
+	// Tone colours the label on top of the pressed fill.
 	const toneOn: Record<NonNullable<SegmentedItem['tone']>, string> = {
 		neutral: 'data-[state=on]:text-ink',
 		accent: 'data-[state=on]:text-accent-ink',
@@ -71,10 +69,11 @@
 	aria-labelledby={field?.labelledby}
 	aria-describedby={field?.describedby}
 	class={cn(
-		'relative rounded-control bg-surface-strong',
+		// The padding gives up the border's pixel, so the control is as high as a Button beside it.
+		'relative rounded-control border border-line-strong',
 		size === 'prominent'
-			? 'grid auto-cols-fr grid-flow-col gap-1 p-0.75'
-			: 'inline-flex gap-0.5 p-0.5',
+			? 'grid auto-cols-fr grid-flow-col gap-1 p-[calc(--spacing(0.75)-1px)]'
+			: 'inline-flex gap-0.5 p-[calc(--spacing(0.5)-1px)]',
 		className
 	)}
 >
@@ -88,7 +87,7 @@
 			data-marker
 			aria-hidden="true"
 			class={cn(
-				'pointer-events-none absolute top-0 left-0 rounded-control border border-line-strong bg-surface-selected',
+				'pointer-events-none absolute top-0 left-0 rounded-[calc(var(--radius-control)-2px)] bg-surface-selected',
 				marker.box.moving &&
 					'transition-[translate,width] duration-base ease-move motion-reduce:transition-none'
 			)}
@@ -104,11 +103,11 @@
 			aria-label={Icon ? item.label : undefined}
 			class={cn(
 				// Above the marker, which comes before the items.
-				'relative min-h-[max(--spacing(8),var(--touch-size,0px))] rounded-control border border-transparent text-ink-muted transition-[color]',
-				!marker.box && 'data-[state=on]:border-line-strong data-[state=on]:bg-surface-selected',
+				'relative min-h-[max(--spacing(8),var(--touch-size,0px))] rounded-[calc(var(--radius-control)-2px)] text-ink-muted transition-[color] hover:text-ink',
+				!marker.box && 'data-[state=on]:bg-surface-selected',
 				toneOn[item.tone ?? (Icon ? 'accent' : 'neutral')],
 				size === 'prominent'
-					? 'py-0.5 text-base font-medium wrap-break-word'
+					? 'px-3 py-0.5 text-base font-medium wrap-break-word'
 					: Icon
 						? 'grid w-[max(--spacing(9),var(--touch-size,0px))] place-items-center'
 						: 'px-2.25 py-0.5 text-sm',
