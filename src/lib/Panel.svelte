@@ -21,6 +21,8 @@
 		as?: 'h1' | 'h2' | 'h3';
 		/** The title's text size. `sm` is for a panel inside a panel. */
 		size?: 'base' | 'sm';
+		/** Of the title, such as `font-mono` for the name of a machine. */
+		titleClass?: string;
 		/** Rendered opposite the title: a text action, a badge, a caption. */
 		action?: Snippet;
 		/**
@@ -46,6 +48,7 @@
 		titleId,
 		as = 'h2',
 		size = 'base',
+		titleClass,
 		action,
 		status,
 		footer,
@@ -93,7 +96,8 @@
 							class={cn(
 								'flex items-center gap-2 font-semibold wrap-anywhere text-ink',
 								eyebrow && 'mt-1',
-								size === 'sm' ? 'text-sm' : as === 'h1' ? 'text-2xl' : 'text-base'
+								size === 'sm' ? 'text-sm' : as === 'h1' ? 'text-2xl' : 'text-base',
+								titleClass
 							)}
 						>
 							<!-- Sized in em rather than the 19px the rail buttons use, so the icon grows with

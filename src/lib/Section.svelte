@@ -11,6 +11,8 @@
 		as?: 'h2' | 'h3' | 'h4';
 		/** The title's text size. `sm` is for a dense dashboard with many sections. */
 		size?: Size;
+		/** Of the title, such as `font-mono` for the name of a machine. */
+		titleClass?: string;
 		/** Muted text under the title. */
 		description?: string;
 		/**
@@ -27,6 +29,7 @@
 		title,
 		as = 'h2',
 		size = 'lg',
+		titleClass,
 		description,
 		titleId,
 		actions,
@@ -51,7 +54,11 @@
 	>
 		<!-- With a basis, a long description wraps beside the actions instead of pushing them under. -->
 		<div class={cn('min-w-0', description && 'flex-[1_1_14rem]')}>
-			<svelte:element this={as} id={titleId} class={cn('wrap-anywhere text-ink', sizes[size])}>
+			<svelte:element
+				this={as}
+				id={titleId}
+				class={cn('wrap-anywhere text-ink', sizes[size], titleClass)}
+			>
 				{title}
 			</svelte:element>
 			{#if description}
