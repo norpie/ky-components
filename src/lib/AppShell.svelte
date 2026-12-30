@@ -31,8 +31,9 @@
 		breadcrumb?: Snippet;
 		/**
 		 * At the right of the top bar: the place for the user's menu. It ends close to the window's
-		 * edge, as suits a button. Give text or a badge at its end `class="mr-2.5 md:mr-6.5"` to line it
-		 * up with a `Page`.
+		 * edge, as suits a button. `--bar-gap` is the space it leaves there, so text or a badge at its
+		 * end lines up with a `Page` under
+		 * `class="mr-[calc(--spacing(4)-var(--bar-gap))] md:mr-[calc(--spacing(8)-var(--bar-gap))]"`.
 		 */
 		account?: Snippet;
 		/** Under the top bar, over the main area's width, such as a notice. Nothing is drawn without it. */
