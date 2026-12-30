@@ -114,9 +114,7 @@ const classes = {
 			TemplateElement: (node) => check(node, node.value.cooked ?? ''),
 			/** @param {any} node */
 			SvelteDirective(node) {
-				if (node.kind === 'Class' && node.key.name.type === 'Identifier') {
-					check(node, node.key.name.name);
-				}
+				if (node.kind === 'Class') check(node, node.key.name.name);
 			}
 		});
 	}
