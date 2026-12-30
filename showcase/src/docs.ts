@@ -202,7 +202,7 @@ export const docs: Doc[] = [
 		name: 'Chip',
 		group: 'Actions',
 		summary:
-			'A round button for a filter or a quick choice. With `pressed` it is a toggle that says whether it is on.',
+			'A small button for a filter or a quick choice. With `pressed` it is a toggle that says whether it is on.',
 		components: ['Chip'],
 		examples: [
 			{
