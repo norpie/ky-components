@@ -56,6 +56,7 @@
 	function select(id: string) {
 		value = id;
 		onselect?.(id);
+		sidebar.close();
 	}
 </script>
 

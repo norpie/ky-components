@@ -20,7 +20,7 @@
 		class?: string;
 	}
 
-	let { href, name, children, class: className, ...rest }: Props = $props();
+	let { href, name, children, onclick, class: className, ...rest }: Props = $props();
 
 	const sidebar = getSidebar();
 	// The left edge is the one of the links' icons.
@@ -41,9 +41,20 @@
 {/snippet}
 
 {#if href}
-	<a aria-label={sidebar.rail ? name : undefined} {...rest} {href} class={cell}>
+	<a
+		aria-label={sidebar.rail ? name : undefined}
+		{...rest}
+		{href}
+		onclick={(event) => {
+			onclick?.(event);
+			sidebar.close();
+		}}
+		class={cell}
+	>
 		{@render content()}
 	</a>
 {:else}
-	<div {...rest as HTMLAttributes<HTMLElement>} class={cell}>{@render content()}</div>
+	<div {...{ ...rest, onclick } as HTMLAttributes<HTMLElement>} class={cell}>
+		{@render content()}
+	</div>
 {/if}

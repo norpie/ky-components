@@ -4,6 +4,7 @@
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import { cn } from './cn.js';
 	import { menuRow } from './MenuContent.svelte';
+	import { findSidebar } from './sidebar.js';
 
 	interface Props {
 		children: Snippet;
@@ -28,6 +29,8 @@
 		class: className
 	}: Props = $props();
 
+	const sidebar = findSidebar();
+
 	const itemClass = $derived(
 		cn(
 			menuRow,
@@ -51,7 +54,11 @@
 {#if href && !disabled}
 	<DropdownMenu.Item
 		aria-current={current || undefined}
-		onSelect={() => onSelect?.()}
+		onSelect={() => {
+			onSelect?.();
+			// A phone's drawer would stay open over the page that the link leads to.
+			sidebar?.close();
+		}}
 		class={itemClass}
 	>
 		{#snippet child({ props })}
