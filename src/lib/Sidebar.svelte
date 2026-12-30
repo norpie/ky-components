@@ -107,7 +107,7 @@
 <TooltipProvider>
 	<aside
 		class={cn(
-			'hidden shrink-0 flex-col overflow-hidden border-r border-line pl-safe-left md:flex',
+			'hidden shrink-0 flex-col overflow-hidden border-r border-line pb-safe-bottom pl-safe-left md:flex',
 			animate && 'transition-[width] duration-base ease-move motion-reduce:transition-none',
 			isCollapsed
 				? 'w-[calc(--spacing(14)+var(--spacing-safe-left))]'

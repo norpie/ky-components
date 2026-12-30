@@ -104,7 +104,8 @@
 				header={sidebarHeader}
 				footer={sidebarFooter}
 			/>
-			<div class="flex min-w-0 flex-1 flex-col">
+			<!-- From `md` the sidebar keeps clear of a notch on the left. -->
+			<div class="flex min-w-0 flex-1 flex-col md:[--spacing-safe-left:0px]">
 				<!-- What a phone's notch covers is added around the bar's own height and padding. Its
 				     height is the corner cell's, so the line under both is one line. `--bar-gap` is the
 				     space above and below a control in the bar, and so the space to its right. -->
