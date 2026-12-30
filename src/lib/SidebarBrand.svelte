@@ -7,7 +7,10 @@
 	interface Props extends Omit<HTMLAnchorAttributes, 'children'> {
 		/** Where the application starts. Without one it is not a link. */
 		href?: string;
-		/** The application's name, set after the mark. The rail leaves it out. */
+		/**
+		 * The application's name, set after the mark. The rail doesn't draw it, and has it as the
+		 * link's accessible name.
+		 */
 		name?: string;
 		/**
 		 * The mark, or without a `name` the whole wordmark. `rail` says there is room for the mark
@@ -38,7 +41,9 @@
 {/snippet}
 
 {#if href}
-	<a {...rest} {href} class={cell}>{@render content()}</a>
+	<a aria-label={sidebar.rail ? name : undefined} {...rest} {href} class={cell}>
+		{@render content()}
+	</a>
 {:else}
 	<div class={cell}>{@render content()}</div>
 {/if}
