@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { IconButton } from 'ky-components';
+	import PauseIcon from 'phosphor-svelte/lib/PauseIcon';
+	import PlayIcon from 'phosphor-svelte/lib/PlayIcon';
 	import { Equaliser } from 'ky-components/media';
 
 	let playing = $state(true);
@@ -11,5 +13,9 @@
 		Low Tide at Noon
 	</span>
 	<Equaliser {playing} class="size-7 text-ink" />
-	<Button size="sm" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</Button>
+	<IconButton
+		label={playing ? 'Pause' : 'Play'}
+		icon={playing ? PauseIcon : PlayIcon}
+		onclick={() => (playing = !playing)}
+	/>
 </div>

@@ -1,6 +1,8 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
-	import { SeekBar, type Chapter, type SeekImages } from 'ky-components/media';
+	import { IconButton } from 'ky-components';
+	import { SeekBar, SkipButton, type Chapter, type SeekImages } from 'ky-components/media';
+	import PauseIcon from 'phosphor-svelte/lib/PauseIcon';
+	import PlayIcon from 'phosphor-svelte/lib/PlayIcon';
 	import { onDestroy } from 'svelte';
 
 	const duration = 754;
@@ -78,10 +80,14 @@
 		}}
 		oncancel={() => (last = 'The drag was taken away')}
 	/>
-	<div class="mt-2 flex flex-wrap items-center gap-3">
-		<Button size="sm" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</Button>
-		<Button size="sm" onclick={() => jump(-30)}>Back 30 s</Button>
-		<Button size="sm" onclick={() => jump(30)}>On 30 s</Button>
-		<p class="text-sm text-ink-muted" data-last>{last}</p>
+	<div class="mt-2 flex flex-wrap items-center gap-1">
+		<SkipButton size="sm" seconds={-30} onskip={jump} />
+		<IconButton
+			label={playing ? 'Pause' : 'Play'}
+			icon={playing ? PauseIcon : PlayIcon}
+			onclick={() => (playing = !playing)}
+		/>
+		<SkipButton size="sm" seconds={30} onskip={jump} />
+		<p class="ml-2 text-sm text-ink-muted" data-last>{last}</p>
 	</div>
 </div>

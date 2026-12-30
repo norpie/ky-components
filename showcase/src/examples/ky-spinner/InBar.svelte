@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { IconButton } from 'ky-components';
+	import ArrowClockwiseIcon from 'phosphor-svelte/lib/ArrowClockwiseIcon';
 	import { KySpinner } from 'ky-components/ky';
 
 	let loading = $state(false);
@@ -15,8 +16,14 @@
 	$effect(() => () => clearTimeout(timer));
 </script>
 
-<div class="flex items-center gap-2 border-b border-line px-4 py-3">
+<div class="flex items-center gap-2 border-b border-line py-1.5 pr-1.5 pl-4">
 	<KySpinner {loading} onsettled={() => (settled = true)} class="h-5" />
 	<span class="min-w-0 truncate text-base font-semibold">K/Y Exchange</span>
-	<Button size="sm" class="ml-auto" disabled={!settled} onclick={reload}>Reload</Button>
+	<IconButton
+		label="Reload"
+		icon={ArrowClockwiseIcon}
+		class="ml-auto"
+		disabled={!settled}
+		onclick={reload}
+	/>
 </div>

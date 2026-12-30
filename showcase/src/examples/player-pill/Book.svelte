@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { Switch } from 'ky-components';
 	import { PlayerPill, SkipButton } from 'ky-components/media';
 
 	let playing = $state(false);
@@ -28,7 +28,8 @@
 			/>
 		{/snippet}
 	</PlayerPill>
-	<Button size="sm" onclick={() => ((broken = !broken), (playing = false))}>
-		{broken ? 'Mend the file' : 'Break the file'}
-	</Button>
+	<Switch
+		bind:checked={() => broken, (next) => ((broken = next), (playing = false))}
+		label="The file is out of reach"
+	/>
 </div>

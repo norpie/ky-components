@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { Switch } from 'ky-components';
 	import { ChapterList, type Chapter } from 'ky-components/media';
 
 	const names = ['The mill', 'Spring water', 'A borrowed cart', 'Market day', 'The long field'];
@@ -31,7 +31,5 @@
 		onpick={(chapter) => (position = chapter.start)}
 		class="h-72 rounded-panel border border-line"
 	/>
-	<Button size="sm" class="self-start" onclick={() => (playing = !playing)}>
-		{playing ? 'Pause' : 'Play fast'}
-	</Button>
+	<Switch bind:checked={playing} label="Playing, at forty times the speed" />
 </div>

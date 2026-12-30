@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { TextAction } from 'ky-components';
 	import { MediaCard, VirtualGrid } from 'ky-components/media';
 
 	const firsts = ['Paper', 'Salt', 'Night', 'Copper', 'Quiet', 'Lantern', 'Winter', 'Harbour'];
@@ -9,10 +9,10 @@
 	let grid = $state<VirtualGrid>();
 </script>
 
-<div class="mb-3 flex flex-wrap items-center gap-3">
-	<Button size="sm" onclick={() => grid?.scrollToIndex(2500)}>Go to item 2,501</Button>
-	<Button size="sm" onclick={() => grid?.scrollToIndex(0)}>Back to the top</Button>
-	<p class="text-sm text-ink-muted tabular-nums">First in view: {first + 1} of 5,000</p>
+<div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+	<p class="mr-auto text-sm text-ink-muted tabular-nums">First in view: {first + 1} of 5,000</p>
+	<TextAction onclick={() => grid?.scrollToIndex(2500)}>Go to item 2,501</TextAction>
+	<TextAction onclick={() => grid?.scrollToIndex(0)}>Back to the top</TextAction>
 </div>
 <div class="h-120 overflow-y-auto">
 	<VirtualGrid

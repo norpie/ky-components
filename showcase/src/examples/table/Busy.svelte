@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Table, Td, type TableColumn } from 'ky-components';
+	import { Switch, Table, Td, type TableColumn } from 'ky-components';
 
 	const columns: TableColumn[] = [
 		{ key: 'name', label: 'Item' },
@@ -8,7 +8,7 @@
 	let busy = $state(true);
 </script>
 
-<Button class="mb-3" onclick={() => (busy = !busy)}>{busy ? 'Finish loading' : 'Reload'}</Button>
+<Switch bind:checked={busy} label="Loading" class="mb-3" />
 <Table {columns} {busy} resizable={false} label="Items">
 	<tbody>
 		<tr><Td class="text-ink">Steel bolts</Td><Td numeric>312</Td></tr>

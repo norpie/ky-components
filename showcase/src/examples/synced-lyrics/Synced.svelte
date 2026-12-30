@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { IconButton } from 'ky-components';
+	import PauseIcon from 'phosphor-svelte/lib/PauseIcon';
+	import PlayIcon from 'phosphor-svelte/lib/PlayIcon';
 	import { SyncedLyrics, type LyricLine } from 'ky-components/media';
 
 	const words = [
@@ -38,8 +40,12 @@
 		onseek={(start) => (position = start)}
 		class="h-80 rounded-panel border border-line"
 	/>
-	<div class="flex items-center gap-3">
-		<Button size="sm" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</Button>
+	<div class="flex items-center gap-2">
+		<IconButton
+			label={playing ? 'Pause' : 'Play'}
+			icon={playing ? PauseIcon : PlayIcon}
+			onclick={() => (playing = !playing)}
+		/>
 		<span class="text-sm text-ink-muted tabular-nums">{Math.floor(position)} s</span>
 	</div>
 </div>

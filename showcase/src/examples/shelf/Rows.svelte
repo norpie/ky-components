@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { TextAction } from 'ky-components';
 	import { MediaCard, Shelf } from 'ky-components/media';
 
 	const firsts = ['Paper', 'Salt', 'Night', 'Copper', 'Quiet', 'Lantern', 'Winter', 'Harbour'];
@@ -35,7 +35,9 @@
 		bind:position
 	>
 		{#snippet actions()}
-			<Button size="sm" onclick={() => (position = 0)} disabled={position < 1}>Rewind</Button>
+			<TextAction onclick={() => (position = 0)} disabled={position < 1}>
+				Back to the first
+			</TextAction>
 		{/snippet}
 		{#snippet item(i)}
 			<MediaCard title={film(i + 3).title} sub="{8 + (i % 5)} tracks" shape="square" href="#rows" />

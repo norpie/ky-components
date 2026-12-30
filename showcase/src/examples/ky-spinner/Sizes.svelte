@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from 'ky-components';
+	import { Switch } from 'ky-components';
 	import { KySpinner, Logo } from 'ky-components/ky';
 
 	// The padding holds the arms, which reach a third of the size past the box.
@@ -14,9 +14,7 @@
 </script>
 
 <div class="mx-auto flex max-w-md flex-col items-center gap-4">
-	<Button class="min-w-24" onclick={() => (loading = !loading)}>
-		{loading ? 'Stop' : 'Start'}
-	</Button>
+	<Switch bind:checked={loading} label="Loading" />
 	<div class="grid w-full grid-cols-[1fr_auto_1fr] items-center justify-items-center">
 		<span class="pb-2 font-mono text-xs text-ink-muted">Logo</span>
 		<span class="w-12"></span>
