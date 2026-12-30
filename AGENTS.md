@@ -140,7 +140,8 @@ purple read at 3.81:1 as text. The focus ring is `focus`; links and TextAction's
 Buy and Sell buttons are `green-fill` and `red-fill` and a warning button `amber-fill`, all under
 `on-fill`. A button that deletes is outlined in `red` (`variant="danger"`); only the one that
 confirms it is filled, `danger` under `on-danger` (`danger-solid`). `green` and `red` are the text
-colours, which in the dark scheme are too light to carry white. Every text pairing is at 4.5:1 or
+colours, which in the dark scheme are too light to carry white. `green-dot`, `red-dot` and `amber-dot` are for a
+small status dot beside a label, never for text. Every text pairing is at 4.5:1 or
 more on the surfaces it sits on, in both schemes; `ink-faint` is the deliberate exception, for
 disabled text only.
 

@@ -115,6 +115,11 @@
 	--color-green: var(--ky-green);
 	--color-red: var(--ky-red);
 	--color-amber: var(--ky-amber);
+	/* The same for a small dot beside a label. In the light scheme the text colours look nearly
+	   black at that size. These are at 3:1 on `canvas` and `chrome`, so they are not for text. */
+	--color-green-dot: var(--ky-green-dot, var(--color-green));
+	--color-red-dot: var(--ky-red-dot, var(--color-red));
+	--color-amber-dot: var(--ky-amber-dot, var(--color-amber));
 	/* Fills of the Buy and Sell buttons. Their text has to read at 4.5:1 even under
 	   `hover:brightness-110`, for which a dark scheme's `green` and `red` are too light. */
 	--color-green-fill: var(--ky-green-fill);

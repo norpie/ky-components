@@ -39,6 +39,9 @@
 		--ky-green: light-dark(#016543, #35b77e);
 		--ky-red: light-dark(#a3243c, #f7717f);
 		--ky-amber: light-dark(#734f00, #d9a441);
+		--ky-green-dot: light-dark(#14935a, #35b77e);
+		--ky-red-dot: light-dark(#d5354f, #f7717f);
+		--ky-amber-dot: light-dark(#c07f00, #d9a441);
 		--ky-green-fill: light-dark(#016543, #037b50);
 		--ky-green-fill-active: light-dark(#004a30, #02613f);
 		--ky-red-fill: light-dark(#a5253d, #be3d50);

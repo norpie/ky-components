@@ -54,8 +54,8 @@
 		{
 			title: 'Status',
 			description:
-				'Text colours for gain and loss (`green` and `red`) and for a warning (`amber`).',
-			match: (n) => ['green', 'red', 'amber'].includes(n)
+				'Text colours for gain and loss (`green` and `red`) and for a warning (`amber`). `green-dot`, `red-dot` and `amber-dot` are for a small dot beside a label, never for text.',
+			match: (n) => ['green', 'red', 'amber'].includes(n) || n.endsWith('-dot')
 		},
 		{
 			title: 'Fills',
