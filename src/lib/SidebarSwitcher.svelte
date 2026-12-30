@@ -66,7 +66,7 @@
 		aria-label={sidebar.rail ? (current ? `${label}: ${current.label}` : label) : undefined}
 		class={cn(
 			// It fills the corner cell, so the ring is drawn inside it.
-			'flex h-full w-full min-w-0 cursor-pointer items-center gap-2.5 text-left -outline-offset-2 hover:bg-surface-hover data-[state=open]:bg-surface-hover',
+			'flex h-full min-h-[max(--spacing(9),var(--touch-size,0px))] w-full min-w-0 cursor-pointer items-center gap-2.5 text-left -outline-offset-2 hover:bg-surface-hover data-[state=open]:bg-surface-hover',
 			sidebar.rail ? 'justify-center' : 'pr-3 pl-5'
 		)}
 	>
