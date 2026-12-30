@@ -57,7 +57,7 @@
 <Button onclick={() => (open = true)}>Open menu</Button>
 
 <Sidebar {groups} bind:open class="md:hidden">
-	{#snippet header()}
+	{#snippet corner()}
 		<SidebarSwitcher label="Workspaces" {entries} bind:value={workspace} />
 	{/snippet}
 </Sidebar>

@@ -12,13 +12,26 @@
 		label: string;
 		collapsed: boolean;
 		drawer: boolean;
+		corner?: Snippet;
+		cornerCell?: boolean;
 		header?: Snippet;
 		footer?: Snippet;
 		ontoggle: () => void;
 		onclose: () => void;
 	}
 
-	let { groups, label, collapsed, drawer, header, footer, ontoggle, onclose }: Props = $props();
+	let {
+		groups,
+		label,
+		collapsed,
+		drawer,
+		corner,
+		cornerCell = false,
+		header,
+		footer,
+		ontoggle,
+		onclose
+	}: Props = $props();
 
 	const rail = $derived(collapsed && !drawer);
 	const icons = $derived(groups.some((group) => group.links.some((link) => link.icon)));
@@ -43,13 +56,21 @@
 	});
 </script>
 
-{#if header}
-	<div class={cn('p-3', rail && 'touch:px-1.5')}>{@render header()}</div>
+{#if corner || (cornerCell && !drawer)}
+	<!-- The drawer has the notch's padding already. -->
+	<div
+		class={cn(
+			'flex shrink-0 border-b border-line',
+			drawer ? 'h-12' : 'h-[calc(--spacing(12)+var(--spacing-safe-top))] pt-safe-top'
+		)}
+	>
+		{@render corner?.()}
+	</div>
 {/if}
-<nav
-	aria-label={label}
-	class={cn('flex-1 overflow-y-auto p-3', header && 'pt-0', rail && 'touch:px-1.5')}
->
+{#if header && !rail}
+	<div class="p-3 pb-0">{@render header()}</div>
+{/if}
+<nav aria-label={label} class={cn('flex-1 overflow-y-auto p-3', rail && 'touch:px-1.5')}>
 	<div class={cn('flex flex-col', rail ? 'gap-2' : 'gap-5')}>
 		{#each visible as group, index (index)}
 			{@const keys = rowKeys(group.links.map(({ href }) => ({ value: href })))}

@@ -2,6 +2,7 @@
 	import { DropdownMenu } from 'bits-ui';
 	import CaretUpDownIcon from 'phosphor-svelte/lib/CaretUpDownIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
+	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import MenuContent from './MenuContent.svelte';
 	import MenuItem from './MenuItem.svelte';
@@ -19,6 +20,8 @@
 		 */
 		value?: string;
 		onselect?: (id: string) => void;
+		/** Drawn before the current entry in place of its icon, such as the application's mark. */
+		mark?: Snippet;
 		/** A last action under the entries, such as creating a new one. */
 		add?: { label: string; onselect: () => void };
 		open?: boolean;
@@ -35,6 +38,7 @@
 		entries,
 		value = $bindable(),
 		onselect,
+		mark,
 		add,
 		open = $bindable(),
 		sheet = true,
@@ -60,23 +64,26 @@
 		bind:ref={button}
 		aria-label={sidebar.rail ? (current ? `${label}: ${current.label}` : label) : undefined}
 		class={cn(
-			'flex min-h-[var(--touch-size,auto)] min-w-0 cursor-pointer items-center gap-2 rounded-control text-left hover:bg-surface-strong',
-			sidebar.rail ? 'mx-auto min-w-[var(--touch-size,auto)] justify-center p-0.5' : 'w-full p-1.5'
+			// It fills the corner cell, so the ring is drawn inside it.
+			'flex h-full w-full min-w-0 cursor-pointer items-center gap-2.5 text-left -outline-offset-2 hover:bg-surface-hover data-[state=open]:bg-surface-hover',
+			sidebar.rail ? 'justify-center' : 'pr-3 pl-5'
 		)}
 	>
 		<span
-			aria-hidden={current ? undefined : true}
-			class="flex size-8 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink"
+			aria-hidden={current && !mark ? undefined : true}
+			class="flex shrink-0 items-center justify-center text-ink"
 		>
-			{#if current}
+			{#if mark}
+				{@render mark()}
+			{:else if current}
 				{@const Icon = current.icon}
-				<Icon size={18} weight="light" />
+				<Icon size="1.15em" weight="light" />
 			{:else}
-				{initial(label)}
+				<span class="text-sm font-medium">{initial(label)}</span>
 			{/if}
 		</span>
 		{#if !sidebar.rail}
-			<span class="grid min-w-0 flex-1">
+			<span class="grid min-w-0 flex-1 leading-tight">
 				<span class="truncate text-sm font-medium text-ink">{current?.label ?? label}</span>
 				{#if current?.detail}
 					<span class="truncate text-xs text-ink-muted">{current.detail}</span>
@@ -96,9 +103,10 @@
 		side={sidebar.rail ? 'right' : 'bottom'}
 		align="start"
 		sideOffset={sidebar.rail ? 8 : 5}
+		alignOffset={sidebar.rail ? 0 : 8}
 		class={cn(
 			'wrap-anywhere',
-			sidebar.rail ? 'min-w-48' : 'min-w-(--bits-dropdown-menu-anchor-width)'
+			sidebar.rail ? 'min-w-48' : 'min-w-[calc(var(--bits-dropdown-menu-anchor-width)-1rem)]'
 		)}
 	>
 		<DropdownMenu.Group class="grid gap-0.5 in-data-sheet:gap-0">
@@ -112,10 +120,8 @@
 				{@const Icon = entry.icon}
 				{@const isCurrent = entry.id === current?.id}
 				<MenuItem onSelect={() => select(entry.id)} current={isCurrent} class="relative">
-					<span
-						class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink in-data-sheet:size-8"
-					>
-						<Icon size={14} weight="light" />
+					<span class="flex shrink-0 items-center justify-center">
+						<Icon size="1.15em" weight="light" />
 					</span>
 					<span class="min-w-0">{entry.label}</span>
 					{#if entry.shortcut}
@@ -129,10 +135,8 @@
 		{#if add}
 			<MenuSeparator />
 			<MenuItem onSelect={add.onselect} class="text-ink-muted">
-				<span
-					class="flex size-6 shrink-0 items-center justify-center rounded-control border border-line bg-surface-raised text-ink-muted in-data-sheet:size-8"
-				>
-					<PlusIcon size={14} weight="light" aria-hidden="true" />
+				<span class="flex shrink-0 items-center justify-center">
+					<PlusIcon size="1.15em" weight="light" aria-hidden="true" />
 				</span>
 				{add.label}
 			</MenuItem>

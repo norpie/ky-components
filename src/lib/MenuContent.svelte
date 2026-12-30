@@ -31,6 +31,7 @@
 		side?: 'top' | 'right' | 'bottom' | 'left';
 		align?: 'start' | 'center' | 'end';
 		sideOffset?: number;
+		alignOffset?: number;
 		/** Of the floating menu. */
 		class?: string;
 		/** The caller's class, which also goes on the sheet's body. */
@@ -50,6 +51,7 @@
 		side,
 		align,
 		sideOffset,
+		alignOffset,
 		class: className,
 		contentClass
 	}: Props = $props();
@@ -125,6 +127,7 @@
 			{side}
 			{align}
 			{sideOffset}
+			{alignOffset}
 			aria-labelledby={trigger?.id}
 			onCloseAutoFocus={returnFocus}
 			class={cn(

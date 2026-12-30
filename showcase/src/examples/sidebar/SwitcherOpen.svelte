@@ -56,7 +56,7 @@
 
 <div class="flex h-120 overflow-hidden rounded-panel border border-line">
 	<Sidebar {groups}>
-		{#snippet header()}
+		{#snippet corner()}
 			<SidebarSwitcher
 				label="Workspaces"
 				{entries}

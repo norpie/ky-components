@@ -17,15 +17,20 @@
 		storageKey?: string;
 		/** Accessible name of the navigation. */
 		label?: string;
-		/** Above the sidebar's links: the place for a `SidebarSwitcher`. */
+		/**
+		 * The cell where the sidebar meets the top bar: the place for a `SidebarBrand` or a
+		 * `SidebarSwitcher`. It fills the cell, and the drawer shows it too.
+		 */
+		corner?: Snippet;
+		/** Above the sidebar's links, under the corner, such as a search field. The rail leaves it out. */
 		sidebarHeader?: Snippet;
 		/** Below the sidebar's links: the place for a `SidebarToggle`. */
 		sidebarFooter?: Snippet;
-		/** In the top bar, after the menu button: the place for a `Breadcrumb`. */
+		/** At the left of the top bar, after the menu button: the place for a `Breadcrumb`. */
 		breadcrumb?: Snippet;
 		/** At the right of the top bar: the place for the user's menu. */
 		account?: Snippet;
-		/** Full width under the top bar, such as a notice. Nothing is drawn without it. */
+		/** Under the top bar, over the main area's width, such as a notice. Nothing is drawn without it. */
 		banner?: Snippet;
 		/** The page, in the scrolling main area. */
 		children: Snippet;
@@ -45,6 +50,7 @@
 		open = $bindable(),
 		storageKey,
 		label = 'Main',
+		corner,
 		sidebarHeader,
 		sidebarFooter,
 		breadcrumb,
@@ -76,34 +82,7 @@
 		>
 			{skipLabel}
 		</a>
-		<!-- What a phone's notch covers is added around the bar's own height and padding. -->
-		<header
-			class="flex h-[calc(--spacing(12)+var(--spacing-safe-top))] shrink-0 items-center gap-3 border-b border-line bg-chrome pt-safe-top pr-[calc(--spacing(4)+var(--spacing-safe-right))] pl-[calc(--spacing(4)+var(--spacing-safe-left))]"
-		>
-			<button
-				type="button"
-				aria-label={menuLabel}
-				aria-expanded={open ?? false}
-				onclick={() => (open = true)}
-				class={cn(
-					iconButtonClass({ size: 'md' }),
-					// The left margin keeps the icon in line with the page's edge. The right one leaves room for the focus ring.
-					'-mr-2 -ml-[calc((max(--spacing(9),var(--touch-size,0px))-1.25em)/2)] md:hidden'
-				)}
-			>
-				<ListIcon size="1.25em" weight="light" aria-hidden="true" />
-			</button>
-			<div class="min-w-0 flex-1">
-				{#if breadcrumb}{@render breadcrumb()}{/if}
-			</div>
-			{#if account}
-				<div class="flex shrink-0 items-center gap-3">{@render account()}</div>
-			{/if}
-		</header>
-		{#if banner}
-			<div class="shrink-0 [--spacing-safe-top:0px]">{@render banner()}</div>
-		{/if}
-		<div class="flex min-h-0 flex-1 [--spacing-safe-top:0px]">
+		<div class="flex min-h-0 flex-1">
 			<Sidebar
 				{groups}
 				bind:collapsed
@@ -111,17 +90,49 @@
 				{storageKey}
 				{label}
 				{history}
+				{corner}
+				cornerCell
 				header={sidebarHeader}
 				footer={sidebarFooter}
 			/>
-			<main
-				bind:this={main}
-				id="main"
-				tabindex="-1"
-				class="relative min-w-0 flex-1 scroll-pb-[calc(var(--bottom-bar-height,0px)+1rem)] overflow-y-auto outline-none"
-			>
-				{@render children()}
-			</main>
+			<div class="flex min-w-0 flex-1 flex-col">
+				<!-- What a phone's notch covers is added around the bar's own height and padding. Its
+				     height is the corner cell's, so the line under both is one line. -->
+				<header
+					class="flex h-[calc(--spacing(12)+var(--spacing-safe-top))] shrink-0 items-center gap-3 border-b border-line pt-safe-top pr-[calc(--spacing(4)+var(--spacing-safe-right))] pl-[calc(--spacing(4)+var(--spacing-safe-left))] md:pr-[max(--spacing(8),var(--spacing-safe-right))] md:pl-8"
+				>
+					<button
+						type="button"
+						aria-label={menuLabel}
+						aria-expanded={open ?? false}
+						onclick={() => (open = true)}
+						class={cn(
+							iconButtonClass({ size: 'md' }),
+							// The left margin keeps the icon in line with the page's edge. The right one leaves room for the focus ring.
+							'-mr-2 -ml-[calc((max(--spacing(9),var(--touch-size,0px))-1.25em)/2)] md:hidden'
+						)}
+					>
+						<ListIcon size="1.25em" weight="light" aria-hidden="true" />
+					</button>
+					<div class="min-w-0 flex-1">
+						{#if breadcrumb}{@render breadcrumb()}{/if}
+					</div>
+					{#if account}
+						<div class="flex shrink-0 items-center gap-3">{@render account()}</div>
+					{/if}
+				</header>
+				{#if banner}
+					<div class="shrink-0 [--spacing-safe-top:0px]">{@render banner()}</div>
+				{/if}
+				<main
+					bind:this={main}
+					id="main"
+					tabindex="-1"
+					class="relative min-w-0 flex-1 scroll-pb-[calc(var(--bottom-bar-height,0px)+1rem)] overflow-y-auto outline-none [--spacing-safe-top:0px]"
+				>
+					{@render children()}
+				</main>
+			</div>
 		</div>
 		{@render bottom?.()}
 	</div>

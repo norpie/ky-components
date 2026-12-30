@@ -23,7 +23,14 @@
 		storageKey?: string;
 		/** Accessible name of the navigation. */
 		label?: string;
-		/** Above the links: the place for a `SidebarSwitcher`. */
+		/**
+		 * A cell above everything else, as tall as `AppShell`'s top bar: the place for a
+		 * `SidebarBrand` or a `SidebarSwitcher`, which fill it.
+		 */
+		corner?: Snippet;
+		/** Keeps the cell's place in the sidebar when there is no `corner`. */
+		cornerCell?: boolean;
+		/** Above the links, under the corner, such as a search field. The rail leaves it out. */
 		header?: Snippet;
 		/** Below the links: the place for a `SidebarToggle`. */
 		footer?: Snippet;
@@ -38,6 +45,8 @@
 		open = $bindable(),
 		storageKey,
 		label = 'Main',
+		corner,
+		cornerCell = false,
 		header,
 		footer,
 		history: useHistory = true,
@@ -97,9 +106,11 @@
 <TooltipProvider>
 	<aside
 		class={cn(
-			'hidden shrink-0 flex-col overflow-hidden border-r border-line bg-chrome md:flex',
+			'hidden shrink-0 flex-col overflow-hidden border-r border-line pl-safe-left md:flex',
 			animate && 'transition-[width] duration-base ease-move motion-reduce:transition-none',
-			isCollapsed ? 'w-14' : 'w-56',
+			isCollapsed
+				? 'w-[calc(--spacing(14)+var(--spacing-safe-left))]'
+				: 'w-[calc(--spacing(56)+var(--spacing-safe-left))]',
 			className
 		)}
 	>
@@ -108,6 +119,8 @@
 			{label}
 			collapsed={isCollapsed}
 			drawer={false}
+			{corner}
+			{cornerCell}
 			{header}
 			{footer}
 			ontoggle={() => (collapsed = !isCollapsed)}
@@ -121,7 +134,7 @@
 				aria-label={label}
 				onInteractOutside={ignoreToaster}
 				class={cn(
-					'fixed inset-y-0 left-0 z-61 flex w-[calc(--spacing(64)+var(--spacing-safe-left))] max-w-[85vw] flex-col border-r border-line bg-chrome shadow-panel',
+					'fixed inset-y-0 left-0 z-61 flex w-[calc(--spacing(64)+var(--spacing-safe-left))] max-w-[85vw] flex-col border-r border-line bg-canvas shadow-panel',
 					'pt-safe-top pb-safe-bottom pl-safe-left',
 					'transition-[translate,opacity] duration-base ease-enter data-[state=closed]:duration-fast data-[state=closed]:ease-leave',
 					'motion-safe:data-[state=closed]:-translate-x-full motion-safe:starting:-translate-x-full',
@@ -133,6 +146,7 @@
 					{label}
 					collapsed={false}
 					drawer={true}
+					{corner}
 					{header}
 					{footer}
 					ontoggle={() => (collapsed = !isCollapsed)}

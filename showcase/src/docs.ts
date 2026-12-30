@@ -223,7 +223,7 @@ export const docs: Doc[] = [
 		name: 'AppShell',
 		group: 'Structure',
 		summary:
-			'The frame of an application: a top bar with the drawer button, a breadcrumb and an account area, an optional banner, the sidebar, and a main area that scrolls on its own. A skip link comes first. Back closes the drawer, unless `history` is false.',
+			'The frame of an application: the sidebar over the whole height, and beside it a top bar with a breadcrumb and an account area, an optional banner and a main area that scrolls on its own. One line runs under the top bar and the corner, the cell above the sidebar that holds the wordmark or a switcher; another runs down the sidebar. A skip link comes first. Back closes the drawer, unless `history` is false.',
 		components: ['AppShell'],
 		examples: [
 			{
@@ -232,7 +232,21 @@ export const docs: Doc[] = [
 				title: 'Sidebar, breadcrumb and account',
 				note: 'Below md the sidebar becomes a drawer, opened from the top bar.'
 			},
-			{ file: 'Banner', fill: true, title: 'With a banner' }
+			{ file: 'Banner', fill: true, title: 'With a banner' },
+			{
+				file: 'Brand',
+				fill: true,
+				page: true,
+				title: 'A wordmark in the corner',
+				note: 'For an application with nothing to switch between. The rail keeps the mark.'
+			},
+			{
+				file: 'Workspaces',
+				fill: true,
+				page: true,
+				title: 'A switcher in the corner',
+				note: "The mark stays and the current workspace takes the wordmark's place."
+			}
 		]
 	},
 	{
@@ -730,8 +744,8 @@ export const docs: Doc[] = [
 		name: 'Sidebar',
 		group: 'Navigation',
 		summary:
-			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A switcher and a collapse toggle go in its header and footer. Back closes the drawer, unless `history` is false.',
-		components: ['Sidebar', 'SidebarSwitcher', 'SidebarToggle'],
+			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A wordmark or a switcher goes in its corner, a search field in its header and a collapse toggle in its footer. Back closes the drawer, unless `history` is false.',
+		components: ['Sidebar', 'SidebarBrand', 'SidebarSwitcher', 'SidebarToggle'],
 		api: ['SidebarLink', 'SidebarGroup', 'SidebarTone', 'SidebarCountTone', 'SwitcherEntry'],
 		examples: [
 			{

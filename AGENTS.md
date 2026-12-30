@@ -115,8 +115,8 @@ they had already drifted. If something needs a dark value, it needs a token.
 hexes bypassing the tokens, and an available default palette is the same hole with a nicer
 spelling. Add a token instead: in `tokens.css`, and its values in both files in `themes/`.
 
-**Surfaces have an order.** The page is `canvas`; `chrome` (sidebars, code, read-only fields)
-is one step from it; previews and floating layers are `surface-raised` and controls you fill in
+**Surfaces have an order.** The page is `canvas`; `chrome` (code, read-only fields)
+is one step from it; `AppShell`'s sidebar and top bar stay on `canvas` and are set apart by lines; previews and floating layers are `surface-raised` and controls you fill in
 are `field`, the same colour unless a theme sets it apart, both with a 1px `line` border. A panel
 has that border and no fill: in dark, `surface-raised` controls would disappear on one filled with
 their own colour. In light, canvas and raised are both white, so the border is what separates a

@@ -46,7 +46,7 @@
 </script>
 
 <AppShell {groups} class="h-120 overflow-hidden rounded-panel border border-line">
-	{#snippet sidebarHeader()}
+	{#snippet corner()}
 		<SidebarSwitcher label="Workspaces" {entries} bind:value={workspace} />
 	{/snippet}
 	{#snippet sidebarFooter()}
