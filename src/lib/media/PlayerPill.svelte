@@ -120,7 +120,7 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 		<span class="min-w-0 flex-1">
 			<span class="block truncate text-sm font-medium text-ink">{title}</span>
 			{#if error}
-				<span class="line-clamp-2 text-xs wrap-break-word text-red">{error}</span>
+				<span class="block py-0.5 text-xs wrap-break-word text-red">{error}</span>
 			{:else if sub}
 				<span class="block truncate text-xs text-ink/80">{sub}</span>
 			{/if}
