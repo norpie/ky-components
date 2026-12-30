@@ -129,7 +129,7 @@
 	A control that is off stays focusable, so a keyboard user keeps their place while a page loads. The
 	tabindex is there for both states: Chrome drops the focus of a link when the attribute is removed.
 -->
-{#snippet control(target: Target, text: string, Icon?: Component<IconProps>)}
+{#snippet control(target: Target, text: string, Icon: Component<IconProps> | undefined)}
 	{@const off = busy || target === null || target === undefined}
 	{@const look = Icon ? 'w-[max(--spacing(9),var(--touch-size,0px))] px-0' : undefined}
 	{@const name = Icon ? text : undefined}
@@ -198,16 +198,16 @@
 {:else if !counted || pages! > 1}
 	<nav {...rest} aria-label={label} class={cn('flex flex-wrap items-center gap-2', className)}>
 		{#if !counted || first !== undefined}
-			{@render control(first, firstLabel)}
+			{@render control(first, firstLabel, undefined)}
 		{/if}
 		{#if counted || previous !== undefined}
-			{@render control(previous, previousLabel)}
+			{@render control(previous, previousLabel, undefined)}
 		{/if}
 		{#if counted}
 			<span aria-live="polite" class="text-sm whitespace-nowrap text-ink-muted tabular-nums">
 				Page {page} of {pages}
 			</span>
 		{/if}
-		{@render control(next, nextLabel)}
+		{@render control(next, nextLabel, undefined)}
 	</nav>
 {/if}

@@ -35,6 +35,20 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['src/lib/**/*.svelte'],
+		rules: {
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector:
+						':matches(FunctionDeclaration, FunctionExpression, ArrowFunctionExpression) > Identifier.params[optional=true], SvelteSnippetBlock > Identifier[optional=true]',
+					message:
+						'Older versions of Svelte can leave the `?` in the JavaScript it writes. Use `| undefined`, with a default where it may be left out.'
+				}
+			]
+		}
+	},
+	{
 		files: ['showcase/src/**/*.{svelte,ts}'],
 		extends: [ky.configs.recommended],
 		// This site is an article around the parts, with headings and tables of its own.

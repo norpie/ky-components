@@ -86,7 +86,7 @@
 	const indices = $derived(rendered(count, from, to, focused));
 	const overflows = $derived(!(atStart && atEnd));
 
-	function measure(offset?: number) {
+	function measure(offset: number | undefined = undefined) {
 		if (!scroller || !list) return;
 		const style = getComputedStyle(list);
 		const first = list.firstElementChild;

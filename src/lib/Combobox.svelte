@@ -344,7 +344,7 @@
 {/snippet}
 
 <!-- bits-ui puts the chosen label in the input; a sheet's search field holds only what was typed. -->
-{#snippet searchField(className: string, attach?: (node: HTMLElement) => void)}
+{#snippet searchField(className: string, attach: ((node: HTMLElement) => void) | undefined)}
 	<Combobox.Input
 		bind:ref={input}
 		{...rest}
@@ -461,7 +461,8 @@
 				cn(
 					textSizes.md,
 					'h-full min-w-0 flex-1 bg-transparent px-2 text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-faint'
-				)
+				),
+				undefined
 			)}
 		{/if}
 		{#if showClear}
