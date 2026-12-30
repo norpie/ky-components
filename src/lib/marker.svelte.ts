@@ -25,8 +25,11 @@ const measure = (item: HTMLElement): Geometry => ({
 const same = (a: Geometry, b: Geometry) =>
 	a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 
-/** `chosen` selects the chosen item among the strip's children. */
-export function createMarker(strip: () => HTMLElement | null, chosen: string) {
+/**
+ * `chosen` selects the chosen item among the strip's children. `margin` is how far from the
+ * strip's edges, in pixels, a revealed item is kept.
+ */
+export function createMarker(strip: () => HTMLElement | null, chosen: string, margin = 0) {
 	let box = $state.raw<MarkerBox | null>(null);
 	// Plain copies, so that placing the marker from inside an effect doesn't make it depend on it.
 	let placed: Geometry | undefined;
@@ -40,8 +43,8 @@ export function createMarker(strip: () => HTMLElement | null, chosen: string) {
 		const list = strip();
 		const item = list && find(list);
 		if (!list || !item) return;
-		const start = item.offsetLeft;
-		const end = start + item.offsetWidth - list.clientWidth;
+		const start = item.offsetLeft - margin;
+		const end = item.offsetLeft + item.offsetWidth + margin - list.clientWidth;
 		if (list.scrollLeft > start) list.scrollLeft = start;
 		else if (list.scrollLeft < end) list.scrollLeft = end;
 	}
