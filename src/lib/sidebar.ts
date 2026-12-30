@@ -1,4 +1,4 @@
-import { createContext } from 'svelte';
+import { getContext, setContext } from 'svelte';
 import type { SidebarCountTone } from './types.js';
 
 /** A count drawn as text. */
@@ -37,4 +37,20 @@ export function initial(label: string): string {
 	return first?.segment ?? '';
 }
 
-export const [getSidebar, setSidebar] = createContext<SidebarContext>();
+const key = Symbol('ky-sidebar');
+
+export function setSidebar(context: SidebarContext): void {
+	setContext(key, context);
+}
+
+/** The sidebar around a component, or undefined outside one. */
+export function findSidebar(): SidebarContext | undefined {
+	return getContext<SidebarContext | undefined>(key);
+}
+
+/** For the parts that only work in a sidebar. */
+export function getSidebar(): SidebarContext {
+	const context = findSidebar();
+	if (!context) throw new Error('This component belongs in a Sidebar or an AppShell');
+	return context;
+}
