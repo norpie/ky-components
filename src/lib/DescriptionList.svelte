@@ -15,7 +15,7 @@
 <dl class={cn('grid gap-y-3 text-sm', className)}>
 	{#each items as item, index (index)}
 		<div class="grid min-w-0 gap-y-0.5 sm:grid-cols-3 sm:gap-x-4">
-			<dt class="min-w-0 wrap-anywhere text-ink-muted">{item.label}</dt>
+			<dt class={cn('min-w-0 wrap-anywhere text-ink-muted', item.labelClass)}>{item.label}</dt>
 			{#if typeof item.value === 'function'}
 				<dd class={cn('min-w-0 wrap-anywhere text-ink sm:col-span-2', item.class)}>
 					{@render item.value(item)}

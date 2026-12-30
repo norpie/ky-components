@@ -86,6 +86,8 @@ export interface DescriptionItem {
 	numeric?: boolean;
 	/** For a value that carries its own colour. */
 	class?: string;
+	/** On the label, such as `font-mono` for a key as a program writes it. */
+	labelClass?: string;
 }
 
 /**
