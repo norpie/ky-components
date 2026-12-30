@@ -401,7 +401,13 @@ turn their data into its series.
 		</div>
 
 		{#if index !== null && anchor}
-			<ChartTip x={anchor.x} y={anchor.y} above={anchor.above} within={gridWidth}>
+			<ChartTip
+				x={anchor.x}
+				y={anchor.y}
+				above={anchor.above}
+				within={gridWidth}
+				wide={rows.length > 4}
+			>
 				<div
 					aria-hidden="true"
 					class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2"

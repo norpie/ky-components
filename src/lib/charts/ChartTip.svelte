@@ -12,11 +12,22 @@
 		above?: number;
 		/** Puts it this many px beside `x` instead of over it, where it would cover what it describes. */
 		beside?: number;
+		/** Lets it grow wider, for so many rows that wrapping them would cover the chart. */
+		wide?: boolean;
 		children: Snippet;
 		class?: string;
 	}
 
-	let { x, y, within, above = 10, beside, children, class: className }: Props = $props();
+	let {
+		x,
+		y,
+		within,
+		above = 10,
+		beside,
+		wide = false,
+		children,
+		class: className
+	}: Props = $props();
 
 	/** Between the pointer and a tooltip under it. */
 	const BELOW = 16;
@@ -80,7 +91,7 @@
 	style:left="{place.left}px"
 	style:top="{place.below ? y + BELOW : y - above}px"
 	style:max-width="min({place.widest}px, clamp(var(--spacing) * 48, {within}px, var(--spacing) *
-	60))"
+	{wide ? 90 : 60}))"
 	role="presentation"
 >
 	{@render children()}
