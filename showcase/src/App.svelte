@@ -13,8 +13,7 @@
 		type Crumb,
 		type SidebarGroup
 	} from 'ky-components';
-	import Lockup from './brand/Lockup.svelte';
-	import wordmark from './brand/components-two-line.svg?raw';
+	import { Logo } from 'ky-components/ky';
 	import { docBySlug, docs, groups as docGroups } from './docs.js';
 	import { libraryTheme, type LibraryTheme } from './libraryTheme.svelte.js';
 	import { navigate, router, startRouter } from './router.svelte.js';
@@ -104,8 +103,8 @@
 	{:else}
 		<AppShell {groups} bind:open={menuOpen} label="Pages" menuLabel="Pages">
 			{#snippet corner()}
-				<SidebarBrand href="/" aria-label="K/Y Components, overview">
-					<Lockup svg={wordmark} />
+				<SidebarBrand href="/" name="K/Y Components" aria-label="K/Y Components, overview">
+					<Logo label="" class="h-5" />
 				</SidebarBrand>
 			{/snippet}
 			{#snippet breadcrumb()}

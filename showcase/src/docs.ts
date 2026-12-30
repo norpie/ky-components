@@ -238,7 +238,7 @@ export const docs: Doc[] = [
 				file: 'Brand',
 				fill: true,
 				page: true,
-				title: 'A wordmark in the corner',
+				title: 'The mark and name in the corner',
 				note: 'For an application with nothing to switch between. The rail keeps the mark.'
 			},
 			{

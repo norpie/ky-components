@@ -15,8 +15,6 @@
 		StatRow
 	} from 'ky-components';
 	import { Logo } from 'ky-components/ky';
-	import Lockup from '../../brand/Lockup.svelte';
-	import wordmark from '../../brand/assets-two-line.svg?raw';
 	import type { SidebarGroup } from 'ky-components';
 	import {
 		ArrowsLeftRightIcon,
@@ -67,14 +65,8 @@
 
 <AppShell {groups}>
 	{#snippet corner()}
-		<SidebarBrand href="#home" aria-label="K/Y Assets, home">
-			{#snippet children({ rail })}
-				{#if rail}
-					<Logo label="" class="h-5" />
-				{:else}
-					<Lockup svg={wordmark} />
-				{/if}
-			{/snippet}
+		<SidebarBrand href="#home" name="K/Y Assets" aria-label="K/Y Assets, home">
+			<Logo label="" class="h-5" />
 		</SidebarBrand>
 	{/snippet}
 	{#snippet sidebarHeader()}
