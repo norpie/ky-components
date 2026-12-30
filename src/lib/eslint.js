@@ -149,7 +149,11 @@ const inputs = {
 	radio: '`RadioGroup`',
 	range: '`Slider`',
 	file: '`FileInput`',
-	search: '`SearchField`'
+	search: '`SearchField`',
+	submit: '`Button`',
+	button: '`Button`',
+	reset: '`Button`',
+	image: '`Button`'
 };
 
 /**
@@ -166,6 +170,18 @@ function attribute(element, name) {
 	if (!found) return undefined;
 	const literal = found.value.every((/** @type {any} */ part) => part.type === 'SvelteLiteral');
 	return literal ? found.value.map((/** @type {any} */ part) => part.value).join('') : undefined;
+}
+
+/**
+ * Whether an attribute's value is known only at run time, as in `type={type}` or `{type}`.
+ * @param {any} element
+ * @param {string} name
+ */
+function computed(element, name) {
+	return (
+		attribute(element, name) === undefined &&
+		element.startTag.attributes.some((/** @type {any} */ item) => item.key?.name === name)
+	);
 }
 
 /**
@@ -205,6 +221,7 @@ const components = {
 				const list = (attribute(node, 'class') ?? '').split(/\s+/);
 
 				if (element === 'input') {
+					if (computed(node, 'type')) return;
 					const type = attribute(node, 'type') ?? 'text';
 					if (type === 'hidden') return;
 					report('part', { element, part: inputs[type] ?? '`Input`' });
