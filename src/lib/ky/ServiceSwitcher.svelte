@@ -27,14 +27,12 @@
 	let currentName = $derived(services.find((service) => service.id === current)?.name ?? current);
 	let name = $derived([brand, currentName].filter(Boolean).join(' '));
 
-	// Read only while the menu is open, which is always in the browser.
+	// Read only by the menu's rows, which are only drawn in the browser.
 	let entries = $derived(
-		open
-			? services.map((service) => ({
-					service,
-					url: service.id === current ? null : serviceUrl(service, window.location)
-				}))
-			: []
+		services.map((service) => ({
+			service,
+			url: service.id === current ? null : serviceUrl(service, window.location)
+		}))
 	);
 	let unreachable = $derived(entries.some((entry) => entry.service.id !== current && !entry.url));
 </script>
