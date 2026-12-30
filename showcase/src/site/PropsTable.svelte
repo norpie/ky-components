@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Prose from './Prose.svelte';
 	import kyProps from 'virtual:ky-props';
-	import { StatusBadge, Table, Td, Th } from 'ky-components';
+	import { Table, Td, Th } from 'ky-components';
 
 	let { component }: { component: string } = $props();
 
@@ -41,9 +41,10 @@
 						<Td class="font-mono text-xs break-words text-ink">
 							{prop.name}
 							{#if !prop.optional || prop.bindable}
-								<span class="mt-1 flex flex-wrap gap-1 font-sans">
-									{#if !prop.optional}<StatusBadge>required</StatusBadge>{/if}
-									{#if prop.bindable}<StatusBadge>bindable</StatusBadge>{/if}
+								<span class="mt-0.5 block font-sans text-2xs text-ink-muted">
+									{[!prop.optional && 'required', prop.bindable && 'bindable']
+										.filter(Boolean)
+										.join(', ')}
 								</span>
 							{/if}
 						</Td>

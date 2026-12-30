@@ -1,16 +1,17 @@
 <script lang="ts">
-	import { MonitorIcon, MoonIcon, SunIcon } from 'phosphor-svelte';
+	import { CircleHalfIcon, MonitorIcon, MoonIcon, SunIcon } from 'phosphor-svelte';
 	import {
 		AppShell,
 		Breadcrumb,
-		SegmentedControl,
+		Menu,
+		MenuRadioGroup,
+		MenuRadioItem,
+		MenuSeparator,
 		SidebarBrand,
-		theme,
+		ThemeMenuGroup,
 		TooltipProvider,
 		type Crumb,
-		type SegmentedItem,
-		type SidebarGroup,
-		type Theme
+		type SidebarGroup
 	} from 'ky-components';
 	import Lockup from './brand/Lockup.svelte';
 	import wordmark from './brand/components-two-line.svg?raw';
@@ -33,16 +34,7 @@
 		{ href: '/tokens', label: 'Tokens' }
 	];
 
-	const schemes: SegmentedItem[] = [
-		{ value: 'system', label: 'System', icon: MonitorIcon },
-		{ value: 'dark', label: 'Dark', icon: MoonIcon },
-		{ value: 'light', label: 'Light', icon: SunIcon }
-	];
-
-	const libraryThemes: SegmentedItem[] = [
-		{ value: 'ky', label: 'K/Y' },
-		{ value: 'neutral', label: 'Neutral' }
-	];
+	const schemeIcons = { system: MonitorIcon, dark: MoonIcon, light: SunIcon };
 
 	let menuOpen = $state(false);
 	let article = $state<HTMLElement>();
@@ -116,26 +108,32 @@
 					<Lockup svg={wordmark} />
 				</SidebarBrand>
 			{/snippet}
-			{#snippet sidebarHeader()}
-				<div data-theme-picker>
-					<SegmentedControl
-						items={libraryThemes}
-						bind:value={
-							() => libraryTheme.current, (next) => libraryTheme.set(next as LibraryTheme)
-						}
-						label="Library theme"
-					/>
-				</div>
-			{/snippet}
 			{#snippet breadcrumb()}
 				<Breadcrumb {crumbs} />
 			{/snippet}
 			{#snippet account()}
-				<SegmentedControl
-					items={schemes}
-					bind:value={() => theme.current, (next) => theme.set(next as Theme)}
-					label="Colour scheme"
-				/>
+				<Menu
+					label="Appearance"
+					title="Appearance"
+					variant="ghost"
+					square
+					class="text-ink-muted hover:text-ink data-[state=open]:text-ink"
+				>
+					{#snippet trigger()}
+						<CircleHalfIcon size="1.25em" weight="light" />
+					{/snippet}
+					<MenuRadioGroup
+						label="Library theme"
+						bind:value={
+							() => libraryTheme.current, (next) => libraryTheme.set(next as LibraryTheme)
+						}
+					>
+						<MenuRadioItem value="ky">K/Y</MenuRadioItem>
+						<MenuRadioItem value="neutral">Neutral</MenuRadioItem>
+					</MenuRadioGroup>
+					<MenuSeparator />
+					<ThemeMenuGroup label="Colour scheme" icons={schemeIcons} />
+				</Menu>
 			{/snippet}
 			<div class="mx-auto flex max-w-6xl gap-10 px-6 py-8">
 				<article bind:this={article} class="mx-auto max-w-4xl min-w-0 flex-1">

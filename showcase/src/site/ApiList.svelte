@@ -1,6 +1,5 @@
 <script lang="ts">
 	import declarations from 'virtual:ky-types';
-	import { StatusBadge } from 'ky-components';
 	import CodeBlock from './CodeBlock.svelte';
 	import Prose from './Prose.svelte';
 
@@ -25,10 +24,10 @@
 			<h3
 				id={name}
 				data-contents-label={name}
-				class="flex items-center gap-2 font-mono text-base text-ink"
+				class="flex items-baseline gap-2 font-mono text-base text-ink"
 			>
 				{name}
-				<StatusBadge>{found.kind}</StatusBadge>
+				<span class="font-sans text-xs font-normal text-ink-muted">{found.kind}</span>
 			</h3>
 			{#if found.doc}
 				<p class="mt-1 text-sm text-ink-muted"><Prose text={found.doc} /></p>

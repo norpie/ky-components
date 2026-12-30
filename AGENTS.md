@@ -104,7 +104,7 @@ recolour what is inside it, and build variable names at runtime that Tailwind ca
 
 A component never names `purple` or `white`: it is `text-on-accent` on `bg-accent`, since the
 neutral theme's accent is light in the dark scheme. Look at a changed component in both themes;
-the showcase's sidebar switches between them.
+the menu in the showcase's top bar switches between them.
 
 Do not add a `dark:` utility. A colour that is theme-aware in one place and blind in another
 is how the stylesheet this replaced ended up maintaining two copies of the dark palette, and

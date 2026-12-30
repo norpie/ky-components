@@ -30,12 +30,12 @@
 	{@const items = docs.filter((doc) => doc.group === group)}
 	{#if items.length > 0}
 		<Eyebrow class="mt-5 mb-2">{group}</Eyebrow>
-		<ul class="grid grid-cols-2 gap-2 lg:grid-cols-3">
+		<ul class="grid grid-cols-2 pt-px pl-px lg:grid-cols-3">
 			{#each items as doc (doc.slug)}
-				<li class="flex">
+				<li class="-mt-px -ml-px flex border border-line">
 					<a
 						href="/components/{doc.slug}"
-						class="block w-full rounded-panel border border-line bg-surface-raised px-3 py-2 transition-colors hover:border-line-strong"
+						class="block w-full px-3 py-2.5 -outline-offset-2 hover:bg-surface-hover"
 					>
 						<span class="block text-sm font-medium text-ink">{doc.name}</span>
 						<span class="mt-0.5 block text-xs text-ink-muted">
