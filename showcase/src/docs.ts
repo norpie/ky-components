@@ -8,6 +8,7 @@ export const groups = [
 	'Charts',
 	'Media',
 	'Feedback',
+	'K/Y',
 	'Helpers'
 ] as const;
 
@@ -667,7 +668,7 @@ export const docs: Doc[] = [
 	{
 		slug: 'service-switcher',
 		name: 'ServiceSwitcher',
-		group: 'Navigation',
+		group: 'K/Y',
 		summary:
 			"A console's name at the left of its navbar, as a menu of its sibling applications on neighbouring subdomains. Import it from `ky-components/ky`, which also has `services`, the list of K/Y's applications.",
 		components: ['ServiceSwitcher'],
@@ -688,7 +689,7 @@ export const docs: Doc[] = [
 	{
 		slug: 'logo',
 		name: 'Logo',
-		group: 'Navigation',
+		group: 'K/Y',
 		summary:
 			"K/Y's mark as inline SVG in the text's colour, so it follows the theme and the scheme. It has no width or margin of its own; set its height with `class`. Import it from `ky-components/ky`.",
 		components: ['Logo'],
@@ -716,7 +717,7 @@ export const docs: Doc[] = [
 	{
 		slug: 'ky-spinner',
 		name: 'KySpinner',
-		group: 'Navigation',
+		group: 'K/Y',
 		summary:
 			"K/Y's mark as a loading indicator: it opens and turns while `loading`, and closes into the mark again after. It takes the text's colour. Import it from `ky-components/ky`; for anything that isn't K/Y's, use `Spinner`.",
 		components: ['KySpinner'],
@@ -738,7 +739,7 @@ export const docs: Doc[] = [
 	{
 		slug: 'favicon',
 		name: 'Favicon and app icons',
-		group: 'Navigation',
+		group: 'K/Y',
 		summary:
 			"The mark in light ink on a dark tile, which reads on light and dark tab bars. Import the SVG from `ky-components/ky/favicon.svg`. The package's `dist/ky/brand/` also has `apple-touch-icon.png` for an iOS home screen, `icon-192.png` and `icon-512.png` for a web app manifest, and `icon-maskable-512.png` for the manifest's maskable icon; copy those into the app's static folder.",
 		components: [],
@@ -2527,7 +2528,7 @@ export const docs: Doc[] = [
 	{
 		slug: 'service-url',
 		name: 'serviceUrl',
-		group: 'Helpers',
+		group: 'K/Y',
 		summary:
 			'Builds the link to a sibling service from the current page, as ServiceSwitcher does. Import it from `ky-components/ky`.',
 		components: [],
@@ -2543,7 +2544,7 @@ export const docs: Doc[] = [
 	{
 		slug: 'sign-in-url',
 		name: 'signInUrl',
-		group: 'Helpers',
+		group: 'K/Y',
 		summary:
 			"The addresses of K/Y's sign-in service: where to send someone to sign in and come back, and where a sign-out form posts. Import them from `ky-components/ky`.",
 		components: [],
