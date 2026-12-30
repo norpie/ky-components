@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { mergeProps, Tooltip } from 'bits-ui';
+	import CaretUpDownIcon from 'phosphor-svelte/lib/CaretUpDownIcon';
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
 	import { popupMotion } from './overlayMotion.js';
@@ -21,6 +22,8 @@
 		count?: number | string;
 		countTone?: SidebarCountTone;
 		onclick?: (event: MouseEvent) => void;
+		/** What a menu's trigger puts on its button. With it, the row has a caret. */
+		menu?: Record<string, unknown>;
 	}
 
 	let {
@@ -33,7 +36,8 @@
 		tooltip,
 		count,
 		countTone = 'neutral',
-		onclick
+		onclick,
+		menu
 	}: Props = $props();
 
 	const sidebar = getSidebar();
@@ -57,6 +61,7 @@
 			'flex min-h-[var(--touch-size,auto)] w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-sm',
 			sidebar.rail && 'justify-center',
 			active ? activeClass[tone] : 'text-ink-muted hover:bg-surface-strong hover:text-ink',
+			menu && 'data-[state=open]:bg-surface-strong data-[state=open]:text-ink',
 			!href && 'cursor-pointer'
 		)
 	);
@@ -107,6 +112,9 @@
 				</span>
 			{/if}
 		</span>
+		{#if menu}
+			<CaretUpDownIcon weight="light" aria-hidden="true" class="shrink-0 text-ink-muted" />
+		{/if}
 	{/if}
 {/snippet}
 
@@ -124,7 +132,12 @@
 			{@render content()}
 		</a>
 	{:else}
-		<button {...mergeProps(props, { onclick })} type="button" class={rowClass} aria-label={name}>
+		<button
+			{...mergeProps(props, { onclick }, menu ?? {})}
+			type="button"
+			class={rowClass}
+			aria-label={name}
+		>
 			{@render content()}
 		</button>
 	{/if}

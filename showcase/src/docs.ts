@@ -751,7 +751,7 @@ export const docs: Doc[] = [
 		group: 'Navigation',
 		summary:
 			'An app sidebar of grouped links that collapses to an icon rail and, below the md breakpoint, opens as a drawer. A wordmark or a switcher goes in its corner, a search field in its header and a collapse toggle in its footer. Back closes the drawer, unless `history` is false.',
-		components: ['Sidebar', 'SidebarBrand', 'SidebarSwitcher', 'SidebarToggle'],
+		components: ['Sidebar', 'SidebarBrand', 'SidebarMenu', 'SidebarSwitcher', 'SidebarToggle'],
 		api: ['SidebarLink', 'SidebarGroup', 'SidebarTone', 'SidebarCountTone', 'SwitcherEntry'],
 		examples: [
 			{
@@ -767,6 +767,12 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Counts',
 				note: "A number or a few words at the right of the row, under the label where they don't fit; a dot in the icon rail. Attention is amber, critical is red. Zero draws nothing."
+			},
+			{
+				file: 'Menu',
+				fill: true,
+				title: 'A menu among the links',
+				note: 'The row of a `SidebarMenu` looks like a link and follows the sidebar into the rail and the drawer.'
 			},
 			{
 				file: 'Expanded',

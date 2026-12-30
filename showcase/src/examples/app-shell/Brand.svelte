@@ -11,8 +11,10 @@
 		SearchField,
 		Section,
 		SidebarBrand,
+		SidebarMenu,
 		SidebarToggle,
-		StatRow
+		StatRow,
+		ThemeMenuGroup
 	} from 'ky-components';
 	import { Logo } from 'ky-components/ky';
 	import type { SidebarGroup } from 'ky-components';
@@ -23,6 +25,7 @@
 		FilesIcon,
 		GearSixIcon,
 		HouseIcon,
+		PaletteIcon,
 		ReceiptIcon,
 		UsersThreeIcon,
 		VaultIcon
@@ -73,6 +76,9 @@
 		<SearchField bind:value={query} label="Search" placeholder="Search" />
 	{/snippet}
 	{#snippet sidebarFooter()}
+		<SidebarMenu label="Theme" icon={PaletteIcon}>
+			<ThemeMenuGroup label="" />
+		</SidebarMenu>
 		<SidebarToggle />
 	{/snippet}
 	{#snippet breadcrumb()}

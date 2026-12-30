@@ -61,6 +61,7 @@ export { default as SettingsSection } from './SettingsSection.svelte';
 export { default as Sidebar } from './Sidebar.svelte';
 export { default as Sheet } from './Sheet.svelte';
 export { default as SidebarBrand } from './SidebarBrand.svelte';
+export { default as SidebarMenu } from './SidebarMenu.svelte';
 export { default as SidebarSwitcher } from './SidebarSwitcher.svelte';
 export { default as SidebarToggle } from './SidebarToggle.svelte';
 export { default as Skeleton } from './Skeleton.svelte';
