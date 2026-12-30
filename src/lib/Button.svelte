@@ -26,7 +26,8 @@
 		/**
 		 * `danger` is for an action that destroys or overwrites something, and `danger-solid` for the
 		 * button that confirms it; `sell` is an order side. `overlay` is for a control on a picture or
-		 * a video.
+		 * a video. `ghost` shows no edge, so under text its label starts further in: `-ml-3.25` lines it
+		 * up, and `-ml-2.25` at size `sm`.
 		 */
 		variant?: Variant;
 		/** `sm` is for dense rows and toolbars. */
