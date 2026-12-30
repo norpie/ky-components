@@ -26,6 +26,7 @@
 		/**
 		 * The role of the message, without the actions. By default an error is an `alert`, read at once
 		 * when it appears, and the other tones are a `status`, read when the screen reader is idle.
+		 * `note` is not read by itself, which suits a text that changes often, such as a countdown.
 		 */
 		role?: AriaRole;
 	}

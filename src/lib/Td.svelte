@@ -27,6 +27,10 @@
 		before?: string;
 		/** The same, after the content. */
 		after?: string;
+		/**
+		 * In that form the text is sans and has the size of its place. To change these below `md`, put
+		 * the prefix on the class: `max-md:font-mono`.
+		 */
 		class?: string;
 	}
 

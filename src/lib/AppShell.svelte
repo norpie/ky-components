@@ -29,7 +29,11 @@
 		sidebarFooter?: Snippet;
 		/** At the left of the top bar, after the menu button: the place for a `Breadcrumb`. */
 		breadcrumb?: Snippet;
-		/** At the right of the top bar: the place for the user's menu. */
+		/**
+		 * At the right of the top bar: the place for the user's menu. It ends close to the window's
+		 * edge, as suits a button. Give text or a badge at its end `class="mr-2.5 md:mr-6.5"` to line it
+		 * up with a `Page`.
+		 */
 		account?: Snippet;
 		/** Under the top bar, over the main area's width, such as a notice. Nothing is drawn without it. */
 		banner?: Snippet;
