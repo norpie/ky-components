@@ -2,7 +2,7 @@
 	import WarningCircleIcon from 'phosphor-svelte/lib/WarningCircleIcon';
 	import { untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { trackBottomBar } from './bottomBar.js';
+	import { trackBottomBar, watchDrawn } from './bottomBar.js';
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
 
@@ -72,6 +72,8 @@
 
 	let bar = $state<HTMLElement>();
 	let height = $state(0);
+	let drawn = $state(true);
+	const watch = (element: HTMLElement) => watchDrawn(element, (now) => (drawn = now));
 	let cameFrom: HTMLElement | undefined;
 
 	function remember(event: FocusEvent) {
@@ -111,8 +113,9 @@ Safari 18.3 and earlier, a container such as `Page` holds it, so it shows at the
 			bind:this={bar}
 			bind:offsetHeight={height}
 			{@attach trackBottomBar}
+			{@attach watch}
 			role="region"
-			data-save-bar={height ? '' : undefined}
+			data-save-bar={height && drawn ? '' : undefined}
 			aria-label={shortText}
 			onfocusin={remember}
 			out:fade={{ duration: 120 }}

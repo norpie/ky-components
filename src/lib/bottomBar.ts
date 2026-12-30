@@ -13,15 +13,35 @@ function publish() {
 	else style.removeProperty('--bottom-bar-height');
 }
 
+/**
+ * Reports whether an element is drawn, at once and when that changes: an ancestor may hide it by
+ * `visibility`, as `SplitView` does with the pane the reader isn't on, and it keeps its size then.
+ */
+export function watchDrawn(element: HTMLElement, report: (drawn: boolean) => void): () => void {
+	const check = () => report(element.checkVisibility?.({ visibilityProperty: true }) ?? true);
+	const changed = new MutationObserver(check);
+	for (let up: HTMLElement | null = element; up; up = up.parentElement) {
+		changed.observe(up, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+	}
+	// A container or media query can do it with no attribute changing.
+	window.addEventListener('resize', check);
+	check();
+	return () => {
+		changed.disconnect();
+		window.removeEventListener('resize', check);
+	};
+}
+
 /** Counts a bar that is showing until the returned function is called. Usable as an attachment. */
 export function trackBottomBar(bar: HTMLElement): () => void {
 	let moved: IntersectionObserver | undefined;
 	let place = '';
+	let drawn = true;
 
 	function measure() {
 		const { top, right, bottom, left } = bar.getBoundingClientRect();
 		const { innerWidth, innerHeight } = window;
-		const docked = Math.abs(innerHeight - bottom) <= DOCKED_WITHIN;
+		const docked = drawn && Math.abs(innerHeight - bottom) <= DOCKED_WITHIN;
 		heights.set(bar, docked ? Math.max(0, innerHeight - top) : 0);
 		publish();
 
@@ -58,7 +78,10 @@ export function trackBottomBar(bar: HTMLElement): () => void {
 		if ((event.target as Node).contains(bar)) measure();
 	};
 	window.addEventListener('transitionend', slid, true);
-	measure();
+	const unwatch = watchDrawn(bar, (now) => {
+		drawn = now;
+		measure();
+	});
 
 	return () => {
 		resized.disconnect();
@@ -66,6 +89,7 @@ export function trackBottomBar(bar: HTMLElement): () => void {
 		window.removeEventListener('resize', measure);
 		window.removeEventListener('scroll', measure, { capture: true });
 		window.removeEventListener('transitionend', slid, true);
+		unwatch();
 		heights.delete(bar);
 		publish();
 	};
