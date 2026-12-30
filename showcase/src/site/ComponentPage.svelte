@@ -16,7 +16,7 @@
 	});
 </script>
 
-<h1 class="text-4xl font-semibold text-ink">{doc.name}</h1>
+<h1 class="text-4xl font-semibold wrap-anywhere text-ink">{doc.name}</h1>
 <p class="mt-2 text-base text-ink-muted"><Prose text={doc.summary} /></p>
 
 {#if doc.examples.length > 0}

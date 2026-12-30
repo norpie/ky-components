@@ -60,7 +60,7 @@
 		<p class="mt-3 text-sm text-ink-muted">
 			Also takes every attribute of
 			{#each entry.extends as name, i (name)}{i > 0 ? ', ' : ''}
-				<code class="font-mono text-xs">{name}</code>{/each}.
+				<code class="font-mono text-xs wrap-anywhere">{name}</code>{/each}.
 		</p>
 	{/if}
 {/if}

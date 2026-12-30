@@ -94,7 +94,9 @@
 				{/if}
 			</div>
 		{:else}
-			<div class={cn('p-6', !fill && 'flex min-h-32 items-center justify-center')}>
+			<div
+				class={cn('overflow-x-auto p-6', !fill && 'flex min-h-32 items-center justify-center-safe')}
+			>
 				<!-- One block child, so an example of several elements stacks as it does when filled. -->
 				<div class={fill ? undefined : 'max-w-full min-w-0'}>
 					{#if Live}<Live />{/if}
