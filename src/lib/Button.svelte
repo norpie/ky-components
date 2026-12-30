@@ -1,7 +1,7 @@
 <script lang="ts" generics="Href extends string | undefined = undefined">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
-	import { ignorePress, waiting } from './busy.js';
+	import { waiting, whileBusy } from './busy.js';
 	import { cn } from './cn.js';
 	import { overlayLook } from './overlayLook.js';
 	import Spinner from './Spinner.svelte';
@@ -159,6 +159,10 @@
 	const press =
 		'enabled:motion-safe:active:scale-[0.98] [&[href]]:motion-safe:active:scale-[0.98] disabled:cursor-not-allowed';
 	const isLink = $derived(href !== undefined);
+	const oncapture = whileBusy(
+		() => busy,
+		() => (rest as unknown as HTMLButtonAttributes).onclickcapture
+	);
 	// The native attribute would drop the focus that a busy button keeps.
 	const unavailable = $derived(disabled && !busy);
 	const off = $derived(disabled || ariaDisabled === true || ariaDisabled === 'true');
@@ -200,7 +204,7 @@
 		role={unavailable ? 'link' : anchor.role}
 		aria-disabled={busy || unavailable ? 'true' : ariaDisabled}
 		onclick={unavailable ? undefined : anchor.onclick}
-		onclickcapture={busy ? ignorePress : anchor.onclickcapture}
+		onclickcapture={oncapture}
 		class={classes}
 	>
 		{@render spinner()}{@render children()}
@@ -213,7 +217,7 @@
 		aria-disabled={busy ? 'true' : ariaDisabled}
 		class={classes}
 		{...button}
-		onclickcapture={busy ? ignorePress : button.onclickcapture}
+		onclickcapture={oncapture}
 	>
 		{@render spinner()}{@render children()}
 	</button>

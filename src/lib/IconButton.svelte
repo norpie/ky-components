@@ -2,7 +2,7 @@
 	import { Tooltip } from 'bits-ui';
 	import { onMount, type Component } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
-	import { ignorePress } from './busy.js';
+	import { whileBusy } from './busy.js';
 	import { cn } from './cn.js';
 	import { iconButtonLook } from './iconButton.js';
 	import { popupMotion } from './overlayMotion.js';
@@ -92,6 +92,10 @@
 	const own = $derived<object>(rest) as Record<string, unknown>;
 
 	const isLink = $derived(href !== undefined);
+	const oncapture = whileBusy(
+		() => busy,
+		() => own.onclickcapture
+	);
 	const ariaDisabled = $derived(own['aria-disabled']);
 	// The native attribute would drop the focus that a busy button keeps.
 	const unavailable = $derived(disabled && !busy);
@@ -197,7 +201,7 @@
 					data-state={own['data-state'] ?? props['data-state']}
 					tabindex={unavailable ? undefined : anchor.tabindex}
 					onclick={unavailable ? undefined : anchor.onclick}
-					onclickcapture={busy ? ignorePress : anchor.onclickcapture}
+					onclickcapture={oncapture}
 				>
 					{@render content()}
 				</a>
@@ -206,7 +210,7 @@
 				<button
 					{...button}
 					aria-disabled={busy ? 'true' : button['aria-disabled']}
-					onclickcapture={busy ? ignorePress : button.onclickcapture}
+					onclickcapture={oncapture}
 					aria-describedby={describedBy(props['aria-describedby'])}
 					data-state={own['data-state'] ?? props['data-state']}
 				>

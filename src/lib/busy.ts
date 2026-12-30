@@ -12,3 +12,18 @@ export function ignorePress(event: Event) {
 	event.preventDefault();
 	event.stopImmediatePropagation();
 }
+
+/**
+ * A capture handler that runs `ignore` while busy and the caller's own handler otherwise. It stays on
+ * the element: swapping handlers as `busy` changes makes Svelte 5.45 throw on a quick second press.
+ */
+export function whileBusy<E extends Event>(
+	busy: () => unknown,
+	handler: () => unknown,
+	ignore: (event: E) => void = ignorePress
+) {
+	return function (this: unknown, event: E) {
+		if (busy()) ignore(event);
+		else (handler() as ((event: E) => void) | null | undefined)?.call(this, event);
+	};
+}

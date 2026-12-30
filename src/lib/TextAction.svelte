@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
-	import { ignorePress, waiting } from './busy.js';
+	import { waiting, whileBusy } from './busy.js';
 	import { cn } from './cn.js';
 	import Spinner from './Spinner.svelte';
 
@@ -38,6 +38,11 @@
 		...rest
 	}: Props = $props();
 
+	const oncapture = whileBusy(
+		() => busy,
+		() => onclickcapture
+	);
+
 	const tones = {
 		accent: {
 			rest: 'text-link',
@@ -62,7 +67,7 @@
 			className
 		)}
 		{...rest}
-		onclickcapture={busy ? ignorePress : onclickcapture}
+		onclickcapture={oncapture}
 	>
 		{#if busy}
 			<span

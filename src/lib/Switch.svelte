@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Switch } from 'bits-ui';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
-	import { ignorePress } from './busy.js';
+	import { ignorePress, whileBusy } from './busy.js';
 	import { cn } from './cn.js';
 	import { choiceHoverBorder, fieldAria, getField, invalidLook, loneHitArea } from './field.js';
 	import Spinner from './Spinner.svelte';
@@ -82,6 +82,16 @@
 		if (event.key === 'Enter' || event.key === ' ') ignorePress(event);
 	}
 
+	const onclickcapture = whileBusy(
+		() => busy,
+		() => rest.onclickcapture
+	);
+	const onkeydowncapture = whileBusy(
+		() => busy,
+		() => rest.onkeydowncapture,
+		ignoreKeys
+	);
+
 	function onreset(event: Event) {
 		const form = rest.form ? document.getElementById(rest.form) : button?.closest('form');
 		if (event.target === form && !event.defaultPrevented) checked = false;
@@ -109,8 +119,8 @@
 		aria-labelledby={labelledby}
 		aria-describedby={describedby}
 		aria-disabled={busy ? 'true' : rest['aria-disabled']}
-		onclickcapture={busy ? ignorePress : rest.onclickcapture}
-		onkeydowncapture={busy ? ignoreKeys : rest.onkeydowncapture}
+		{onclickcapture}
+		{onkeydowncapture}
 		required={isRequired}
 		disabled={unavailable}
 		class={cn(
