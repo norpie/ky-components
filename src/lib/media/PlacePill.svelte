@@ -9,7 +9,7 @@
 	import IconButton from '../IconButton.svelte';
 	import Popover from '../Popover.svelte';
 	import type { IconProps } from '../types.js';
-	import { pillGlass } from './pillGlass.js';
+	import { pillGlass, pillPart, pillShape } from './pillGlass.js';
 	import type { PillTab } from './types.js';
 
 	interface Props extends HTMLAttributes<HTMLElement> {
@@ -170,7 +170,8 @@ The search button needs a `TooltipProvider`.
 	aria-label={label}
 	{...rest}
 	class={cn(
-		'relative flex min-h-15 max-w-full min-w-0 translate-x-(--drag) touch-pan-y items-center rounded-full p-1.5 select-none motion-reduce:translate-x-0',
+		'relative flex min-h-15 max-w-full min-w-0 translate-x-(--drag) touch-pan-y items-center p-1.5 select-none motion-reduce:translate-x-0',
+		pillShape,
 		drag === 0 && 'transition-[translate] duration-base ease-move',
 		pillGlass,
 		className
@@ -186,7 +187,7 @@ The search button needs a `TooltipProvider`.
 	<span
 		aria-hidden="true"
 		class={cn(
-			'pointer-events-none absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 items-center gap-1.5 rounded-full px-3 py-1 text-sm whitespace-nowrap text-ink transition-opacity duration-base',
+			'pointer-events-none absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 items-center gap-1.5 rounded-control px-3 py-1 text-sm whitespace-nowrap text-ink transition-opacity duration-base',
 			pillGlass,
 			armed && preview && 'font-semibold',
 			preview || announcing ? 'opacity-100' : 'opacity-0',
@@ -217,10 +218,11 @@ The search button needs a `TooltipProvider`.
 						aria-label="{place.label}, {menuLabel}"
 						aria-current={tabbed ? undefined : 'page'}
 						class={cn(
-							'flex h-12 shrink-0 items-center gap-2.5 rounded-full pr-3.5 pl-4 text-base font-medium text-ink hover:bg-ink/10 data-[state=open]:bg-ink/12',
+							'flex h-12 shrink-0 items-center gap-2.5 pr-3.5 pl-4 text-base font-medium text-ink hover:bg-ink/10 data-[state=open]:bg-ink/12',
+							pillPart,
 							tabbed
 								? 'max-md:hidden'
-								: 'max-md:flex-col max-md:justify-center max-md:gap-0.5 max-md:bg-ink/12 max-md:px-5 max-md:text-2xs'
+								: 'max-md:flex-col max-md:justify-center max-md:gap-0.5 max-md:px-5 max-md:text-2xs'
 						)}
 					>
 						{@render placeContent()}
@@ -242,10 +244,11 @@ The search button needs a `TooltipProvider`.
 			<span
 				aria-current={tabbed ? undefined : 'page'}
 				class={cn(
-					'flex h-12 shrink-0 items-center gap-2.5 rounded-full px-4 text-base font-medium text-ink',
+					'flex h-12 shrink-0 items-center gap-2.5 px-4 text-base font-medium text-ink',
+					pillPart,
 					tabbed
 						? 'max-md:hidden'
-						: 'max-md:flex-col max-md:justify-center max-md:gap-0.5 max-md:bg-ink/12 max-md:px-5 max-md:text-2xs'
+						: 'max-md:flex-col max-md:justify-center max-md:gap-0.5 max-md:px-5 max-md:text-2xs'
 				)}
 			>
 				{@render placeContent()}
@@ -254,28 +257,32 @@ The search button needs a `TooltipProvider`.
 
 		{#if tabbed}
 			{@render divider()}
-			{#each tabs as tab, i (i)}
-				{@const TabIcon = tab.icon}
-				<svelte:element
-					this={tab.href === undefined ? 'button' : 'a'}
-					href={tab.href}
-					type={tab.href === undefined ? 'button' : undefined}
-					role={tab.href === undefined ? 'button' : 'link'}
-					draggable="false"
-					onclick={tab.onclick}
-					aria-current={tab.current ? 'page' : undefined}
-					class={cn(
-						// The last bound is the pill's room shared out, so that five or six tabs stay in it.
-						'flex h-12 min-w-[min(--spacing(17),18vw,(100vw-var(--spacing)*9)/var(--tabs)-var(--spacing))] flex-col items-center justify-center gap-0.5 rounded-full px-1 text-2xs md:min-w-21 md:px-3.5',
-						tab.current ? 'bg-ink/12 text-ink' : ['text-ink-muted', hover]
-					)}
-				>
-					<span aria-hidden="true" class="flex shrink-0 *:size-5">
-						<TabIcon weight={tab.current ? 'fill' : 'light'} />
-					</span>
-					<span class="w-full truncate text-center">{tab.label}</span>
-				</svelte:element>
-			{/each}
+			<!-- Equal columns, so that the mark of the current tab is one size wherever it is. -->
+			<div class="grid min-w-0 auto-cols-[minmax(0,1fr)] grid-flow-col gap-1">
+				{#each tabs as tab, i (i)}
+					{@const TabIcon = tab.icon}
+					<svelte:element
+						this={tab.href === undefined ? 'button' : 'a'}
+						href={tab.href}
+						type={tab.href === undefined ? 'button' : undefined}
+						role={tab.href === undefined ? 'button' : 'link'}
+						draggable="false"
+						onclick={tab.onclick}
+						aria-current={tab.current ? 'page' : undefined}
+						class={cn(
+							// The last bound is the pill's room shared out, so that five or six tabs stay in it.
+							'flex h-12 min-w-[min(--spacing(17),18vw,(100vw-var(--spacing)*9)/var(--tabs)-var(--spacing))] flex-col items-center justify-center gap-0.5 px-1.5 text-2xs md:min-w-21 md:px-3.5',
+							pillPart,
+							tab.current ? 'bg-ink/12 text-ink' : ['text-ink-muted', hover]
+						)}
+					>
+						<span aria-hidden="true" class="flex shrink-0 *:size-5">
+							<TabIcon weight={tab.current ? 'fill' : 'light'} />
+						</span>
+						<span class="w-full truncate text-center">{tab.label}</span>
+					</svelte:element>
+				{/each}
+			</div>
 		{/if}
 
 		{#if searches}
@@ -285,8 +292,7 @@ The search button needs a `TooltipProvider`.
 				icon={MagnifyingGlassIcon}
 				href={searchHref}
 				onclick={searchHref === undefined ? onsearch : undefined}
-				round
-				class="size-12 text-ink max-md:hidden [&_svg]:size-5"
+				class={cn('size-12 text-ink max-md:hidden [&_svg]:size-5', pillPart)}
 			/>
 		{/if}
 	</div>

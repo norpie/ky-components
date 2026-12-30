@@ -5,7 +5,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from '../cn.js';
-	import { pillGlass } from './pillGlass.js';
+	import { pillGlass, pillShape } from './pillGlass.js';
 	import { getTv } from './tv.js';
 	import { focusOn, isBack } from './tvFocus.js';
 	import type { TvBarItem } from './types.js';
@@ -74,7 +74,7 @@
 	}
 
 	const item =
-		'flex h-[max(--spacing(9),var(--touch-size,0px))] shrink-0 items-center gap-2 rounded-full px-4 text-base font-medium whitespace-nowrap hover:bg-ink/10';
+		'flex h-[max(--spacing(9),var(--touch-size,0px))] shrink-0 items-center gap-2 rounded-[--spacing(3)] px-4 text-base font-medium whitespace-nowrap hover:bg-ink/10';
 </script>
 
 <!--
@@ -95,7 +95,7 @@ everything else. The arrows come up to the place that is open. Back closes the m
 		{@render start?.()}
 	</div>
 
-	<nav aria-label={label} class={cn('flex items-center gap-1 rounded-full p-1', pillGlass)}>
+	<nav aria-label={label} class={cn('flex items-center gap-1 p-1', pillShape, pillGlass)}>
 		{#each items as place, i (i)}
 			<a
 				href={place.href}

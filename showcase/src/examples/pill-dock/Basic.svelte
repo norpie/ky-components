@@ -3,7 +3,7 @@
 	import { PillDock } from 'ky-components/media';
 
 	let hidden = $state(false);
-	const pill = 'rounded-full border border-line bg-chrome px-5 py-3 text-sm shadow-panel';
+	const pill = 'rounded-[--spacing(4)] border border-line bg-chrome px-5 py-3 text-sm shadow-panel';
 </script>
 
 <!-- The box keeps the dock inside the preview; in an app it is at the bottom of the window. -->

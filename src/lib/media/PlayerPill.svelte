@@ -7,7 +7,7 @@
 	import { cn } from '../cn.js';
 	import IconButton from '../IconButton.svelte';
 	import Cover from './Cover.svelte';
-	import { pillGlass } from './pillGlass.js';
+	import { pillGlass, pillPart, pillShape } from './pillGlass.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 		title: string;
@@ -71,7 +71,10 @@
 			? `color-mix(in srgb, light-dark(oklch(from ${tint} 0.9 min(c, 0.06) h / 1), oklch(from ${tint} 0.32 min(c, 0.07) h / 1)) 93%, transparent)`
 			: undefined
 	);
-	const button = 'size-[max(--spacing(10),var(--touch-size,0px))] shrink-0 text-ink [&_svg]:size-5';
+	const button = cn(
+		'size-[max(--spacing(10),var(--touch-size,0px))] shrink-0 text-ink [&_svg]:size-5',
+		pillPart
+	);
 </script>
 
 <!--
@@ -86,7 +89,8 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 	{...rest}
 	data-player-pill
 	class={cn(
-		'relative flex min-h-15 w-(--player-pill-width,auto) max-w-full min-w-0 items-center gap-1 overflow-hidden rounded-full p-1.5 transition-[background-color] duration-slow in-data-tv:min-h-11 in-data-tv:p-1',
+		'relative flex min-h-15 w-(--player-pill-width,auto) max-w-full min-w-0 items-center gap-1 overflow-hidden p-1.5 transition-[background-color] duration-slow in-data-tv:min-h-11 in-data-tv:p-1',
+		pillShape,
 		pillGlass,
 		onplaypause || onnext || actions ? 'pe-2' : 'pe-5',
 		className
@@ -100,11 +104,19 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 		type={tag === 'button' ? 'button' : undefined}
 		onclick={tag === 'button' ? onopen : undefined}
 		class={cn(
-			'flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-full text-start in-data-tv:min-h-8.5',
+			'flex min-h-12 min-w-0 flex-1 items-center gap-3 text-start in-data-tv:min-h-8.5',
+			pillPart,
 			tag !== 'div' && 'hover:bg-surface-hover'
 		)}
 	>
-		<Cover {title} {src} {srcset} {sizes} shape="round" class="w-11 shrink-0 in-data-tv:w-8.5" />
+		<Cover
+			{title}
+			{src}
+			{srcset}
+			{sizes}
+			shape="square"
+			class={cn('w-12 shrink-0 in-data-tv:w-8.5', pillPart)}
+		/>
 		<span class="min-w-0 flex-1">
 			<span class="block truncate text-sm font-medium text-ink">{title}</span>
 			{#if error}
@@ -118,21 +130,20 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 		<IconButton
 			label={playing ? 'Pause' : 'Play'}
 			icon={playing ? PauseIcon : PlayIcon}
-			round
 			class={button}
 			onclick={onplaypause}
 		/>
 	{/if}
 	{@render actions?.()}
 	{#if onnext}
-		<IconButton label="Next" icon={SkipForwardIcon} round class={button} onclick={onnext} />
+		<IconButton label="Next" icon={SkipForwardIcon} class={button} onclick={onnext} />
 	{/if}
 	<!-- Always in the page, so that its text is announced, and outside the link, whose name has it
 	     already. -->
 	<span role="status" class="sr-only top-0 left-0">{error}</span>
 	{#if percent !== undefined}
-		<!-- Inside the round ends, which would cut off the start and the end. -->
-		<span aria-hidden="true" class="absolute inset-x-7 bottom-0 h-0.5 rounded-full bg-ink/15">
+		<!-- Inside the corners, which would cut off the start and the end. -->
+		<span aria-hidden="true" class="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-ink/15">
 			<span class="block h-full rounded-full bg-accent-ink" style:width="{percent}%"></span>
 		</span>
 	{/if}
