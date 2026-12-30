@@ -1,13 +1,14 @@
 <script lang="ts">
 	import ListIcon from 'phosphor-svelte/lib/ListIcon';
 	import type { Snippet } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import { iconButtonClass } from './iconButton.js';
 	import Sidebar from './Sidebar.svelte';
 	import TooltipProvider from './TooltipProvider.svelte';
 	import type { SidebarGroup } from './types.js';
 
-	interface Props {
+	interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class'> {
 		groups: SidebarGroup[];
 		/** The sidebar as the icon rail. */
 		collapsed?: boolean;
@@ -32,7 +33,10 @@
 		account?: Snippet;
 		/** Under the top bar, over the main area's width, such as a notice. Nothing is drawn without it. */
 		banner?: Snippet;
-		/** The page, in the scrolling main area. */
+		/**
+		 * The page, in the scrolling main area, `#main`. The window doesn't scroll, so a router's own
+		 * handling of the scroll position has no effect.
+		 */
 		children: Snippet;
 		/** Under the main area, over the whole width: the place for a `BottomNav`. */
 		bottom?: Snippet;
@@ -61,7 +65,8 @@
 		menuLabel = 'Open navigation',
 		skipLabel = 'Skip to content',
 		history = true,
-		class: className
+		class: className,
+		...rest
 	}: Props = $props();
 
 	let main = $state<HTMLElement>();
@@ -74,7 +79,7 @@
 </script>
 
 <TooltipProvider>
-	<div class={cn('relative flex h-dvh flex-col bg-canvas', className)}>
+	<div {...rest} class={cn('relative flex h-dvh flex-col bg-canvas', className)}>
 		<a
 			href="#main"
 			onclick={skip}

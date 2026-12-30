@@ -1,4 +1,5 @@
 import { untrack } from 'svelte';
+import type { DialogAttributes } from './dialog.js';
 
 export interface ConfirmOptions {
 	/** The question: "Delete this record?" */
@@ -10,6 +11,8 @@ export interface ConfirmOptions {
 	cancelLabel?: string;
 	/** The confirm button's look, `danger` if left out. */
 	variant?: 'danger' | 'primary';
+	/** For the dialog's element, such as a `data-testid`. */
+	attributes?: DialogAttributes;
 }
 
 export interface Question {

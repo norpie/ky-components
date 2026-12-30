@@ -8,13 +8,14 @@
 		dialogDescription,
 		dialogOverlay,
 		dialogTitle,
-		ignoreToaster
+		ignoreToaster,
+		type DialogAttributes
 	} from './dialog.js';
 	import { iconButtonClass } from './iconButton.js';
 	import { createOverlay } from './overlay.svelte.js';
 	import SheetFrame from './SheetFrame.svelte';
 
-	interface Props {
+	interface Props extends DialogAttributes {
 		open?: boolean;
 		title: string;
 		description?: string;
@@ -53,7 +54,8 @@
 		history: useHistory = true,
 		closeLabel = 'Close',
 		trapFocus = true,
-		children
+		children,
+		...rest
 	}: Props = $props();
 
 	const isOpen = $derived(open ?? false);
@@ -104,6 +106,7 @@
 	<Dialog.Portal>
 		{#if overlay.sheet}
 			<Dialog.Content
+				{...rest}
 				bind:ref={content}
 				{trapFocus}
 				preventScroll={trapFocus}
@@ -129,6 +132,7 @@
 		{:else}
 			<Dialog.Overlay class={dialogOverlay} />
 			<Dialog.Content
+				{...rest}
 				bind:ref={content}
 				{trapFocus}
 				preventScroll={trapFocus}

@@ -45,6 +45,7 @@
 {#if shown}
 	{#key shown}
 		<ConfirmDialog
+			{...shown.options.attributes}
 			bind:open={
 				() => open,
 				(next) => {

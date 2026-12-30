@@ -14,3 +14,9 @@ export function ignoreToaster(event: Event) {
 	const target = event.target as Element;
 	if (!target.isConnected || target.closest('[data-toaster]')) event.preventDefault();
 }
+
+/** What a caller can put on a dialog's element. All of `HTMLAttributes` is too much for TypeScript beside bits-ui's props. */
+export interface DialogAttributes {
+	id?: string;
+	[data: `data-${string}`]: string | number | boolean | undefined;
+}

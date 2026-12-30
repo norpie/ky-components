@@ -4,11 +4,17 @@
 	import Alert from './Alert.svelte';
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
-	import { dialogContent, dialogDescription, dialogOverlay, dialogTitle } from './dialog.js';
+	import {
+		dialogContent,
+		dialogDescription,
+		dialogOverlay,
+		dialogTitle,
+		type DialogAttributes
+	} from './dialog.js';
 	import DialogActions from './DialogActions.svelte';
 	import { createOverlay } from './overlay.svelte.js';
 
-	interface Props {
+	interface Props extends DialogAttributes {
 		open?: boolean;
 		/** The question: "Delete this record?" */
 		title: string;
@@ -53,7 +59,8 @@
 		onconfirm,
 		busyText = 'Working…',
 		errorText = 'Something went wrong. Try again.',
-		trapFocus = true
+		trapFocus = true,
+		...rest
 	}: Props = $props();
 
 	let isOpen = $derived(open ?? false);
@@ -122,6 +129,7 @@
 		<!-- Above a Modal, wherever the two are declared, and below the menus' z-70. -->
 		<AlertDialog.Overlay class={cn(dialogOverlay, 'z-62')} />
 		<AlertDialog.Content
+			{...rest}
 			{trapFocus}
 			preventScroll={trapFocus}
 			onOpenAutoFocus={focusFirst}
