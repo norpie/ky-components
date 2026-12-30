@@ -59,6 +59,8 @@
 	const LEFT = 200;
 	/** How long an overlay that closes with the detail has to give the focus back. */
 	const RETURNED = 1000;
+	const OVERLAY =
+		'[data-state="open"]:is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"])';
 
 	let listPane = $state<HTMLElement>();
 	let detailPane = $state<HTMLElement>();
@@ -106,9 +108,11 @@
 		const free = before === document.body;
 		if (free && !single) return;
 		const held = free || !!detailPane?.contains(before);
-		const until = performance.now() + RETURNED;
+		let until = performance.now() + RETURNED;
 		const look = () => {
 			if (open) return;
+			// An overlay that is still open gives the focus back only once it closes, however late.
+			if (document.querySelector(OVERLAY)) until = performance.now() + RETURNED;
 			const active = document.activeElement;
 			const lost =
 				active === document.body
