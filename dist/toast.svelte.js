@@ -1,0 +1,60 @@
+const SUCCESS_DURATION = 5000;
+// `setTimeout` fires at once for anything longer, so such a toast gets no timer and stays.
+const LONGEST_TIMEOUT = 2 ** 31 - 1;
+let nextId = 1;
+let items = $state([]);
+const timers = {};
+function start(id, timer) {
+    timer.startedAt = Date.now();
+    timer.handle = setTimeout(() => toast.dismiss(id), timer.remaining);
+}
+function add(kind, message, options = {}) {
+    // Module state on a server is shared by every request, so a toast pushed during one
+    // render would appear in the next one.
+    if (typeof window === 'undefined')
+        return -1;
+    const id = nextId++;
+    items.push({ id, kind, message, title: options.title, action: options.action });
+    const duration = options.duration ?? (kind === 'success' ? SUCCESS_DURATION : undefined);
+    if (duration !== undefined && duration > 0 && duration <= LONGEST_TIMEOUT) {
+        const timer = { handle: undefined, remaining: duration, startedAt: 0 };
+        timers[id] = timer;
+        start(id, timer);
+    }
+    return id;
+}
+/**
+ * Shows a toast in the app's `Toaster`. `success` dismisses itself after five seconds, paused while
+ * the pointer or focus is on it; `error` stays until dismissed. Both return the toast's id for
+ * `dismiss`. On the server they do nothing and return -1.
+ */
+export const toast = {
+    success: (message, options) => add('success', message, options),
+    error: (message, options) => add('error', message, options),
+    dismiss(id) {
+        const timer = timers[id];
+        if (timer)
+            clearTimeout(timer.handle);
+        delete timers[id];
+        items = items.filter((item) => item.id !== id);
+    }
+};
+/** Read by `Toaster`; not part of the package's public API. */
+export function toasts() {
+    return items;
+}
+/** Stops a toast's countdown, keeping the time it has left. */
+export function pauseToast(id) {
+    const timer = timers[id];
+    if (!timer || timer.handle === undefined)
+        return;
+    clearTimeout(timer.handle);
+    timer.handle = undefined;
+    timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.startedAt));
+}
+export function resumeToast(id) {
+    const timer = timers[id];
+    if (!timer || timer.handle !== undefined)
+        return;
+    start(id, timer);
+}
