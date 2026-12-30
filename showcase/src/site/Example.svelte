@@ -36,20 +36,16 @@
 	let shown = $state(false);
 	let code = $state<{ source: string; html: string }>();
 	const codeId = $props.id();
-	const copier = createCopier(() => code?.source ?? '');
+	const copier = createCopier(() => code?.source ?? loadCode());
 
 	async function loadCode() {
 		code ??= await load();
+		return code.source;
 	}
 
 	async function toggle() {
 		shown = !shown;
 		if (shown) await loadCode();
-	}
-
-	async function copy() {
-		await loadCode();
-		await copier.copy();
 	}
 
 	let box = $state<HTMLElement>();
@@ -110,7 +106,7 @@
 				</TextAction>
 				<div class="flex items-center gap-4">
 					{#if href}<Link {href} class="text-sm">Open full page</Link>{/if}
-					<TextAction onclick={copy}>{copier.copied ? 'Copied' : 'Copy'}</TextAction>
+					<TextAction onclick={copier.copy}>{copier.copied ? 'Copied' : 'Copy'}</TextAction>
 				</div>
 			</div>
 			<div id={codeId} hidden={!shown} class="border-t border-line">
