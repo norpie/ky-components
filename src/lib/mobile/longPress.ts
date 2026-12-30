@@ -17,6 +17,25 @@ const SLOP = 10;
 /** How long after the finger is up its click and menu may still arrive. */
 const TRAILING = 400;
 
+/** A press this soon after a scroll's last move is a finger catching the fling, not a hold. */
+const FLING = 100;
+
+// The last scroll in the page, heard by one listener for every element with the attachment.
+let scrolled: { on: Node; at: number } | undefined;
+let attached = 0;
+const heard = (event: Event) => (scrolled = { on: event.target as Node, at: event.timeStamp });
+
+function hearScrolls(): () => void {
+	if (attached++ === 0) addEventListener('scroll', heard, { capture: true, passive: true });
+	return () => {
+		if (--attached === 0) removeEventListener('scroll', heard, { capture: true });
+	};
+}
+
+function catchesFling(node: HTMLElement, down: PointerEvent): boolean {
+	return !!scrolled && down.timeStamp - scrolled.at < FLING && scrolled.on.contains(node);
+}
+
 const UNSELECTABLE = ['-webkit-user-select', 'user-select', '-webkit-touch-callout'];
 
 /** One finger on the element, from its press until what it may still cause has passed. */
@@ -160,6 +179,7 @@ export function longPress(options: LongPressOptions): Attachment<HTMLElement> {
 		const pointerdown = (event: PointerEvent) => {
 			if (event.pointerType === 'mouse' || !event.isPrimary || event.button !== 0) return;
 			if (takenInside(node, event.target as HTMLElement)) return;
+			if (catchesFling(node, event)) return;
 			press?.end();
 			press = watchPress(node, event, options);
 		};
@@ -168,10 +188,12 @@ export function longPress(options: LongPressOptions): Attachment<HTMLElement> {
 			if (press?.holding() && event.cancelable) event.preventDefault();
 		};
 
+		const unhear = hearScrolls();
 		node.addEventListener('pointerdown', pointerdown);
 		// From the start, since the browser decides at the touch whether a move can be prevented.
 		node.addEventListener('touchmove', touchmove, { passive: false });
 		return () => {
+			unhear();
 			node.removeEventListener('pointerdown', pointerdown);
 			const last = press;
 			const still = () => node.removeEventListener('touchmove', touchmove);
