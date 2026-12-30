@@ -12,7 +12,8 @@
 		type SidebarGroup,
 		type Theme
 	} from 'ky-components';
-	import { Logo } from 'ky-components/ky';
+	import Lockup from './brand/Lockup.svelte';
+	import wordmark from './brand/components-two-line.svg?raw';
 	import { docBySlug, docs, groups as docGroups } from './docs.js';
 	import { libraryTheme, type LibraryTheme } from './libraryTheme.svelte.js';
 	import { navigate, router, startRouter } from './router.svelte.js';
@@ -112,10 +113,7 @@
 		<AppShell {groups} bind:open={menuOpen} label="Pages" menuLabel="Pages">
 			{#snippet corner()}
 				<SidebarBrand href="/" aria-label="K/Y Components, overview">
-					<Logo variant="wordmark" label="" class="h-5" />
-					<span class="ml-2 truncate text-lg leading-none font-semibold tracking-tight">
-						Components
-					</span>
+					<Lockup svg={wordmark} />
 				</SidebarBrand>
 			{/snippet}
 			{#snippet sidebarHeader()}

@@ -15,6 +15,8 @@
 		StatRow
 	} from 'ky-components';
 	import { Logo } from 'ky-components/ky';
+	import Lockup from '../../brand/Lockup.svelte';
+	import wordmark from '../../brand/assets-two-line.svg?raw';
 	import type { SidebarGroup } from 'ky-components';
 	import {
 		ArrowsLeftRightIcon,
@@ -70,10 +72,7 @@
 				{#if rail}
 					<Logo label="" class="h-5" />
 				{:else}
-					<Logo variant="wordmark" label="" class="h-5" />
-					<span class="ml-2 truncate text-lg leading-none font-semibold tracking-tight">
-						Assets
-					</span>
+					<Lockup svg={wordmark} />
 				{/if}
 			{/snippet}
 		</SidebarBrand>
