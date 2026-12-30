@@ -37,7 +37,7 @@ const palette =
 const oldColor = new RegExp(`^${colored}-(surface|purple(?:-hover|-ink|-soft)?)(?:/.+)?$`);
 const paletteColor = new RegExp(`^${colored}-${palette}-\\d{2,3}(?:/.+)?$`);
 const rawColor = new RegExp(
-	`^${colored}-\\[(?:color:)?(?:#|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\()`
+	`^${colored}-\\[(?:color:)?(?:#|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\\((?!from_var\\())`
 );
 
 /**
