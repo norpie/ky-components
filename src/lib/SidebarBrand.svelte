@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLAnchorAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import { getSidebar } from './sidebar.js';
 
@@ -45,5 +45,5 @@
 		{@render content()}
 	</a>
 {:else}
-	<div class={cell}>{@render content()}</div>
+	<div {...rest as HTMLAttributes<HTMLElement>} class={cell}>{@render content()}</div>
 {/if}
