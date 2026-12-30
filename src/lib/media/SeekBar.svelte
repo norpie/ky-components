@@ -247,12 +247,21 @@
 		if (event.key === 'Escape') keyed = false;
 		if (!known) return;
 		if (event.altKey || event.ctrlKey || event.metaKey) {
-			// A range moves by its step for these too. A disabled one lets the browser have the
-			// shortcut, which `preventDefault` would not.
+			// A range moves by its step for these too, and `preventDefault` would take the shortcut
+			// from the browser. So the move is put back, before the slider hears of it.
 			if (!MOVES.includes(event.key)) return;
 			const input = event.currentTarget;
-			input.disabled = true;
-			setTimeout(() => (input.disabled = false));
+			const before = input.value;
+			const undo = (moved: Event) => {
+				moved.stopImmediatePropagation();
+				input.value = before;
+			};
+			input.addEventListener('input', undo, true);
+			input.addEventListener('change', undo, true);
+			setTimeout(() => {
+				input.removeEventListener('input', undo, true);
+				input.removeEventListener('change', undo, true);
+			});
 			return;
 		}
 		const forward = rtl(event.currentTarget) ? -step : step;
