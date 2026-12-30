@@ -73,12 +73,15 @@
 		...rest
 	}: Props = $props();
 
-	const tones = {
-		neutral: 'bg-overlay-strong text-on-overlay',
-		good: 'bg-green-fill text-on-fill',
-		warning: 'bg-amber-fill text-on-fill',
-		bad: 'bg-red-fill text-on-fill'
+	const dots = {
+		neutral: '',
+		good: 'before:bg-green',
+		warning: 'before:bg-amber',
+		bad: 'before:bg-red'
 	};
+	// What every mark on the picture is drawn on, so that it reads on a white one and a black one.
+	const plate =
+		'rounded-[calc(var(--radius-control)-2px)] bg-overlay-strong text-on-overlay ring-1 ring-on-overlay/25';
 
 	const round = $derived(shape === 'round');
 	const corners = $derived(round ? 'rounded-full' : 'rounded-control');
@@ -130,17 +133,21 @@ or the host's grid gives it one.
 				{covers}
 				{fit}
 				{loading}
-				class={cn(badge && 'grayscale', percent > 0 && '[--cover-foot:calc(var(--spacing)*4.5)]')}
+				class={cn(badge && 'grayscale', percent > 0 && '[--cover-foot:calc(var(--spacing)*3.5)]')}
 			/>
 			<span aria-hidden="true" class="@container absolute inset-0">
 				{#if badge}
 					<span
 						class={cn('absolute inset-0 flex items-center justify-center bg-overlay p-2', corners)}
 					>
+						<!-- The dark scheme's state colours are the light ones, which show on the plate. -->
 						<span
 							class={cn(
-								'max-w-full truncate rounded-full px-2.5 py-1 text-xs font-medium',
-								tones[badgeTone]
+								'max-w-full truncate px-2 py-1 text-xs font-medium scheme-dark',
+								plate,
+								badgeTone !== 'neutral' &&
+									"before:mr-1.5 before:inline-block before:size-1.5 before:rounded-full before:align-middle before:content-['']",
+								dots[badgeTone]
 							)}
 						>
 							{badge}
@@ -153,7 +160,8 @@ or the host's grid gives it one.
 					{#if tag}
 						<span
 							class={cn(
-								'flex h-6 items-center rounded-full bg-overlay-strong px-2 text-2xs font-semibold text-on-overlay ring-1 ring-on-overlay/30',
+								'flex h-5.5 items-center px-1.5 text-2xs font-semibold',
+								plate,
 								round ? 'min-w-0' : 'absolute top-1.5 left-1.5 max-w-[calc(100%-var(--spacing)*12)]'
 							)}
 						>
@@ -163,7 +171,8 @@ or the host's grid gives it one.
 					{#if done || counted}
 						<span
 							class={cn(
-								'flex h-6 min-w-6 items-center justify-center rounded-full bg-overlay-strong px-1.5 text-2xs font-semibold text-on-overlay tabular-nums ring-1 ring-on-overlay/30',
+								'flex h-5.5 min-w-5.5 items-center justify-center px-1 text-2xs font-semibold tabular-nums',
+								plate,
 								round ? 'ml-auto shrink-0' : 'absolute top-1.5 right-1.5'
 							)}
 						>
@@ -176,14 +185,20 @@ or the host's grid gives it one.
 					{/if}
 				</span>
 				{#if percent > 0}
-					<!-- The dark scheme's accent is the light one, which shows on the dark track. -->
+					<!-- The dark scheme's accent is the light one, which shows on the dark track. A square
+					     picture has the line along its foot; a circle has no foot to put it on. -->
 					<span
 						class={cn(
-							'absolute h-1.5 rounded-full bg-overlay-strong p-px scheme-dark',
-							round ? 'inset-x-1/4 bottom-[9%]' : 'inset-x-1.5 bottom-1'
+							'absolute bg-overlay-strong scheme-dark',
+							round
+								? 'inset-x-1/4 bottom-[9%] h-1 overflow-hidden rounded-full'
+								: 'inset-x-0 bottom-0 h-1 rounded-b-control'
 						)}
 					>
-						<span class="block h-full rounded-full bg-accent-ink" style:width="{percent}%"></span>
+						<span
+							class={cn('block h-full bg-accent-ink', !round && 'rounded-bl-control')}
+							style:width="{percent}%"
+						></span>
 					</span>
 				{/if}
 			</span>
