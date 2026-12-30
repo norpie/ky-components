@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
 	import { cn } from './cn.js';
+	import { countTones } from './sidebar.js';
 	import type { SettingsGroup } from './types.js';
 
 	interface Props {
@@ -67,7 +68,7 @@
 									<span
 										class={cn(
 											'shrink-0 text-xs font-normal tabular-nums',
-											link.countTone === 'attention' ? 'text-amber' : 'text-ink-muted'
+											countTones[link.countTone ?? 'neutral']
 										)}
 									>
 										{link.count}

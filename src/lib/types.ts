@@ -130,15 +130,21 @@ export interface SidebarLink {
 	 * a page that is set apart, such as a sandbox or a danger zone.
 	 */
 	tone?: SidebarTone;
-	/** Shown beside the label, or as a dot in the icon rail, when above zero; zero or undefined draws nothing. */
-	count?: number;
-	/** `attention` for a count that asks for action, such as items waiting for review. */
+	/**
+	 * A number, or a few words such as "2 firing", which go under the label where they don't fit beside
+	 * it. A dot in the icon rail. Zero, an empty string and undefined draw nothing.
+	 */
+	count?: number | string;
+	/**
+	 * `attention` for a count that asks for action, such as items waiting for review, and `critical`
+	 * for one that reports a failure.
+	 */
 	countTone?: SidebarCountTone;
 }
 
 export type SidebarTone = 'accent' | 'amber' | 'green' | 'red';
 
-export type SidebarCountTone = 'neutral' | 'attention';
+export type SidebarCountTone = 'neutral' | 'attention' | 'critical';
 
 export interface SidebarGroup {
 	/** Heading above the links. In the icon rail it becomes a rule between groups. */
@@ -156,7 +162,7 @@ export interface SettingsLink {
 	active?: boolean;
 	/** A number, or a few words such as "1 warning". Zero draws nothing. */
 	count?: number | string;
-	/** `attention` for a count that asks for action. */
+	/** `attention` for a count that asks for action, `critical` for one that reports a failure. */
 	countTone?: SidebarCountTone;
 }
 

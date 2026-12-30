@@ -17,9 +17,10 @@
 
 	const counts = {
 		neutral: 'bg-surface-strong text-ink',
-		attention: 'bg-amber-fill text-on-fill'
+		attention: 'bg-amber-fill text-on-fill',
+		critical: 'bg-red-fill text-on-fill'
 	};
-	const dots = { neutral: 'bg-ink', attention: 'bg-amber' };
+	const dots = { neutral: 'bg-ink', attention: 'bg-amber', critical: 'bg-red' };
 
 	let up = $state(false);
 

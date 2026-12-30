@@ -7,6 +7,7 @@
 	import { iconButtonLook } from './iconButton.js';
 	import { popupMotion } from './overlayMotion.js';
 	import Spinner from './Spinner.svelte';
+	import { countGrounds, countTones } from './sidebar.js';
 	import type { IconProps, SidebarCountTone } from './types.js';
 
 	// The name and the content come from `label` and `icon`.
@@ -43,7 +44,10 @@
 		count?: number;
 		/** What is counted. `unread` makes the name "Alerts, 3 unread". */
 		countLabel?: string;
-		/** `attention` for a count that asks for action, such as items waiting for review. */
+		/**
+		 * `attention` for a count that asks for action, such as items waiting for review, and
+		 * `critical` for one that reports a failure.
+		 */
 		countTone?: SidebarCountTone;
 		/** Merged onto the button after the base classes, so a caller's utilities win. */
 		class?: string;
@@ -143,7 +147,7 @@
 				aria-hidden="true"
 				class={cn(
 					'absolute -top-1.5 left-1/2 min-w-4 rounded-full px-1 text-center font-mono text-2xs leading-4 text-canvas',
-					countTone === 'attention' ? 'bg-amber' : 'bg-ink-muted'
+					countGrounds[countTone]
 				)}
 			>
 				{countText}
@@ -164,7 +168,7 @@
 				aria-hidden="true"
 				class={cn(
 					'ml-auto shrink-0 pl-1 text-xs tabular-nums',
-					countTone === 'attention' && 'font-medium text-amber'
+					countTone !== 'neutral' && ['font-medium', countTones[countTone]]
 				)}
 			>
 				{countText}

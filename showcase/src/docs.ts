@@ -766,7 +766,7 @@ export const docs: Doc[] = [
 				file: 'Counts',
 				fill: true,
 				title: 'Counts',
-				note: 'A count at the right of the row, a dot in the icon rail; attention is amber. Zero draws nothing.'
+				note: "A number or a few words at the right of the row, under the label where they don't fit; a dot in the icon rail. Attention is amber, critical is red. Zero draws nothing."
 			},
 			{
 				file: 'Expanded',

@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { Sidebar, SidebarToggle } from 'ky-components';
-	import { FilesIcon, HouseIcon, TrayIcon, WarningIcon } from 'phosphor-svelte';
+	import {
+		ChartLineIcon,
+		FilesIcon,
+		HouseIcon,
+		PulseIcon,
+		TrayIcon,
+		WarningIcon
+	} from 'phosphor-svelte';
 	import type { SidebarGroup } from 'ky-components';
 
 	const groups: SidebarGroup[] = [
@@ -18,7 +25,21 @@
 					countTone: 'attention'
 				},
 				{ href: '#inbox', label: 'Inbox', icon: TrayIcon, count: 12 },
-				{ href: '#alerts', label: 'Alerts', icon: WarningIcon, count: 0 }
+				{ href: '#alerts', label: 'Alerts', icon: WarningIcon, count: 0 },
+				{
+					href: '#checks',
+					label: 'Checks',
+					icon: PulseIcon,
+					count: '2 firing',
+					countTone: 'critical'
+				},
+				{
+					href: '#telemetry',
+					label: 'Telemetry',
+					icon: ChartLineIcon,
+					count: "can't be evaluated",
+					countTone: 'critical'
+				}
 			]
 		}
 	];

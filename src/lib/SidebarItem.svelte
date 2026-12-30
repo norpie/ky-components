@@ -3,7 +3,7 @@
 	import type { Component } from 'svelte';
 	import { cn } from './cn.js';
 	import { popupMotion } from './overlayMotion.js';
-	import { getSidebar, initial } from './sidebar.js';
+	import { countGrounds, countTones, getSidebar, initial } from './sidebar.js';
 	import type { IconProps, SidebarCountTone, SidebarTone } from './types.js';
 
 	interface Props {
@@ -17,8 +17,8 @@
 		'aria-label'?: string;
 		/** Tooltip text in the rail, where it differs from the label. */
 		tooltip?: string;
-		/** Shown when above zero. */
-		count?: number;
+		/** Shown when above zero, or as text when not empty. */
+		count?: number | string;
 		countTone?: SidebarCountTone;
 		onclick?: (event: MouseEvent) => void;
 	}
@@ -60,13 +60,10 @@
 			!href && 'cursor-pointer'
 		)
 	);
-	const shown = $derived(count !== undefined && count > 0);
-	const countText = $derived(count !== undefined && count > 999 ? '999+' : String(count));
+	const shown = $derived(typeof count === 'string' ? count !== '' : (count ?? 0) > 0);
+	const countText = $derived(typeof count === 'number' && count > 999 ? '999+' : String(count));
 	const dotClass = $derived(
-		cn(
-			'absolute -top-0.5 -right-0.5 size-1.5 rounded-full',
-			countTone === 'attention' ? 'bg-amber' : 'bg-ink-muted'
-		)
+		cn('absolute -top-0.5 -right-0.5 size-1.5 rounded-full', countGrounds[countTone])
 	);
 	const name = $derived(
 		shown ? `${ariaLabel ?? label}, ${count}` : sidebar.rail ? (ariaLabel ?? label) : ariaLabel
@@ -90,18 +87,26 @@
 		</span>
 	{/if}
 	{#if !sidebar.rail}
-		<span class="min-w-0 truncate">{label}</span>
-		{#if shown}
-			<span
-				aria-hidden="true"
-				class={cn(
-					'ml-auto shrink-0 pl-1 text-xs tabular-nums',
-					countTone === 'attention' && 'font-medium text-amber'
-				)}
-			>
-				{countText}
-			</span>
-		{/if}
+		<span
+			class={cn(
+				'flex min-w-0 flex-1 items-center justify-between gap-x-2 text-left',
+				typeof count === 'string' && 'flex-wrap'
+			)}
+		>
+			<span class="min-w-0 truncate">{label}</span>
+			{#if shown}
+				<span
+					aria-hidden="true"
+					class={cn(
+						'text-xs tabular-nums',
+						typeof count === 'string' ? 'min-w-0 wrap-anywhere' : 'shrink-0',
+						countTone !== 'neutral' && ['font-medium', countTones[countTone]]
+					)}
+				>
+					{countText}
+				</span>
+			{/if}
+		</span>
 	{/if}
 {/snippet}
 

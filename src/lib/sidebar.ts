@@ -1,4 +1,19 @@
 import { createContext } from 'svelte';
+import type { SidebarCountTone } from './types.js';
+
+/** A count drawn as text. */
+export const countTones: Record<SidebarCountTone, string> = {
+	neutral: 'text-ink-muted',
+	attention: 'text-amber',
+	critical: 'text-red'
+};
+
+/** A count's dot, or the pill behind its number. */
+export const countGrounds: Record<SidebarCountTone, string> = {
+	neutral: 'bg-ink-muted',
+	attention: 'bg-amber',
+	critical: 'bg-red'
+};
 
 export interface SidebarContext {
 	/** Drawn as an icon rail: collapsed, and not inside the drawer. */
