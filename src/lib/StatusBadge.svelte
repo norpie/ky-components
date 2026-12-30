@@ -12,15 +12,20 @@
 
 	let { children, tone = 'neutral', class: className }: Props = $props();
 
-	const tones: Record<Tone, string> = {
-		neutral: 'bg-neutral-soft text-ink',
-		good: 'bg-green-soft text-green',
-		warning: 'bg-amber-soft text-amber',
-		bad: 'bg-red-soft text-red'
+	const dots: Record<Tone, string> = {
+		neutral: 'before:bg-ink-muted',
+		good: 'before:bg-green',
+		warning: 'before:bg-amber',
+		bad: 'before:bg-red'
 	};
 </script>
 
-<span class={cn('inline-flex w-fit rounded-full px-2 py-0.75 text-2xs', tones[tone], className)}>
-	<!-- As items of the flex box, text and elements would lose the spaces between them. -->
-	<span>{@render children()}</span>
+<span
+	class={cn(
+		"inline-block w-fit text-xs text-ink before:mr-1.5 before:inline-block before:size-1.5 before:rounded-full before:align-middle before:content-[''] forced-colors:before:bg-[CanvasText]",
+		dots[tone],
+		className
+	)}
+>
+	{@render children()}
 </span>
