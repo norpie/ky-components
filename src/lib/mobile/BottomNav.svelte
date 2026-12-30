@@ -15,13 +15,11 @@
 
 	let { items, label = 'Main', class: className }: Props = $props();
 
-	const tones = {
-		neutral: 'bg-ink-muted text-canvas',
+	const counts = {
+		neutral: 'bg-surface-strong text-ink',
 		attention: 'bg-amber-fill text-on-fill'
 	};
-
-	// Keeps a count or dot and its ring inside the bar's top line in every form.
-	const markTop = 'top-[-0.125rem] short:top-0 short:@min-[30rem]:top-[-0.125rem]';
+	const dots = { neutral: 'bg-ink', attention: 'bg-amber' };
 
 	let up = $state(false);
 
@@ -49,7 +47,7 @@
 	<ul class="@container flex">
 		{#each items as item, index (index)}
 			{@const Icon = item.icon}
-			{@const tone = tones[item.countTone ?? 'neutral']}
+			{@const tone = item.countTone ?? 'neutral'}
 			<li class="flex min-w-0 flex-1">
 				<a
 					href={item.href}
@@ -57,27 +55,26 @@
 					aria-label={name(item)}
 					onclick={item.onclick}
 					class={cn(
-						'flex h-[3.5rem] min-w-0 flex-1 flex-col items-center justify-center -outline-offset-2 short:h-touch short:@min-[30rem]:flex-row short:@min-[30rem]:gap-1',
+						'relative flex h-[3.5rem] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 -outline-offset-2 short:h-touch short:gap-0 short:@min-[30rem]:flex-row short:@min-[30rem]:gap-1',
+						// The line lies on the bar's own top line.
 						item.active
-							? 'text-accent-ink'
-							: 'text-ink-muted hover:bg-surface-hover active:bg-surface-active'
+							? "text-accent-ink before:absolute before:-top-px before:left-1/2 before:h-0.5 before:w-10 before:-translate-x-1/2 before:bg-accent-ink before:content-['']"
+							: 'text-ink-muted hover:text-ink active:text-ink'
 					)}
 				>
 					<span
 						class={cn(
-							'relative flex h-[1.875rem] w-[3.5rem] shrink-0 items-center justify-center rounded-control',
-							'short:h-[1.5rem] short:@min-[30rem]:h-[1.875rem] short:@min-[30rem]:w-[2rem]',
-							(item.count ?? 0) > 9 && 'short:@min-[30rem]:mr-3',
-							item.active && 'bg-accent-soft'
+							'relative flex size-[1.5rem] shrink-0 items-center justify-center',
+							(item.count ?? 0) > 9 && 'short:@min-[30rem]:mr-3'
 						)}
 					>
 						<Icon size="1.5rem" weight={item.active ? 'fill' : 'light'} />
 						{#if item.count}
 							<span
 								class={cn(
-									'absolute left-[calc(50%+0.1875rem)] flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full px-1 text-2xs leading-none tabular-nums ring-2 ring-chrome',
-									markTop,
-									tone
+									// Over the icon's top corner, with a gap of the bar's colour around it.
+									'absolute top-[-0.25rem] left-[0.875rem] flex h-[1rem] min-w-[1rem] items-center justify-center rounded-[calc(var(--radius-control)-2px)] px-[0.1875rem] text-2xs leading-none font-medium tabular-nums ring-2 ring-chrome short:top-[-0.0625rem] short:@min-[30rem]:top-[-0.25rem]',
+									counts[tone]
 								)}
 							>
 								{item.count > 99 ? '99+' : item.count}
@@ -85,16 +82,13 @@
 						{:else if item.dot}
 							<span
 								class={cn(
-									'absolute left-[calc(50%+0.5rem)] size-[0.5rem] rounded-full ring-2 ring-chrome',
-									markTop,
-									tone
+									'absolute top-0 right-[-0.125rem] size-[0.5rem] rounded-full ring-2 ring-chrome',
+									dots[tone]
 								)}
 							></span>
 						{/if}
 					</span>
-					<span
-						class={cn('max-w-full min-w-0 truncate px-1 text-2xs', item.active && 'font-medium')}
-					>
+					<span class="max-w-full min-w-0 truncate px-1 text-2xs">
 						{item.label}
 					</span>
 				</a>
