@@ -101,15 +101,6 @@
 		{:else if account || signedOutText}
 			<span class={cn('min-w-0 truncate', wide)}>{account || signedOutText}</span>
 		{/if}
-		<svg
-			viewBox="0 0 12 12"
-			class="size-2.5 shrink-0 stroke-ink-muted"
-			fill="none"
-			stroke-width="1.6"
-			aria-hidden="true"
-		>
-			<path d="M3 4.5 6 7.5 9 4.5" />
-		</svg>
 	{/if}
 {/snippet}
 
@@ -121,6 +112,7 @@
 	{align}
 	variant={iconOnly ? 'ghost' : 'secondary'}
 	square={iconOnly}
+	caret={!trigger && !iconOnly}
 	{sheet}
 	{history}
 	{closeLabel}

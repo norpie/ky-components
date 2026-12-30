@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
+	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import type { Snippet } from 'svelte';
 	import { cn } from './cn.js';
 	import MenuContent from './MenuContent.svelte';
@@ -17,6 +18,8 @@
 		variant?: 'secondary' | 'ghost';
 		/** As wide as it is high, for a trigger that is only an icon. */
 		square?: boolean;
+		/** A caret after the trigger's content. By default a `secondary` trigger that isn't `square` has one. */
+		caret?: boolean;
 		/** Names the thing the menu is for, at the top of the sheet. */
 		title?: string;
 		/** A muted line under the title. */
@@ -39,6 +42,7 @@
 		align = 'end',
 		variant = 'secondary',
 		square = false,
+		caret,
 		title,
 		description,
 		sheet = true,
@@ -61,11 +65,19 @@
 			variant === 'secondary'
 				? 'border border-line bg-surface-raised hover:border-line-strong'
 				: 'bg-transparent hover:bg-surface-hover active:bg-surface-active data-[state=open]:bg-surface-hover',
-			square ? 'w-[max(--spacing(9),var(--touch-size,0px))] shrink-0 justify-center' : 'px-2',
+			square ? 'w-[max(--spacing(9),var(--touch-size,0px))] shrink-0 justify-center' : 'px-2.5',
 			className
 		)}
 	>
 		{@render trigger()}
+		{#if caret ?? (variant === 'secondary' && !square)}
+			<CaretDownIcon
+				size="0.8em"
+				weight="light"
+				class="shrink-0 text-ink-muted"
+				aria-hidden="true"
+			/>
+		{/if}
 	</DropdownMenu.Trigger>
 	<MenuContent
 		open={isOpen}

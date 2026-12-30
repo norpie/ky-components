@@ -11,7 +11,7 @@
 		/** Renders the item as a link, so middle-click and "open in new tab" work. */
 		href?: string;
 		disabled?: boolean;
-		/** The one of several that is in use: in the accent, with a check. */
+		/** The one of several that is in use: with a check in the accent. */
 		current?: boolean;
 		/** An item that deletes or destroys. */
 		danger?: boolean;
@@ -31,7 +31,6 @@
 	const itemClass = $derived(
 		cn(
 			menuRow,
-			current && !disabled && 'text-accent-ink data-highlighted:text-accent-ink',
 			danger &&
 				!disabled &&
 				'text-red active:bg-red-soft data-highlighted:bg-red-soft data-highlighted:text-red',
@@ -43,7 +42,9 @@
 {#snippet content()}
 	{@render children()}
 	{#if current}
-		<span class="ml-auto flex shrink-0 pl-2"><CheckIcon size="1.15em" weight="light" /></span>
+		<span class={cn('ml-auto flex shrink-0 pl-2', !disabled && 'text-accent-ink')}>
+			<CheckIcon size="1.15em" weight="light" />
+		</span>
 	{/if}
 {/snippet}
 

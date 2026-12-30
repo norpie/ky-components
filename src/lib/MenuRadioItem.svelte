@@ -17,19 +17,16 @@
 	let { value, children: label, disabled = false, class: className }: Props = $props();
 </script>
 
-<DropdownMenu.RadioItem
-	{value}
-	{disabled}
-	class={cn(
-		menuRow,
-		'not-data-disabled:data-[state=checked]:text-accent-ink not-data-disabled:data-highlighted:data-[state=checked]:text-accent-ink',
-		className
-	)}
->
+<DropdownMenu.RadioItem {value} {disabled} class={cn(menuRow, 'group', className)}>
 	{#snippet children({ checked })}
 		<span class="min-w-0">{@render label()}</span>
 		<!-- The space is held while unchecked, so that choosing doesn't change the menu's width. -->
-		<span class={cn('ml-auto flex shrink-0 pl-2', !checked && 'invisible')}>
+		<span
+			class={cn(
+				'ml-auto flex shrink-0 pl-2 text-accent-ink group-data-disabled:text-ink-faint',
+				!checked && 'invisible'
+			)}
+		>
 			<CheckIcon size="1.15em" weight="light" />
 		</span>
 	{/snippet}

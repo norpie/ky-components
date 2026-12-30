@@ -16,11 +16,11 @@
 
 <DropdownMenu.RadioGroup
 	bind:value={() => value ?? '', (next) => (value = next)}
-	class={cn('grid gap-0.5 in-data-sheet:gap-0', className)}
+	class={cn('grid', className)}
 >
 	{#if label}
 		<DropdownMenu.GroupHeading
-			class="px-3 pt-1 pb-0.5 text-2xs tracking-wide text-ink-muted uppercase in-data-sheet:pt-2"
+			class="px-3 pt-1.5 pb-1 text-2xs tracking-wide text-ink-muted uppercase in-data-sheet:pt-2"
 		>
 			{label}
 		</DropdownMenu.GroupHeading>

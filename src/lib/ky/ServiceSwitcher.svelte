@@ -43,6 +43,7 @@
 	label="Switch service"
 	title="Switch service"
 	align="start"
+	caret={false}
 	{sheet}
 	{history}
 	{closeLabel}

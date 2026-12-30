@@ -1,7 +1,7 @@
 <script module lang="ts">
 	/** What every row of a menu shares. In a sheet it is 48 px high with larger text and icons. */
 	export const menuRow = [
-		'flex cursor-pointer items-center gap-3 rounded-control px-3 py-1.75 text-sm wrap-anywhere text-ink outline-none',
+		'flex cursor-pointer items-center gap-3 rounded-[calc(var(--radius-panel)-var(--spacing))] px-3 py-1.5 text-sm wrap-anywhere text-ink outline-none',
 		'active:bg-surface-active data-highlighted:bg-surface-hover data-highlighted:text-ink',
 		'data-disabled:cursor-not-allowed data-disabled:text-ink-faint data-disabled:active:bg-transparent',
 		'in-data-sheet:min-h-touch-row in-data-sheet:gap-4 in-data-sheet:text-base in-data-sheet:[&_svg]:size-4.5'
