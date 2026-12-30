@@ -103,9 +103,7 @@
 					<button {...props} tabindex={item.value === tabStop ? 0 : -1}>
 						{item.label}
 						{#if item.badge !== undefined}
-							<span
-								class="ml-1 inline-grid min-w-4.25 place-items-center rounded-full bg-surface-strong px-1.25 font-mono text-2xs"
-							>
+							<span class="ml-1.5 text-xs text-ink-muted tabular-nums">
 								{item.badge}
 							</span>
 						{/if}
