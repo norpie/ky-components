@@ -334,7 +334,7 @@ by track, as with `{#key track.id}`, or a drag begun on one track seeks in a lon
 	class={cn(
 		'min-w-0 text-ink-muted',
 		layout === 'beside' && 'flex items-center gap-2',
-		tone === 'overlay' && `${overlayPlate} rounded-panel px-3 text-ink`,
+		tone === 'overlay' && `${overlayPlate} rounded-control px-3 text-ink`,
 		className
 	)}
 >

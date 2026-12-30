@@ -21,7 +21,6 @@
 	{#snippet actions(image)}
 		<IconButton
 			variant="overlay"
-			round
 			size="md"
 			label="Save"
 			icon={DownloadSimpleIcon}

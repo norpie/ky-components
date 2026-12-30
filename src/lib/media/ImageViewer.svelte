@@ -327,7 +327,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 										aria-hidden="true"
 										data-viewer-own
 										class={cn(
-											'rounded-full bg-overlay-strong px-3 py-1 text-sm whitespace-nowrap tabular-nums',
+											'rounded-control bg-overlay-strong px-2.5 py-1 text-sm whitespace-nowrap tabular-nums',
 											touchable
 										)}
 									>
@@ -343,7 +343,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 								>
 									<IconButton
 										variant="overlay"
-										round
 										size="md"
 										label={text.zoomOut}
 										icon={MagnifyingGlassMinusIcon}
@@ -357,7 +356,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									/>
 									<IconButton
 										variant="overlay"
-										round
 										size="md"
 										label={text.zoomIn}
 										icon={MagnifyingGlassPlusIcon}
@@ -369,7 +367,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									/>
 									<IconButton
 										variant="overlay"
-										round
 										size="md"
 										label={text.whole}
 										icon={ArrowsInIcon}
@@ -381,7 +378,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									/>
 									<IconButton
 										variant="overlay"
-										round
 										size="md"
 										label={zoomed ? text.whole : text.zoomIn}
 										icon={zoomed ? ArrowsInIcon : MagnifyingGlassPlusIcon}
@@ -395,7 +391,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									{@render actions?.(image, at)}
 									<IconButton
 										variant="overlay"
-										round
 										size="md"
 										label={text.close}
 										icon={XIcon}
@@ -407,7 +402,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 							{#if several}
 								<IconButton
 									variant="overlay"
-									round
 									size="md"
 									label={text.previous}
 									icon={CaretLeftIcon}
@@ -419,7 +413,6 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 								/>
 								<IconButton
 									variant="overlay"
-									round
 									size="md"
 									label={text.next}
 									icon={CaretRightIcon}

@@ -102,15 +102,15 @@ A speaker button that mutes, and a slider. Moving the slider ends the mute. It n
 	data-tv-first
 	class={cn(
 		'flex min-w-0 items-center gap-1',
-		tone === 'overlay' && `rounded-full pr-3 ring-1 ring-on-overlay/40 ${overlayPlate}`,
+		tone === 'overlay' && `rounded-control pr-3 ring-1 ring-on-overlay/40 ${overlayPlate}`,
 		className
 	)}
 >
 	<IconButton
 		label={silent ? 'Unmute' : 'Mute'}
 		icon={silent ? SpeakerSlashIcon : value < 0.5 ? SpeakerLowIcon : SpeakerHighIcon}
-		size="md"
-		round
+		size={tone === 'overlay' ? 'lg' : 'md'}
+		round={tone !== 'overlay'}
 		onclick={toggle}
 	/>
 	<Slider

@@ -102,8 +102,7 @@
 		<div class="flex items-center gap-2">
 			<IconButton
 				variant="overlay"
-				round
-				class="size-12 [&_svg]:size-6"
+				class="[&_svg]:size-6"
 				label={playing ? 'Pause' : 'Play'}
 				icon={playing ? PauseIcon : PlayIcon}
 				onclick={() => (playing = !playing)}
@@ -114,7 +113,6 @@
 			<VolumeControl tone="overlay" bind:value={volume} bind:muted class="w-44 max-sm:hidden" />
 			<IconButton
 				variant="overlay"
-				round
 				class="ml-auto [&_svg]:size-6"
 				label="Chapters"
 				icon={ListIcon}

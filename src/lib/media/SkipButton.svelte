@@ -41,8 +41,10 @@ A button that skips back or on, with the number of seconds inside its arrow. It 
 <span
 	{...rest}
 	class={cn(
-		'group relative inline-flex shrink-0 rounded-full',
-		tone === 'overlay' && `${overlayPlate} ring-1 ring-on-overlay/40`,
+		'group relative inline-flex shrink-0',
+		tone === 'overlay'
+			? `${overlayPlate} rounded-control ring-1 ring-on-overlay/40`
+			: 'rounded-full',
 		className
 	)}
 >
@@ -51,7 +53,7 @@ A button that skips back or on, with the number of seconds inside its arrow. It 
 		icon={SkipArrow}
 		{size}
 		{disabled}
-		round
+		round={tone !== 'overlay'}
 		class={cn(icons[size], back && '[&_svg]:-scale-x-100')}
 		onclick={() => onskip(seconds)}
 	/>
