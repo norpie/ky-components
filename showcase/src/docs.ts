@@ -7,6 +7,7 @@ export const groups = [
 	'Data',
 	'Charts',
 	'Media',
+	'Chat',
 	'Feedback',
 	'K/Y',
 	'Helpers'

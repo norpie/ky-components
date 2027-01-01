@@ -17,9 +17,9 @@ prefix commands with `nix develop -c`. Run them from the repository root.
 | What                                                    | Command                             |
 | ------------------------------------------------------- | ----------------------------------- |
 | Install dependencies                                    | `npm ci`                            |
-| Type check (once, when the branch is done)                        | `npm run check`                     |
-| Lint (once, when the branch is done)                              | `npm run lint`                      |
-| Build (once, when the branch is done)                             | `npm run build`                     |
+| Type check (once, when the branch is done)              | `npm run check`                     |
+| Lint (once, when the branch is done)                    | `npm run lint`                      |
+| Build (once, when the branch is done)                   | `npm run build`                     |
 | Format                                                  | `npm run format`                    |
 | Showcase site on 127.0.0.1:5175                         | `npm run dev`                       |
 | Run the checks a branch's committed changes need        | `scripts/check`                     |
@@ -60,9 +60,10 @@ gives its applications. Those run in the application's Node, so the file imports
 The core is `src/lib/index.ts`. A module is a folder in `src/lib/` with its own `index.ts`,
 imported as `ky-components/<folder>`: `charts` for figures over time or by category, `market` for
 trading, `media` for films, series and music, `mobile` for touch (`BottomNav`, `SplitView`,
-`PullToRefresh`, `SwipeRow`, `longPress`), `ky` for K/Y's own services. To add one, make the
-folder and add its entry to `exports` in `package.json`; the showcase, the type check's paths and
-`check-docs.js` find it by its `index.ts`.
+`PullToRefresh`, `SwipeRow`, `longPress`), `chat` for a conversation (views only: text is always a
+snippet of the host's), `ky` for K/Y's own services. To add one, make the folder and add its entry to
+`exports` in `package.json`; the showcase, the type check's paths and `check-docs.js` find it by its
+`index.ts`.
 
 Something belongs in a module when only some applications need it, above all when it brings a
 dependency. `OrderBook`, `ServiceSwitcher` and `serviceUrl` are still exported from the core,
