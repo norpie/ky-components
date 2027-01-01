@@ -49,7 +49,7 @@
 		{/if}
 	</div>
 	{#if actions}
-		<div class="flex shrink-0 items-center gap-3">
+		<div class="flex max-w-full shrink-0 flex-wrap items-center gap-3">
 			{@render actions()}
 		</div>
 	{/if}

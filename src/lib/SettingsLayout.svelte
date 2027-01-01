@@ -97,7 +97,7 @@
 	<header
 		bind:offsetHeight={barHeight}
 		class={cn(
-			'flex min-w-0 items-center gap-1 @3xl:col-start-2 @3xl:row-start-1 @3xl:mb-8 @3xl:gap-4',
+			'flex min-w-0 flex-wrap items-center gap-1 @3xl:col-start-2 @3xl:row-start-1 @3xl:mb-8 @3xl:gap-4',
 			!wide && '@3xl:max-w-[42.5rem]',
 			list
 				? 'pt-[calc(--spacing(5)+var(--spacing-safe-top))] pr-[max(--spacing(4),var(--spacing-safe-right))] pb-5 pl-[max(--spacing(4),var(--spacing-safe-left))] @3xl:p-0'
@@ -115,20 +115,29 @@
 		{/if}
 		<h1
 			class={cn(
-				'flex min-h-touch min-w-0 flex-1 items-center font-semibold wrap-anywhere text-ink @3xl:min-h-0 @3xl:text-2xl',
+				'flex min-h-touch w-min min-w-0 grow items-center font-semibold wrap-break-word text-ink @3xl:min-h-0 @3xl:text-2xl',
 				list ? 'text-2xl' : 'text-lg',
-				!list && !backHref && 'pl-3 @3xl:pl-0'
+				!list && !backHref && 'pl-3 @3xl:pl-0',
+				// Or a word too long for the line would take the title below the arrow.
+				!list &&
+					backHref &&
+					'max-w-[calc(100%-var(--spacing-touch)-var(--spacing))] @3xl:max-w-full'
 			)}
 		>
 			{#if list}
-				<span class="@3xl:hidden">{listTitle}</span>
-				<span class="hidden @3xl:inline">{heading}</span>
+				<span class="min-w-0 @3xl:hidden">{listTitle}</span>
+				<span class="hidden min-w-0 @3xl:inline">{heading}</span>
 			{:else}
-				{heading}
+				<span class="min-w-0">{heading}</span>
 			{/if}
 		</h1>
 		{#if actions}
-			<div class={cn('flex shrink-0 items-center gap-3', list && '@max-3xl:hidden')}>
+			<div
+				class={cn(
+					'ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-3',
+					list && '@max-3xl:hidden'
+				)}
+			>
 				{@render actions()}
 			</div>
 		{/if}
