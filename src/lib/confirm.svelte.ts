@@ -1,4 +1,3 @@
-import { untrack } from 'svelte';
 import type { DialogAttributes } from './dialog.js';
 
 export interface ConfirmOptions {
@@ -20,30 +19,36 @@ export interface Question {
 	resolve: (confirmed: boolean) => void;
 }
 
+// As in `toast`, the lists are changed from plain variables and only assigned to state, since an
+// effect's cleanup reads the old value of a state.
+let queued: Question[] = [];
 let questions = $state.raw<Question[]>([]);
+let mounted: symbol[] = [];
 // The first one mounted draws the questions, so that a second can't draw them again.
 let hosts = $state.raw<symbol[]>([]);
+// True until the task in which the last host went is over.
+let justLeft = false;
 
 /**
  * Asks the reader and resolves to true for the confirm button, false for every other way of closing.
  * Questions asked together are shown one at a time. A `ConfirmHost` has to be mounted.
  */
 export function confirm(options: ConfirmOptions): Promise<boolean> {
-	return untrack(() => {
-		const homeless = () =>
-			new Error('confirm() needs a <ConfirmHost />: mount one near the root of the app.');
-		// On a server the queue would be shared by every request.
-		if (typeof window === 'undefined') return Promise.reject(homeless());
-		return new Promise<boolean>((resolve, reject) => {
-			const question = { options, resolve };
-			questions = [...questions, question];
-			if (hosts.length > 0) return;
-			// A page's `onMount` runs before that of a host further down its layout.
-			setTimeout(() => {
-				if (hosts.length > 0 || !questions.includes(question)) return;
-				questions = questions.filter((other) => other !== question);
-				reject(homeless());
-			});
+	const homeless = () =>
+		new Error('confirm() needs a <ConfirmHost />: mount one near the root of the app.');
+	// On a server the queue would be shared by every request.
+	if (typeof window === 'undefined') return Promise.reject(homeless());
+	return new Promise<boolean>((resolve, reject) => {
+		const question = { options, resolve };
+		queued = questions = [...queued, question];
+		if (mounted.length > 0) return;
+		const orphaned = justLeft;
+		// A page's `onMount` runs before that of a host further down its layout.
+		setTimeout(() => {
+			if (mounted.length > 0 || !queued.includes(question)) return;
+			queued = questions = queued.filter((other) => other !== question);
+			if (orphaned) resolve(false);
+			else reject(homeless());
 		});
 	});
 }
@@ -52,19 +57,23 @@ export const confirmQueue = {
 	/** What the host with this id is to show. */
 	first: (host: symbol) => (hosts[0] === host ? questions[0] : undefined),
 	answer(question: Question, confirmed: boolean) {
-		if (questions[0] !== question) return;
-		questions = questions.slice(1);
+		if (queued[0] !== question) return;
+		queued = questions = queued.slice(1);
 		question.resolve(confirmed);
 	},
 	/** Adds a host. What it returns removes it, and answers false to what it was showing. */
 	host(id: symbol) {
-		hosts = [...hosts, id];
+		mounted = hosts = [...mounted, id];
 		return () => {
-			const drew = hosts[0] === id;
-			hosts = hosts.filter((host) => host !== id);
+			const drew = mounted[0] === id;
+			mounted = hosts = mounted.filter((host) => host !== id);
+			if (mounted.length === 0) {
+				justLeft = true;
+				queueMicrotask(() => (justLeft = false));
+			}
 			if (!drew) return;
-			const left = questions;
-			questions = [];
+			const left = queued;
+			queued = questions = [];
 			for (const question of left) question.resolve(false);
 		};
 	}
