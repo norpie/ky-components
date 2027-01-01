@@ -1435,7 +1435,7 @@ export const docs: Doc[] = [
 		name: 'StatRow',
 		group: 'Data',
 		summary:
-			"A page's headline figures in one flat row with dividers: a label, the value and one muted note. Below the md breakpoint it becomes a two-column grid.",
+			"A page's headline figures in one flat row with dividers: a label, the value and one muted note. Figures that don't fit go onto another line, so that a value breaks inside a word only when the word is wider than the whole row. Below the md breakpoint there are two to a line where they fit.",
 		components: ['StatRow'],
 		api: ['Stat'],
 		examples: [
@@ -1444,6 +1444,12 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'Detail, warn, exact and tone',
 				note: 'Hover a value for its exact figure and the info mark for its detail. A warning replaces the note.'
+			},
+			{
+				file: 'Long',
+				fill: true,
+				title: 'Long values',
+				note: 'Narrow the window: the figures wrap before a value breaks.'
 			}
 		]
 	},
