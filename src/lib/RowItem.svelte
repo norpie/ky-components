@@ -19,6 +19,8 @@
 		href?: string;
 		/** Where the title's link opens, such as `_blank` for a new tab. */
 		target?: HTMLAnchorAttributes['target'];
+		/** The title's link's `rel`, such as `noreferrer` for an address elsewhere. */
+		rel?: HTMLAnchorAttributes['rel'];
 		/** Short facts under the title, such as a date or a count: one muted line that wraps. */
 		meta?: string[];
 		/** Drawn after the title on its line, such as a `StatusBadge`. */
@@ -55,6 +57,7 @@
 		title,
 		href,
 		target,
+		rel,
 		meta,
 		badge,
 		value,
@@ -125,6 +128,7 @@
 				<a
 					{href}
 					{target}
+					{rel}
 					class="min-w-0 rounded-control font-medium wrap-anywhere text-link hover:underline"
 				>
 					{title}

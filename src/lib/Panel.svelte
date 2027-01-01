@@ -19,6 +19,8 @@
 		href?: string;
 		/** Where the title's link opens, such as `_blank` for a new tab. */
 		target?: HTMLAnchorAttributes['target'];
+		/** The title's link's `rel`, such as `noreferrer` for an address elsewhere. */
+		rel?: HTMLAnchorAttributes['rel'];
 		/** Muted text under the title. */
 		description?: string;
 		/** Before the title and its text, for a logo. */
@@ -53,6 +55,7 @@
 		title,
 		href,
 		target,
+		rel,
 		description,
 		leading,
 		icon: Icon,
@@ -156,7 +159,7 @@
 								<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
 							{/if}
 							{#if linked}
-								<a {href} {target} data-panel-link class="min-w-0 text-inherit">{title}</a>
+								<a {href} {target} {rel} data-panel-link class="min-w-0 text-inherit">{title}</a>
 							{:else}
 								{title}
 							{/if}
