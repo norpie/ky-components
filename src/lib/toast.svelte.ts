@@ -1,5 +1,3 @@
-import { untrack } from 'svelte';
-
 export interface ToastOptions {
 	/** A bold line above the message, such as "Order refused" above the API's error. */
 	title?: string;
@@ -30,7 +28,11 @@ const PASSING_DURATION = 5000;
 const LONGEST_TIMEOUT = 2 ** 31 - 1;
 
 let nextId = 1;
-let items = $state<ToastItem[]>([]);
+// The list is changed from `list` and only assigned to `items`: reading state would make an effect that
+// shows a toast run again for it, and returns the old value in an effect's cleanup. `items` is assigned
+// first, so that in a `$derived`, where that throws, `list` is left alone.
+let list: ToastItem[] = [];
+let items = $state.raw<ToastItem[]>([]);
 
 interface Timer {
 	handle: ReturnType<typeof setTimeout> | undefined;
@@ -51,8 +53,7 @@ function add(kind: ToastKind, message: string, options: ToastOptions = {}): numb
 	if (typeof window === 'undefined') return -1;
 	const id = nextId++;
 	const item: ToastItem = { id, kind, message, title: options.title, action: options.action };
-	// `push` reads the list, so an effect that shows a toast would run again for it.
-	untrack(() => items.push(item));
+	list = items = [...list, item];
 	const duration = options.duration ?? (kind === 'error' ? undefined : PASSING_DURATION);
 	if (duration !== undefined && duration > 0 && duration <= LONGEST_TIMEOUT) {
 		const timer: Timer = { handle: undefined, remaining: duration, startedAt: 0 };
@@ -76,7 +77,7 @@ export const toast = {
 		const timer = timers[id];
 		if (timer) clearTimeout(timer.handle);
 		delete timers[id];
-		items = untrack(() => items.filter((item) => item.id !== id));
+		list = items = list.filter((item) => item.id !== id);
 	}
 };
 
