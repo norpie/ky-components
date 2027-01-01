@@ -17,7 +17,7 @@
 	<Panel title="South depot" href="#south-depot" description="Metal and fuel" icon={WarehouseIcon}>
 		<p class="text-sm text-ink-muted">967 items, 1 repair open.</p>
 	</Panel>
-	<Panel title="River yard" href="#river-yard" description="Sand and gravel">
+	<Panel title="River yard" href="#river-yard" target="_blank" description="Sand and gravel">
 		<p class="text-sm text-ink-muted">655 items, nothing to repair.</p>
 	</Panel>
 </div>

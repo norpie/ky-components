@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Component, Snippet } from 'svelte';
-	import type { HTMLAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
 	import { isPassedOn, pressRow, ringRow, unringRow } from './row.js';
@@ -16,6 +16,8 @@
 		 * text, presses it. Needs a title.
 		 */
 		href?: string;
+		/** Where the title's link opens, such as `_blank` for a new tab. */
+		target?: HTMLAnchorAttributes['target'];
 		/** Muted text under the title. */
 		description?: string;
 		/** Before the title and its text, for a logo. */
@@ -50,6 +52,7 @@
 		eyebrow,
 		title,
 		href,
+		target,
 		description,
 		leading,
 		icon: Icon,
@@ -143,7 +146,7 @@
 								<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
 							{/if}
 							{#if linked}
-								<a {href} data-panel-link class="min-w-0 text-ink">{title}</a>
+								<a {href} {target} data-panel-link class="min-w-0 text-ink">{title}</a>
 							{:else}
 								{title}
 							{/if}

@@ -337,7 +337,7 @@ export const docs: Doc[] = [
 				file: 'Links',
 				fill: true,
 				title: 'A panel that is a link',
-				note: "With `href` a press anywhere goes where the title's link does. The button in the first panel works by itself."
+				note: "With `href` a press anywhere goes where the title's link does. The button in the first panel works by itself, and the last panel has a `target` that opens a new tab."
 			},
 			{
 				file: 'Nested',
