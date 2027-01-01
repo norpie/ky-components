@@ -1,3 +1,4 @@
+import { untrack } from 'svelte';
 import type { DialogAttributes } from './dialog.js';
 
 export interface ConfirmOptions {
@@ -40,7 +41,8 @@ export function confirm(options: ConfirmOptions): Promise<boolean> {
 	if (typeof window === 'undefined') return Promise.reject(homeless());
 	return new Promise<boolean>((resolve, reject) => {
 		const question = { options, resolve };
-		queued = questions = [...queued, question];
+		// Untracked for a `confirm()` in a `$derived` or an `{#await}`, where Svelte refuses the write.
+		untrack(() => (queued = questions = [...queued, question]));
 		if (mounted.length > 0) return;
 		const orphaned = justLeft;
 		// A page's `onMount` runs before that of a host further down its layout.
