@@ -4,7 +4,7 @@
 	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
-	import { isPassedOn, pressRow, ringRow, trackPress, unringRow } from './row.js';
+	import { holdMiddle, isPassedOn, pressRow, ringRow, trackPress, unringRow } from './row.js';
 	import type { IconProps } from './types.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
@@ -14,7 +14,8 @@
 		title?: string;
 		/**
 		 * Makes the title a link, and a press anywhere in the panel, but on a control or selected
-		 * text, presses it. Needs a title.
+		 * text, presses it. A middle-click there opens it in a new tab; a right-click gets the page's
+		 * own menu. Needs a title.
 		 */
 		href?: string;
 		/** Where the title's link opens, such as `_blank` for a new tab. */
@@ -94,6 +95,14 @@
 				if (isPassedOn(event)) return;
 				rest.onclick?.(event);
 				pressRow(event, TITLE_LINK);
+			},
+			onauxclick: (event) => {
+				rest.onauxclick?.(event);
+				pressRow(event, TITLE_LINK);
+			},
+			onmousedown: (event) => {
+				rest.onmousedown?.(event);
+				holdMiddle(event, TITLE_LINK);
 			},
 			onfocusin: (event) => {
 				ringRow(event, TITLE_LINK);

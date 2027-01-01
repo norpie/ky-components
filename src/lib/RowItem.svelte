@@ -3,6 +3,7 @@
 	import type { HTMLAnchorAttributes, HTMLLiAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import {
+		holdMiddle,
 		isPassedOn,
 		linkedRow,
 		pressRow,
@@ -38,7 +39,8 @@
 		linked?: boolean;
 		/**
 		 * A press anywhere in the row, but on a control or selected text, presses the title's link,
-		 * with the modifier keys held. The focus ring of that link goes round the row.
+		 * with the modifier keys held. The focus ring of that link goes round the row. A middle-click
+		 * there opens the link in a new tab; a right-click gets the page's own menu.
 		 */
 		pressable?: boolean;
 		/**
@@ -70,6 +72,8 @@
 		children,
 		tabindex,
 		onclick,
+		onauxclick,
+		onmousedown,
 		onfocusin,
 		onfocusout,
 		class: className,
@@ -90,6 +94,16 @@
 		onclick?.(event);
 		if (pressable) pressRow(event);
 	}
+
+	function auxclick(event: RowEvent<MouseEvent>) {
+		onauxclick?.(event);
+		if (pressable) pressRow(event);
+	}
+
+	function mousedown(event: RowEvent<MouseEvent>) {
+		onmousedown?.(event);
+		if (pressable) holdMiddle(event);
+	}
 </script>
 
 {#snippet text(content: string | Snippet)}
@@ -108,6 +122,8 @@
 		className
 	)}
 	onclick={click}
+	onauxclick={auxclick}
+	onmousedown={mousedown}
 	onfocusin={(event) => {
 		if (pressable) ringRow(event);
 		onfocusin?.(event);

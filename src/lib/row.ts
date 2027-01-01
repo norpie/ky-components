@@ -76,25 +76,40 @@ function inControl(row: Element, element: Element): boolean {
 	return !!control && control !== row && row.contains(control);
 }
 
+/** The link that a press on `target` is passed on to: none from a control or over selected text. */
+function pressedLink(row: Element, target: Element, selector: string): HTMLAnchorElement | null {
+	if (inControl(row, target)) return null;
+	const selection = getSelection();
+	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) return null;
+	return row.querySelector<HTMLAnchorElement>(selector);
+}
+
+/**
+ * For `onmousedown`: a middle press for `pressRow` doesn't start autoscroll. Text selected in the
+ * row doesn't count here: the press would clear it, and `pressRow` would then not see it.
+ */
+export function holdMiddle(event: MouseEvent, selector = 'a[href]'): void {
+	const row = event.currentTarget as HTMLElement;
+	if (event.button !== 1 || inControl(row, event.target as Element)) return;
+	if (row.querySelector(selector)) event.preventDefault();
+}
+
 /**
  * Passes a press on the row, away from its controls, on to its link with the modifiers: the first
- * one that `selector` matches.
+ * one that `selector` matches. For `onclick` and `onauxclick`, where a middle-click is passed on as
+ * one that opens a new tab.
  */
 export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	const row = event.currentTarget as HTMLElement;
 	const target = event.target as Element;
-	if (event.defaultPrevented || event.button !== 0 || passedOn.has(event) || taken.has(event)) {
-		return;
-	}
-	if (inControl(row, target)) return;
+	const middle = event.type === 'auxclick';
+	if (event.defaultPrevented || event.button !== (middle ? 1 : 0)) return;
+	if (passedOn.has(event) || taken.has(event)) return;
 	// A click from a key or a script has no `detail`, and whatever press is noted is an earlier one.
 	const start = event.detail > 0 ? began.get(row) : undefined;
 	if (start && inControl(row, start)) return;
 
-	const selection = getSelection();
-	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) return;
-
-	const link = row.querySelector<HTMLAnchorElement>(selector);
+	const link = pressedLink(row, target, selector);
 	if (!link) return;
 
 	const click = new MouseEvent('click', {
@@ -102,8 +117,8 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 		cancelable: true,
 		composed: true,
 		view: window,
-		ctrlKey: event.ctrlKey,
-		metaKey: event.metaKey,
+		ctrlKey: middle || event.ctrlKey,
+		metaKey: middle || event.metaKey,
 		shiftKey: event.shiftKey,
 		altKey: event.altKey
 	});
