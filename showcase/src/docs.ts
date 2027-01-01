@@ -2642,6 +2642,34 @@ export const docs: Doc[] = [
 		examples: [{ file: 'Basic', title: 'A place to drop files' }]
 	},
 	{
+		slug: 'chat-list',
+		name: 'ChatList',
+		group: 'Chat',
+		summary:
+			"The chats to go back to: a way to start one, and rows in groups with the open one marked. Each row is a link with room for a picture, short facts and a button or menu of its own. Loading and empty are `LoadState`'s, put around a group. Import it from `ky-components/chat`.",
+		components: ['ChatList', 'ChatGroup', 'ChatRow'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'A list of chats',
+				note: 'A row’s button shows on hover, on focus and on the open chat, and always on touch.'
+			},
+			{
+				file: 'Full',
+				title: 'Groups, pictures, menus and search',
+				note: "The search field and what it matches are the host's."
+			},
+			{
+				file: 'Folded',
+				title: 'Folded on a phone',
+				page: true,
+				fill: true,
+				note: 'With `fold`, where the two parts are stacked the list is behind a button. Narrow the full page to see it.'
+			},
+			{ file: 'States', title: 'Loading, empty and failed' }
+		]
+	},
+	{
 		slug: 'service-url',
 		name: 'serviceUrl',
 		group: 'K/Y',
