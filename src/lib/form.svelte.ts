@@ -21,7 +21,9 @@ export interface Form {
 	field(key: string): string | undefined;
 	/**
 	 * Clears the old messages and runs `action`, keeping its failure. `ok` says that it succeeded, and
-	 * `value` is what it returned. While one is running, another is not run and is not `ok`.
+	 * `value` is what it returned. While one is running, another is not run and is not `ok`. An effect
+	 * that calls this isn't rerun when the run ends, so one that saves edits has to read `form.busy`
+	 * itself, and `form.error`, or a failing save repeats.
 	 */
 	run<R>(action: () => Promise<R>): Promise<{ ok: true; value: R } | { ok: false }>;
 	/** Shows the app's own checks, each a message or nothing. True when there are none. */
