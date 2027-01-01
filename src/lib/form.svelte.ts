@@ -1,5 +1,3 @@
-import { untrack } from 'svelte';
-
 export interface FormOptions {
 	/**
 	 * The field an error belongs to: its key, or a message for each of several. Nothing when the
@@ -38,6 +36,9 @@ function defaultMessage(error: unknown): string {
 /** The state of a form. */
 export function createForm(options: FormOptions = {}): Form {
 	let busy = $state(false);
+	// What `run` goes by. Reading `busy` would rerun an effect that calls it, and a cleanup would read the
+	// value from before the flush.
+	let running = false;
 	let error = $state.raw<unknown>(null);
 	let message = $state<string | null>(null);
 	let messages = $state.raw<Record<string, string>>({});
@@ -79,17 +80,16 @@ export function createForm(options: FormOptions = {}): Form {
 			return Object.hasOwn(messages, key) ? messages[key] : undefined;
 		},
 		async run(action) {
-			// Reading it tracked would rerun an effect that calls this, each time `busy` changes.
-			if (untrack(() => busy)) return { ok: false };
+			if (running) return { ok: false };
 			clear();
-			busy = true;
+			running = busy = true;
 			try {
 				return { ok: true, value: await action() };
 			} catch (thrown) {
 				fail(thrown);
 				return { ok: false };
 			} finally {
-				busy = false;
+				running = busy = false;
 			}
 		},
 		check(checks) {
