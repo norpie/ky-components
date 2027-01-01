@@ -429,7 +429,8 @@ const EXPORT_FILES = [
 	'restoreScroll.ts',
 	'longPress.ts',
 	'motion.svelte.ts',
-	'confirm.svelte.ts'
+	'confirm.svelte.ts',
+	'groupMessages.ts'
 ];
 
 /**

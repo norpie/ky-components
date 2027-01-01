@@ -164,6 +164,12 @@
 	/* The row a link points at, for a few seconds after arriving. */
 	--color-row-linked: var(--ky-row-linked, var(--color-amber-soft));
 
+	/* The ground of a chat message from someone else, and of the reader's own, each with its text. */
+	--color-bubble: var(--ky-bubble, var(--color-surface-hover));
+	--color-bubble-own: var(--ky-bubble-own, var(--color-row-selected));
+	--color-on-bubble: var(--ky-on-bubble, var(--color-ink));
+	--color-on-bubble-own: var(--ky-on-bubble-own, var(--color-ink));
+
 	--color-shadow-tint: var(--ky-shadow-tint, rgb(0 0 0 / 22%));
 	/* Behind a dialog. */
 	--color-scrim: var(--ky-scrim, rgb(0 0 0 / 56%));
@@ -210,6 +216,12 @@
 	--text-5xl: 2.5rem;
 	--text-5xl--line-height: 1.15;
 
+	/* The text of a chat message. */
+	--text-chat: var(--ky-text-chat, 1rem);
+	--text-chat--line-height: var(--ky-leading-chat, 1.6);
+	/* How wide a chat's column of messages grows, as `max-w-chat`. */
+	--container-chat: var(--ky-chat-width, 46rem);
+
 	/* The step every padding, gap and size is a multiple of. */
 	--spacing: var(--ky-spacing, 0.25rem);
 	/* The smallest thing a finger can press, as `min-h-touch`. In px because it is the size of a
@@ -228,6 +240,8 @@
 	--radius-control: var(--ky-radius-control, 0.375rem);
 	/* Panels, modals and the content of menus and popovers. */
 	--radius-panel: var(--ky-radius-panel, 0.5rem);
+	/* A chat message's bubble. */
+	--radius-bubble: var(--ky-radius-bubble, 0.875rem);
 
 	/* Floating layers only (menus, popovers, modals, tooltips). A panel in the page has a border. */
 	--shadow-panel: 0 0.8125rem 2.25rem var(--color-shadow-tint);

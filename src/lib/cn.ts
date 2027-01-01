@@ -10,7 +10,9 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
 	extend: {
 		theme: {
-			radius: ['control', 'panel', 'soft'],
+			radius: ['control', 'panel', 'soft', 'bubble'],
+			text: ['chat'],
+			container: ['chat'],
 			shadow: ['panel'],
 			ease: ['enter', 'leave', 'move'],
 			spacing: ['touch', 'touch-row', 'safe-top', 'safe-right', 'safe-bottom', 'safe-left']

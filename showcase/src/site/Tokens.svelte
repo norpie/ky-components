@@ -11,7 +11,9 @@
 	const radii = tokens.filter((t) => t.kind === 'radius');
 	const shadows = tokens.filter((t) => t.kind === 'shadow');
 	const spacing = tokens.find((t) => t.name === 'spacing');
-	const sizes = tokens.filter((t) => t.kind === 'spacing' && t.name !== 'spacing');
+	const sizes = tokens.filter(
+		(t) => t.kind === 'container' || (t.kind === 'spacing' && t.name !== 'spacing')
+	);
 	const durations = tokens.filter((t) => t.kind === 'duration');
 	const easings = tokens.filter((t) => t.kind === 'ease');
 	const slow = durations.find((t) => t.name === 'transition-duration-slow');
@@ -73,6 +75,12 @@
 			title: 'Rows',
 			description: 'The fill of a selected row, and of the row a link points at.',
 			match: (n) => n.startsWith('row-')
+		},
+		{
+			title: 'Chat bubbles',
+			description:
+				'The ground of a chat message from someone else (`bubble`) and of the reader’s own (`bubble-own`), each with its text colour.',
+			match: (n) => n.includes('bubble')
 		},
 		{
 			title: 'Over pictures',
@@ -298,7 +306,7 @@
 <h2 id="fixed-sizes" class={heading}>Fixed sizes</h2>
 <p class="mt-2 text-sm text-ink-muted">
 	<Prose
-		text="Sizes that do not follow `--spacing`: the smallest touch target, and what a phone's notch and gesture bar cover."
+		text="Sizes that do not follow `--spacing`: the smallest touch target, what a phone's notch and gesture bar cover, and how wide a chat grows."
 	/>
 </p>
 <div class="mt-4 flex flex-col divide-y divide-line border-y border-line">
