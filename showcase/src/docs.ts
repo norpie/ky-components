@@ -1569,7 +1569,7 @@ export const docs: Doc[] = [
 				file: 'Leading',
 				fill: true,
 				title: 'With an icon before the title',
-				note: 'The second row is `pressable`. A row without `leading` keeps its title at the edge.'
+				note: 'The second row is `pressable`, and with `target` opens in a new tab. A row without `leading` keeps its title at the edge.'
 			},
 			{
 				file: 'Empty',

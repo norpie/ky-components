@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLLiAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLLiAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import { isPassedOn, linkedRow, pressRow, ringRow, rowClass, unringRow } from './row.js';
 
@@ -9,6 +9,8 @@
 		title: string;
 		/** Makes the title a link. */
 		href?: string;
+		/** Where the title's link opens, such as `_blank` for a new tab. */
+		target?: HTMLAnchorAttributes['target'];
 		/** Short facts under the title, such as a date or a count: one muted line that wraps. */
 		meta?: string[];
 		/** Drawn after the title on its line, such as a `StatusBadge`. */
@@ -44,6 +46,7 @@
 	let {
 		title,
 		href,
+		target,
 		meta,
 		badge,
 		value,
@@ -112,6 +115,7 @@
 			{#if href}
 				<a
 					{href}
+					{target}
 					class="min-w-0 rounded-control font-medium wrap-anywhere text-link hover:underline"
 				>
 					{title}

@@ -13,6 +13,7 @@
 		title="Photographs of the damage to the north side of the loading ramp, taken before the repair"
 		href="#photographs"
 		meta={['JPEG', '14 pictures', 'Added 4 Jan by the depot manager', '38 MB in all']}
+		target="_blank"
 		pressable
 	>
 		{#snippet leading()}
