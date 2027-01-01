@@ -2611,6 +2611,28 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'attachment-strip',
+		name: 'AttachmentStrip',
+		group: 'Chat',
+		summary:
+			"The files that go with a message, as tiles in a row that scrolls sideways. Each can be uploading, failed or without a picture, and why one failed is said under the row. It goes in the composer's `above` snippet, or under a message being edited. Import it from `ky-components/chat`.",
+		components: ['AttachmentStrip'],
+		api: ['AttachmentItem'],
+		examples: [
+			{
+				file: 'States',
+				title: 'States',
+				note: 'Pictures, one uploading and one failed, a document and a long name.'
+			},
+			{ file: 'Small', title: 'Small', note: '`size="sm"`, in a message being edited.' },
+			{
+				file: 'InComposer',
+				title: 'In a composer',
+				note: 'A pretended upload takes a second and a half, and Send waits for it.'
+			}
+		]
+	},
+	{
 		slug: 'file-drop',
 		name: 'FileDrop',
 		group: 'Chat',
@@ -2657,7 +2679,7 @@ export const docs: Doc[] = [
 		name: 'Types',
 		group: 'Helpers',
 		summary:
-			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, `BottomNavItem` and `SwipeAction` from `ky-components/mobile`, and `CommandItem` from `ky-components/chat`.",
+			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, `BottomNavItem` and `SwipeAction` from `ky-components/mobile`, and `AttachmentItem` and `CommandItem` from `ky-components/chat`.",
 		components: [],
 		apiFiles: ['types.ts', 'chat/types.ts', 'market/types.ts', 'media/types.ts', 'mobile/types.ts'],
 		examples: []
