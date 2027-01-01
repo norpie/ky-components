@@ -7,6 +7,8 @@
 		class: string;
 		style: string | undefined;
 		onscroll: () => void;
+		/** Whether the strip is a scroll container. */
+		scrolls: boolean;
 		marker: Snippet;
 		/** For each item, which says `data-state="active"` or `"inactive"`. */
 		itemClass: string;
@@ -124,6 +126,7 @@
 			? `--fade-start: ${more.start ? FADE : 0}px; --fade-end: ${more.end ? FADE : 0}px`
 			: undefined,
 		onscroll: measureEnds,
+		scrolls,
 		marker: line,
 		itemClass: cn(
 			'min-h-[var(--touch-size,auto)] border-b-2 border-transparent text-sm text-ink-muted transition-[color] data-[state=active]:text-ink',

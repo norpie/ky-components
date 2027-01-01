@@ -24,12 +24,17 @@
 <nav aria-label={label} class={className}>
 	<TabStrip strip={list} {items} variant="inline" {listClass}>
 		{#snippet children(strip)}
+			<!-- The `tabindex` is -1 or none; Svelte can't tell from the expression. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<div
 				bind:this={list}
 				class={strip.class}
 				style={strip.style}
 				onscroll={strip.onscroll}
+				tabindex={strip.scrolls ? -1 : undefined}
 				onfocusin={(event) => {
+					// Firefox gives a scroll container a Tab stop of its own, hence the `tabindex`.
+					if (event.target === event.currentTarget) return;
 					// Not for a pointer's focus, where moving the link would lose the click.
 					const link = event.target as HTMLElement;
 					if (link.matches(':focus-visible')) strip.reveal(link);
