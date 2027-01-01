@@ -213,7 +213,7 @@
 <h2 id="boxes" class={heading}>Sections and boxes</h2>
 <p class={text}>
 	<Prose
-		text="Most of a page is `Section`s, which have space around them and no box. `Panel` is for one object with a status or buttons of its own, such as a connection. A list needs no panel: its rows have lines between them, and `bleed` on a `Table` lines the text up with the page. Where a box stands for a thing with a page of its own, `href` makes the whole panel its link, and `target` opens it in a new tab, as on a `RowItem`.Floating layers have the only shadow."
+		text="Most of a page is `Section`s, which have space around them and no box. `Panel` is for one object with a status or buttons of its own, such as a connection. A list needs no panel: its rows have lines between them, and `bleed` on a `Table` lines the text up with the page. Where a box stands for a thing with a page of its own, `href` makes the whole panel its link, and `target` opens it in a new tab, as on a `RowItem`. Floating layers have the only shadow."
 	/>
 </p>
 
