@@ -29,6 +29,12 @@
 		 * with the modifier keys held. The focus ring of that link goes round the row.
 		 */
 		pressable?: boolean;
+		/**
+		 * Before the title and the lines under it, such as an icon or a picture. Never shrunk and
+		 * vertically centred. It holds no link or button: a `pressable` row takes its first link for
+		 * the title's.
+		 */
+		leading?: Snippet;
 		/** Trailing, vertically centred and never shrunk: a button or a `TextAction`. */
 		action?: Snippet;
 		/** Extra body under the meta line. */
@@ -45,6 +51,7 @@
 		selected = false,
 		linked = false,
 		pressable = false,
+		leading,
 		action,
 		children,
 		tabindex,
@@ -97,6 +104,9 @@
 	}}
 	{@attach linkedRow(linked)}
 >
+	{#if leading}
+		<div class="shrink-0">{@render leading()}</div>
+	{/if}
 	<div class="flex min-w-0 flex-1 flex-col gap-1">
 		<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
 			{#if href}

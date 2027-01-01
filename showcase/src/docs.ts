@@ -1530,6 +1530,12 @@ export const docs: Doc[] = [
 				note: 'Only the title is a link; the last row has no `href`.'
 			},
 			{
+				file: 'Leading',
+				fill: true,
+				title: 'With an icon before the title',
+				note: 'The second row is `pressable`. A row without `leading` keeps its title at the edge.'
+			},
+			{
 				file: 'Empty',
 				fill: true,
 				title: 'Empty',
