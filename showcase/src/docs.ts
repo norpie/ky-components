@@ -2563,7 +2563,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Basic',
 				title: 'Writing and sending',
-				note: 'On a touch-only device Enter starts a line and the button sends.'
+				note: 'Enter sends and Shift+Enter starts a line. On a touch-only device Enter starts a line and the button sends.'
 			},
 			{
 				file: 'Running',

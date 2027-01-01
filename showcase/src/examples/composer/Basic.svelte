@@ -20,6 +20,6 @@
 		bind:value={draft}
 		onsend={send}
 		placeholder="Write to the choir"
-		hint="Enter sends, Shift+Enter starts a new line"
+		hint="Everyone in the choir can read this"
 	/>
 </div>
