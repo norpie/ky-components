@@ -17,9 +17,9 @@ prefix commands with `nix develop -c`. Run them from the repository root.
 | What                                                    | Command                             |
 | ------------------------------------------------------- | ----------------------------------- |
 | Install dependencies                                    | `npm ci`                            |
-| Type check (before every commit)                        | `npm run check`                     |
-| Lint (before every commit)                              | `npm run lint`                      |
-| Build (before every commit)                             | `npm run build`                     |
+| Type check (once, when the branch is done)                        | `npm run check`                     |
+| Lint (once, when the branch is done)                              | `npm run lint`                      |
+| Build (once, when the branch is done)                             | `npm run build`                     |
 | Format                                                  | `npm run format`                    |
 | Showcase site on 127.0.0.1:5175                         | `npm run dev`                       |
 | Run the checks a branch's committed changes need        | `scripts/check`                     |
