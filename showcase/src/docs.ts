@@ -2723,6 +2723,195 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'message-list',
+		name: 'MessageList',
+		group: 'Chat',
+		summary:
+			'What scrolls in a chat. It stays at the end while the reader is there, and keeps their place when older messages come in, something above opens or the box changes size. Rows are its direct children, and those with an `id` can be gone to. A host that shows another chat wraps the list in `{#key chat.id}`, so that each has a place of its own. It has `toEnd()`, `toMessage(id)`, `position()` and `restore(position)`. Import it from `ky-components/chat`.',
+		components: ['MessageList'],
+		api: ['ChatPosition'],
+		examples: [
+			{ file: 'Basic', title: 'Following a reply', fill: true },
+			{ file: 'Older', title: 'Older messages', fill: true },
+			{ file: 'Places', title: 'Keeping and going to a place', fill: true },
+			{
+				file: 'Page',
+				title: 'A page that scrolls',
+				fill: true,
+				page: true,
+				note: 'With `page` and `follow={false}` a question stays at the top while its answer arrives.'
+			},
+			{
+				file: 'Long',
+				title: 'A long chat',
+				fill: true,
+				page: true,
+				note: '300 rows of mixed height with a reply arriving; add `?rows=3000` to the address of the full page for more.'
+			}
+		]
+	},
+	{
+		slug: 'message',
+		name: 'Message',
+		group: 'Chat',
+		summary:
+			'One message of a chat, in four forms: plain, bubbles, rows and document. The text is whatever the host renders. `groupMessages` marks where each speaker’s run starts. Import it from `ky-components/chat`.',
+		components: ['Message'],
+		api: ['MessageForm'],
+		apiFiles: ['chat/groupMessages.ts'],
+		examples: [
+			{ file: 'Plain', title: 'Plain', fill: true },
+			{
+				file: 'Bubbles',
+				title: 'Bubbles',
+				fill: true,
+				note: 'Runs from one speaker are grouped with `groupMessages`.'
+			},
+			{ file: 'Pictures', title: 'Pictures in bubbles', fill: true },
+			{ file: 'Rows', title: 'Rows', fill: true },
+			{ file: 'Document', title: 'Document', fill: true },
+			{
+				file: 'States',
+				title: 'States',
+				fill: true,
+				note: 'A reply arriving, a hidden message, one with an action, an empty reply and a failed one.'
+			},
+			{
+				file: 'Folded',
+				title: 'Folded',
+				fill: true,
+				note: 'With a `summary`, a message is one line until pressed.'
+			},
+			{ file: 'Editor', title: 'Editing in place', fill: true },
+			{
+				file: 'Long',
+				title: 'Long names and words',
+				fill: true,
+				note: 'A long name, a word of 120 characters and a wide block of code, in every form.'
+			}
+		]
+	},
+	{
+		slug: 'message-images',
+		name: 'MessageImages',
+		group: 'Chat',
+		summary:
+			'The pictures on a message. One is shown larger, several as squares, and a very tall one is cut with its top showing. Import it from `ky-components/chat`.',
+		components: ['MessageImages'],
+		api: ['MessageImage'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'One, several, tall and broken',
+				fill: true,
+				note: 'The first two open on a press; `ImageViewer` from `ky-components/media` can show them.'
+			}
+		]
+	},
+	{
+		slug: 'message-actions',
+		name: 'MessageActions',
+		group: 'Chat',
+		summary:
+			'The buttons on a message, with a menu for what doesn’t fit. With a mouse they show on hover and focus, and on a touch screen when the message is pressed. A keyboard always reaches them. Import it from `ky-components/chat`.',
+		components: ['MessageActions'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'On both sides',
+				fill: true,
+				note: 'On a touch screen, press a message to show its buttons.'
+			},
+			{
+				file: 'Always',
+				title: 'Always shown',
+				fill: true,
+				note: 'For a reply with no text, which has nothing to hover or press.'
+			}
+		]
+	},
+	{
+		slug: 'message-attempts',
+		name: 'MessageAttempts',
+		group: 'Chat',
+		summary:
+			'Back and forward between several answers to one message, and a way to ask for a new one. Import it from `ky-components/chat`.',
+		components: ['MessageAttempts'],
+		examples: [
+			{ file: 'Basic', title: 'Three answers', fill: true },
+			{
+				file: 'New',
+				title: 'A new one',
+				fill: true,
+				note: 'At the last answer, next asks for another and spins while it is made.'
+			}
+		]
+	},
+	{
+		slug: 'tool-call',
+		name: 'ToolCall',
+		group: 'Chat',
+		summary:
+			'One line for something that was done, with its state, a name and a target, which opens to what it took and gave. `ToolRun` folds several into one line, and `ToolOutput` is a block of text that is long or cut short. Import it from `ky-components/chat`.',
+		components: ['ToolCall', 'ToolRun', 'ToolOutput'],
+		api: ['ToolState'],
+		examples: [
+			{ file: 'Basic', title: 'Running, done and failed', fill: true },
+			{
+				file: 'Sentence',
+				title: 'Sentences',
+				fill: true,
+				note: 'With nothing to open, the line is no button and a link in it works.'
+			},
+			{ file: 'Run', title: 'Runs', fill: true },
+			{
+				file: 'Output',
+				title: 'Output',
+				fill: true,
+				note: 'A box that scrolls takes the keyboard’s focus.'
+			}
+		]
+	},
+	{
+		slug: 'thinking',
+		name: 'Thinking',
+		group: 'Chat',
+		summary:
+			'The line over a reply for what was thought before it, closed until pressed. Import it from `ky-components/chat`.',
+		components: ['Thinking'],
+		examples: [{ file: 'Basic', title: 'Running, then done', fill: true }]
+	},
+	{
+		slug: 'chat-divider',
+		name: 'ChatDivider',
+		group: 'Chat',
+		summary:
+			'A rule with words in it between messages, such as a day. With children it opens to them. Import it from `ky-components/chat`.',
+		components: ['ChatDivider'],
+		examples: [{ file: 'Basic', title: 'A day, and one that opens', fill: true }]
+	},
+	{
+		slug: 'chat-note',
+		name: 'ChatNote',
+		group: 'Chat',
+		summary:
+			'A small centred line for something said about the chat and by nobody in it. Import it from `ky-components/chat`.',
+		components: ['ChatNote'],
+		examples: [{ file: 'Basic', title: 'Plain, with an icon and busy', fill: true }]
+	},
+	{
+		slug: 'question-answer',
+		name: 'QuestionAnswer',
+		group: 'Chat',
+		summary:
+			'A question as a heading with its answer under it, for a page of questions and answers. Import it from `ky-components/chat`.',
+		components: ['QuestionAnswer'],
+		examples: [
+			{ file: 'Basic', title: 'Answered', fill: true },
+			{ file: 'Running', title: 'Arriving', fill: true }
+		]
+	},
+	{
 		slug: 'types',
 		name: 'Types',
 		group: 'Helpers',
