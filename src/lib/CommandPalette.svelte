@@ -36,6 +36,8 @@
 		hint?: string;
 		/** Shown when what was typed found nothing. */
 		empty?: string;
+		/** Shown when the search failed, in place of `empty`. */
+		error?: string;
 		/** The app's own panel, in place of the list. */
 		children?: Snippet;
 		/** Whether Back closes it on a phone or a touch screen. */
@@ -56,6 +58,7 @@
 		loading = false,
 		hint,
 		empty = 'No results',
+		error,
 		children,
 		history: useHistory = true,
 		class: className
@@ -359,7 +362,9 @@
 						<p class="shrink-0 px-3.25 py-3 text-sm text-ink-muted">{hint}</p>
 					{/if}
 					<div role="status" class="shrink-0">
-						{#if nothing}
+						{#if error && !loading}
+							<p class="px-3.25 py-3 text-sm text-red">{error}</p>
+						{:else if nothing}
 							<p class="px-3.25 py-3 text-sm text-ink-muted">{empty}</p>
 						{/if}
 						<span class="sr-only top-0 left-0">{notes}</span>

@@ -1384,6 +1384,11 @@ export const docs: Doc[] = [
 				note: '`createSearch` asks, `loading` shows that it is, and a group\'s `note` says what is still coming. The second group answers later than the first. Type "fail".'
 			},
 			{
+				file: 'Failed',
+				title: 'A search that failed',
+				note: '`error` is shown under the rows that are there, and in place of `empty` when there are none. Type "ord", then "lamp".'
+			},
+			{
 				file: 'Panel',
 				title: 'Its own rows and panel',
 				note: '`row` draws each result, and `children` takes the place of the list for the next step.'
