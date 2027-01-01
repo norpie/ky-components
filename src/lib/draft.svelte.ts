@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 /** A copy of a group of fields to edit, beside what is saved. Made by `createDraft`. */
 export interface Draft<T extends object> {
 	/** The fields as edited. It is deeply reactive, so inputs bind to its properties. */
@@ -72,14 +74,16 @@ export function createDraft<T extends object>(initial: T): Draft<T> {
 		get dirty() {
 			return dirty;
 		},
+		// `reset` and `commit` read the draft's own state untracked, so that an effect calling either
+		// isn't rerun by a later change to the draft.
 		reset() {
-			value = copy(saved);
+			value = untrack(() => copy(saved));
 		},
 		snapshot() {
 			return copy(value);
 		},
-		commit(sent = value) {
-			saved = copy(sent);
+		commit(sent) {
+			saved = sent === undefined ? untrack(() => copy(value)) : copy(sent);
 		},
 		load(values) {
 			saved = copy(values);
