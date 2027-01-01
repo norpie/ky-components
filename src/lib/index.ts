@@ -96,6 +96,7 @@ export {
 export { createForm, type Form, type FormOptions } from './form.svelte.js';
 export { createSearch, type Search, type SearchOptions } from './search.svelte.js';
 export { backStack, type BackStackOptions } from './backStack.js';
+export { restoreScroll, scrollPlace } from './restoreScroll.js';
 export { motion } from './motion.svelte.js';
 export { confirm, type ConfirmOptions } from './confirm.svelte.js';
 export { toast, type ToastOptions } from './toast.svelte.js';

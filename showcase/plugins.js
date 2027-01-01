@@ -426,6 +426,7 @@ const EXPORT_FILES = [
 	'form.svelte.ts',
 	'search.svelte.ts',
 	'backStack.ts',
+	'restoreScroll.ts',
 	'longPress.ts',
 	'motion.svelte.ts',
 	'confirm.svelte.ts'

@@ -225,7 +225,7 @@ export const docs: Doc[] = [
 		name: 'AppShell',
 		group: 'Structure',
 		summary:
-			"The frame of an application: the sidebar over the whole height, and beside it a top bar with a breadcrumb and an account area, an optional banner and a main area that scrolls on its own. One line runs under the top bar and the corner, the cell above the sidebar that holds the wordmark or a switcher; another runs down the sidebar. A skip link comes first. Back closes the drawer, unless `history` is false. The window doesn't scroll, so SvelteKit doesn't reset or restore the scroll position; the README has the code for the root layout.",
+			"The frame of an application: the sidebar over the whole height, and beside it a top bar with a breadcrumb and an account area, an optional banner and a main area that scrolls on its own. One line runs under the top bar and the corner, the cell above the sidebar that holds the wordmark or a switcher; another runs down the sidebar. A skip link comes first. Back closes the drawer, unless `history` is false. The window doesn't scroll, so SvelteKit doesn't reset or restore the scroll position; the README has the code for the root layout, which uses `restoreScroll`.",
 		components: ['AppShell'],
 		examples: [
 			{
@@ -2495,6 +2495,16 @@ export const docs: Doc[] = [
 				note: "In the root layout. Without it Kit loses its place in the history, so the entry has to be made by Kit's own function."
 			}
 		]
+	},
+	{
+		slug: 'restore-scroll',
+		name: 'restoreScroll',
+		group: 'Helpers',
+		summary:
+			"Puts a scroller back where it was, also when the page's content arrives after the page does. It scrolls `node` to `top` and, if that is out of reach, tries again as the content changes. It gives up when the reader takes over, after 10 seconds, or when called again for the same node. `scrollPlace` gives the position to save, which is the target while a restore has not got there. `AppShell` scrolls its `main`, so a SvelteKit app uses it there; the README has the code for the root layout.",
+		components: [],
+		api: ['restoreScroll', 'scrollPlace'],
+		examples: [{ file: 'LateRows', title: 'Rows that arrive late' }]
 	},
 	{
 		slug: 'motion',

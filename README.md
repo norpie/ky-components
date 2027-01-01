@@ -124,24 +124,29 @@ them one by one (`phosphor-svelte/lib/PlusIcon`), so that the build takes only t
 ## `AppShell` in SvelteKit
 
 `AppShell` scrolls its `main`, not the window, so SvelteKit neither starts a new page at its top nor
-returns to the old place on Back. The root layout has to do both:
+returns to the old place on Back. The root layout has to do both. `restoreScroll` does the
+scrolling: a page that fetches its rows after mounting is still too short when Kit restores it, and a
+plain `scrollTo` would stop at the bottom of what is there. `scrollPlace` is what to save: leaving
+while a restore is still waiting would otherwise save that short position. Each call ends a restore
+still waiting for the page before, so a navigation within a page makes one too, which moves nothing.
 
 ```svelte
 <script>
 	import { afterNavigate } from '$app/navigation';
+	import { restoreScroll, scrollPlace } from 'ky-components';
 
 	const scroller = () => document.getElementById('main');
 
 	export const snapshot = {
-		capture: () => scroller()?.scrollTop ?? 0,
-		restore: (top) => scroller()?.scrollTo({ top, behavior: 'instant' })
+		capture: () => scrollPlace(scroller()),
+		restore: (top) => restoreScroll(scroller(), top)
 	};
 
 	afterNavigate(({ from, to, type }) => {
 		if (type === 'enter' || type === 'popstate') return;
-		if (from?.url.pathname !== to?.url.pathname) {
-			scroller()?.scrollTo({ top: 0, behavior: 'instant' });
-		}
+		const main = scroller();
+		const samePage = from?.url.pathname === to?.url.pathname;
+		restoreScroll(main, samePage ? (main?.scrollTop ?? 0) : 0);
 	});
 </script>
 ```
