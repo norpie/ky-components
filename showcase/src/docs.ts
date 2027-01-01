@@ -2583,6 +2583,34 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'command-menu',
+		name: 'CommandMenu',
+		group: 'Chat',
+		summary:
+			"The list over the composer while its text starts with `/`. It goes in the composer's `menu` snippet; matching and running are the host's. Arrows move, Tab completes and Enter runs, all while the box keeps the focus. Escape or a press elsewhere closes it until the text changes. Import it from `ky-components/chat`.",
+		components: ['CommandMenu'],
+		api: ['CommandItem'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Commands',
+				note: "One takes an argument and one is off. Type something that isn't a command for the line."
+			},
+			{
+				file: 'Loading',
+				title: 'A first load',
+				note: 'The commands arrive two seconds after the first `/`.'
+			},
+			{ file: 'Many', title: 'More than fit', note: 'The list scrolls to the highlighted row.' },
+			{
+				file: 'Low',
+				title: 'At the bottom of the window',
+				note: "The list takes the room over the box, above a phone's keyboard too.",
+				page: true
+			}
+		]
+	},
+	{
 		slug: 'file-drop',
 		name: 'FileDrop',
 		group: 'Chat',
@@ -2629,9 +2657,9 @@ export const docs: Doc[] = [
 		name: 'Types',
 		group: 'Helpers',
 		summary:
-			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, and `BottomNavItem` and `SwipeAction` from `ky-components/mobile`.",
+			"Every type exported from the package for describing the data its components take. The order book's and the candles', `BookLevel`, `BookSide`, `Candle` and `CandleHistory`, are imported from `ky-components/market`, the media ones from `ky-components/media`, `BottomNavItem` and `SwipeAction` from `ky-components/mobile`, and `CommandItem` from `ky-components/chat`.",
 		components: [],
-		apiFiles: ['types.ts', 'market/types.ts', 'media/types.ts', 'mobile/types.ts'],
+		apiFiles: ['types.ts', 'chat/types.ts', 'market/types.ts', 'media/types.ts', 'mobile/types.ts'],
 		examples: []
 	}
 ];
