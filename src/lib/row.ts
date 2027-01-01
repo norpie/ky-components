@@ -55,6 +55,9 @@ export function isPassedOn(event: Event): boolean {
 	return passedOn.has(event);
 }
 
+/** The presses that a row inside has passed on, which the ones around it leave to it. */
+const taken = new WeakSet<Event>();
+
 /**
  * Passes a press on the row, away from its controls, on to its link with the modifiers: the first
  * one that `selector` matches.
@@ -62,10 +65,10 @@ export function isPassedOn(event: Event): boolean {
 export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	const row = event.currentTarget as HTMLElement;
 	const target = event.target as Element;
-	if (event.defaultPrevented || event.button !== 0 || passedOn.has(event)) return;
-
-	const control = target.closest(CONTROLS);
-	if (control && control !== row && row.contains(control)) return;
+	if (event.defaultPrevented || event.button !== 0 || passedOn.has(event) || taken.has(event)) {
+		return;
+	}
+	if (inControl(row, target)) return;
 
 	const selection = getSelection();
 	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) return;
@@ -84,6 +87,7 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 		altKey: event.altKey
 	});
 	passedOn.add(click);
+	taken.add(event);
 	link.dispatchEvent(click);
 }
 
