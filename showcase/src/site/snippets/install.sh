@@ -1,1 +1,1 @@
-npm install bits-ui git+https://github.com/norpie/ky-components.git#v0.4.0
+npm install bits-ui git+https://github.com/norpie/ky-components.git#v0.4.1
