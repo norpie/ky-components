@@ -321,7 +321,7 @@ export const docs: Doc[] = [
 		name: 'Panel',
 		group: 'Structure',
 		summary:
-			'A bordered box for one object or part of a page, with an optional heading, and a foot for its status and buttons. It has no fill of its own.',
+			'A bordered box for one object or part of a page, with an optional heading, and a foot for its status and buttons. It has no fill of its own. It takes the attributes of a `section`, `role` and `data-` attributes included.',
 		components: ['Panel'],
 		api: ['IconProps'],
 		examples: [

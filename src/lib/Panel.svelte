@@ -6,7 +6,7 @@
 	import { isPassedOn, pressRow, ringRow, unringRow } from './row.js';
 	import type { IconProps } from './types.js';
 
-	interface Props {
+	interface Props extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 		children: Snippet;
 		/** Small uppercase kicker above the title. */
 		eyebrow?: string;
@@ -44,7 +44,6 @@
 		/** No padding on the panel; the header keeps its inset, so a list can meet the edges below it. */
 		flush?: boolean;
 		class?: string;
-		'aria-label'?: string;
 	}
 
 	let {
@@ -76,20 +75,19 @@
 	// Only on a panel that is a link, and around any handlers among the caller's own attributes.
 	const handlers = $derived.by((): HTMLAttributes<HTMLElement> => {
 		if (!linked) return {};
-		const own = rest as HTMLAttributes<HTMLElement>;
 		return {
 			onclick: (event) => {
 				if (isPassedOn(event)) return;
-				own.onclick?.(event);
+				rest.onclick?.(event);
 				pressRow(event, TITLE_LINK);
 			},
 			onfocusin: (event) => {
 				ringRow(event, TITLE_LINK);
-				own.onfocusin?.(event);
+				rest.onfocusin?.(event);
 			},
 			onfocusout: (event) => {
 				unringRow(event);
-				own.onfocusout?.(event);
+				rest.onfocusout?.(event);
 			}
 		};
 	});
