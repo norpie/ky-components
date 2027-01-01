@@ -48,6 +48,7 @@
 				bind:ref={list}
 				aria-label={label}
 				onscroll={strip.onscroll}
+				tabindex={strip.scrolls ? -1 : undefined}
 				style={strip.style}
 				class={strip.class}
 			>
