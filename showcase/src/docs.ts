@@ -2533,6 +2533,65 @@ export const docs: Doc[] = [
 		]
 	},
 	{
+		slug: 'composer',
+		name: 'Composer',
+		group: 'Chat',
+		summary:
+			"The box a message is written in. It grows with its text, sends on Enter where there is a keyboard, and hands picked, pasted and dropped files to the host. It never clears the text. A drop on the box is the composer's and one anywhere over the chat is `FileDrop`'s, which goes around both. Import it from `ky-components/chat`.",
+		components: ['Composer'],
+		examples: [
+			{
+				file: 'Basic',
+				title: 'Writing and sending',
+				note: 'On a touch-only device Enter starts a line and the button sends.'
+			},
+			{
+				file: 'Running',
+				title: 'While something runs',
+				note: 'Stop takes the place of Send. With `sendWhileRunning` both show, for a message that waits its turn.'
+			},
+			{
+				file: 'States',
+				title: 'Empty, blocked, sending, disabled and failed',
+				note: 'A blocked box still takes typing. A disabled one keeps its text to select and copy.'
+			},
+			{
+				file: 'TooLong',
+				title: 'A length limit',
+				note: 'A count shows from nine tenths of `maxLength`. Above it Send is off and a red line says both numbers.'
+			},
+			{
+				file: 'Places',
+				title: "The host's own controls",
+				note: '`above`, `before`, `after` and `end`. Stop here asks first.'
+			},
+			{
+				file: 'Files',
+				title: 'Attachments',
+				note: 'Pick, paste or drop. `FileDrop` around the composer takes a drop anywhere in the preview.'
+			},
+			{
+				file: 'Insert',
+				title: 'Inserting text',
+				note: '`insert()` puts words at the cursor and focuses the box.'
+			},
+			{
+				file: 'Labelled',
+				title: 'Several lines and a labelled button',
+				note: '`rows`, `stacked`, `showLabels` and `sendLabel`.'
+			}
+		]
+	},
+	{
+		slug: 'file-drop',
+		name: 'FileDrop',
+		group: 'Chat',
+		summary:
+			'Catches files dropped anywhere on what it wraps, and says so while they are dragged over it. Put it around a whole chat, the composer included. Import it from `ky-components/chat`.',
+		components: ['FileDrop'],
+		examples: [{ file: 'Basic', title: 'A place to drop files' }]
+	},
+	{
 		slug: 'service-url',
 		name: 'serviceUrl',
 		group: 'K/Y',
