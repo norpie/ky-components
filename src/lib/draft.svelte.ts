@@ -17,7 +17,8 @@ export interface Draft<T extends object> {
 	/**
 	 * Takes `sent` as what is now saved. Pass the `snapshot()` taken before the request: what was
 	 * typed while it ran then stays, and counts as a change. Without an argument, everything in
-	 * `value` counts as saved.
+	 * `value` counts as saved. In an effect's cleanup `value`, and so `snapshot()`, can still read as it
+	 * was before the latest edit: pass values you hold yourself there.
 	 */
 	commit(sent?: T): void;
 	/** Replaces both the saved copy and `value`, such as with the server's answer. */
@@ -62,6 +63,8 @@ function same(a: unknown, b: unknown): boolean {
 export function createDraft<T extends object>(initial: T): Draft<T> {
 	let value = $state(copy(initial));
 	let saved = $state.raw(copy(initial));
+	// What is in `saved`, for `reset`: a cleanup would read the value from before the flush.
+	let kept = saved;
 	const dirty = $derived(!same(value, saved));
 
 	return {
@@ -74,19 +77,19 @@ export function createDraft<T extends object>(initial: T): Draft<T> {
 		get dirty() {
 			return dirty;
 		},
-		// `reset` and `commit` read the draft's own state untracked, so that an effect calling either
+		// `reset` and `commit` don't follow the draft's own state, so that an effect calling either
 		// isn't rerun by a later change to the draft.
 		reset() {
-			value = untrack(() => copy(saved));
+			value = copy(kept);
 		},
 		snapshot() {
 			return copy(value);
 		},
 		commit(sent) {
-			saved = sent === undefined ? untrack(() => copy(value)) : copy(sent);
+			kept = saved = sent === undefined ? untrack(() => copy(value)) : copy(sent);
 		},
 		load(values) {
-			saved = copy(values);
+			kept = saved = copy(values);
 			value = copy(values);
 		}
 	};
