@@ -156,7 +156,7 @@
 								<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
 							{/if}
 							{#if linked}
-								<a {href} {target} data-panel-link class="min-w-0 text-ink">{title}</a>
+								<a {href} {target} data-panel-link class="min-w-0 text-inherit">{title}</a>
 							{:else}
 								{title}
 							{/if}
