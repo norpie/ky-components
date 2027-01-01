@@ -8,6 +8,7 @@
 	import { createOverlay } from './overlay.svelte.js';
 	import { dialogMotion } from './overlayMotion.js';
 	import Spinner from './Spinner.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 	import type { PaletteGroup, PaletteItem } from './types.js';
 
 	type Props = {
@@ -253,129 +254,131 @@
 	onOpenChangeComplete={(isOpen) => !isOpen && reset()}
 >
 	<Dialog.Portal>
-		<Dialog.Overlay class={dialogOverlay} />
-		<Dialog.Content
-			class={cn(
-				'fixed top-[12vh] left-1/2 z-61 flex max-h-[min(32rem,76vh)] w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel',
-				'max-md:top-0 max-md:left-0 max-md:h-[calc(100dvh-var(--keyboard-height,0px))] max-md:max-h-none max-md:w-full max-md:translate-x-0 max-md:rounded-none max-md:border-0 max-md:pt-safe-top max-md:pb-safe-bottom',
-				dialogMotion,
-				// Shrinking a full screen would show the page at its edges.
-				'max-md:motion-safe:data-[state=closed]:scale-100 max-md:motion-safe:starting:scale-100',
-				className
-			)}
-			style="--keyboard-height: {keyboard}px"
-			bind:ref={dialog}
-			onOpenAutoFocus={opened}
-			onCloseAutoFocus={returnFocus}
-			onInteractOutside={ignoreToaster}
-			onkeydown={afterMove}
-			preventScroll
-		>
-			<Dialog.Title class="sr-only top-0 left-0">{label}</Dialog.Title>
-			<Command.Root
-				{label}
-				bind:value={() => highlighted, highlight}
-				shouldFilter={false}
-				vimBindings={false}
-				loop
-				class={cn('flex min-h-0 flex-col', children ? 'shrink-0' : 'flex-auto')}
+		<TooltipSideScope side="right">
+			<Dialog.Overlay class={dialogOverlay} />
+			<Dialog.Content
+				class={cn(
+					'fixed top-[12vh] left-1/2 z-61 flex max-h-[min(32rem,76vh)] w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel',
+					'max-md:top-0 max-md:left-0 max-md:h-[calc(100dvh-var(--keyboard-height,0px))] max-md:max-h-none max-md:w-full max-md:translate-x-0 max-md:rounded-none max-md:border-0 max-md:pt-safe-top max-md:pb-safe-bottom',
+					dialogMotion,
+					// Shrinking a full screen would show the page at its edges.
+					'max-md:motion-safe:data-[state=closed]:scale-100 max-md:motion-safe:starting:scale-100',
+					className
+				)}
+				style="--keyboard-height: {keyboard}px"
+				bind:ref={dialog}
+				onOpenAutoFocus={opened}
+				onCloseAutoFocus={returnFocus}
+				onInteractOutside={ignoreToaster}
+				onkeydown={afterMove}
+				preventScroll
 			>
-				<div class="flex shrink-0 items-center gap-2.5 border-b border-line px-3.25">
-					<MagnifyingGlassIcon
-						size={18}
-						weight="light"
-						class="shrink-0 text-ink-muted"
-						aria-hidden="true"
-					/>
-					<Command.Input
-						bind:value={query}
-						{placeholder}
-						class="h-12 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-muted focus-visible:outline-none touch:text-base"
-						onkeydown={beforeMove}
-					/>
-					{#if loading}
-						<Spinner label="Searching" />
-					{/if}
-					<Dialog.Close
-						class="min-h-touch shrink-0 rounded-control px-1.5 text-sm font-medium text-ink md:hidden"
-					>
-						Close
-					</Dialog.Close>
-				</div>
-				{#if !children}
-					<Command.List
-						aria-label={label}
-						class="min-h-0 flex-initial scroll-py-1.25 overflow-y-auto overscroll-contain"
-					>
-						<!-- A press leaves the focus in the input, where typing goes on when the palette stays open. -->
-						<Command.Viewport
-							class={cn(shown.length > 0 && 'p-1.25')}
-							onmousedown={(event: MouseEvent) => event.preventDefault()}
-						>
-							{#each shown as group (group.label)}
-								<!-- A constant changes only with its text, where the item's own field would register the
-								     row again each time the app passes new objects. -->
-								{@const name = `group:${group.label}`}
-								<Command.Group value={name}>
-									<Command.GroupHeading
-										class="px-2.25 pt-2 pb-1 text-xs font-medium text-ink-muted"
-									>
-										{group.label}
-									</Command.GroupHeading>
-									<Command.GroupItems>
-										{#each group.items as item (item.id)}
-											{@const id = item.id}
-											{#if item.href !== undefined && !item.disabled}
-												<Command.LinkItem
-													value={id}
-													href={item.href}
-													tabindex={-1}
-													class={itemClass}
-													onpointermove={() => point(item)}
-													onclick={(event: MouseEvent) => choose(item, event)}
-												>
-													{@render content(item)}
-												</Command.LinkItem>
-											{:else}
-												<Command.Item
-													value={id}
-													disabled={item.disabled}
-													class={itemClass}
-													onpointermove={() => point(item)}
-													onclick={(event: MouseEvent) => choose(item, event)}
-												>
-													{@render content(item)}
-												</Command.Item>
-											{/if}
-										{/each}
-									</Command.GroupItems>
-									{#if group.note}
-										<p aria-hidden="true" class="px-2.25 py-1.5 text-sm text-ink-muted">
-											{group.note}
-										</p>
-									{/if}
-								</Command.Group>
-							{/each}
-						</Command.Viewport>
-					</Command.List>
-					{#if !typed && hint}
-						<p class="shrink-0 px-3.25 py-3 text-sm text-ink-muted">{hint}</p>
-					{/if}
-					<div role="status" class="shrink-0">
-						{#if error && !loading}
-							<p class="px-3.25 py-3 text-sm text-red">{error}</p>
-						{:else if nothing}
-							<p class="px-3.25 py-3 text-sm text-ink-muted">{empty}</p>
+				<Dialog.Title class="sr-only top-0 left-0">{label}</Dialog.Title>
+				<Command.Root
+					{label}
+					bind:value={() => highlighted, highlight}
+					shouldFilter={false}
+					vimBindings={false}
+					loop
+					class={cn('flex min-h-0 flex-col', children ? 'shrink-0' : 'flex-auto')}
+				>
+					<div class="flex shrink-0 items-center gap-2.5 border-b border-line px-3.25">
+						<MagnifyingGlassIcon
+							size={18}
+							weight="light"
+							class="shrink-0 text-ink-muted"
+							aria-hidden="true"
+						/>
+						<Command.Input
+							bind:value={query}
+							{placeholder}
+							class="h-12 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-muted focus-visible:outline-none touch:text-base"
+							onkeydown={beforeMove}
+						/>
+						{#if loading}
+							<Spinner label="Searching" />
 						{/if}
-						<span class="sr-only top-0 left-0">{notes}</span>
+						<Dialog.Close
+							class="min-h-touch shrink-0 rounded-control px-1.5 text-sm font-medium text-ink md:hidden"
+						>
+							Close
+						</Dialog.Close>
+					</div>
+					{#if !children}
+						<Command.List
+							aria-label={label}
+							class="min-h-0 flex-initial scroll-py-1.25 overflow-y-auto overscroll-contain"
+						>
+							<!-- A press leaves the focus in the input, where typing goes on when the palette stays open. -->
+							<Command.Viewport
+								class={cn(shown.length > 0 && 'p-1.25')}
+								onmousedown={(event: MouseEvent) => event.preventDefault()}
+							>
+								{#each shown as group (group.label)}
+									<!-- A constant changes only with its text, where the item's own field would register the
+								     row again each time the app passes new objects. -->
+									{@const name = `group:${group.label}`}
+									<Command.Group value={name}>
+										<Command.GroupHeading
+											class="px-2.25 pt-2 pb-1 text-xs font-medium text-ink-muted"
+										>
+											{group.label}
+										</Command.GroupHeading>
+										<Command.GroupItems>
+											{#each group.items as item (item.id)}
+												{@const id = item.id}
+												{#if item.href !== undefined && !item.disabled}
+													<Command.LinkItem
+														value={id}
+														href={item.href}
+														tabindex={-1}
+														class={itemClass}
+														onpointermove={() => point(item)}
+														onclick={(event: MouseEvent) => choose(item, event)}
+													>
+														{@render content(item)}
+													</Command.LinkItem>
+												{:else}
+													<Command.Item
+														value={id}
+														disabled={item.disabled}
+														class={itemClass}
+														onpointermove={() => point(item)}
+														onclick={(event: MouseEvent) => choose(item, event)}
+													>
+														{@render content(item)}
+													</Command.Item>
+												{/if}
+											{/each}
+										</Command.GroupItems>
+										{#if group.note}
+											<p aria-hidden="true" class="px-2.25 py-1.5 text-sm text-ink-muted">
+												{group.note}
+											</p>
+										{/if}
+									</Command.Group>
+								{/each}
+							</Command.Viewport>
+						</Command.List>
+						{#if !typed && hint}
+							<p class="shrink-0 px-3.25 py-3 text-sm text-ink-muted">{hint}</p>
+						{/if}
+						<div role="status" class="shrink-0">
+							{#if error && !loading}
+								<p class="px-3.25 py-3 text-sm text-red">{error}</p>
+							{:else if nothing}
+								<p class="px-3.25 py-3 text-sm text-ink-muted">{empty}</p>
+							{/if}
+							<span class="sr-only top-0 left-0">{notes}</span>
+						</div>
+					{/if}
+				</Command.Root>
+				{#if children}
+					<div class="min-h-0 flex-auto overflow-y-auto overscroll-contain">
+						{@render children()}
 					</div>
 				{/if}
-			</Command.Root>
-			{#if children}
-				<div class="min-h-0 flex-auto overflow-y-auto overscroll-contain">
-					{@render children()}
-				</div>
-			{/if}
-		</Dialog.Content>
+			</Dialog.Content>
+		</TooltipSideScope>
 	</Dialog.Portal>
 </Dialog.Root>

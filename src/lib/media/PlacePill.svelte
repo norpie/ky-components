@@ -290,6 +290,7 @@ The search button needs a `TooltipProvider`.
 			<IconButton
 				label={searchLabel}
 				icon={MagnifyingGlassIcon}
+				tooltipSide="right"
 				href={searchHref}
 				onclick={searchHref === undefined ? onsearch : undefined}
 				class={cn('size-12 text-ink max-md:hidden [&_svg]:size-5', pillPart)}

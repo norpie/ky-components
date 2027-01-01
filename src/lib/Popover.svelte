@@ -6,6 +6,7 @@
 	import { createOverlay } from './overlay.svelte.js';
 	import { popupMotion } from './overlayMotion.js';
 	import SheetFrame from './SheetFrame.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 
 	interface Props {
 		/** The content's accessible name. */
@@ -103,50 +104,53 @@
 		</Popover.Trigger>
 	{/if}
 	<Popover.Portal>
-		{#if overlay.sheet}
-			<Popover.ContentStatic
-				{trapFocus}
-				preventScroll={trapFocus}
-				onOpenAutoFocus={openAutoFocus}
-				onCloseAutoFocus={returnFocus}
-				interactOutsideBehavior="ignore"
-			>
-				{#snippet child({ props, open: shown })}
-					<SheetFrame
-						props={{ ...props, role: 'dialog', 'aria-label': label }}
-						open={shown}
-						onclose={() => (open = false)}
-						title={label}
-						dismissible={!keepOpen}
-						{closeLabel}
-						bodyClass={cn('p-1', className)}
-						layer={inDialog ? 'z-61' : 'z-60'}
-					>
-						{@render children()}
-					</SheetFrame>
-				{/snippet}
-			</Popover.ContentStatic>
-		{:else}
-			<Popover.Content
-				{align}
-				sideOffset={5}
-				{collisionPadding}
-				customAnchor={anchor}
-				{trapFocus}
-				role="dialog"
-				aria-label={label}
-				onOpenAutoFocus={openAutoFocus}
-				onCloseAutoFocus={returnFocus}
-				onInteractOutside={interactOutside}
-				class={cn(
-					'max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel outline-none',
-					popupMotion,
-					inDialog ? 'z-61' : 'z-60',
-					className
-				)}
-			>
-				{@render children()}
-			</Popover.Content>
-		{/if}
+		<!-- What opens from `AppShell`'s top bar is not in the bar. -->
+		<TooltipSideScope side="right">
+			{#if overlay.sheet}
+				<Popover.ContentStatic
+					{trapFocus}
+					preventScroll={trapFocus}
+					onOpenAutoFocus={openAutoFocus}
+					onCloseAutoFocus={returnFocus}
+					interactOutsideBehavior="ignore"
+				>
+					{#snippet child({ props, open: shown })}
+						<SheetFrame
+							props={{ ...props, role: 'dialog', 'aria-label': label }}
+							open={shown}
+							onclose={() => (open = false)}
+							title={label}
+							dismissible={!keepOpen}
+							{closeLabel}
+							bodyClass={cn('p-1', className)}
+							layer={inDialog ? 'z-61' : 'z-60'}
+						>
+							{@render children()}
+						</SheetFrame>
+					{/snippet}
+				</Popover.ContentStatic>
+			{:else}
+				<Popover.Content
+					{align}
+					sideOffset={5}
+					{collisionPadding}
+					customAnchor={anchor}
+					{trapFocus}
+					role="dialog"
+					aria-label={label}
+					onOpenAutoFocus={openAutoFocus}
+					onCloseAutoFocus={returnFocus}
+					onInteractOutside={interactOutside}
+					class={cn(
+						'max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised text-ink shadow-panel outline-none',
+						popupMotion,
+						inDialog ? 'z-61' : 'z-60',
+						className
+					)}
+				>
+					{@render children()}
+				</Popover.Content>
+			{/if}
+		</TooltipSideScope>
 	</Popover.Portal>
 </Popover.Root>

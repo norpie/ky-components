@@ -90,6 +90,7 @@
 		bind:tooltipOpen
 		size="md"
 		keepTooltipOnClick
+		tooltipSide="right"
 		onclick={copy}
 	/>
 	<span class="sr-only top-0 left-0" role="status">{message ?? ''}</span>

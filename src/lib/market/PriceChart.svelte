@@ -627,6 +627,7 @@ The view starts over when `interval` changes. For another market, recreate the c
 						<IconButton
 							size="sm"
 							label={button.name}
+							tooltipSide="right"
 							icon={button.icon}
 							aria-disabled={button.off ? 'true' : undefined}
 							onclick={() => {

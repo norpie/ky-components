@@ -251,6 +251,7 @@ they need a `TooltipProvider`, as every `IconButton` does.
 				<IconButton
 					label="Scroll back"
 					icon={CaretLeftIcon}
+					tooltipSide="right"
 					size="md"
 					round
 					aria-disabled={atStart}
@@ -259,6 +260,7 @@ they need a `TooltipProvider`, as every `IconButton` does.
 				<IconButton
 					label="Scroll forward"
 					icon={CaretRightIcon}
+					tooltipSide="right"
 					size="md"
 					round
 					aria-disabled={atEnd}

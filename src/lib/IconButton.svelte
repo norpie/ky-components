@@ -8,6 +8,7 @@
 	import { popupMotion } from './overlayMotion.js';
 	import Spinner from './Spinner.svelte';
 	import { countGrounds, countTones } from './sidebar.js';
+	import { getTooltipSide, type TooltipSide } from './tooltipSide.js';
 	import type { IconProps, SidebarCountTone } from './types.js';
 
 	// The name and the content come from `label` and `icon`.
@@ -56,6 +57,8 @@
 		 * would hide a label that changes in response, such as "Copied".
 		 */
 		keepTooltipOnClick?: boolean;
+		/** Without it, `bottom` in `AppShell`'s top bar and `right` everywhere else. */
+		tooltipSide?: TooltipSide;
 		/**
 		 * Whether the tooltip is showing. Named for the tooltip because an icon button that opens
 		 * something says so through `aria-expanded`.
@@ -80,9 +83,12 @@
 		countTone = 'neutral',
 		class: className,
 		keepTooltipOnClick = false,
+		tooltipSide,
 		tooltipOpen = $bindable(),
 		...rest
 	}: Props = $props();
+
+	const surroundingSide = getTooltipSide();
 
 	// bits-ui positions the tooltip only when `open` changes, so an initial true is passed
 	// after mount.
@@ -227,7 +233,7 @@
 		<!-- With the label rendered beside the icon, a tooltip repeating it is noise. -->
 		<Tooltip.Portal>
 			<Tooltip.Content
-				side="right"
+				side={tooltipSide ?? surroundingSide?.() ?? 'right'}
 				sideOffset={8}
 				class={cn(
 					'z-70 rounded-panel border border-line-strong bg-surface-strong px-2 py-1.25 text-sm text-ink shadow-panel',

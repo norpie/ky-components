@@ -6,6 +6,7 @@
 	import { iconButtonClass } from './iconButton.js';
 	import Sidebar from './Sidebar.svelte';
 	import TooltipProvider from './TooltipProvider.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 	import type { SidebarGroup } from './types.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'class'> {
@@ -126,12 +127,14 @@
 					>
 						<ListIcon size="1.25em" weight="light" aria-hidden="true" />
 					</button>
-					<div class="min-w-0 flex-1">
-						{#if breadcrumb}{@render breadcrumb()}{/if}
-					</div>
-					{#if account}
-						<div class="flex shrink-0 items-center gap-3">{@render account()}</div>
-					{/if}
+					<TooltipSideScope side="bottom">
+						<div class="min-w-0 flex-1">
+							{#if breadcrumb}{@render breadcrumb()}{/if}
+						</div>
+						{#if account}
+							<div class="flex shrink-0 items-center gap-3">{@render account()}</div>
+						{/if}
+					</TooltipSideScope>
 				</header>
 				{#if banner}
 					<div class="shrink-0 [--spacing-safe-top:0px]">{@render banner()}</div>

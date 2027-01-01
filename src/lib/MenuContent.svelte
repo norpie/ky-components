@@ -15,6 +15,7 @@
 	import { createOverlay } from './overlay.svelte.js';
 	import { popupMotion } from './overlayMotion.js';
 	import SheetFrame from './SheetFrame.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 
 	interface Props {
 		open: boolean;
@@ -94,56 +95,58 @@
 
 <!-- bits-ui leaves the content's `id` off the element, and then finds no menu to type a letter in. -->
 <DropdownMenu.Portal>
-	{#if overlay.sheet}
-		<DropdownMenu.ContentStatic
-			id="{uid}-content"
-			interactOutsideBehavior="ignore"
-			onCloseAutoFocus={returnFocus}
-		>
-			{#snippet child({ props, open: shown })}
-				<SheetFrame
-					props={{
-						...props,
-						...pressRow,
-						id: `${uid}-content`,
-						'aria-labelledby': title ? `${uid}-title` : trigger?.id,
-						'aria-describedby': description ? `${uid}-description` : undefined
-					}}
-					open={shown}
-					{onclose}
-					{closeLabel}
-					title={title ? heading : undefined}
-					description={description ? summary : undefined}
-					bodyClass={cn('p-2 wrap-anywhere', contentClass)}
-					layer="z-70"
-				>
-					{@render children()}
-				</SheetFrame>
-			{/snippet}
-		</DropdownMenu.ContentStatic>
-	{:else}
-		<DropdownMenu.Content
-			id="{uid}-content"
-			{side}
-			{align}
-			{sideOffset}
-			{alignOffset}
-			aria-labelledby={trigger?.id}
-			onCloseAutoFocus={returnFocus}
-			class={cn(
-				'z-70 max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel outline-none',
-				popupMotion,
-				className,
-				contentClass
-			)}
-		>
-			{#snippet child({ props, wrapperProps })}
-				<div {...wrapperProps}>
-					<div {...props} id="{uid}-content">
+	<TooltipSideScope side="right">
+		{#if overlay.sheet}
+			<DropdownMenu.ContentStatic
+				id="{uid}-content"
+				interactOutsideBehavior="ignore"
+				onCloseAutoFocus={returnFocus}
+			>
+				{#snippet child({ props, open: shown })}
+					<SheetFrame
+						props={{
+							...props,
+							...pressRow,
+							id: `${uid}-content`,
+							'aria-labelledby': title ? `${uid}-title` : trigger?.id,
+							'aria-describedby': description ? `${uid}-description` : undefined
+						}}
+						open={shown}
+						{onclose}
+						{closeLabel}
+						title={title ? heading : undefined}
+						description={description ? summary : undefined}
+						bodyClass={cn('p-2 wrap-anywhere', contentClass)}
+						layer="z-70"
+					>
 						{@render children()}
+					</SheetFrame>
+				{/snippet}
+			</DropdownMenu.ContentStatic>
+		{:else}
+			<DropdownMenu.Content
+				id="{uid}-content"
+				{side}
+				{align}
+				{sideOffset}
+				{alignOffset}
+				aria-labelledby={trigger?.id}
+				onCloseAutoFocus={returnFocus}
+				class={cn(
+					'z-70 max-h-(--bits-floating-available-height) max-w-(--bits-floating-available-width) overflow-y-auto rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel outline-none',
+					popupMotion,
+					className,
+					contentClass
+				)}
+			>
+				{#snippet child({ props, wrapperProps })}
+					<div {...wrapperProps}>
+						<div {...props} id="{uid}-content">
+							{@render children()}
+						</div>
 					</div>
-				</div>
-			{/snippet}
-		</DropdownMenu.Content>
-	{/if}
+				{/snippet}
+			</DropdownMenu.Content>
+		{/if}
+	</TooltipSideScope>
 </DropdownMenu.Portal>

@@ -53,6 +53,7 @@ A button that skips back or on, with the number of seconds inside its arrow. It 
 		icon={SkipArrow}
 		{size}
 		{disabled}
+		tooltipSide="right"
 		round={tone !== 'overlay'}
 		class={cn(icons[size], back && '[&_svg]:-scale-x-100')}
 		onclick={() => onskip(seconds)}

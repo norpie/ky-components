@@ -14,6 +14,7 @@
 	import { iconButtonClass } from './iconButton.js';
 	import { createOverlay } from './overlay.svelte.js';
 	import SheetFrame from './SheetFrame.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 
 	interface Props extends DialogAttributes {
 		open?: boolean;
@@ -104,68 +105,70 @@
 
 <Dialog.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<Dialog.Portal>
-		{#if overlay.sheet}
-			<Dialog.Content
-				{...rest}
-				bind:ref={content}
-				{trapFocus}
-				preventScroll={trapFocus}
-				onOpenAutoFocus={openAutoFocus}
-				interactOutsideBehavior="ignore"
-			>
-				{#snippet child({ props, open: shown })}
-					<SheetFrame
-						{props}
-						open={shown}
-						onclose={() => (open = false)}
-						title={heading}
-						description={description ? summary : undefined}
-						{footer}
-						{closeLabel}
-						bodyClass="pt-0"
-						layer="z-61"
-					>
-						{@render body()}
-					</SheetFrame>
-				{/snippet}
-			</Dialog.Content>
-		{:else}
-			<Dialog.Overlay class={dialogOverlay} />
-			<Dialog.Content
-				{...rest}
-				bind:ref={content}
-				{trapFocus}
-				preventScroll={trapFocus}
-				onOpenAutoFocus={openAutoFocus}
-				onInteractOutside={ignoreToaster}
-				class={cn(
-					dialogContent,
-					'flex flex-col text-ink',
-					size === 'sm'
-						? 'w-[min(26.25rem,calc(100vw-2rem))]'
-						: 'w-[min(31.25rem,calc(100vw-2rem))]'
-				)}
-			>
-				<div class="shrink-0 pt-5 pr-16 pl-6">
-					<Dialog.Title class={dialogTitle}>{title}</Dialog.Title>
-				</div>
-				<div data-dialog-body class="min-h-0 overflow-y-auto overscroll-contain px-6 pb-6">
-					{#if description}
-						<Dialog.Description class={dialogDescription}>{description}</Dialog.Description>
-					{/if}
-					{@render body()}
-				</div>
-				{#if footer}
-					<div class="shrink-0 border-t border-line px-6 py-3.5">{@render footer()}</div>
-				{/if}
-				<!-- Last, so that the focus starts on the content's first control. -->
-				<Dialog.Close
-					aria-label={closeLabel}
-					class={cn(iconButtonClass({ size: 'md' }), 'absolute top-4 right-3.5')}
+		<TooltipSideScope side="right">
+			{#if overlay.sheet}
+				<Dialog.Content
+					{...rest}
+					bind:ref={content}
+					{trapFocus}
+					preventScroll={trapFocus}
+					onOpenAutoFocus={openAutoFocus}
+					interactOutsideBehavior="ignore"
 				>
-					<XIcon size="1.25rem" weight="light" aria-hidden="true" />
-				</Dialog.Close>
-			</Dialog.Content>
-		{/if}
+					{#snippet child({ props, open: shown })}
+						<SheetFrame
+							{props}
+							open={shown}
+							onclose={() => (open = false)}
+							title={heading}
+							description={description ? summary : undefined}
+							{footer}
+							{closeLabel}
+							bodyClass="pt-0"
+							layer="z-61"
+						>
+							{@render body()}
+						</SheetFrame>
+					{/snippet}
+				</Dialog.Content>
+			{:else}
+				<Dialog.Overlay class={dialogOverlay} />
+				<Dialog.Content
+					{...rest}
+					bind:ref={content}
+					{trapFocus}
+					preventScroll={trapFocus}
+					onOpenAutoFocus={openAutoFocus}
+					onInteractOutside={ignoreToaster}
+					class={cn(
+						dialogContent,
+						'flex flex-col text-ink',
+						size === 'sm'
+							? 'w-[min(26.25rem,calc(100vw-2rem))]'
+							: 'w-[min(31.25rem,calc(100vw-2rem))]'
+					)}
+				>
+					<div class="shrink-0 pt-5 pr-16 pl-6">
+						<Dialog.Title class={dialogTitle}>{title}</Dialog.Title>
+					</div>
+					<div data-dialog-body class="min-h-0 overflow-y-auto overscroll-contain px-6 pb-6">
+						{#if description}
+							<Dialog.Description class={dialogDescription}>{description}</Dialog.Description>
+						{/if}
+						{@render body()}
+					</div>
+					{#if footer}
+						<div class="shrink-0 border-t border-line px-6 py-3.5">{@render footer()}</div>
+					{/if}
+					<!-- Last, so that the focus starts on the content's first control. -->
+					<Dialog.Close
+						aria-label={closeLabel}
+						class={cn(iconButtonClass({ size: 'md' }), 'absolute top-4 right-3.5')}
+					>
+						<XIcon size="1.25rem" weight="light" aria-hidden="true" />
+					</Dialog.Close>
+				</Dialog.Content>
+			{/if}
+		</TooltipSideScope>
 	</Dialog.Portal>
 </Dialog.Root>

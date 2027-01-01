@@ -111,6 +111,7 @@ A speaker button that mutes, and a slider. Moving the slider ends the mute. It n
 		icon={silent ? SpeakerSlashIcon : value < 0.5 ? SpeakerLowIcon : SpeakerHighIcon}
 		size={tone === 'overlay' ? 'lg' : 'md'}
 		round={tone !== 'overlay'}
+		tooltipSide="right"
 		onclick={toggle}
 	/>
 	<Slider

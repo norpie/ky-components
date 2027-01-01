@@ -3,6 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import { createOverlay } from './overlay.svelte.js';
 	import SheetFrame from './SheetFrame.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 
 	interface Props {
 		open?: boolean;
@@ -64,30 +65,32 @@
 
 <Dialog.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<Dialog.Portal>
-		<Dialog.Content
-			{trapFocus}
-			preventScroll={trapFocus}
-			aria-label={title ? undefined : label}
-			onOpenAutoFocus={(event) => {
-				if (!trapFocus) event.preventDefault();
-			}}
-			interactOutsideBehavior="ignore"
-		>
-			{#snippet child({ props, open: shown })}
-				<SheetFrame
-					{props}
-					open={shown}
-					onclose={() => (open = false)}
-					title={title ? heading : undefined}
-					description={description ? summary : undefined}
-					{footer}
-					{closeLabel}
-					bodyClass={className}
-					layer="z-61"
-				>
-					{@render children()}
-				</SheetFrame>
-			{/snippet}
-		</Dialog.Content>
+		<TooltipSideScope side="right">
+			<Dialog.Content
+				{trapFocus}
+				preventScroll={trapFocus}
+				aria-label={title ? undefined : label}
+				onOpenAutoFocus={(event) => {
+					if (!trapFocus) event.preventDefault();
+				}}
+				interactOutsideBehavior="ignore"
+			>
+				{#snippet child({ props, open: shown })}
+					<SheetFrame
+						{props}
+						open={shown}
+						onclose={() => (open = false)}
+						title={title ? heading : undefined}
+						description={description ? summary : undefined}
+						{footer}
+						{closeLabel}
+						bodyClass={className}
+						layer="z-61"
+					>
+						{@render children()}
+					</SheetFrame>
+				{/snippet}
+			</Dialog.Content>
+		</TooltipSideScope>
 	</Dialog.Portal>
 </Dialog.Root>

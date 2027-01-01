@@ -157,6 +157,11 @@ export const docs: Doc[] = [
 				file: 'Sizes',
 				title: 'Sizes',
 				note: '`lg` is the default. `sm` and `md` are as tall as a `Button` of that size.'
+			},
+			{
+				file: 'TooltipSide',
+				title: 'Where the tooltip opens',
+				note: "`tooltipSide` picks the side. Without it the tooltip opens to the right, and below in `AppShell`'s top bar, where it would otherwise cover the button beside it."
 			}
 		]
 	},

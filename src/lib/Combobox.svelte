@@ -14,6 +14,7 @@
 	import { popupMotion } from './overlayMotion.js';
 	import SheetFrame from './SheetFrame.svelte';
 	import Spinner from './Spinner.svelte';
+	import TooltipSideScope from './TooltipSideScope.svelte';
 	import type { ChoiceItem } from './types.js';
 
 	interface Props extends Omit<
@@ -510,65 +511,67 @@
 	</div>
 
 	<Combobox.Portal>
-		{#if overlay.sheet}
-			<Combobox.ContentStatic preventScroll interactOutsideBehavior="ignore">
-				{#snippet child({ props, open: isShown })}
-					<SheetFrame
-						props={{
-							...props,
-							...rowPress(),
-							// A fixed height, so that the sheet doesn't jump as the rows are filtered.
-							style: `${props.style ?? ''}; height: var(--sheet-height)`
-						}}
-						list={{ id: listId, 'aria-label': ariaLabel, 'aria-labelledby': labelledby }}
-						open={isShown}
-						onclose={() => (open = false)}
-						title={ariaLabel ?? field?.label}
-						{closeLabel}
-						bodyClass={cn('p-2 pt-0', contentClass)}
-						layer="z-70"
-					>
-						{#snippet head()}
-							<div class="shrink-0 p-3 pb-2">
-								{@render searchField(
-									cn(
-										textSizes.md,
-										'w-full min-w-0 rounded-control border border-line bg-field px-3 text-ink placeholder:text-ink-muted',
-										invalidLook
-									),
-									// Not at once: a dialog underneath still traps the focus as this is mounted.
-									focusSoon
-								)}
-							</div>
-						{/snippet}
-						{@render list()}
-					</SheetFrame>
-				{/snippet}
-			</Combobox.ContentStatic>
-		{:else}
-			<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
-			     centres on it. -->
-			<Combobox.Content
-				aria-label={ariaLabel}
-				aria-labelledby={labelledby}
-				customAnchor={box}
-				align="start"
-				sideOffset={5}
-				class={cn(
-					'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
-					popupMotion,
-					contentClass
-				)}
-			>
-				<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
-				{#snippet child({ props, wrapperProps })}
-					<div {...wrapperProps}>
-						<div {...props} id={listId}>
+		<TooltipSideScope side="right">
+			{#if overlay.sheet}
+				<Combobox.ContentStatic preventScroll interactOutsideBehavior="ignore">
+					{#snippet child({ props, open: isShown })}
+						<SheetFrame
+							props={{
+								...props,
+								...rowPress(),
+								// A fixed height, so that the sheet doesn't jump as the rows are filtered.
+								style: `${props.style ?? ''}; height: var(--sheet-height)`
+							}}
+							list={{ id: listId, 'aria-label': ariaLabel, 'aria-labelledby': labelledby }}
+							open={isShown}
+							onclose={() => (open = false)}
+							title={ariaLabel ?? field?.label}
+							{closeLabel}
+							bodyClass={cn('p-2 pt-0', contentClass)}
+							layer="z-70"
+						>
+							{#snippet head()}
+								<div class="shrink-0 p-3 pb-2">
+									{@render searchField(
+										cn(
+											textSizes.md,
+											'w-full min-w-0 rounded-control border border-line bg-field px-3 text-ink placeholder:text-ink-muted',
+											invalidLook
+										),
+										// Not at once: a dialog underneath still traps the focus as this is mounted.
+										focusSoon
+									)}
+								</div>
+							{/snippet}
 							{@render list()}
+						</SheetFrame>
+					{/snippet}
+				</Combobox.ContentStatic>
+			{:else}
+				<!-- bits-ui anchors to the input by default, which is the field minus the caret, and
+			     centres on it. -->
+				<Combobox.Content
+					aria-label={ariaLabel}
+					aria-labelledby={labelledby}
+					customAnchor={box}
+					align="start"
+					sideOffset={5}
+					class={cn(
+						'z-70 max-h-72 w-[var(--bits-floating-anchor-width)] min-w-48 overflow-hidden rounded-panel border border-line-strong bg-surface-raised p-1 shadow-panel',
+						popupMotion,
+						contentClass
+					)}
+				>
+					<!-- bits-ui keeps an `id` passed to `Content` to itself. -->
+					{#snippet child({ props, wrapperProps })}
+						<div {...wrapperProps}>
+							<div {...props} id={listId}>
+								{@render list()}
+							</div>
 						</div>
-					</div>
-				{/snippet}
-			</Combobox.Content>
-		{/if}
+					{/snippet}
+				</Combobox.Content>
+			{/if}
+		</TooltipSideScope>
 	</Combobox.Portal>
 </Combobox.Root>

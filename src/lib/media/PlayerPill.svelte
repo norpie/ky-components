@@ -131,12 +131,19 @@ buttons need a `TooltipProvider`, as every `IconButton` does.
 			label={playing ? 'Pause' : 'Play'}
 			icon={playing ? PauseIcon : PlayIcon}
 			class={button}
+			tooltipSide="right"
 			onclick={onplaypause}
 		/>
 	{/if}
 	{@render actions?.()}
 	{#if onnext}
-		<IconButton label="Next" icon={SkipForwardIcon} class={button} onclick={onnext} />
+		<IconButton
+			label="Next"
+			icon={SkipForwardIcon}
+			class={button}
+			tooltipSide="right"
+			onclick={onnext}
+		/>
 	{/if}
 	<!-- Always in the page, so that its text is announced, and outside the link, whose name has it
 	     already. -->

@@ -344,6 +344,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									<IconButton
 										variant="overlay"
 										size="md"
+										tooltipSide="right"
 										label={text.zoomOut}
 										icon={MagnifyingGlassMinusIcon}
 										class="max-md:hidden"
@@ -357,6 +358,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									<IconButton
 										variant="overlay"
 										size="md"
+										tooltipSide="right"
 										label={text.zoomIn}
 										icon={MagnifyingGlassPlusIcon}
 										class="max-md:hidden"
@@ -368,6 +370,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									<IconButton
 										variant="overlay"
 										size="md"
+										tooltipSide="right"
 										label={text.whole}
 										icon={ArrowsInIcon}
 										class="max-md:hidden"
@@ -379,6 +382,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									<IconButton
 										variant="overlay"
 										size="md"
+										tooltipSide="right"
 										label={zoomed ? text.whole : text.zoomIn}
 										icon={zoomed ? ArrowsInIcon : MagnifyingGlassPlusIcon}
 										class="md:hidden"
@@ -392,6 +396,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 									<IconButton
 										variant="overlay"
 										size="md"
+										tooltipSide="right"
 										label={text.close}
 										icon={XIcon}
 										onclick={() => (open = false)}
@@ -403,6 +408,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 								<IconButton
 									variant="overlay"
 									size="md"
+									tooltipSide="right"
 									label={text.previous}
 									icon={CaretLeftIcon}
 									class={cn(step, 'left-[calc(var(--spacing-safe-left)+--spacing(3))]')}
@@ -414,6 +420,7 @@ caller holds which one is open, and whatever can be done with a picture goes in 
 								<IconButton
 									variant="overlay"
 									size="md"
+									tooltipSide="right"
 									label={text.next}
 									icon={CaretRightIcon}
 									class={cn(step, 'right-[calc(var(--spacing-safe-right)+--spacing(3))]')}
