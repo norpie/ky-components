@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Component, Snippet } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
@@ -72,6 +73,16 @@
 
 	const linked = $derived(!!href && !!title);
 
+	// On the panel only while it is a link. A focused title link that goes away with it reports no
+	// `focusout`, so the ring is taken off here.
+	const linkPanel: Attachment<HTMLElement> = (panel) => {
+		const untrackPress = trackPress(panel);
+		return () => {
+			untrackPress?.();
+			delete panel.dataset.ringed;
+		};
+	};
+
 	// Only on a panel that is a link, and around any handlers among the caller's own attributes.
 	const handlers = $derived.by((): HTMLAttributes<HTMLElement> => {
 		if (!linked) return {};
@@ -110,7 +121,7 @@
 	aria-labelledby={titleId}
 	{...rest}
 	{...handlers}
-	{@attach linked && trackPress}
+	{@attach linked && linkPanel}
 >
 	{#if eyebrow || title || description || leading || action}
 		<!-- The gap sits under the header rather than over the children: wrapping the
