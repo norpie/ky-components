@@ -2,7 +2,15 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLLiAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
-	import { isPassedOn, linkedRow, pressRow, ringRow, rowClass, unringRow } from './row.js';
+	import {
+		isPassedOn,
+		linkedRow,
+		pressRow,
+		ringRow,
+		rowClass,
+		trackPress,
+		unringRow
+	} from './row.js';
 
 	interface Props extends Omit<HTMLLiAttributes, 'value'> {
 		/** The row's name. It is the only link in the row, and only when `href` is set. */
@@ -106,6 +114,7 @@
 		onfocusout?.(event);
 	}}
 	{@attach linkedRow(linked)}
+	{@attach trackPress}
 >
 	{#if leading}
 		<div class="shrink-0">{@render leading()}</div>

@@ -2,7 +2,15 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
-	import { isPassedOn, linkedRow, pressRow, ringRow, rowClass, unringRow } from './row.js';
+	import {
+		isPassedOn,
+		linkedRow,
+		pressRow,
+		ringRow,
+		rowClass,
+		trackPress,
+		unringRow
+	} from './row.js';
 
 	interface Props extends HTMLAttributes<HTMLTableRowElement> {
 		/** The cells. */
@@ -65,6 +73,7 @@
 		onfocusout?.(event);
 	}}
 	{@attach linkedRow(linked)}
+	{@attach trackPress}
 >
 	{@render children?.()}
 </tr>

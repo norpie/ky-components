@@ -3,7 +3,7 @@
 	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
-	import { isPassedOn, pressRow, ringRow, unringRow } from './row.js';
+	import { isPassedOn, pressRow, ringRow, trackPress, unringRow } from './row.js';
 	import type { IconProps } from './types.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
@@ -110,6 +110,7 @@
 	aria-labelledby={titleId}
 	{...rest}
 	{...handlers}
+	{@attach linked && trackPress}
 >
 	{#if eyebrow || title || description || leading || action}
 		<!-- The gap sits under the header rather than over the children: wrapping the

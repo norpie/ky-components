@@ -58,6 +58,24 @@ export function isPassedOn(event: Event): boolean {
 /** The presses that a row inside has passed on, which the ones around it leave to it. */
 const taken = new WeakSet<Event>();
 
+/** Where the last pointer press on a row began. */
+const began = new WeakMap<Element, Element>();
+
+/**
+ * For a row that `pressRow` is called for. A press that began on a control and was released
+ * elsewhere in the row gives a click on an element around both.
+ */
+export const trackPress: Attachment<HTMLElement> = (row) => {
+	const note = (event: Event) => void began.set(row, event.target as Element);
+	row.addEventListener('pointerdown', note, true);
+	return () => row.removeEventListener('pointerdown', note, true);
+};
+
+function inControl(row: Element, element: Element): boolean {
+	const control = element.closest(CONTROLS);
+	return !!control && control !== row && row.contains(control);
+}
+
 /**
  * Passes a press on the row, away from its controls, on to its link with the modifiers: the first
  * one that `selector` matches.
@@ -69,6 +87,9 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 		return;
 	}
 	if (inControl(row, target)) return;
+	// A click from a key or a script has no `detail`, and whatever press is noted is an earlier one.
+	const start = event.detail > 0 ? began.get(row) : undefined;
+	if (start && inControl(row, start)) return;
 
 	const selection = getSelection();
 	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) return;
