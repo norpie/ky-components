@@ -1426,7 +1426,12 @@ export const docs: Doc[] = [
 		components: ['Toolbar'],
 		examples: [
 			{ file: 'Items', fill: true, page: true, title: 'A list page' },
-			{ file: 'Repairs', fill: true, title: 'A short list, with an action' },
+			{
+				file: 'Repairs',
+				fill: true,
+				title: 'A short list, with an action',
+				note: 'The search field is named by `searchLabel` and shows the shorter `searchPlaceholder`.'
+			},
 			{ file: 'Empty', fill: true, title: 'Nothing found' }
 		]
 	},

@@ -58,7 +58,8 @@
 
 	<Toolbar
 		bind:search
-		searchLabel="Search repairs"
+		searchLabel="Search repairs by title"
+		searchPlaceholder="Search"
 		filterCount={depot ? 1 : 0}
 		count="{shown.length} {shown.length === 1 ? 'repair' : 'repairs'}"
 	>

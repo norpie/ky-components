@@ -11,10 +11,15 @@
 		/** What is typed in the search field. */
 		search?: string;
 		/**
-		 * The search field's accessible name and placeholder, such as "Search items". Without it
-		 * there is no search field.
+		 * The search field's accessible name, such as "Search items", and its placeholder unless
+		 * `searchPlaceholder` is set. Without it there is no search field.
 		 */
 		searchLabel?: string;
+		/**
+		 * Shown in the empty search field. By default `searchLabel`; give a short one where the name
+		 * doesn't fit a phone.
+		 */
+		searchPlaceholder?: string;
 		/**
 		 * After the search field. Under `md` they are in a sheet that a button opens. Bind their
 		 * values, since they are drawn anew each time it opens. A `Select` whose value is `''` is drawn
@@ -44,6 +49,7 @@
 	let {
 		search = $bindable(),
 		searchLabel,
+		searchPlaceholder,
 		filters,
 		order,
 		filterCount = 0,
@@ -80,7 +86,7 @@
 			{#if searchLabel}
 				<SearchField
 					label={searchLabel}
-					placeholder={searchLabel}
+					placeholder={searchPlaceholder ?? searchLabel}
 					bind:value={() => search ?? '', (next) => (search = next)}
 					class="min-w-32 flex-1 md:max-w-70 md:min-w-44"
 				/>
