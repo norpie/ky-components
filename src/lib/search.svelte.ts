@@ -35,6 +35,8 @@ export function createSearch<R>(
 	{ delay = 200, min = 1, initial = '' }: SearchOptions = {}
 ): Search<R> {
 	let query = $state(initial);
+	// What is in `query`, which a cleanup would read as it was before the flush.
+	let typed = initial;
 	let results = $state.raw<R | null>(null);
 	let asked = $state<string | null>(null);
 	let loading = $state(false);
@@ -88,7 +90,7 @@ export function createSearch<R>(
 	function consider(wait: number) {
 		if (dead) return;
 		cancel();
-		const text = query.trim();
+		const text = typed.trim();
 		if (text.length < min) {
 			drop();
 			last = null;
@@ -123,7 +125,7 @@ export function createSearch<R>(
 		},
 		set query(next) {
 			untrack(() => {
-				query = next;
+				typed = query = next;
 				consider(delay);
 			});
 		},
@@ -147,7 +149,7 @@ export function createSearch<R>(
 		},
 		clear() {
 			untrack(() => {
-				query = '';
+				typed = query = '';
 				consider(delay);
 			});
 		}
