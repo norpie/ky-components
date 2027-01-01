@@ -1,4 +1,5 @@
-// What `Tr` and `RowItem` share: the states of a row, pressing it and linking to it.
+// What `Tr` and `RowItem` share: the states of a row, pressing it and linking to it. A `Panel` that
+// is a link is pressed and ringed the same way.
 import { untrack } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { prefersReducedMotion } from 'svelte/motion';
@@ -54,8 +55,11 @@ export function isPassedOn(event: Event): boolean {
 	return passedOn.has(event);
 }
 
-/** Passes a press on the row, away from its controls, on to its first link with the modifiers. */
-export function pressRow(event: MouseEvent): void {
+/**
+ * Passes a press on the row, away from its controls, on to its link with the modifiers: the first
+ * one that `selector` matches.
+ */
+export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	const row = event.currentTarget as HTMLElement;
 	const target = event.target as Element;
 	if (event.defaultPrevented || event.button !== 0 || passedOn.has(event)) return;
@@ -66,7 +70,7 @@ export function pressRow(event: MouseEvent): void {
 	const selection = getSelection();
 	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) return;
 
-	const link = row.querySelector<HTMLAnchorElement>('a[href]');
+	const link = row.querySelector<HTMLAnchorElement>(selector);
 	if (!link) return;
 
 	const click = new MouseEvent('click', {
@@ -83,10 +87,10 @@ export function pressRow(event: MouseEvent): void {
 	link.dispatchEvent(click);
 }
 
-/** For `onfocusin` of a pressable row: a ring on its first link is drawn round the row. */
-export function ringRow(event: FocusEvent): void {
+/** For `onfocusin` of a pressable row: a ring on its link is drawn round the row. */
+export function ringRow(event: FocusEvent, selector = 'a[href]'): void {
 	const row = event.currentTarget as HTMLElement;
-	const link = row.querySelector('a[href]');
+	const link = row.querySelector(selector);
 	if (!link || event.target !== link || !link.matches(':focus-visible')) return;
 	link.setAttribute('data-row-link', '');
 	row.dataset.ringed = '';

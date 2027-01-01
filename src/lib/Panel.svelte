@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Component, Snippet } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from './cn.js';
 	import Eyebrow from './Eyebrow.svelte';
+	import { isPassedOn, pressRow, ringRow, unringRow } from './row.js';
 	import type { IconProps } from './types.js';
 
 	interface Props {
@@ -9,6 +11,11 @@
 		/** Small uppercase kicker above the title. */
 		eyebrow?: string;
 		title?: string;
+		/**
+		 * Makes the title a link, and a press anywhere in the panel, but on a control or selected
+		 * text, presses it. Needs a title.
+		 */
+		href?: string;
 		/** Muted text under the title. */
 		description?: string;
 		/** Before the title and its text, for a logo. */
@@ -42,6 +49,7 @@
 		children,
 		eyebrow,
 		title,
+		href,
 		description,
 		leading,
 		icon: Icon,
@@ -56,6 +64,32 @@
 		class: className,
 		...rest
 	}: Props = $props();
+
+	// The title's link, which is not the panel's first where `leading` holds one.
+	const TITLE_LINK = 'a[data-panel-link]';
+
+	const linked = $derived(!!href && !!title);
+
+	// Only on a panel that is a link, and around any handlers among the caller's own attributes.
+	const handlers = $derived.by((): HTMLAttributes<HTMLElement> => {
+		if (!linked) return {};
+		const own = rest as HTMLAttributes<HTMLElement>;
+		return {
+			onclick: (event) => {
+				if (isPassedOn(event)) return;
+				own.onclick?.(event);
+				pressRow(event, TITLE_LINK);
+			},
+			onfocusin: (event) => {
+				ringRow(event, TITLE_LINK);
+				own.onfocusin?.(event);
+			},
+			onfocusout: (event) => {
+				unringRow(event);
+				own.onfocusout?.(event);
+			}
+		};
+	});
 </script>
 
 <!-- A border and no fill: in the dark scheme `surface-raised` controls would disappear on a panel
@@ -68,10 +102,13 @@
 	class={cn(
 		'min-w-0 rounded-panel border border-line p-5 pb-(--panel-pb) [--panel-pb:--spacing(5)] [&:has(>[data-setting-row]:last-child)]:[--panel-pb:--spacing(2)]',
 		flush && 'p-0',
+		linked &&
+			'cursor-pointer hover:border-line-strong data-ringed:outline-2 data-ringed:outline-offset-2 data-ringed:outline-focus data-ringed:outline-solid [&_[data-row-link]]:outline-hidden!',
 		className
 	)}
 	aria-labelledby={titleId}
 	{...rest}
+	{...handlers}
 >
 	{#if eyebrow || title || description || leading || action}
 		<!-- The gap sits under the header rather than over the children: wrapping the
@@ -105,7 +142,11 @@
 							{#if Icon}
 								<span class="shrink-0 text-ink-muted"><Icon size="1.15em" weight="light" /></span>
 							{/if}
-							{title}
+							{#if linked}
+								<a {href} data-panel-link class="min-w-0 text-ink">{title}</a>
+							{:else}
+								{title}
+							{/if}
 						</svelte:element>
 					{/if}
 					{#if description}

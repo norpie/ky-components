@@ -334,6 +334,12 @@ export const docs: Doc[] = [
 			},
 			{ file: 'WithIcon', fill: true, title: 'With an icon' },
 			{
+				file: 'Links',
+				fill: true,
+				title: 'A panel that is a link',
+				note: "With `href` a press anywhere goes where the title's link does. The button in the first panel works by itself."
+			},
+			{
 				file: 'Nested',
 				fill: true,
 				title: 'Panels inside a panel',
