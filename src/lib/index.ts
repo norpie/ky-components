@@ -21,6 +21,7 @@ export { default as FileInput } from './FileInput.svelte';
 export { default as IconButton } from './IconButton.svelte';
 export { default as Input } from './Input.svelte';
 export { default as Link } from './Link.svelte';
+export { default as LinkTabs } from './LinkTabs.svelte';
 export { default as LoadState } from './LoadState.svelte';
 export { default as Menu } from './Menu.svelte';
 export { default as MenuItem } from './MenuItem.svelte';
@@ -119,6 +120,7 @@ export type {
 	Crumb,
 	DescriptionItem,
 	IconProps,
+	LinkTabItem,
 	LoadPhase,
 	PaletteGroup,
 	PaletteItem,

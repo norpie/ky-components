@@ -23,6 +23,10 @@
 			text: "`PageHeader` with the record's name as its title and its kind in the `Breadcrumb`, then `StatRow` or `DescriptionList`, then a `Section` for each part."
 		},
 		{
+			term: 'Tabs',
+			text: '`Tabs` for parts of one page, which switching does not leave. `LinkTabs` where each tab is a page with its own address, drawn by the layout above those pages.'
+		},
+		{
 			term: 'Settings',
 			text: '`SettingsLayout` in place of `Page`, with a `SettingsSection` for each group. [See one](/examples/settings-layout/General).'
 		},

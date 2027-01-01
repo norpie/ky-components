@@ -12,6 +12,14 @@ export interface TabItem {
 	badge?: string | number;
 }
 
+/** One tab of `LinkTabs`: a page of its own. */
+export interface LinkTabItem {
+	href: string;
+	label: string;
+	/** Small count shown after the label, as on "Open orders 2". */
+	badge?: string | number;
+}
+
 export interface SegmentedItem {
 	value: string;
 	/** Visible for text items; the accessible name for icon items. */

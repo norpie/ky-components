@@ -38,10 +38,13 @@ export function createMarker(strip: () => HTMLElement | null, chosen: string, ma
 
 	const find = (list: HTMLElement) => list.querySelector<HTMLElement>(`:scope > ${chosen}`);
 
-	/** Scrolls the strip itself to the chosen item. `scrollIntoView` would scroll the page too. */
-	function reveal() {
+	/**
+	 * Scrolls the strip itself to an item, by default the chosen one. `scrollIntoView` would scroll
+	 * the page too.
+	 */
+	function reveal(other?: HTMLElement) {
 		const list = strip();
-		const item = list && find(list);
+		const item = other ?? (list && find(list));
 		if (!list || !item) return;
 		const start = item.offsetLeft - margin;
 		const end = item.offsetLeft + item.offsetWidth + margin - list.clientWidth;

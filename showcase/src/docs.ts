@@ -560,7 +560,7 @@ export const docs: Doc[] = [
 		name: 'Tabs',
 		group: 'Navigation',
 		summary:
-			'A tab strip with one `TabPanel` per item. Roles and arrow-key movement come from bits-ui.',
+			'A tab strip with one `TabPanel` per item. Roles and arrow-key movement come from bits-ui. Where each tab is a page with its own address, use `LinkTabs`.',
 		components: ['Tabs', 'TabPanel'],
 		api: ['TabItem'],
 		examples: [
@@ -576,6 +576,30 @@ export const docs: Doc[] = [
 				fill: true,
 				title: 'More than fit',
 				note: 'The strip scrolls, and a tab chosen from outside is brought into view.'
+			}
+		]
+	},
+	{
+		slug: 'link-tabs',
+		name: 'LinkTabs',
+		group: 'Navigation',
+		summary:
+			'A row of tabs that are links, each a page of its own. The app draws it above those pages, in their layout, and says which is open with `current`. It looks like `Tabs`, but the links are all in the Tab order and there are no arrow keys. For parts of one page, use `Tabs`.',
+		components: ['LinkTabs'],
+		api: ['LinkTabItem'],
+		examples: [
+			{
+				file: 'Basic',
+				fill: true,
+				title: 'The pages of one record',
+				note: 'The examples set `current` themselves and stay on this page. In an app it follows the address.'
+			},
+			{ file: 'Badges', fill: true, title: 'With counts' },
+			{
+				file: 'Scrolling',
+				fill: true,
+				title: 'More than fit',
+				note: 'The strip scrolls, and the current tab is brought into view.'
 			}
 		]
 	},
