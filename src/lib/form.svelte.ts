@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 export interface FormOptions {
 	/**
 	 * The field an error belongs to: its key, or a message for each of several. Nothing when the
@@ -77,7 +79,8 @@ export function createForm(options: FormOptions = {}): Form {
 			return Object.hasOwn(messages, key) ? messages[key] : undefined;
 		},
 		async run(action) {
-			if (busy) return { ok: false };
+			// Reading it tracked would rerun an effect that calls this, each time `busy` changes.
+			if (untrack(() => busy)) return { ok: false };
 			clear();
 			busy = true;
 			try {
