@@ -1,3 +1,5 @@
+import { untrack } from 'svelte';
+
 export interface ToastOptions {
 	/** A bold line above the message, such as "Order refused" above the API's error. */
 	title?: string;
@@ -48,7 +50,9 @@ function add(kind: ToastKind, message: string, options: ToastOptions = {}): numb
 	// render would appear in the next one.
 	if (typeof window === 'undefined') return -1;
 	const id = nextId++;
-	items.push({ id, kind, message, title: options.title, action: options.action });
+	const item: ToastItem = { id, kind, message, title: options.title, action: options.action };
+	// `push` reads the list, so an effect that shows a toast would run again for it.
+	untrack(() => items.push(item));
 	const duration = options.duration ?? (kind === 'error' ? undefined : PASSING_DURATION);
 	if (duration !== undefined && duration > 0 && duration <= LONGEST_TIMEOUT) {
 		const timer: Timer = { handle: undefined, remaining: duration, startedAt: 0 };
@@ -72,7 +76,7 @@ export const toast = {
 		const timer = timers[id];
 		if (timer) clearTimeout(timer.handle);
 		delete timers[id];
-		items = items.filter((item) => item.id !== id);
+		items = untrack(() => items.filter((item) => item.id !== id));
 	}
 };
 
