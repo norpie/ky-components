@@ -131,7 +131,11 @@
 		{closeLabel}
 		class={cn(
 			'flex flex-col gap-3 *:min-h-touch *:w-full',
-			'[&_[role=group]]:flex [&_[role=group]>button]:min-h-touch [&_[role=group]>button]:min-w-0 [&_[role=group]>button]:flex-1 [&_[role=group]>button]:wrap-anywhere',
+			// A segmented control's buttons take a second row before a word breaks. Each draws the
+			// lines above and left of it, and the control clips those on its own edge, which the focus
+			// ring stays inside of.
+			'[&_[role=group]]:flex [&_[role=group]]:flex-wrap [&_[role=group]>button]:max-w-[calc(100%+1px)] [&_[role=group]>button]:flex-1 [&_[role=group]>button]:wrap-break-word',
+			'[&_[role=group]>button]:-mt-px [&_[role=group]>button]:-ml-px [&_[role=group]>button]:min-h-[calc(var(--spacing-touch)+1px)] [&_[role=group]>button]:border-t [&_[role=group]>button]:border-l [&_[role=group]>button]:focus-visible:-outline-offset-3',
 			marked
 		)}
 	>
