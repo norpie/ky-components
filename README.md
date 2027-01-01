@@ -79,7 +79,7 @@ to the store, where it wouldn't find its peers.
 | `ky-components/market` | `PriceChart`, `DepthChart`, `PriceLine`, `OrderBook`, their types, and `decimals`, `priceTicks`, `closes` and helpers for candle history             |
 | `ky-components/charts` | `TimeChart`, `LineChart`, `Columns`, `Donut`, `Trend`, `ChartTip` and helpers for axes                                                               |
 | `ky-components/media`  | `MediaCard`, `Shelf`, `VirtualGrid`, `SeekBar`, `PlacePill`, `PlayerPill`, `TvScreen`, `ImageViewer` and the other parts for films, series and music |
-| `ky-components/chat`   | `Composer`, `CommandMenu`, `AttachmentStrip`, `FileDrop` and `ChatList`, for writing in a chat and finding one. Views only: no requests              |
+| `ky-components/chat`   | `MessageList`, `Message`, `ToolCall`, `QuestionAnswer`, `Composer`, `CommandMenu`, `ChatList` and the other parts of a chat. Views only: no requests |
 | `ky-components/mobile` | `BottomNav`, `SplitView`, `PullToRefresh`, `SwipeRow` and `longPress`, for a phone                                                                   |
 | `ky-components/ky`     | `Logo`, `KySpinner`, `services`, `serviceUrl`, `signInUrl`, `signOutUrl`, `ServiceSwitcher`                                                          |
 

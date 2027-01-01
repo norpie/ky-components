@@ -125,6 +125,41 @@
 		}
 	];
 
+	const chat = [
+		{
+			term: 'A chat',
+			text: '`MessageList` with a `Message` for each row, and the `Composer` under it, outside what scrolls. `FileDrop` goes around both. [See one](/examples/message-list/Whole).'
+		},
+		{
+			term: 'How a message looks',
+			text: '`form`: `plain` for a person and an assistant, `bubbles` for people among each other, `rows` for a busy room, `document` for long reading. One form for the whole chat.'
+		},
+		{
+			term: 'What an assistant did',
+			text: 'A `ToolCall` for one step, and a `ToolRun` around several. Open only what the reader has to see.'
+		},
+		{
+			term: 'A reply that arrives',
+			text: '`streaming` on its `Message`. Set `announcement` on the list when it begins and when it is done, since the list itself is silent.'
+		},
+		{
+			term: 'A reply that failed',
+			text: 'The `notice` of its `Message`, with a way to try again. What was already written stays.'
+		},
+		{
+			term: 'Questions and answers on a page',
+			text: '`QuestionAnswer` in a `MessageList`, with `page` in an app whose window scrolls. [See one](/examples/message-list/Page).'
+		},
+		{
+			term: 'Coming back to a chat',
+			text: "Save the list's `position()` and give it to `restore()`. In `AppShell` the list fills the main area and scrolls by itself, so the README's `restoreScroll` has nothing to do there."
+		},
+		{
+			term: 'Several chats',
+			text: '`ChatList` beside the open one, which folds on a phone. [See one](/examples/chat-list/Folded).'
+		}
+	];
+
 	const rules = [
 		{
 			term: '`ky/classes`',
@@ -254,6 +289,14 @@
 	/>
 </p>
 <Pairs items={media} />
+
+<h2 id="chat" class={heading}>Chats</h2>
+<p class={text}>
+	<Prose
+		text="These parts are in `ky-components/chat`. They only draw: the app fetches the messages, and renders their text itself."
+	/>
+</p>
+<Pairs items={chat} />
 
 <h2 id="lint" class={heading}>Lint rules</h2>
 <p class={text}>

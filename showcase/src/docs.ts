@@ -2747,6 +2747,13 @@ export const docs: Doc[] = [
 				fill: true,
 				page: true,
 				note: '300 rows of mixed height with a reply arriving; add `?rows=3000` to the address of the full page for more.'
+			},
+			{
+				file: 'Whole',
+				title: 'A whole chat',
+				fill: true,
+				page: true,
+				note: 'With `ChatList`, `Composer` and `FileDrop`. Each chat gets a list of its own, through `{#key}`.'
 			}
 		]
 	},
