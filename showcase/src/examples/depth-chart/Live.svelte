@@ -41,11 +41,11 @@
 <Button
 	variant="secondary"
 	size="sm"
-	class="mb-4"
+	class="mb-4 aria-pressed:bg-surface-selected"
 	aria-pressed={running}
 	onclick={() => (running = !running)}
 >
-	{running ? 'Stop changes' : 'Start changes'}
+	Live changes
 </Button>
 
 <DepthChart

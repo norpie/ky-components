@@ -21,7 +21,7 @@
 	</div>
 	<IconButton
 		icon={PushPinIcon}
-		label={pinned ? 'Unpin Shopping list' : 'Pin Shopping list'}
+		label="Pin Shopping list"
 		active={pinned}
 		aria-pressed={pinned}
 		onclick={() => (pinned = !pinned)}

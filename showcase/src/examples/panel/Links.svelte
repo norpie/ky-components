@@ -8,8 +8,12 @@
 <div class="grid gap-4 md:grid-cols-3">
 	<Panel title="North depot" href="#north-depot" description="Timber and masonry">
 		{#snippet action()}
-			<TextAction aria-pressed={pinned} onclick={() => (pinned = !pinned)}>
-				{pinned ? 'Unpin' : 'Pin'}
+			<TextAction
+				class="aria-pressed:font-semibold"
+				aria-pressed={pinned}
+				onclick={() => (pinned = !pinned)}
+			>
+				Pin
 			</TextAction>
 		{/snippet}
 		<p class="text-sm text-ink-muted">1,284 items, 3 repairs open.</p>
