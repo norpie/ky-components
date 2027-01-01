@@ -4,6 +4,7 @@
 
 <div class="flex flex-wrap gap-2">
 	<Button onclick={() => toast.success('Order placed')}>Order placed</Button>
+	<Button onclick={() => toast.info('Nothing left to read')}>Nothing left to read</Button>
 	<Button
 		onclick={() =>
 			toast.error(

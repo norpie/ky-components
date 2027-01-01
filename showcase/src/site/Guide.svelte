@@ -80,6 +80,10 @@
 			text: '`toast.success`, unless the page already shows the result.'
 		},
 		{
+			term: 'There was nothing to do',
+			text: '`toast.info`, for what is neither a success nor a failure, such as "Nothing left to read".'
+		},
+		{
 			term: 'An action failed',
 			text: 'Beside what was pressed if that is still in view: `SaveBar`, `ConfirmDialog` and `createForm` keep the error. Otherwise `toast.error`, which stays until it is dismissed.'
 		},

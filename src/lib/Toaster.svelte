@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
+	import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
 	import WarningCircleIcon from 'phosphor-svelte/lib/WarningCircleIcon';
 	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import { fade, fly } from 'svelte/transition';
@@ -11,9 +12,9 @@
 	import { pauseToast, resumeToast, toast, toasts, type ToastItem } from './toast.svelte.js';
 
 	/**
-	 * Where toasts from `toast.success` and `toast.error` appear. Mount it once, near the
-	 * root. Errors go in an alert region and stay until dismissed; successes go in a status
-	 * region and time out.
+	 * Where toasts from `toast.success`, `toast.info` and `toast.error` appear. Mount it once, near
+	 * the root. Errors go in an alert region and stay until dismissed; successes and infos go in a
+	 * status region and time out.
 	 */
 	interface Props {
 		/** Accessible name of the region. */
@@ -26,7 +27,7 @@
 	let { label = 'Notifications', dismissLabel = 'Dismiss', class: className }: Props = $props();
 
 	let errors = $derived(toasts().filter((item) => item.kind === 'error'));
-	let successes = $derived(toasts().filter((item) => item.kind === 'success'));
+	let passing = $derived(toasts().filter((item) => item.kind !== 'error'));
 
 	let scroller: HTMLElement;
 	let atEnd = true;
@@ -72,6 +73,8 @@
 				aria-hidden="true"
 				class="mt-px size-4.5 shrink-0 text-green"
 			/>
+		{:else if item.kind === 'info'}
+			<InfoIcon weight="light" aria-hidden="true" class="mt-px size-4.5 shrink-0 text-ink-muted" />
 		{:else}
 			<WarningCircleIcon
 				weight="light"
@@ -149,7 +152,7 @@
 				</div>{/each}
 		</div>
 		<div aria-live="polite" aria-atomic="false" class="flex flex-col gap-2">
-			{#each successes as item (item.id)}<div
+			{#each passing as item (item.id)}<div
 					in:fly={{ y: motion.distance(12), duration: 180 }}
 					out:fade={{ duration: 120 }}
 					animate:flip={{ duration: motion.duration(180) }}
