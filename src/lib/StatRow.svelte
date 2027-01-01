@@ -29,9 +29,10 @@
 			<!-- Without a `min-w-0` a cell keeps to its longest word, and wraps to the next line sooner
 			     than break it. -->
 			<div
-				class="relative max-w-full grow basis-[calc(50%-(--spacing(2)))] wrap-break-word md:basis-0 md:before:absolute md:before:inset-y-0 md:before:-left-5 md:before:w-px md:before:bg-line md:last:pr-5"
+				class="relative max-w-full grow basis-2/5 wrap-break-word md:basis-0 md:before:absolute md:before:inset-y-0 md:before:-left-5 md:before:w-0 md:before:border-l md:before:border-line md:last:pr-5"
 			>
-				<dt class="flex items-center gap-1 text-2xs text-ink-muted">
+				<!-- The padding holds the info button's focus ring inside the clip. -->
+				<dt class="flex items-center gap-1 pr-1 text-2xs text-ink-muted">
 					{stat.label}
 					{#if stat.detail}
 						<Tooltip.Root
