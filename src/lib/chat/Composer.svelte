@@ -44,6 +44,11 @@
 		/** Stop was pressed and what runs hasn't ended yet. */
 		stopping?: boolean;
 		/**
+		 * For how many milliseconds Stop ignores presses after one on Send brought it up. It takes Send's
+		 * place, so the second press of a double one would stop what the first started.
+		 */
+		stopDelay?: number;
+		/**
 		 * Keeps Send beside Stop while `running`, and Enter sending, for a message that can be queued. It
 		 * can follow the text, as in `sendWhileRunning={text.startsWith('/')}` for commands that may run
 		 * meanwhile.
@@ -126,6 +131,7 @@
 		running = false,
 		onstop,
 		stopping = false,
+		stopDelay = 400,
 		sendWhileRunning = false,
 		blocked,
 		disabled = false,
@@ -216,14 +222,12 @@
 		enter === 'send' || (enter === 'auto' && !touchOnly.current) ? 'send' : 'enter'
 	);
 
-	// Stop appears where Send was, under the second press of a double one.
-	const settling = 400;
 	let pressed = false;
 	let stopFrom = 0;
 
 	$effect.pre(() => {
 		if (!stopShown || sendShown) return;
-		if (pressed) stopFrom = performance.now() + settling;
+		if (pressed) stopFrom = performance.now() + stopDelay;
 		pressed = false;
 	});
 
