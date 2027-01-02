@@ -76,11 +76,27 @@ function inControl(row: Element, element: Element): boolean {
 	return !!control && control !== row && row.contains(control);
 }
 
+/** Firefox selects a table cell on Ctrl-click, as one range around the cell. */
+function isCellSelection(selection: Selection, target: Element): boolean {
+	const cell = target.closest('td, th');
+	if (!cell || selection.rangeCount !== 1) return false;
+	const { startContainer, startOffset, endContainer, endOffset } = selection.getRangeAt(0);
+	return (
+		startContainer === cell.parentNode &&
+		endContainer === cell.parentNode &&
+		endOffset === startOffset + 1 &&
+		startContainer.childNodes[startOffset] === cell
+	);
+}
+
 /** The link that a press on `target` is passed on to: none from a control or over selected text. */
 function pressedLink(row: Element, target: Element, selector: string): HTMLAnchorElement | null {
 	if (inControl(row, target)) return null;
 	const selection = getSelection();
-	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) return null;
+	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) {
+		if (!isCellSelection(selection, target)) return null;
+		selection.removeAllRanges();
+	}
 	return row.querySelector<HTMLAnchorElement>(selector);
 }
 
