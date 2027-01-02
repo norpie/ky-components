@@ -112,7 +112,10 @@
 		stoppingText?: string;
 		/** On the element around everything. */
 		class?: string;
-		/** On the framed box with the text and the buttons. */
+		/**
+		 * On the framed box with the text and the buttons. Another focus style goes here too, such as
+		 * `outline-none focus-within:border-accent`.
+		 */
 		boxClass?: string;
 		/** On the textarea, for its text size and line height. */
 		textClass?: string;
@@ -467,13 +470,12 @@
 			isStacked
 				? "grid-cols-[auto_minmax(0,1fr)] gap-y-1 [grid-template-areas:'box_box'_'start_end']"
 				: "grid-cols-[auto_minmax(0,1fr)_auto] [grid-template-areas:'start_box_end']",
-			'not-has-[[aria-invalid=true]]:focus-within:border-line-strong',
-			!disabled && 'not-has-[[aria-invalid=true]]:hover:border-line-strong',
+			'focus-within:border-line-strong',
+			!disabled && 'hover:border-line-strong',
 			disabled && 'border-dashed bg-chrome',
-			'has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-focus',
+			'[:where(&:has(textarea:focus-visible))]:outline-2 [:where(&:has(textarea:focus-visible))]:outline-offset-2 [:where(&:has(textarea:focus-visible))]:outline-focus',
 			invalidWithin,
-			dragging &&
-				'border-dashed border-accent-ink not-has-[[aria-invalid=true]]:hover:border-accent-ink',
+			dragging && 'border-dashed border-accent-ink hover:border-accent-ink',
 			boxClass
 		)}
 	>
