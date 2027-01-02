@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TabPanel, Tabs, type TabItem } from 'ky-components';
+	import { Field, Slider, TabPanel, Tabs, type TabItem } from 'ky-components';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import FilesIcon from 'phosphor-svelte/lib/FilesIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
@@ -18,12 +18,18 @@
 		{ value: 'setup', label: 'Setup', icon: GearIcon }
 	];
 	let value = $state('overview');
+	let width = $state(900);
 </script>
 
-<Tabs {items} bind:value label="Project">
-	{#each items as item (item.value)}
-		<TabPanel value={item.value} class="pt-3 text-sm text-ink-muted">
-			{item.label} of the project.
-		</TabPanel>
-	{/each}
-</Tabs>
+<Field label="Width of the box" hint="At most {width} px" class="mb-4 max-w-72">
+	<Slider bind:value={width} min={280} max={900} step={10} />
+</Field>
+<div style:max-width="{width}px">
+	<Tabs {items} bind:value label="Project" iconOnly="narrow">
+		{#each items as item (item.value)}
+			<TabPanel value={item.value} class="pt-3 text-sm text-ink-muted">
+				{item.label} of the project.
+			</TabPanel>
+		{/each}
+	</Tabs>
+</div>

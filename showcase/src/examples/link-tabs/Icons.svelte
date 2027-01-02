@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LinkTabs, type LinkTabItem } from 'ky-components';
+	import { Field, LinkTabs, Slider, type LinkTabItem } from 'ky-components';
 	import AddressBookIcon from 'phosphor-svelte/lib/AddressBookIcon';
 	import NoteIcon from 'phosphor-svelte/lib/NoteIcon';
 	import ReceiptIcon from 'phosphor-svelte/lib/ReceiptIcon';
@@ -15,6 +15,7 @@
 		{ href: '#notes', label: 'Notes', icon: NoteIcon }
 	];
 	let current = $state('#overview');
+	let width = $state(900);
 
 	const stay = (node: HTMLElement) =>
 		on(node, 'click', (event) => {
@@ -25,6 +26,9 @@
 		});
 </script>
 
-<div {@attach stay}>
-	<LinkTabs {items} {current} label="Supplier records" />
+<Field label="Width of the box" hint="At most {width} px" class="mb-4 max-w-72">
+	<Slider bind:value={width} min={280} max={900} step={10} />
+</Field>
+<div {@attach stay} style:max-width="{width}px">
+	<LinkTabs {items} {current} label="Supplier records" iconOnly="narrow" />
 </div>

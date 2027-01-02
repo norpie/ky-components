@@ -577,7 +577,12 @@ export const docs: Doc[] = [
 				note: 'Tabs pack from the left. A badge follows the label.'
 			},
 			{ file: 'Split', fill: true, title: 'Split', note: 'The strip is divided evenly.' },
-			{ file: 'Icons', fill: true, title: 'With icons' },
+			{
+				file: 'Icons',
+				fill: true,
+				title: 'With icons',
+				note: '`iconOnly="narrow"` drops the labels while they don’t fit, and a tooltip then shows each one. Make the box narrower.'
+			},
 			{
 				file: 'Scrolling',
 				fill: true,
@@ -602,7 +607,12 @@ export const docs: Doc[] = [
 				note: 'The examples set `current` themselves and stay on this page. In an app it follows the address.'
 			},
 			{ file: 'Badges', fill: true, title: 'With counts' },
-			{ file: 'Icons', fill: true, title: 'With icons' },
+			{
+				file: 'Icons',
+				fill: true,
+				title: 'With icons',
+				note: '`iconOnly="narrow"` drops the labels while they don’t fit, and a tooltip then shows each one. Make the box narrower.'
+			},
 			{
 				file: 'Scrolling',
 				fill: true,
