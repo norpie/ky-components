@@ -37,7 +37,7 @@ type Options = {
 	variant?: 'ghost' | 'overlay';
 	round?: boolean;
 	/** For a link, which `:disabled` never matches. */
-	disabled?: boolean;
+	disabled?: boolean | null;
 };
 
 export function iconButtonLook(options: Options & { busy?: boolean } = {}) {

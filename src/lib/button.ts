@@ -139,7 +139,7 @@ export function buttonClass({
 	variant,
 	size,
 	disabled
-}: { variant?: Variant; size?: Size; disabled?: boolean } = {}) {
+}: { variant?: Variant; size?: Size; disabled?: boolean | null } = {}) {
 	return cn(
 		buttonLook({ variant, size, state: disabled ? 'disabled' : 'live' }),
 		!disabled && 'cursor-pointer',
