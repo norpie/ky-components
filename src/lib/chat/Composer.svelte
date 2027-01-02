@@ -43,7 +43,11 @@
 		onstop?: () => void;
 		/** Stop was pressed and what runs hasn't ended yet. */
 		stopping?: boolean;
-		/** Keeps Send beside Stop while `running`, for a message that can be queued. */
+		/**
+		 * Keeps Send beside Stop while `running`, and Enter sending, for a message that can be queued. It
+		 * can follow the text, as in `sendWhileRunning={text.startsWith('/')}` for commands that may run
+		 * meanwhile.
+		 */
 		sendWhileRunning?: boolean;
 		/** Why nothing can be sent now, shown under the box. Typing stays possible. */
 		blocked?: string | null;

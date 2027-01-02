@@ -2634,7 +2634,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Running',
 				title: 'While something runs',
-				note: 'Stop takes the place of Send. With `sendWhileRunning` both show, for a message that waits its turn.'
+				note: 'Stop takes the place of Send. With `sendWhileRunning` both show and Enter sends, for a message that waits its turn or a command that can run meanwhile.'
 			},
 			{
 				file: 'States',
