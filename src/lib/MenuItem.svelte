@@ -13,6 +13,7 @@
 	/**
 	 * Other attributes go on the item, or on the `<a>` of a link. An `onclick` runs before `onSelect`,
 	 * and its `preventDefault()` keeps the menu open.
+	 * A disabled item runs no handlers for a press or a key.
 	 */
 	interface Props extends Rest {
 		children: Snippet;
@@ -40,7 +41,15 @@
 	}: Props = $props();
 
 	// bits-ui's own type for these is a union that TypeScript can't work out a spread for.
-	const attributes = $derived(rest as Record<string, unknown>);
+	const attributes = $derived.by(() => {
+		const copy: Record<string, unknown> = { ...rest };
+		if (!disabled) return copy;
+		// bits-ui's item is no button, so the browser still gives it these.
+		for (const name in copy) {
+			if (/^on(.*click|mouse(down|up)|pointer(down|up)|touch|key)/.test(name)) delete copy[name];
+		}
+		return copy;
+	});
 
 	const sidebar = findSidebar();
 
