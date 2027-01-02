@@ -488,7 +488,7 @@ export const docs: Doc[] = [
 		name: 'confirm',
 		group: 'Structure',
 		summary:
-			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel. It goes back to the button that asked, unless that is `disabled` by then: use `busy` there. An app that handles Back itself sets `history={false}` and gets a function that answers no from `onopen`.',
+			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel. It goes back to the button that asked, unless that is `disabled` by then: use `busy` there. An app that handles Back itself sets `history={false}` and gets a function that answers no from `onopen`. A `signal` takes the question away when what it asks about is gone.',
 		components: ['ConfirmHost'],
 		api: ['confirm', 'ConfirmOptions'],
 		examples: [
@@ -501,6 +501,11 @@ export const docs: Doc[] = [
 				file: 'FromMenu',
 				title: 'From a menu item',
 				note: "The focus returns to the menu's trigger."
+			},
+			{
+				file: 'Withdrawn',
+				title: 'A question that can be withdrawn',
+				note: 'When the `signal` aborts, the question closes and the answer is false.'
 			}
 		]
 	},

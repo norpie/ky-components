@@ -13,6 +13,8 @@ export interface ConfirmOptions {
 	variant?: 'danger' | 'primary';
 	/** For the dialog's element, such as a `data-testid`. */
 	attributes?: DialogAttributes;
+	/** Takes the question away when it aborts, for when what it asks about is gone. The answer is then false. */
+	signal?: AbortSignal;
 }
 
 export interface Question {
@@ -39,8 +41,21 @@ export function confirm(options: ConfirmOptions): Promise<boolean> {
 		new Error('confirm() needs a <ConfirmHost />: mount one near the root of the app.');
 	// On a server the queue would be shared by every request.
 	if (typeof window === 'undefined') return Promise.reject(homeless());
+	const { signal } = options;
+	if (signal?.aborted) return Promise.resolve(false);
 	return new Promise<boolean>((resolve, reject) => {
-		const question = { options, resolve };
+		const question: Question = {
+			options,
+			resolve(confirmed) {
+				signal?.removeEventListener('abort', withdraw);
+				resolve(confirmed);
+			}
+		};
+		function withdraw() {
+			untrack(() => (queued = questions = queued.filter((other) => other !== question)));
+			question.resolve(false);
+		}
+		signal?.addEventListener('abort', withdraw);
 		// Untracked for a `confirm()` in a `$derived` or an `{#await}`, where Svelte refuses the write.
 		untrack(() => (queued = questions = [...queued, question]));
 		if (mounted.length > 0) return;
@@ -49,8 +64,9 @@ export function confirm(options: ConfirmOptions): Promise<boolean> {
 		setTimeout(() => {
 			if (mounted.length > 0 || !queued.includes(question)) return;
 			queued = questions = queued.filter((other) => other !== question);
-			if (orphaned) resolve(false);
-			else reject(homeless());
+			if (orphaned) return question.resolve(false);
+			signal?.removeEventListener('abort', withdraw);
+			reject(homeless());
 		});
 	});
 }

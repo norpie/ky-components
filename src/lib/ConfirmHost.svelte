@@ -29,7 +29,13 @@
 	// comes back to the menu's trigger.
 	$effect(() => {
 		const next = confirmQueue.first(id);
-		if (!next || next === untrack(() => shown)) return;
+		if (next === untrack(() => shown)) return;
+		// The one that shows was withdrawn.
+		if (untrack(() => open)) {
+			open = false;
+			answered = performance.now();
+		}
+		if (!next) return;
 		const timer = setTimeout(
 			() => {
 				shown = next;
