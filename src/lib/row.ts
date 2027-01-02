@@ -129,7 +129,8 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	if (start && inControl(row, start)) return;
 
 	const pressed = pressedLinkOrButton(row, target, selector);
-	if (!pressed) return;
+	// A dispatched click runs a disabled button's handlers.
+	if (!pressed || pressed.matches(':disabled')) return;
 
 	const click = new MouseEvent('click', {
 		bubbles: true,

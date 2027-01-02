@@ -133,6 +133,9 @@
 	class={cn(
 		'flex items-center gap-3 px-3 py-3',
 		rowClass({ selected, pressable: pressed, hover: pressed }),
+		// In a `<fieldset disabled>`.
+		opens && 'has-[[data-row-open]:disabled]:cursor-auto',
+		opens && !selected && 'not-data-linked:has-[[data-row-open]:disabled]:hover:bg-transparent',
 		className
 	)}
 	onclick={click}
@@ -167,7 +170,7 @@
 				<button
 					type="button"
 					data-row-open
-					class="min-w-0 rounded-control text-left font-medium wrap-anywhere text-link hover:underline"
+					class="min-w-0 rounded-control text-left font-medium wrap-anywhere text-link enabled:hover:underline"
 					onclick={() => onopen?.()}
 				>
 					{title}
