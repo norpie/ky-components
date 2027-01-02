@@ -156,6 +156,14 @@ export function ringRow(event: FocusEvent, selector = 'a[href]'): void {
 	if (!pressed || event.target !== pressed || !pressed.matches(':focus-visible')) return;
 	pressed.setAttribute('data-row-link', '');
 	row.dataset.ringed = '';
+
+	// Firefox reports no `focusout` for a focused element that is taken out of the page.
+	const removal = new MutationObserver(() => {
+		if (!row.contains(pressed)) delete row.dataset.ringed;
+	});
+	removal.observe(row, { childList: true, subtree: true });
+	row.addEventListener('focusin', () => removal.disconnect(), { once: true });
+	row.addEventListener('focusout', () => removal.disconnect(), { once: true });
 }
 
 /** For its `onfocusout`. */
