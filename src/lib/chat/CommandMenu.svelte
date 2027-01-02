@@ -43,14 +43,12 @@
 	const listId = composer.listId;
 
 	const text = $derived(composer.text);
-	// Set by Escape and by a press elsewhere, and back to false when the text changes.
-	let dismissed = $derived.by(() => {
-		void text;
-		return false;
-	});
+	const command = $derived(text.startsWith('/'));
+	// Set by Escape and by a press elsewhere, until the text has stopped being a command.
+	let dismissed = $derived(!command);
 	const line = $derived(loading ? loadingText : (empty ?? ''));
 	const open = $derived(
-		text.startsWith('/') &&
+		command &&
 			composer.visited &&
 			!composer.disabled &&
 			!dismissed &&

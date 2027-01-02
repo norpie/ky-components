@@ -2673,7 +2673,7 @@ export const docs: Doc[] = [
 		name: 'CommandMenu',
 		group: 'Chat',
 		summary:
-			"The list over the composer while its text starts with `/`. It goes in the composer's `menu` snippet; matching and running are the host's. Arrows move, Tab completes and Enter runs, all while the box keeps the focus. Escape or a press elsewhere closes it until the text changes. Import it from `ky-components/chat`.",
+			"The list over the composer while its text starts with `/`. It goes in the composer's `menu` snippet; matching and running are the host's. Arrows move, Tab completes and Enter runs, all while the box keeps the focus. Escape or a press elsewhere closes it until the text has stopped starting with `/`, and Enter then sends. Import it from `ky-components/chat`.",
 		components: ['CommandMenu'],
 		api: ['CommandItem'],
 		examples: [
