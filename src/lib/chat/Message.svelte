@@ -39,6 +39,11 @@
 		attempts?: Snippet;
 		actions?: Snippet;
 		/**
+		 * Where the `document` form has its actions: under the text, or at the end of the name's line.
+		 * Without such a line, as after the first of a run, `head` puts them beside the text.
+		 */
+		actionsPlace?: 'foot' | 'head';
+		/**
 		 * Whether a touch screen shows the actions, which a press on the message changes. In a
 		 * `MessageList` the list's own `selected` decides, so that one at a time does; elsewhere bind this
 		 * to do the same.
@@ -79,6 +84,7 @@
 		notice,
 		attempts,
 		actions,
+		actionsPlace = 'foot',
 		selected = $bindable(),
 		footer,
 		streaming = false,
@@ -102,6 +108,9 @@
 			(showName ?? (form === 'plain' ? false : form === 'bubbles' ? !own && first : first === true))
 	);
 	const inRowHeader = $derived(!foldable && (named || !!facts || (!!avatar && first) || dimmed));
+
+	const inHead = $derived(form === 'document' && !!actions && actionsPlace === 'head');
+	const documentHeader = $derived(named || (!!facts && !foldable));
 
 	const uid = $props.id();
 	const key = $derived(id ?? uid);
@@ -182,6 +191,34 @@
 
 {#snippet edit()}
 	<div class="w-full min-w-0">{@render editor?.()}</div>
+{/snippet}
+
+{#snippet documentName(classes: string | undefined = undefined)}
+	<div class={cn('flex min-w-0 flex-wrap items-center gap-x-2', classes)}>
+		{#if named}
+			{#if avatar}
+				<div class={cn('aspect-square w-(--avatar-size) shrink-0 *:size-full', avatarClass)}>
+					{@render avatar()}
+				</div>
+			{/if}
+			{@render who(
+				cn('text-xs font-semibold tracking-wide', own ? 'text-ink-muted' : 'text-accent-ink')
+			)}
+		{/if}
+		{#if facts}<span class="text-xs text-ink-muted">{@render facts()}</span>{/if}
+	</div>
+{/snippet}
+
+{#snippet documentBody()}
+	{@render pictures()}
+	{#if editor}
+		{@render edit()}
+	{:else if children}
+		<div class={cn('min-w-0', own && 'border-l-2 border-line-strong pl-4')}>
+			{@render text(dimmed ? 'text-ink-muted' : undefined)}
+		</div>
+	{/if}
+	{@render noticeLine()}
 {/snippet}
 
 {#snippet foldLine()}
@@ -430,35 +467,34 @@
 		</div>
 	{:else}
 		<div class={cn('flex min-w-0 flex-col gap-2', foldable && 'mt-1.5')}>
-			{#if named || (facts && !foldable)}
-				<div class="flex min-w-0 flex-wrap items-center gap-x-2">
-					{#if named}
-						{#if avatar}
-							<div class={cn('aspect-square w-(--avatar-size) shrink-0 *:size-full', avatarClass)}>
-								{@render avatar()}
-							</div>
-						{/if}
-						{@render who(
-							cn('text-xs font-semibold tracking-wide', own ? 'text-ink-muted' : 'text-accent-ink')
-						)}
+			{#if documentHeader && inHead}
+				<div class="flex min-w-0 items-center gap-2">
+					{@render documentName('flex-1')}
+					{#if !editor}
+						<div class={cn('-my-(--icon-gap) shrink-0', flushEnd)}>{@render actions?.()}</div>
 					{/if}
-					{#if facts}<span class="text-xs text-ink-muted">{@render facts()}</span>{/if}
 				</div>
-			{/if}
-			{@render pictures()}
-			{#if editor}
-				{@render edit()}
-			{:else if children}
-				<div class={cn('min-w-0', own && 'border-l-2 border-line-strong pl-4')}>
-					{@render text(dimmed ? 'text-ink-muted' : undefined)}
+				{@render documentBody()}
+			{:else if documentHeader}
+				{@render documentName()}
+				{@render documentBody()}
+			{:else if inHead}
+				<div class="flex min-w-0 items-start gap-2">
+					<div class="flex min-w-0 flex-1 flex-col gap-2">{@render documentBody()}</div>
+					{#if !editor}
+						<div class={cn('shrink-0', flushEnd)}>{@render actions?.()}</div>
+					{/if}
 				</div>
+			{:else}
+				{@render documentBody()}
 			{/if}
-			{@render noticeLine()}
-			{#if !editor && (actions || footer || attempts || (dimmed && !foldable))}
+			{#if !editor && ((actions && !inHead) || footer || attempts || (dimmed && !foldable))}
 				<div class="flex min-w-0 flex-wrap items-center gap-2">
 					{#if footer}<div class="min-w-0 text-xs text-ink-muted">{@render footer()}</div>{/if}
 					{#if !foldable}{@render hidden()}{/if}
-					{#if actions}<div class={cn(!footer && flushStart)}>{@render actions()}</div>{/if}
+					{#if actions && !inHead}
+						<div class={cn(!footer && flushStart)}>{@render actions()}</div>
+					{/if}
 					{#if attempts}<div class={cn('ml-auto', flushEnd)}>{@render attempts()}</div>{/if}
 				</div>
 			{/if}

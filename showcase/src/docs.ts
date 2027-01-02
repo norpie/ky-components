@@ -2849,6 +2849,12 @@ export const docs: Doc[] = [
 			{ file: 'Rows', title: 'Rows', fill: true },
 			{ file: 'Document', title: 'Document', fill: true },
 			{
+				file: 'DocumentHead',
+				title: 'Document, with the actions on the name’s line',
+				fill: true,
+				note: '`actionsPlace="head"`. On the second message of a run, which has no such line, they stand beside the text.'
+			},
+			{
 				file: 'States',
 				title: 'States',
 				fill: true,
