@@ -50,7 +50,7 @@
 	<span
 		data-text={ghost ? badge : undefined}
 		class={cn(
-			'ml-1.5 text-xs text-ink-muted tabular-nums',
+			'ml-1.5 text-xs leading-none text-ink-muted tabular-nums',
 			ghost && 'before:content-[attr(data-text)]'
 		)}
 	>
