@@ -38,6 +38,12 @@
 		notice?: Snippet;
 		attempts?: Snippet;
 		actions?: Snippet;
+		/**
+		 * Whether a touch screen shows the actions, which a press on the message changes. In a
+		 * `MessageList` the list's own `selected` decides, so that one at a time does; elsewhere bind this
+		 * to do the same.
+		 */
+		selected?: boolean;
 		footer?: Snippet;
 		/** The reply is still arriving: a caret follows the text. */
 		streaming?: boolean;
@@ -73,6 +79,7 @@
 		notice,
 		attempts,
 		actions,
+		selected = $bindable(),
 		footer,
 		streaming = false,
 		dimmed = false,
@@ -99,12 +106,11 @@
 	const uid = $props.id();
 	const key = $derived(id ?? uid);
 	const shared = useSelection();
-	let local = $state<string>();
-	const selected = $derived(!!actions && (shared ? shared.selected : local) === key);
+	const chosen = $derived(!!actions && (shared ? shared.selected === key : !!selected));
 
-	function select(next: string | undefined) {
-		if (shared) shared.select(next);
-		else local = next;
+	function select(next: boolean) {
+		if (shared) shared.select(next ? key : undefined);
+		else selected = next;
 	}
 
 	function press(event: MouseEvent & { currentTarget: EventTarget & HTMLElement }) {
@@ -115,7 +121,7 @@
 		);
 		if (hit && event.currentTarget.contains(hit)) return;
 		if (window.getSelection()?.isCollapsed === false) return;
-		select(selected ? undefined : key);
+		select(!chosen);
 	}
 
 	const bubble = $derived(
@@ -240,7 +246,7 @@
 	aria-busy={streaming || undefined}
 	data-form={form}
 	data-own={own || undefined}
-	data-selected={selected || undefined}
+	data-selected={chosen || undefined}
 	onclick={press}
 	class={cn(
 		'[--icon-gap:calc((max(--spacing(7),var(--touch-size,0px))-1rem)/2)]',
