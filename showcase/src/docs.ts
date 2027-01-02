@@ -2529,7 +2529,11 @@ export const docs: Doc[] = [
 		summary: 'Placeholder bars for content that is loading, and `SkeletonRows` for a table.',
 		components: ['Skeleton', 'SkeletonRows'],
 		examples: [
-			{ file: 'Basic', title: 'Sizes and shapes' },
+			{
+				file: 'Basic',
+				title: 'Sizes and shapes',
+				note: 'The bars are `surface-strong`. A theme in which that hardly shows sets `--ky-skeleton`.'
+			},
 			{
 				file: 'Rows',
 				fill: true,

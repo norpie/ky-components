@@ -81,6 +81,8 @@
 	--color-field: var(--ky-field, var(--color-surface-raised));
 	/* The fill of a disabled button, under `ink-faint` text. */
 	--color-disabled: var(--ky-disabled, var(--color-surface-strong));
+	/* The bars that stand in for content while it loads. */
+	--color-skeleton: var(--ky-skeleton, var(--color-surface-strong));
 
 	--color-ink: var(--ky-ink);
 	--color-ink-muted: var(--ky-ink-muted);

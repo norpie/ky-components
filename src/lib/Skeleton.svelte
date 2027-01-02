@@ -15,7 +15,7 @@
      the `aria-busy` on whatever holds these, not read a bar per cell. The global
      reduced-motion rule in base.css settles the pulse. -->
 <span
-	class={cn('block h-[1em] w-full animate-pulse rounded-control bg-surface-strong', className)}
+	class={cn('block h-[1em] w-full animate-pulse rounded-control bg-skeleton', className)}
 	{style}
 	aria-hidden="true"
 ></span>
