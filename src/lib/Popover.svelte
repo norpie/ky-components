@@ -78,23 +78,37 @@
 	});
 
 	let content = $state<HTMLElement | null>(null);
-	let pressedOutside = false;
+	let pressed = false;
+	let closing = false;
 
-	// bits-ui closes 10 ms after a press outside. Until then it takes the focus back from a field that was
-	// pressed, before the browser has put the caret in it, unless there is nothing here to focus.
-	function letFocusGo(event: MouseEvent) {
-		const node = content;
+	function pointerDown(event: PointerEvent) {
 		const target = event.target as Element;
-		if (!node || event.button !== 0) return;
-		if (node.contains(target) || target.closest('[data-toaster]')) return;
+		pressed =
+			event.button === 0 &&
+			trapFocus &&
+			!keepOpen &&
+			!content?.contains(target) &&
+			!target.closest('[data-toaster]');
+		closing = false;
+	}
+
+	// bits-ui closes a moment after a press outside. Until then it takes the focus back from a field that
+	// was pressed, before the browser has put the caret in it. It can't while the content is inert, which
+	// it is only for this event: on the window, this comes before bits-ui's own listener.
+	function focusMoves(event: FocusEvent) {
+		const node = content;
+		const target = event.target;
+		if (!pressed || !node || !(target instanceof Element)) return;
+		if (node.contains(target)) return;
 		node.inert = true;
-		setTimeout(() => (node.inert = false), 20);
+		setTimeout(() => (node.inert = false));
 	}
 
 	function returnFocus(event: Event) {
 		const focused = document.activeElement;
-		const taken = focused !== document.body && !content?.contains(focused);
-		if (pressedOutside && taken) return event.preventDefault();
+		if (closing && focused && !content?.contains(focused) && focused !== document.body) {
+			return event.preventDefault();
+		}
 		// A sheet's trigger never had the focus after a touch.
 		const node = anchor ?? (overlay.sheet ? triggerNode : null);
 		if (!node) return;
@@ -109,13 +123,14 @@
 	function interactOutside(event: Event) {
 		ignoreToaster(event as PointerEvent);
 		if (keepOpen) event.preventDefault();
-		pressedOutside = !event.defaultPrevented;
+		closing = !event.defaultPrevented;
 	}
 </script>
 
-<svelte:document
-	onpointerdowncapture={() => (pressedOutside = false)}
-	onmousedowncapture={isOpen && !keepOpen && !overlay.sheet ? letFocusGo : undefined}
+<svelte:window
+	onpointerdowncapture={pointerDown}
+	onkeydowncapture={() => (pressed = false)}
+	onfocusincapture={focusMoves}
 />
 
 <Popover.Root bind:open={() => isOpen, (next) => (open = next)}>
