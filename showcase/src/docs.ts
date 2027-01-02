@@ -2880,7 +2880,7 @@ export const docs: Doc[] = [
 		name: 'MessageImages',
 		group: 'Chat',
 		summary:
-			'The pictures on a message. One is shown larger, several as squares, and a very tall one is cut with its top showing. Import it from `ky-components/chat`.',
+			'The pictures on a message. One is shown larger, several as squares, and a very tall one is cut with its top showing. With `fit="contain"` nothing is cut. Import it from `ky-components/chat`.',
 		components: ['MessageImages'],
 		api: ['MessageImage'],
 		examples: [
@@ -2889,6 +2889,12 @@ export const docs: Doc[] = [
 				title: 'One, several, tall and broken',
 				fill: true,
 				note: 'The first two open on a press; `ImageViewer` from `ky-components/media` can show them.'
+			},
+			{
+				file: 'Contain',
+				title: 'Each in its own shape',
+				fill: true,
+				note: '`fit="contain"`, for pictures that may not be cut.'
 			}
 		]
 	},
