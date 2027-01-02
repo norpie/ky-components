@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Tabs } from 'bits-ui';
 	import type { Snippet } from 'svelte';
+	import TabLabel from './TabLabel.svelte';
 	import TabStrip from './TabStrip.svelte';
 	import type { TabItem } from './types.js';
 
@@ -57,12 +58,7 @@
 					<Tabs.Trigger value={item.value} class={strip.itemClass}>
 						{#snippet child({ props })}
 							<button {...props} tabindex={item.value === tabStop ? 0 : -1}>
-								{item.label}
-								{#if item.badge !== undefined}
-									<span class="ml-1.5 text-xs text-ink-muted tabular-nums">
-										{item.badge}
-									</span>
-								{/if}
+								<TabLabel icon={item.icon} label={item.label} badge={item.badge} />
 							</button>
 						{/snippet}
 					</Tabs.Trigger>

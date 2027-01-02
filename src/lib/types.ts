@@ -8,6 +8,8 @@ export type IconProps = { size?: number | string; weight?: IconWeight };
 export interface TabItem {
 	value: string;
 	label: string;
+	/** Drawn before the label. */
+	icon?: Component<IconProps>;
 	/** Small count shown after the label, as on "Open orders 2". */
 	badge?: string | number;
 }
@@ -16,6 +18,8 @@ export interface TabItem {
 export interface LinkTabItem {
 	href: string;
 	label: string;
+	/** Drawn before the label. */
+	icon?: Component<IconProps>;
 	/** Small count shown after the label, as on "Open orders 2". */
 	badge?: string | number;
 }

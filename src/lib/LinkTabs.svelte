@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from './cn.js';
+	import TabLabel from './TabLabel.svelte';
 	import TabStrip from './TabStrip.svelte';
 	import type { LinkTabItem } from './types.js';
 
@@ -48,12 +49,7 @@
 						data-state={item.href === current ? 'active' : 'inactive'}
 						class={cn(strip.itemClass, 'content-center text-center')}
 					>
-						{item.label}
-						{#if item.badge !== undefined}
-							<span class="ml-1.5 text-xs text-ink-muted tabular-nums">
-								{item.badge}
-							</span>
-						{/if}
+						<TabLabel icon={item.icon} label={item.label} badge={item.badge} />
 					</a>
 				{/each}
 			</div>
