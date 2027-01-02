@@ -6,9 +6,14 @@
 	interface Props {
 		/** Whether Back answers a question with no, on a phone or a touch screen. */
 		history?: boolean;
+		/**
+		 * Each time a question shows, for an app that handles Back itself and has `history={false}`.
+		 * `close` answers that question with no, and does nothing once it is answered.
+		 */
+		onopen?: (close: () => void) => void;
 	}
 
-	let { history: useHistory = true }: Props = $props();
+	let { history: useHistory = true, onopen }: Props = $props();
 
 	// From one answer to the next question, so that a double tap doesn't answer both.
 	const between = 500;
@@ -29,6 +34,9 @@
 			() => {
 				shown = next;
 				open = true;
+				onopen?.(() => {
+					if (open && shown === next) answer(false);
+				});
 			},
 			Math.max(0, answered + between - performance.now())
 		);

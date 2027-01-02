@@ -483,7 +483,7 @@ export const docs: Doc[] = [
 		name: 'confirm',
 		group: 'Structure',
 		summary:
-			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel. It goes back to the button that asked, unless that is `disabled` by then: use `busy` there.',
+			'Asks before an action from code: `if (await confirm({ title, confirmLabel }))`. A `ConfirmHost`, mounted once near the root of the app, draws the question as a `ConfirmDialog`, and the focus starts on Cancel. It goes back to the button that asked, unless that is `disabled` by then: use `busy` there. An app that handles Back itself sets `history={false}` and gets a function that answers no from `onopen`.',
 		components: ['ConfirmHost'],
 		api: ['confirm', 'ConfirmOptions'],
 		examples: [
