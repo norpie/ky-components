@@ -45,12 +45,16 @@ export function createOverlay(options: OverlayOptions) {
 
 	// The focus goes back to what opened it. Where a dialog closes together with the one it was opened
 	// from, bits-ui leaves the focus on the body. So does a link that was followed, and that is right.
+	let returning: ReturnType<typeof setTimeout> | undefined;
 	$effect(() => {
 		if (!open) return;
+		clearTimeout(returning);
 		const opener = document.activeElement;
 		const place = location.pathname + location.hash;
 		return () => {
-			setTimeout(() => {
+			returning = setTimeout(() => {
+				// A test can have taken its page away by now.
+				if (typeof document === 'undefined') return;
 				if (document.activeElement !== document.body || !opener?.isConnected) return;
 				if (location.pathname + location.hash !== place) return;
 				(opener as HTMLElement).focus({ preventScroll: true });
