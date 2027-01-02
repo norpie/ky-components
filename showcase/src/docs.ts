@@ -409,7 +409,7 @@ export const docs: Doc[] = [
 		name: 'Modal',
 		group: 'Structure',
 		summary:
-			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes. On a phone or a touch screen it is a sheet at the bottom edge, unless `sheet` is false. The content scrolls under the title and above the `footer`. It puts space between its title or description and the content; a larger top margin on the first element replaces that space. An `id` and `data-` attributes go on the dialog itself.',
+			'A dialog over a scrim, built on bits-ui. Focus is trapped while it is open and returns to the opener when it closes. On a phone or a touch screen it is a sheet at the bottom edge, unless `sheet` is false. A press outside closes it, and so does pulling the sheet down; `dismissible={false}` turns both off where what was typed would be lost. The content scrolls under the title and above the `footer`. It puts space between its title or description and the content; a larger top margin on the first element replaces that space. An `id` and `data-` attributes go on the dialog itself.',
 		components: ['Modal'],
 		examples: [
 			{ file: 'Open', title: 'Open', note: 'Shown open, as it looks once triggered.', open: true },
@@ -417,7 +417,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Form',
 				title: 'A form with a footer',
-				note: 'The footer stays in view and its submit button names the form. On a phone the dialog is a sheet.'
+				note: "The footer stays in view and its submit button names the form. On a phone the dialog is a sheet. With `dismissible={false}` a press outside or a pull doesn't lose what was typed."
 			}
 		]
 	},

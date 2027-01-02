@@ -32,6 +32,11 @@
 		 * centred.
 		 */
 		sheet?: boolean;
+		/**
+		 * Whether a press outside closes it, and a pull when it is a sheet. Set false where that would lose
+		 * what was typed: then only the close button, Escape, Back and the app close it.
+		 */
+		dismissible?: boolean;
 		/** Whether Back closes it, as a sheet or on a touch screen. */
 		history?: boolean;
 		/** Of the close button. */
@@ -52,6 +57,7 @@
 		size = 'md',
 		footer,
 		sheet = true,
+		dismissible = true,
 		history: useHistory = true,
 		closeLabel = 'Close',
 		trapFocus = true,
@@ -82,6 +88,11 @@
 				body.scrollTop = 0;
 			})
 		);
+	}
+
+	function interactOutside(event: Event) {
+		if (dismissible) ignoreToaster(event);
+		else event.preventDefault();
 	}
 
 	function openAutoFocus(event: Event) {
@@ -125,6 +136,8 @@
 								description={description ? summary : undefined}
 								{footer}
 								{closeLabel}
+								{dismissible}
+								pull={dismissible}
 								bodyClass="pt-0"
 								layer="z-61"
 							>
@@ -140,7 +153,7 @@
 						{trapFocus}
 						preventScroll={trapFocus}
 						onOpenAutoFocus={openAutoFocus}
-						onInteractOutside={ignoreToaster}
+						onInteractOutside={interactOutside}
 						class={cn(
 							dialogContent,
 							'flex flex-col text-ink',

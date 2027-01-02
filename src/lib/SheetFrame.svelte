@@ -1,9 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import { trackBottomBar } from './bottomBar.js';
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
 	import { dragToClose } from './dragToClose.js';
+	import { iconButtonClass } from './iconButton.js';
 	import { watchKeyboard } from './keyboard.js';
 
 	interface Props {
@@ -20,7 +22,7 @@
 		children: Snippet;
 		/** Stays in view under the body. */
 		footer?: Snippet;
-		/** Of the close button, which shows when it has the keyboard focus. */
+		/** Of the close button, which shows when it has the keyboard focus, or always without `pull`. */
 		closeLabel?: string;
 		/**
 		 * The class the caller wrote for the floating form. Its widths and heights don't count in a
@@ -33,6 +35,8 @@
 		scrim?: boolean;
 		/** Whether a press on the scrim closes it. */
 		dismissible?: boolean;
+		/** Whether a pull closes it. Without it the sheet needs a title, which the close button stands beside. */
+		pull?: boolean;
 	}
 
 	let {
@@ -49,7 +53,8 @@
 		bodyClass,
 		layer,
 		scrim = true,
-		dismissible = true
+		dismissible = true,
+		pull = true
 	}: Props = $props();
 
 	const drag = dragToClose(() => onclose());
@@ -116,7 +121,7 @@
 <div
 	{...props}
 	{...list && { id: undefined, role: undefined }}
-	{@attach drag}
+	{@attach pull ? drag : undefined}
 	{@attach ownClicks}
 	{@attach aboveKeyboard}
 	style:--keyboard-height="{keyboard}px"
@@ -133,16 +138,19 @@
 	)}
 >
 	<div
-		data-sheet-handle
+		data-sheet-handle={pull ? '' : undefined}
 		class={cn(
-			'shrink-0 cursor-grab touch-none pt-2 select-none',
+			'shrink-0',
+			pull ? 'cursor-grab touch-none pt-2 select-none' : 'pt-1 pr-11',
 			title ? 'border-b border-line pb-3.5' : 'pb-2'
 		)}
 	>
-		<div
-			aria-hidden="true"
-			class="mx-auto h-[0.25rem] w-[2.25rem] rounded-full bg-line-strong"
-		></div>
+		{#if pull}
+			<div
+				aria-hidden="true"
+				class="mx-auto h-[0.25rem] w-[2.25rem] rounded-full bg-line-strong"
+			></div>
+		{/if}
 		{#if title}
 			<div class="px-5 pt-3 text-lg font-semibold wrap-anywhere">{@render text(title)}</div>
 		{/if}
@@ -173,11 +181,22 @@
 	{/if}
 	<!-- Last, so that the focus starts on the content's first control. A menu takes the focus itself, which
 	     bits-ui gives to anything in it that Tab can reach. -->
-	<Button
-		tabindex={props.role === 'menu' ? -1 : undefined}
-		onclick={() => onclose()}
-		class="absolute top-2 right-3 bg-surface-raised not-focus-visible:sr-only"
-	>
-		{closeLabel}
-	</Button>
+	{#if pull}
+		<Button
+			tabindex={props.role === 'menu' ? -1 : undefined}
+			onclick={() => onclose()}
+			class="absolute top-2 right-3 bg-surface-raised not-focus-visible:sr-only"
+		>
+			{closeLabel}
+		</Button>
+	{:else}
+		<button
+			type="button"
+			aria-label={closeLabel}
+			onclick={() => onclose()}
+			class={cn(iconButtonClass({ size: 'md' }), 'absolute top-2 right-2.5')}
+		>
+			<XIcon size="1.25rem" weight="light" aria-hidden="true" />
+		</button>
+	{/if}
 </div>

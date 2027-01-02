@@ -35,7 +35,7 @@
 </div>
 <p role="status" class="mt-3 text-xs text-ink-muted">Last saved: {saved}.</p>
 
-<Modal bind:open title="Edit list">
+<Modal bind:open dismissible={false} title="Edit list">
 	<form id="{id}-form" class="grid gap-4" onsubmit={save}>
 		<Field label="Name">
 			<Input bind:value={name} autocomplete="off" />
