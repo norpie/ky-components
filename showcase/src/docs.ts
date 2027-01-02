@@ -418,6 +418,11 @@ export const docs: Doc[] = [
 				file: 'Form',
 				title: 'A form with a footer',
 				note: "The footer stays in view and its submit button names the form. On a phone the dialog is a sheet. With `dismissible={false}` a press outside or a pull doesn't lose what was typed."
+			},
+			{
+				file: 'Wide',
+				title: 'Wider than a form',
+				note: '`size="lg"` has room for two columns, `xl` for a wide table. Every size stays inside the window.'
 			}
 		]
 	},

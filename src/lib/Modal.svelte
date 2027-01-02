@@ -16,12 +16,22 @@
 	import SheetFrame from './SheetFrame.svelte';
 	import TooltipSideScope from './TooltipSideScope.svelte';
 
+	const widths = {
+		sm: 'w-[min(26.25rem,calc(100vw-2rem))]',
+		md: 'w-[min(31.25rem,calc(100vw-2rem))]',
+		lg: 'w-[min(40rem,calc(100vw-2rem))]',
+		xl: 'w-[min(72rem,calc(100vw-2rem))]'
+	};
+
 	interface Props extends DialogAttributes {
 		open?: boolean;
 		title: string;
 		description?: string;
-		/** `sm` is as narrow as a confirmation, `md` is for a form. */
-		size?: 'sm' | 'md';
+		/**
+		 * `sm` is as narrow as a confirmation, `md` is for a form, `lg` for two columns and `xl` for a wide
+		 * table or a calendar. A sheet has one width.
+		 */
+		size?: 'sm' | 'md' | 'lg' | 'xl';
 		/**
 		 * Stays in view under the content, which scrolls: for the deciding buttons. A submit button here
 		 * names its form with `form="id"`.
@@ -154,13 +164,7 @@
 						preventScroll={trapFocus}
 						onOpenAutoFocus={openAutoFocus}
 						onInteractOutside={interactOutside}
-						class={cn(
-							dialogContent,
-							'flex flex-col text-ink',
-							size === 'sm'
-								? 'w-[min(26.25rem,calc(100vw-2rem))]'
-								: 'w-[min(31.25rem,calc(100vw-2rem))]'
-						)}
+						class={cn(dialogContent, 'flex flex-col text-ink', widths[size])}
 					>
 						<div class="shrink-0 pt-5 pr-16 pl-6">
 							<Dialog.Title class={dialogTitle}>{title}</Dialog.Title>
