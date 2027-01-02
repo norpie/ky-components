@@ -1,5 +1,5 @@
 // What `Tr` and `RowItem` share: the states of a row, pressing it and linking to it. A `Panel` that
-// is a link is pressed and ringed the same way.
+// is a link is pressed and ringed the same way. A row without a link can have a button in its place.
 import { untrack } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { prefersReducedMotion } from 'svelte/motion';
@@ -20,7 +20,7 @@ export function rowClass(state: { selected: boolean; pressable: boolean; hover: 
 		state.selected ? 'bg-row-selected' : state.hover && 'hover:bg-chrome',
 		state.pressable && 'cursor-pointer',
 		'focus-visible:rounded-control focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus',
-		// The ring of the pressed link, drawn round the row in place of its own.
+		// The ring of the pressed link or button, drawn round the row in place of its own.
 		'data-ringed:rounded-control data-ringed:outline-2 data-ringed:-outline-offset-2 data-ringed:outline-focus data-ringed:outline-solid [&_[data-row-link]]:outline-hidden!'
 	);
 }
@@ -89,15 +89,18 @@ function isCellSelection(selection: Selection, target: Element): boolean {
 	);
 }
 
-/** The link that a press on `target` is passed on to: none from a control or over selected text. */
-function pressedLink(row: Element, target: Element, selector: string): HTMLAnchorElement | null {
+/**
+ * The link or button that a press on `target` is passed on to: none from a control or over selected
+ * text.
+ */
+function pressedLinkOrButton(row: Element, target: Element, selector: string): HTMLElement | null {
 	if (inControl(row, target)) return null;
 	const selection = getSelection();
 	if (selection && !selection.isCollapsed && selection.containsNode(row, true)) {
 		if (!isCellSelection(selection, target)) return null;
 		selection.removeAllRanges();
 	}
-	return row.querySelector<HTMLAnchorElement>(selector);
+	return row.querySelector<HTMLElement>(selector);
 }
 
 /**
@@ -111,9 +114,9 @@ export function holdMiddle(event: MouseEvent, selector = 'a[href]'): void {
 }
 
 /**
- * Passes a press on the row, away from its controls, on to its link with the modifiers: the first
- * one that `selector` matches. For `onclick` and `onauxclick`, where a middle-click is passed on as
- * one that opens a new tab.
+ * Passes a press on the row, away from its controls, on to its link or button with the modifiers:
+ * the first one that `selector` matches. For `onclick` and `onauxclick`, where a middle-click on a
+ * link is passed on as one that opens a new tab.
  */
 export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	const row = event.currentTarget as HTMLElement;
@@ -125,8 +128,8 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	const start = event.detail > 0 ? began.get(row) : undefined;
 	if (start && inControl(row, start)) return;
 
-	const link = pressedLink(row, target, selector);
-	if (!link) return;
+	const pressed = pressedLinkOrButton(row, target, selector);
+	if (!pressed) return;
 
 	const click = new MouseEvent('click', {
 		bubbles: true,
@@ -140,15 +143,17 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	});
 	passedOn.add(click);
 	taken.add(event);
-	link.dispatchEvent(click);
+	// As its own press would, so that a dialog it opens gives the focus back to it.
+	if (pressed instanceof HTMLButtonElement) pressed.focus({ preventScroll: true });
+	pressed.dispatchEvent(click);
 }
 
-/** For `onfocusin` of a pressable row: a ring on its link is drawn round the row. */
+/** For `onfocusin` of a pressable row: a ring on its link or button is drawn round the row. */
 export function ringRow(event: FocusEvent, selector = 'a[href]'): void {
 	const row = event.currentTarget as HTMLElement;
-	const link = row.querySelector(selector);
-	if (!link || event.target !== link || !link.matches(':focus-visible')) return;
-	link.setAttribute('data-row-link', '');
+	const pressed = row.querySelector(selector);
+	if (!pressed || event.target !== pressed || !pressed.matches(':focus-visible')) return;
+	pressed.setAttribute('data-row-link', '');
 	row.dataset.ringed = '';
 }
 

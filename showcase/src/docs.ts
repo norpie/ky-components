@@ -1589,6 +1589,12 @@ export const docs: Doc[] = [
 				note: 'Only the title is a link; the last row has no `href`.'
 			},
 			{
+				file: 'Opens',
+				fill: true,
+				title: 'Rows that open a dialog',
+				note: 'With `onopen` the title is a button and a press anywhere in the row calls it. Use `href` instead for what has an address of its own, so that it can be opened in a new tab, copied and bookmarked.'
+			},
+			{
 				file: 'Leading',
 				fill: true,
 				title: 'With an icon before the title',

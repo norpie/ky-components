@@ -22,6 +22,13 @@
 		target?: HTMLAnchorAttributes['target'];
 		/** The title's link's `rel`, such as `noreferrer` for an address elsewhere. */
 		rel?: HTMLAnchorAttributes['rel'];
+		/**
+		 * Makes the title a button, and a press anywhere in the row, but on a control or selected text,
+		 * calls this. For a row that opens something in the page, such as a dialog; `href` wins if both
+		 * are given. Use `href` for what has an address of its own, since a link can be opened in a new
+		 * tab, copied and bookmarked.
+		 */
+		onopen?: () => void;
 		/** Short facts under the title, such as a date or a count: one muted line that wraps. */
 		meta?: string[];
 		/** Drawn after the title on its line, such as a `StatusBadge`. */
@@ -60,6 +67,7 @@
 		href,
 		target,
 		rel,
+		onopen,
 		meta,
 		badge,
 		value,
@@ -89,20 +97,26 @@
 
 	type RowEvent<E> = E & { currentTarget: EventTarget & HTMLLIElement };
 
+	const opens = $derived(!!onopen && !href);
+	// A button has no new tab to open, so a middle-click stays the page's own.
+	const newTab = $derived(pressable && !opens);
+	const pressed = $derived(pressable || opens);
+	const selector = $derived(opens ? '[data-row-open]' : undefined);
+
 	function click(event: RowEvent<MouseEvent>) {
 		if (isPassedOn(event)) return;
 		onclick?.(event);
-		if (pressable) pressRow(event);
+		if (pressed) pressRow(event, selector);
 	}
 
 	function auxclick(event: RowEvent<MouseEvent>) {
 		onauxclick?.(event);
-		if (pressable) pressRow(event);
+		if (newTab) pressRow(event);
 	}
 
 	function mousedown(event: RowEvent<MouseEvent>) {
 		onmousedown?.(event);
-		if (pressable) holdMiddle(event);
+		if (newTab) holdMiddle(event);
 	}
 </script>
 
@@ -118,14 +132,14 @@
 	data-selected={selected || undefined}
 	class={cn(
 		'flex items-center gap-3 px-3 py-3',
-		rowClass({ selected, pressable, hover: pressable }),
+		rowClass({ selected, pressable: pressed, hover: pressed }),
 		className
 	)}
 	onclick={click}
 	onauxclick={auxclick}
 	onmousedown={mousedown}
 	onfocusin={(event) => {
-		if (pressable) ringRow(event);
+		if (pressed) ringRow(event, selector);
 		onfocusin?.(event);
 	}}
 	onfocusout={(event) => {
@@ -149,6 +163,15 @@
 				>
 					{title}
 				</a>
+			{:else if opens}
+				<button
+					type="button"
+					data-row-open
+					class="min-w-0 rounded-control text-left font-medium wrap-anywhere text-link hover:underline"
+					onclick={() => onopen?.()}
+				>
+					{title}
+				</button>
 			{:else}
 				<span class="min-w-0 font-medium wrap-anywhere text-ink">{title}</span>
 			{/if}
