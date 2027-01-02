@@ -157,7 +157,8 @@
 		room = Math.max(0, under ? below : above);
 	}
 
-	$effect(() => {
+	// Before the list is drawn, or the first scroll to the highlighted row would find it without a height.
+	$effect.pre(() => {
 		const frame = composer.frame;
 		if (!open || !frame) return;
 		const viewport = window.visualViewport;
