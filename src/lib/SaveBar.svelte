@@ -9,7 +9,10 @@
 	interface Props {
 		/** Whether something has changed since it was saved, such as a draft's `dirty`. */
 		dirty: boolean;
-		/** Say which section has changed: "Unsaved changes to your profile". */
+		/**
+		 * Say which section has changed: "Unsaved changes to your profile". It is announced when the bar
+		 * appears, and again when it changes, once it has stayed the same for a second.
+		 */
 		text?: string;
 		/** In place of `text` on a phone. */
 		shortText?: string;
@@ -17,9 +20,9 @@
 		busy?: boolean;
 		/**
 		 * Save can't be pressed, and Enter in `form` doesn't submit either, as while a value isn't
-		 * valid. Discard still works. Say why beside the field, such as with `Field`'s `error`, and not
-		 * through `error` here, which is for a save that failed. Enter is blocked only while the bar
-		 * shows, so the form's `onsubmit` should check the values too.
+		 * valid. Discard still works. Say why beside the field, such as with `Field`'s `error`, or in
+		 * `text`, and not through `error` here, which is for a save that failed. Enter is blocked only
+		 * while the bar shows, so the form's `onsubmit` should check the values too.
 		 */
 		disabled?: boolean;
 		/** Further buttons, drawn before Discard, such as an Undo. The app disables them while busy. */
@@ -68,17 +71,28 @@
 
 	const shown = $derived(dirty || busy || !!error);
 
+	/** How long a changed `text` has to stand, so that typing doesn't read out each one. */
+	const SETTLED = 1000;
+
 	let announced = $state('');
+	let heard = '';
 	let wasShown = false;
 	let wasBusy = false;
 
 	$effect(() => {
 		const saved = wasBusy && !busy && !dirty && !error;
 		if (saved) announced = untrack(() => savedText);
-		else if (shown && !wasShown) announced = untrack(() => text);
+		else if (shown && !wasShown) announced = heard = untrack(() => text);
 		else if (!shown && wasShown) announced = '';
 		wasShown = shown;
 		wasBusy = busy;
+	});
+
+	$effect(() => {
+		if (!shown || busy || error || text === heard) return;
+		const next = text;
+		const timer = setTimeout(() => (announced = heard = next), SETTLED);
+		return () => clearTimeout(timer);
 	});
 
 	let bar = $state<HTMLElement>();
