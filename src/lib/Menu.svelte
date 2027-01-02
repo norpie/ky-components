@@ -30,6 +30,8 @@
 		history?: boolean;
 		/** Of the sheet's close button, which shows when it has the keyboard focus. */
 		closeLabel?: string;
+		/** The menu can't be opened. */
+		disabled?: boolean;
 		class?: string;
 		contentClass?: string;
 	}
@@ -48,6 +50,7 @@
 		sheet = true,
 		history = true,
 		closeLabel,
+		disabled = false,
 		class: className,
 		contentClass
 	}: Props = $props();
@@ -59,12 +62,16 @@
 <DropdownMenu.Root bind:open={() => isOpen, (next) => (open = next)}>
 	<DropdownMenu.Trigger
 		bind:ref={button}
+		{disabled}
 		aria-label={label}
 		class={cn(
-			'inline-flex h-[max(--spacing(9),var(--touch-size,0px))] min-w-(--touch-size,0px) items-center gap-2 rounded-control text-sm text-ink',
-			variant === 'secondary'
-				? 'border border-line bg-surface-raised hover:border-line-strong'
-				: 'bg-transparent hover:bg-surface-hover active:bg-surface-active data-[state=open]:bg-surface-hover',
+			'inline-flex h-[max(--spacing(9),var(--touch-size,0px))] min-w-(--touch-size,0px) items-center gap-2 rounded-control text-sm',
+			disabled ? 'cursor-not-allowed text-ink-faint' : 'text-ink',
+			variant === 'secondary' ? 'border border-line' : 'bg-transparent',
+			!disabled &&
+				(variant === 'secondary'
+					? 'bg-surface-raised hover:border-line-strong'
+					: 'hover:bg-surface-hover active:bg-surface-active data-[state=open]:bg-surface-hover'),
 			square ? 'w-[max(--spacing(9),var(--touch-size,0px))] shrink-0 justify-center' : 'px-2.5',
 			className
 		)}
@@ -74,7 +81,7 @@
 			<CaretDownIcon
 				size="0.8em"
 				weight="light"
-				class="shrink-0 text-ink-muted"
+				class={cn('shrink-0', !disabled && 'text-ink-muted')}
 				aria-hidden="true"
 			/>
 		{/if}

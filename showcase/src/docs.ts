@@ -657,6 +657,7 @@ export const docs: Doc[] = [
 				note: 'An icon-only ghost trigger. In the sheet, the title names the thing.'
 			},
 			{ file: 'Current', title: 'The current one of several' },
+			{ file: 'Disabled', title: 'Disabled' },
 			{ file: 'InDialogs', title: 'Inside a modal and a sheet' }
 		]
 	},
