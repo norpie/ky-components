@@ -57,7 +57,7 @@
 		const { marginLeft, marginRight } = getComputedStyle(copy);
 		const room = box.clientWidth - parseFloat(marginLeft) - parseFloat(marginRight);
 		// The first is for a `listClass` that caps the width, the second for one without a cap.
-		cramped = copy.scrollWidth > copy.clientWidth || copy.offsetWidth > room;
+		cramped = copy.scrollWidth > copy.clientWidth || copy.offsetWidth > Math.ceil(room);
 	}
 
 	// Changed items are measured here, before the browser reports their new sizes.
@@ -116,6 +116,9 @@
 	$effect(() => {
 		const strip = list;
 		if (!strip || items.length === 0) return;
+		// A tab is another element once `TabTip` puts its tooltip around it or takes it away.
+		void iconOnly;
+		for (const { icon } of items) void icon;
 		const observer = new ResizeObserver(() => {
 			overflowing = strip.scrollWidth > strip.clientWidth;
 			measureEnds();
