@@ -89,7 +89,9 @@
 
 	const remember: Attachment<HTMLElement> = (node) => {
 		const keep = (event: Event) => {
-			const pressed = (event.target as Element).closest<HTMLElement>('a, button, [tabindex]');
+			const pressed = (event.target as Element).closest<HTMLElement>(
+				'a, button, [tabindex]:not([data-focus-for-now])'
+			);
 			if (pressed && pressed !== node && node.contains(pressed)) row = pressed;
 		};
 		node.addEventListener('focusin', keep);
