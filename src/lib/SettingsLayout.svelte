@@ -134,7 +134,7 @@
 		{#if actions}
 			<div
 				class={cn(
-					'ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-3',
+					'ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-3 [&>.w-full]:w-auto',
 					list && '@max-3xl:hidden'
 				)}
 			>
