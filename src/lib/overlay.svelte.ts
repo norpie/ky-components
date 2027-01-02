@@ -23,6 +23,13 @@ export function createOverlay(options: OverlayOptions) {
 	const touch = new MediaQuery('(max-width: 47.99rem), (pointer: coarse)');
 	const open = $derived(options.open());
 
+	let mark: Element | undefined;
+	const isUnder = () =>
+		mark !== undefined &&
+		[...document.querySelectorAll(openDialog)].some(
+			(dialog) => mark!.compareDocumentPosition(dialog) & Node.DOCUMENT_POSITION_FOLLOWING
+		);
+
 	// The form is chosen on opening and kept until the overlay has closed, so that resizing the window
 	// doesn't remount it and lose what was typed. Derived, since an effect comes too late: the other
 	// form would mount first, and swapping it can leave the page locked against taps.
@@ -31,11 +38,10 @@ export function createOverlay(options: OverlayOptions) {
 		if (open) {
 			untrack(() => {
 				const onPhone = touch.current;
-				const over = typeof document !== 'undefined' && document.querySelector(openDialog);
 				last = {
 					onPhone,
 					sheet: onPhone && options.sheet(),
-					place: over ? last.place + 1 : last.place
+					place: isUnder() ? last.place + 1 : last.place
 				};
 			});
 		}
@@ -76,11 +82,18 @@ export function createOverlay(options: OverlayOptions) {
 			return form.sheet;
 		},
 		/**
-		 * The key of a dialog's portal. It changes when the dialog opens over another one, since a portal
-		 * keeps its place in the document from when it was mounted, and dialogs are stacked in that order.
+		 * The key of the portal. It changes when the overlay opens over a dialog that comes later in the
+		 * document, since a portal stays where it was mounted, and dialogs are stacked in that order.
 		 */
 		get place() {
 			return form.place;
+		},
+		/** Attached to an element in the portal, to know where that is. */
+		mark(node: Element) {
+			mark = node;
+			return () => {
+				if (mark === node) mark = undefined;
+			};
 		}
 	};
 }

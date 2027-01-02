@@ -2,6 +2,7 @@
 	import { Dialog } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import { createOverlay } from './overlay.svelte.js';
+	import OverlayPortal from './OverlayPortal.svelte';
 	import SheetFrame from './SheetFrame.svelte';
 	import TooltipSideScope from './TooltipSideScope.svelte';
 
@@ -64,35 +65,33 @@
 {/snippet}
 
 <Dialog.Root bind:open={() => isOpen, (next) => (open = next)}>
-	{#key overlay.place}
-		<Dialog.Portal>
-			<TooltipSideScope side="right">
-				<Dialog.Content
-					{trapFocus}
-					preventScroll={trapFocus}
-					aria-label={title ? undefined : label}
-					onOpenAutoFocus={(event) => {
-						if (!trapFocus) event.preventDefault();
-					}}
-					interactOutsideBehavior="ignore"
-				>
-					{#snippet child({ props, open: shown })}
-						<SheetFrame
-							{props}
-							open={shown}
-							onclose={() => (open = false)}
-							title={title ? heading : undefined}
-							description={description ? summary : undefined}
-							{footer}
-							{closeLabel}
-							bodyClass={className}
-							layer="z-61"
-						>
-							{@render children()}
-						</SheetFrame>
-					{/snippet}
-				</Dialog.Content>
-			</TooltipSideScope>
-		</Dialog.Portal>
-	{/key}
+	<OverlayPortal {overlay}>
+		<TooltipSideScope side="right">
+			<Dialog.Content
+				{trapFocus}
+				preventScroll={trapFocus}
+				aria-label={title ? undefined : label}
+				onOpenAutoFocus={(event) => {
+					if (!trapFocus) event.preventDefault();
+				}}
+				interactOutsideBehavior="ignore"
+			>
+				{#snippet child({ props, open: shown })}
+					<SheetFrame
+						{props}
+						open={shown}
+						onclose={() => (open = false)}
+						title={title ? heading : undefined}
+						description={description ? summary : undefined}
+						{footer}
+						{closeLabel}
+						bodyClass={className}
+						layer="z-61"
+					>
+						{@render children()}
+					</SheetFrame>
+				{/snippet}
+			</Dialog.Content>
+		</TooltipSideScope>
+	</OverlayPortal>
 </Dialog.Root>

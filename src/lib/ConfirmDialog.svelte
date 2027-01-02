@@ -13,6 +13,7 @@
 	} from './dialog.js';
 	import DialogActions from './DialogActions.svelte';
 	import { createOverlay } from './overlay.svelte.js';
+	import OverlayPortal from './OverlayPortal.svelte';
 	import TooltipSideScope from './TooltipSideScope.svelte';
 
 	interface Props extends DialogAttributes {
@@ -131,52 +132,50 @@
 		}
 	}
 >
-	{#key overlay.place}
-		<AlertDialog.Portal>
-			<TooltipSideScope side="right">
-				<!-- Above a Modal, wherever the two are declared, and below the menus' z-70. -->
-				<AlertDialog.Overlay class={cn(dialogOverlay, 'z-62')} />
-				<AlertDialog.Content
-					{...rest}
-					{trapFocus}
-					preventScroll={trapFocus}
-					onOpenAutoFocus={focusFirst}
-					class={cn(dialogContent, 'z-62 w-[min(26.25rem,calc(100vw-2rem))] overflow-y-auto p-6')}
-				>
-					<AlertDialog.Title class={dialogTitle}>{title}</AlertDialog.Title>
-					{#if description}
-						<AlertDialog.Description class={dialogDescription}>
-							{#if typeof description === 'string'}{description}{:else}{@render description()}{/if}
-						</AlertDialog.Description>
-					{/if}
-					{#if error}
-						<Alert tone="error" class="mt-4">{error}</Alert>
-					{/if}
-					<!-- `aria-disabled` while busy: a natively disabled button loses the focus it holds. -->
-					<DialogActions class="mt-6">
-						<AlertDialog.Cancel bind:ref={cancelButton} onkeydown={ignoreHeld}>
-							{#snippet child({ props })}
-								<Button {...props} aria-disabled={busy || undefined} class="py-1.5 wrap-anywhere">
-									{cancelLabel}
-								</Button>
-							{/snippet}
-						</AlertDialog.Cancel>
-						<AlertDialog.Action bind:ref={confirmButton} onclick={confirm} onkeydown={ignoreHeld}>
-							{#snippet child({ props })}
-								<Button
-									{...props}
-									variant={variant === 'danger' ? 'danger-solid' : variant}
-									{busy}
-									{busyText}
-									class="py-1.5 wrap-anywhere"
-								>
-									{confirmLabel}
-								</Button>
-							{/snippet}
-						</AlertDialog.Action>
-					</DialogActions>
-				</AlertDialog.Content>
-			</TooltipSideScope>
-		</AlertDialog.Portal>
-	{/key}
+	<OverlayPortal {overlay}>
+		<TooltipSideScope side="right">
+			<!-- Above a Modal, wherever the two are declared, and below the menus' z-70. -->
+			<AlertDialog.Overlay class={cn(dialogOverlay, 'z-62')} />
+			<AlertDialog.Content
+				{...rest}
+				{trapFocus}
+				preventScroll={trapFocus}
+				onOpenAutoFocus={focusFirst}
+				class={cn(dialogContent, 'z-62 w-[min(26.25rem,calc(100vw-2rem))] overflow-y-auto p-6')}
+			>
+				<AlertDialog.Title class={dialogTitle}>{title}</AlertDialog.Title>
+				{#if description}
+					<AlertDialog.Description class={dialogDescription}>
+						{#if typeof description === 'string'}{description}{:else}{@render description()}{/if}
+					</AlertDialog.Description>
+				{/if}
+				{#if error}
+					<Alert tone="error" class="mt-4">{error}</Alert>
+				{/if}
+				<!-- `aria-disabled` while busy: a natively disabled button loses the focus it holds. -->
+				<DialogActions class="mt-6">
+					<AlertDialog.Cancel bind:ref={cancelButton} onkeydown={ignoreHeld}>
+						{#snippet child({ props })}
+							<Button {...props} aria-disabled={busy || undefined} class="py-1.5 wrap-anywhere">
+								{cancelLabel}
+							</Button>
+						{/snippet}
+					</AlertDialog.Cancel>
+					<AlertDialog.Action bind:ref={confirmButton} onclick={confirm} onkeydown={ignoreHeld}>
+						{#snippet child({ props })}
+							<Button
+								{...props}
+								variant={variant === 'danger' ? 'danger-solid' : variant}
+								{busy}
+								{busyText}
+								class="py-1.5 wrap-anywhere"
+							>
+								{confirmLabel}
+							</Button>
+						{/snippet}
+					</AlertDialog.Action>
+				</DialogActions>
+			</AlertDialog.Content>
+		</TooltipSideScope>
+	</OverlayPortal>
 </AlertDialog.Root>

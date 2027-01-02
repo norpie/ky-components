@@ -6,6 +6,7 @@
 	import { dialogOverlay, ignoreToaster } from './dialog.js';
 	import { watchKeyboard } from './keyboard.js';
 	import { createOverlay } from './overlay.svelte.js';
+	import OverlayPortal from './OverlayPortal.svelte';
 	import { dialogMotion } from './overlayMotion.js';
 	import Spinner from './Spinner.svelte';
 	import TooltipSideScope from './TooltipSideScope.svelte';
@@ -65,7 +66,7 @@
 		class: className
 	}: Props = $props();
 
-	createOverlay({
+	const overlay = createOverlay({
 		open: () => open,
 		close: () => (open = false),
 		sheet: () => false,
@@ -253,7 +254,7 @@
 	bind:open={() => open ?? false, (next) => (open = next)}
 	onOpenChangeComplete={(isOpen) => !isOpen && reset()}
 >
-	<Dialog.Portal>
+	<OverlayPortal {overlay}>
 		<TooltipSideScope side="right">
 			<Dialog.Overlay class={dialogOverlay} />
 			<Dialog.Content
@@ -380,5 +381,5 @@
 				{/if}
 			</Dialog.Content>
 		</TooltipSideScope>
-	</Dialog.Portal>
+	</OverlayPortal>
 </Dialog.Root>

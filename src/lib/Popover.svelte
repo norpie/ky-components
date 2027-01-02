@@ -4,6 +4,7 @@
 	import { cn } from './cn.js';
 	import { ignoreToaster } from './dialog.js';
 	import { createOverlay } from './overlay.svelte.js';
+	import OverlayPortal from './OverlayPortal.svelte';
 	import { popupMotion } from './overlayMotion.js';
 	import SheetFrame from './SheetFrame.svelte';
 	import TooltipSideScope from './TooltipSideScope.svelte';
@@ -158,7 +159,7 @@
 			{/snippet}
 		</Popover.Trigger>
 	{/if}
-	<Popover.Portal>
+	<OverlayPortal {overlay}>
 		<!-- What opens from `AppShell`'s top bar is not in the bar. -->
 		<TooltipSideScope side="right">
 			{#if overlay.sheet}
@@ -208,5 +209,5 @@
 				</Popover.Content>
 			{/if}
 		</TooltipSideScope>
-	</Popover.Portal>
+	</OverlayPortal>
 </Popover.Root>
