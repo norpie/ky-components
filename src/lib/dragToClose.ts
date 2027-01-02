@@ -1,15 +1,23 @@
 import type { Attachment } from 'svelte/attachments';
 import { scrolled, trackDrag } from './drag.js';
 
+/** A touch this soon after the content scrolled is still about scrolling. */
+const SETTLED = 500;
+
 /**
  * Lets a sheet be dragged down and off the screen: with a finger anywhere on it, unless what is under
- * the finger can still scroll up, and with a mouse by its `[data-sheet-handle]`. What needs the drag
- * itself has `data-no-drag`.
+ * the finger can still scroll up or has only just stopped, and with a mouse by its
+ * `[data-sheet-handle]`. What needs the drag itself has `data-no-drag`.
  */
 export function dragToClose(close: () => void): Attachment<HTMLElement> {
 	return (sheet) => {
+		let scrolledAt = -SETTLED;
+		const onscroll = () => (scrolledAt = performance.now());
+
 		const drag = trackDrag(sheet, {
-			starts: (target) => !scrolled(target, sheet),
+			starts: (target) =>
+				target.closest('[data-sheet-handle]') !== null ||
+				(!scrolled(target, sheet) && performance.now() - scrolledAt > SETTLED),
 			mine: (dx, dy) => dy > Math.abs(dx),
 			onstart: () => (sheet.dataset.dragging = ''),
 			onmove: (dx, dy) => (sheet.style.translate = `0 ${Math.max(0, dy)}px`),
@@ -44,8 +52,10 @@ export function dragToClose(close: () => void): Attachment<HTMLElement> {
 			addEventListener('pointercancel', release);
 		};
 
+		sheet.addEventListener('scroll', onscroll, { capture: true, passive: true });
 		sheet.addEventListener('pointerdown', pointerdown);
 		return () => {
+			sheet.removeEventListener('scroll', onscroll, { capture: true });
 			sheet.removeEventListener('pointerdown', pointerdown);
 			release();
 			drag.stop();
