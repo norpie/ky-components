@@ -11,7 +11,7 @@ const FADE = 240;
 
 const CONTROLS =
 	'a, button, input, select, textarea, label, summary, [contenteditable], [role="button"], ' +
-	'[role="checkbox"], [role="switch"], [role="menuitem"], [tabindex]';
+	'[role="checkbox"], [role="switch"], [role="menuitem"], [tabindex]:not([data-focus-for-now])';
 
 export function rowClass(state: { selected: boolean; pressable: boolean; hover: boolean }): string {
 	return cn(
