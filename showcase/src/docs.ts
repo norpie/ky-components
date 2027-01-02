@@ -445,7 +445,7 @@ export const docs: Doc[] = [
 			{
 				file: 'Long',
 				title: 'Long content',
-				note: 'A drag in scrolled content scrolls; from the top it closes the sheet. Put `data-no-drag` on something in it that is dragged itself, such as a list to sort.'
+				note: 'A drag in scrolled content scrolls; from the top it closes the sheet, once the content has been still for half a second. Put `data-no-drag` on something in it that is dragged itself, such as a list to sort.'
 			},
 			{ file: 'Stacked', title: 'A sheet from a sheet' },
 			{ file: 'Untitled', title: 'Without a title', note: '`label` names it.' }
