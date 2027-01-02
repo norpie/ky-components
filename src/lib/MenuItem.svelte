@@ -1,12 +1,20 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
 	import type { Snippet } from 'svelte';
+	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import { cn } from './cn.js';
 	import { menuRow } from './MenuContent.svelte';
 	import { findSidebar } from './sidebar.js';
 
-	interface Props {
+	type Rest = Omit<HTMLAttributes<HTMLElement>, 'children' | 'class' | 'role' | 'tabindex'> &
+		Pick<HTMLAnchorAttributes, 'target' | 'rel' | 'download'>;
+
+	/**
+	 * Other attributes go on the item, or on the `<a>` of a link. An `onclick` runs before `onSelect`,
+	 * and its `preventDefault()` keeps the menu open.
+	 */
+	interface Props extends Rest {
 		children: Snippet;
 		onSelect?: () => void;
 		/** Renders the item as a link, so middle-click and "open in new tab" work. */
@@ -26,8 +34,13 @@
 		disabled = false,
 		current = false,
 		danger = false,
-		class: className
+		class: className,
+		'aria-current': ariaCurrent,
+		...rest
 	}: Props = $props();
+
+	// bits-ui's own type for these is a union that TypeScript can't work out a spread for.
+	const attributes = $derived(rest as Record<string, unknown>);
 
 	const sidebar = findSidebar();
 
@@ -53,7 +66,8 @@
 
 {#if href && !disabled}
 	<DropdownMenu.Item
-		aria-current={current || undefined}
+		{...attributes}
+		aria-current={current || ariaCurrent}
 		onSelect={() => {
 			onSelect?.();
 			// A phone's drawer would stay open over the page that the link leads to.
@@ -67,8 +81,9 @@
 	</DropdownMenu.Item>
 {:else}
 	<DropdownMenu.Item
+		{...attributes}
 		{disabled}
-		aria-current={current || undefined}
+		aria-current={current || ariaCurrent}
 		onSelect={() => onSelect?.()}
 		class={itemClass}
 	>
