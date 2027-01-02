@@ -30,7 +30,10 @@
 		history?: boolean;
 		/** Of the sheet's close button, which shows when it has the keyboard focus. */
 		closeLabel?: string;
-		/** The menu can't be opened. */
+		/**
+		 * Of the trigger: `open` still opens the menu. An item that disables its own menu drops the
+		 * focus, which would have returned to the trigger.
+		 */
 		disabled?: boolean;
 		class?: string;
 		contentClass?: string;
