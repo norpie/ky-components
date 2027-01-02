@@ -145,7 +145,9 @@ export function pressRow(event: MouseEvent, selector = 'a[href]'): void {
 	passedOn.add(click);
 	taken.add(event);
 	// As its own press would, so that a dialog it opens gives the focus back to it.
-	if (pressed instanceof HTMLButtonElement) pressed.focus({ preventScroll: true });
+	if (pressed instanceof HTMLButtonElement) {
+		pressed.focus({ preventScroll: true, focusVisible: false });
+	}
 	pressed.dispatchEvent(click);
 }
 
