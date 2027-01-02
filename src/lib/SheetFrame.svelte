@@ -62,6 +62,25 @@
 		pressed = false;
 	}
 
+	// A menu opens as the finger lifts, and the click of that tap goes to what is under the finger by
+	// then: a row, when the sheet doesn't slide in. A screen reader may click without a press before it,
+	// and its clicks have no pointer type.
+	function ownClicks(sheet: HTMLElement) {
+		let inside = false;
+		const down = (event: Event) => (inside = sheet.contains(event.target as Node));
+		const click = (event: MouseEvent) => {
+			if (inside || event.detail === 0 || (event as PointerEvent).pointerType === '') return;
+			event.preventDefault();
+			event.stopPropagation();
+		};
+		document.addEventListener('pointerdown', down, true);
+		sheet.addEventListener('click', click, true);
+		return () => {
+			document.removeEventListener('pointerdown', down, true);
+			sheet.removeEventListener('click', click, true);
+		};
+	}
+
 	let keyboard = $state(0);
 
 	// With the keyboard up on a phone held sideways, 85% of the window leaves no room for a row.
@@ -93,6 +112,7 @@
 	{...props}
 	{...list && { id: undefined, role: undefined }}
 	{@attach drag}
+	{@attach ownClicks}
 	{@attach aboveKeyboard}
 	style:--keyboard-height="{keyboard}px"
 	style:--sheet-height={sheetHeight}
