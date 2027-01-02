@@ -22,24 +22,6 @@
 			parent.style.position = held.inline;
 		};
 	}
-
-	/** Lets a script focus `node`, with no ring, until the focus leaves it. */
-	function focusableForNow(node: HTMLElement) {
-		if (node.hasAttribute('tabindex')) return;
-		node.setAttribute('tabindex', '-1');
-		// So that a press in it is not taken for one on a control.
-		node.dataset.focusForNow = '';
-		node.style.outline = 'none';
-		const left = (event: FocusEvent) => {
-			// A window losing the focus reports `focusout` too, and leaves the element active.
-			if (event.target !== node || node.ownerDocument.activeElement === node) return;
-			node.removeEventListener('focusout', left);
-			node.removeAttribute('tabindex');
-			delete node.dataset.focusForNow;
-			node.style.outline = '';
-		};
-		node.addEventListener('focusout', left);
-	}
 </script>
 
 <script lang="ts" generics="T = unknown">
@@ -50,6 +32,7 @@
 	import Button from './Button.svelte';
 	import { cn } from './cn.js';
 	import EmptyState from './EmptyState.svelte';
+	import { focusableForNow } from './focusForNow.js';
 	import type { Loaded } from './load.svelte.js';
 	import Skeleton from './Skeleton.svelte';
 	import type { LoadPhase } from './types.js';

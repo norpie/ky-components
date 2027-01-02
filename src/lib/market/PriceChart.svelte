@@ -13,7 +13,7 @@ The view starts over when `interval` changes. For another market, recreate the c
 	import CaretUpIcon from 'phosphor-svelte/lib/CaretUpIcon';
 	import MinusIcon from 'phosphor-svelte/lib/MinusIcon';
 	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
-	import type { Snippet } from 'svelte';
+	import { tick as settled, untrack, type Snippet } from 'svelte';
 	import { timeLabel } from '../charts/axes.js';
 	import ChartTip from '../charts/ChartTip.svelte';
 	import { labelLeft, labelWidth, rowWidth, timeAxis } from '../charts/plot.js';
@@ -21,6 +21,7 @@ The view starts over when `interval` changes. For another market, recreate the c
 	import { Reading } from '../charts/reading.svelte.js';
 	import Scrub from '../charts/Scrub.svelte';
 	import { cn } from '../cn.js';
+	import { focusableForNow } from '../focusForNow.js';
 	import IconButton from '../IconButton.svelte';
 	import LoadState from '../LoadState.svelte';
 	import Skeleton from '../Skeleton.svelte';
@@ -580,6 +581,22 @@ The view starts over when `interval` changes. For another market, recreate the c
 		return () => clearTimeout(timer);
 	});
 
+	let root = $state<HTMLElement>();
+	let waiting = $state<HTMLElement>();
+	// The `LoadState` goes as a whole when the data is in, and the focus it held would go with it.
+	$effect.pre(() => {
+		if (phase !== 'ready') return;
+		untrack(() => {
+			const page = waiting?.ownerDocument;
+			if (!page || !waiting?.contains(page.activeElement)) return;
+			void settled().then(() => {
+				if (!root || page.activeElement !== page.body) return;
+				focusableForNow(root);
+				root.focus({ preventScroll: true });
+			});
+		});
+	});
+
 	let statusElement = $state<HTMLElement>();
 	function askAgain() {
 		// The button is about to go, and the focus with it.
@@ -617,7 +634,7 @@ The view starts over when `interval` changes. For another market, recreate the c
 
 <svelte:document onpointerdowncapture={pressOutside} />
 
-<div class={cn('relative min-w-0', className)}>
+<div bind:this={root} class={cn('relative min-w-0', className)}>
 	{#if actions || (controls && ready)}
 		<div class="flex flex-wrap items-center gap-2">
 			{@render actions?.()}
@@ -644,7 +661,7 @@ The view starts over when `interval` changes. For another market, recreate the c
 		{#snippet placeholder()}
 			<Skeleton class="w-full" style="height: {size}" />
 		{/snippet}
-		<div class="grid content-center pt-2" style:min-height={size}>
+		<div bind:this={waiting} class="grid content-center pt-2" style:min-height={size}>
 			<LoadState
 				state={phase}
 				loading={placeholder}
