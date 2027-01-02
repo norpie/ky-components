@@ -18,7 +18,8 @@
 		/**
 		 * Hides the label of every tab that has an icon, which keeps it as its name and shows it in a
 		 * tooltip. `'narrow'` does so only while the labelled tabs don't fit the strip. Set either
-		 * way, the app needs a `TooltipProvider` above, as for `IconButton`.
+		 * way, the app needs a `TooltipProvider` above, as for `IconButton`. Use `'narrow'` rather
+		 * than switching between `false` and `true` yourself, which loses the keyboard focus.
 		 */
 		iconOnly?: boolean | 'narrow';
 		label: string;
