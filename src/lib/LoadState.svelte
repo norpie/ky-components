@@ -293,7 +293,10 @@
 
 {#snippet action()}
 	{#if retryable}
-		<Button onclick={retried}>Try again</Button>
+		<!-- A held Enter would press each new Try again that the focus comes to. -->
+		<Button onclick={retried} onkeydown={(e: KeyboardEvent) => e.repeat && e.preventDefault()}>
+			Try again
+		</Button>
 	{:else if phase === 'signed-out' && signIn}
 		{@render signIn()}
 	{/if}
