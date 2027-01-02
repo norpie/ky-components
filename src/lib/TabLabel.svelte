@@ -30,27 +30,27 @@
 		hidden = false,
 		ghost = false
 	}: Props = $props();
+
+	// The space before the badge is part of the accessible name.
+	const text = $derived(badge === undefined ? label : `${label} `);
 </script>
 
 {#if Icon}
 	<!-- The negative margin keeps the icon from making the line higher than one of text. -->
-	<span aria-hidden="true" class={cn('-my-0.5 inline-block align-middle', !hidden && 'mr-0.75')}>
+	<span aria-hidden="true" class={cn('-my-0.5 inline-block align-middle', !hidden && 'mr-1.5')}>
 		<Icon size={17} weight="light" />
 	</span>
-{/if}
-{#if ghost}
-	<span data-text={label} class="before:content-[attr(data-text)]"></span>
+{/if}{#if ghost}
+	<span data-text={text} class="before:content-[attr(data-text)]"></span>
 {:else if collapsible}
-	<span class={hidden ? 'sr-only top-0 left-0' : undefined}>{label}</span>
+	<span class={hidden ? 'sr-only top-0 left-0' : undefined}>{text}</span>
 {:else}
-	{label}
-{/if}
-{#if badge !== undefined}
+	{text}
+{/if}{#if badge !== undefined}
 	<span
 		data-text={ghost ? badge : undefined}
 		class={cn(
-			hidden ? 'ml-0.75' : 'ml-1.5',
-			'text-xs text-ink-muted tabular-nums',
+			'ml-1.5 text-xs text-ink-muted tabular-nums',
 			ghost && 'before:content-[attr(data-text)]'
 		)}
 	>
