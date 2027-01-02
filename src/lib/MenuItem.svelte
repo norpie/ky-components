@@ -12,7 +12,7 @@
 
 	/**
 	 * Other attributes go on the item, or on the `<a>` of a link. An `onclick` runs before `onSelect`,
-	 * and its `preventDefault()` keeps the menu open.
+	 * and its `preventDefault()` skips that, keeps the menu open and stops a link from being followed.
 	 * A disabled item runs no handlers for a press or a key.
 	 */
 	interface Props extends Rest {
@@ -21,7 +21,10 @@
 		/** Renders the item as a link, so middle-click and "open in new tab" work. */
 		href?: string;
 		disabled?: boolean;
-		/** The one of several that is in use: with a check in the accent. */
+		/**
+		 * The one of several that is in use: with a check in the accent. Sets `aria-current` to true,
+		 * unless you give it a value such as `page`.
+		 */
 		current?: boolean;
 		/** An item that deletes or destroys. */
 		danger?: boolean;
@@ -76,7 +79,7 @@
 {#if href && !disabled}
 	<DropdownMenu.Item
 		{...attributes}
-		aria-current={current || ariaCurrent}
+		aria-current={ariaCurrent ?? (current || undefined)}
 		onSelect={() => {
 			onSelect?.();
 			// A phone's drawer would stay open over the page that the link leads to.
@@ -92,7 +95,7 @@
 	<DropdownMenu.Item
 		{...attributes}
 		{disabled}
-		aria-current={current || ariaCurrent}
+		aria-current={ariaCurrent ?? (current || undefined)}
 		onSelect={() => onSelect?.()}
 		class={itemClass}
 	>
