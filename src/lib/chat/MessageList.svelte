@@ -97,7 +97,12 @@
 		};
 	});
 
-	/** Goes to the end, and follows it again. */
+	/**
+	 * Goes to the end, and follows it again. Call it when the reader sends something, right after
+	 * adding the row: the list goes on to the new end once that is drawn. With `follow={false}` it
+	 * goes to the end as it is then: call it after a `tick()`, and a last row that turns out higher
+	 * once it is in view still ends below.
+	 */
 	export function toEnd() {
 		kept?.toEnd();
 	}

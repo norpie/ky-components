@@ -2797,7 +2797,12 @@ export const docs: Doc[] = [
 		components: ['MessageList'],
 		api: ['ChatPosition'],
 		examples: [
-			{ file: 'Basic', title: 'Following a reply', fill: true },
+			{
+				file: 'Basic',
+				title: 'Following a reply',
+				fill: true,
+				note: 'Sending calls `toEnd()`, which takes the reader to their own message from wherever they are.'
+			},
 			{ file: 'Older', title: 'Older messages', fill: true },
 			{ file: 'Places', title: 'Keeping and going to a place', fill: true },
 			{

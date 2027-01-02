@@ -9,7 +9,6 @@
 		ToolRun
 	} from 'ky-components/chat';
 	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
-	import { tick } from 'svelte';
 
 	interface Row {
 		id: string;
@@ -64,8 +63,8 @@
 		rows.push({ id: `answer-${sent}`, answers: [''], at: 0, streaming: true });
 		const reply = rows[rows.length - 1];
 		announcement = 'Rosa is replying';
-		// After the rows are drawn, so that the end is the new end.
-		tick().then(() => list?.toEnd());
+		// From wherever the reader is. The list goes on to the new end once the rows are drawn.
+		list?.toEnd();
 
 		const words = answer.split(' ');
 		let count = 0;
