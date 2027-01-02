@@ -63,20 +63,25 @@
 	}
 
 	// A menu opens as the finger lifts, and the click of that tap goes to what is under the finger by
-	// then: a row, when the sheet doesn't slide in. A screen reader may click without a press before it,
-	// and its clicks have no pointer type.
+	// then: a row, when the sheet doesn't slide in. A screen reader may click without a press before it.
+	// Its clicks have no pointer type, or in an older Safari, where no click has one, come later.
 	function ownClicks(sheet: HTMLElement) {
 		let inside = false;
+		let lifted = performance.now();
 		const down = (event: Event) => (inside = sheet.contains(event.target as Node));
+		const up = () => (lifted = performance.now());
 		const click = (event: MouseEvent) => {
-			if (inside || event.detail === 0 || (event as PointerEvent).pointerType === '') return;
+			const pointerless = event.detail === 0 || (event as PointerEvent).pointerType === '';
+			if (inside || pointerless || event.timeStamp - lifted > 500) return;
 			event.preventDefault();
 			event.stopPropagation();
 		};
 		document.addEventListener('pointerdown', down, true);
+		document.addEventListener('pointerup', up, true);
 		sheet.addEventListener('click', click, true);
 		return () => {
 			document.removeEventListener('pointerdown', down, true);
+			document.removeEventListener('pointerup', up, true);
 			sheet.removeEventListener('click', click, true);
 		};
 	}
