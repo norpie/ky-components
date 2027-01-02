@@ -18,7 +18,8 @@
 		/**
 		 * Save can't be pressed, and Enter in `form` doesn't submit either, as while a value isn't
 		 * valid. Discard still works. Say why beside the field, such as with `Field`'s `error`, and not
-		 * through `error` here, which is for a save that failed.
+		 * through `error` here, which is for a save that failed. Enter is blocked only while the bar
+		 * shows, so the form's `onsubmit` should check the values too.
 		 */
 		disabled?: boolean;
 		/** Further buttons, drawn before Discard, such as an Undo. The app disables them while busy. */
