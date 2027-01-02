@@ -12,7 +12,9 @@
 		label?: string;
 		/**
 		 * The rows, which must be its direct children. Each that has an `id` can be gone to, and holds
-		 * the reader's place. Another chat needs another list: wrap it in `{#key chat.id}`.
+		 * the reader's place. Another chat needs another list: wrap it in `{#key chat.id}`. A row out of
+		 * view isn't drawn, which also cuts what hangs out of one in view: give a row that has such a
+		 * thing `class="[content-visibility:visible]"`.
 		 */
 		children: Snippet;
 		/**
@@ -152,7 +154,7 @@
 			bind:this={content}
 			class={cn(
 				'mx-auto w-full max-w-chat px-(--chat-inset) py-3 [--chat-inset:--spacing(4)] [overflow-anchor:none]',
-				'*:[contain-intrinsic-size:auto_6rem] *:[content-visibility:auto]',
+				'[:where(&>*)]:[contain-intrinsic-size:auto_6rem] [:where(&>*)]:[content-visibility:auto]',
 				contentClass
 			)}
 		>
