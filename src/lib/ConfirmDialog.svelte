@@ -105,6 +105,11 @@
 		}
 	}
 
+	// The key that opened the question can still be down when the focus arrives on a button.
+	function ignoreHeld(event: KeyboardEvent) {
+		if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+	}
+
 	function focusFirst(event: Event) {
 		event.preventDefault();
 		if (!trapFocus) return;
@@ -149,14 +154,14 @@
 					{/if}
 					<!-- `aria-disabled` while busy: a natively disabled button loses the focus it holds. -->
 					<DialogActions class="mt-6">
-						<AlertDialog.Cancel bind:ref={cancelButton}>
+						<AlertDialog.Cancel bind:ref={cancelButton} onkeydown={ignoreHeld}>
 							{#snippet child({ props })}
 								<Button {...props} aria-disabled={busy || undefined} class="py-1.5 wrap-anywhere">
 									{cancelLabel}
 								</Button>
 							{/snippet}
 						</AlertDialog.Cancel>
-						<AlertDialog.Action bind:ref={confirmButton} onclick={confirm}>
+						<AlertDialog.Action bind:ref={confirmButton} onclick={confirm} onkeydown={ignoreHeld}>
 							{#snippet child({ props })}
 								<Button
 									{...props}
