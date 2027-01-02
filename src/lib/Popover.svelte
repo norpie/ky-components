@@ -79,6 +79,7 @@
 
 	let content = $state<HTMLElement | null>(null);
 	let pressed = false;
+	let leftBy: HTMLElement | null = null;
 	let closing = false;
 
 	function pointerDown(event: PointerEvent) {
@@ -89,6 +90,8 @@
 			!keepOpen &&
 			!content?.contains(target) &&
 			!target.closest('[data-toaster]');
+		const focused = document.activeElement as HTMLElement | null;
+		leftBy = content?.contains(focused) ? focused : null;
 		closing = false;
 	}
 
@@ -129,6 +132,15 @@
 		ignoreToaster(event as PointerEvent);
 		if (keepOpen) event.preventDefault();
 		closing = !event.defaultPrevented;
+		// The host can refuse to close, and then the focus stays in here.
+		queueMicrotask(() => {
+			if (!closing || !isOpen) return;
+			const held = pressed;
+			pressed = closing = false;
+			if (!held || !leftBy || !content || document.activeElement === document.body) return;
+			content.inert = false;
+			leftBy.focus({ preventScroll: true });
+		});
 	}
 </script>
 
