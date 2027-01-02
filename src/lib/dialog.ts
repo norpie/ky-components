@@ -1,6 +1,7 @@
 import { dialogMotion, scrimMotion } from './overlayMotion.js';
 
-export const dialogOverlay = `fixed inset-0 z-60 bg-scrim ${scrimMotion}`;
+// On the layer of the content, so that a dialog opened from another one dims it.
+export const dialogOverlay = `fixed inset-0 z-61 bg-scrim ${scrimMotion}`;
 /** The centred box. Its width and layout are the dialog's own. */
 export const dialogContent = `fixed top-1/2 left-1/2 z-61 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-panel border border-line-strong bg-surface-raised shadow-panel outline-none ${dialogMotion}`;
 export const dialogTitle = 'text-lg font-semibold wrap-anywhere text-ink';

@@ -16,6 +16,8 @@ interface OverlayOptions {
 /** After the longest way out, 180 ms. */
 const GONE = 250;
 
+const openDialog = '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]';
+
 /** What an overlay shares: the form it opens in, and its place on the back stack. */
 export function createOverlay(options: OverlayOptions) {
 	const touch = new MediaQuery('(max-width: 47.99rem), (pointer: coarse)');
@@ -24,12 +26,17 @@ export function createOverlay(options: OverlayOptions) {
 	// The form is chosen on opening and kept until the overlay has closed, so that resizing the window
 	// doesn't remount it and lose what was typed. Derived, since an effect comes too late: the other
 	// form would mount first, and swapping it can leave the page locked against taps.
-	let last = { onPhone: false, sheet: false };
+	let last = { onPhone: false, sheet: false, place: 0 };
 	const form = $derived.by(() => {
 		if (open) {
 			untrack(() => {
 				const onPhone = touch.current;
-				last = { onPhone, sheet: onPhone && options.sheet() };
+				const over = typeof document !== 'undefined' && document.querySelector(openDialog);
+				last = {
+					onPhone,
+					sheet: onPhone && options.sheet(),
+					place: over ? last.place + 1 : last.place
+				};
 			});
 		}
 		return last;
@@ -67,6 +74,13 @@ export function createOverlay(options: OverlayOptions) {
 	return {
 		get sheet() {
 			return form.sheet;
+		},
+		/**
+		 * The key of a dialog's portal. It changes when the dialog opens over another one, since a portal
+		 * keeps its place in the document from when it was mounted, and dialogs are stacked in that order.
+		 */
+		get place() {
+			return form.place;
 		}
 	};
 }

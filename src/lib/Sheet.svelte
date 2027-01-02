@@ -46,7 +46,7 @@
 
 	const isOpen = $derived(open ?? false);
 
-	createOverlay({
+	const overlay = createOverlay({
 		open: () => isOpen,
 		close: () => (open = false),
 		sheet: () => true,
@@ -64,33 +64,35 @@
 {/snippet}
 
 <Dialog.Root bind:open={() => isOpen, (next) => (open = next)}>
-	<Dialog.Portal>
-		<TooltipSideScope side="right">
-			<Dialog.Content
-				{trapFocus}
-				preventScroll={trapFocus}
-				aria-label={title ? undefined : label}
-				onOpenAutoFocus={(event) => {
-					if (!trapFocus) event.preventDefault();
-				}}
-				interactOutsideBehavior="ignore"
-			>
-				{#snippet child({ props, open: shown })}
-					<SheetFrame
-						{props}
-						open={shown}
-						onclose={() => (open = false)}
-						title={title ? heading : undefined}
-						description={description ? summary : undefined}
-						{footer}
-						{closeLabel}
-						bodyClass={className}
-						layer="z-61"
-					>
-						{@render children()}
-					</SheetFrame>
-				{/snippet}
-			</Dialog.Content>
-		</TooltipSideScope>
-	</Dialog.Portal>
+	{#key overlay.place}
+		<Dialog.Portal>
+			<TooltipSideScope side="right">
+				<Dialog.Content
+					{trapFocus}
+					preventScroll={trapFocus}
+					aria-label={title ? undefined : label}
+					onOpenAutoFocus={(event) => {
+						if (!trapFocus) event.preventDefault();
+					}}
+					interactOutsideBehavior="ignore"
+				>
+					{#snippet child({ props, open: shown })}
+						<SheetFrame
+							{props}
+							open={shown}
+							onclose={() => (open = false)}
+							title={title ? heading : undefined}
+							description={description ? summary : undefined}
+							{footer}
+							{closeLabel}
+							bodyClass={className}
+							layer="z-61"
+						>
+							{@render children()}
+						</SheetFrame>
+					{/snippet}
+				</Dialog.Content>
+			</TooltipSideScope>
+		</Dialog.Portal>
+	{/key}
 </Dialog.Root>
