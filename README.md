@@ -15,7 +15,7 @@ Releases are git tags that include the built files; the package isn't on npm. In
 ```json
 "dependencies": {
 	"bits-ui": "^2.24.1",
-	"ky-components": "git+https://github.com/norpie/ky-components.git#v0.4.1"
+	"ky-components": "git+https://github.com/norpie/ky-components.git#v0.5.0"
 }
 ```
 
