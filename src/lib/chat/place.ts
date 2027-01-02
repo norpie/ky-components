@@ -52,6 +52,7 @@ export function keepPlace({ content, scroller, follow, onchange, onolder }: Plac
 	let held: { row: Element; offset: number } | undefined;
 	let width = content.clientWidth;
 	let viewHeight = view();
+	let shown = shownAtEnd();
 	let extent = 0;
 	let lastTop = box.scrollTop;
 	let expected: number | undefined;
@@ -85,6 +86,11 @@ export function keepPlace({ content, scroller, follow, onchange, onolder }: Plac
 	function view() {
 		const visual = scroller ? null : window.visualViewport;
 		return Math.max(box.clientHeight, visual ? visual.height * Math.max(visual.scale, 1) : 0);
+	}
+
+	/** How much of the content shows at the end: on a page, what stands under it takes its share. */
+	function shownAtEnd() {
+		return view() - (box.scrollHeight - content.getBoundingClientRect().height);
 	}
 
 	// The event that follows a scroll of our own must not be taken for the reader's.
@@ -274,6 +280,7 @@ export function keepPlace({ content, scroller, follow, onchange, onolder }: Plac
 		if (!seek && !atField && gap() <= 1) setFollowing(true);
 		width = content.clientWidth;
 		viewHeight = view();
+		shown = shownAtEnd();
 		extent = box.scrollHeight;
 		// The browser may have clamped the position during layout; its event is still to come.
 		lastTop = box.scrollTop;
@@ -296,12 +303,18 @@ export function keepPlace({ content, scroller, follow, onchange, onolder }: Plac
 		seek = undefined;
 
 		const left = gap();
+		// The browser's own scroll, as the content got lower or the view higher. It went to the end of
+		// that moment, which is further off by now if the view got lower after it.
+		const clamped =
+			delta < 0 &&
+			(left <= 1 || Math.abs(left - (shown - shownAtEnd())) < 2) &&
+			(view() > viewHeight || box.scrollHeight < extent);
+
 		if (left <= 1) setFollowing(true);
 		// At once, or a slow drag upwards during a reply is pulled back before it gets away.
-		else if (delta < 0) following = false;
+		else if (delta < 0 && !clamped) following = false;
 		else if (delta > 0 && left <= NEAR) setFollowing(true);
 
-		const clamped = delta < 0 && left <= 1 && (view() > viewHeight || box.scrollHeight < extent);
 		if (!clamped) {
 			if (box.scrollHeight === extent) remember();
 			// The content changed in the same frame: the observer restores the place, moved as far.
