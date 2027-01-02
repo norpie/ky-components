@@ -471,7 +471,8 @@
 				? "grid-cols-[auto_minmax(0,1fr)] gap-y-1 [grid-template-areas:'box_box'_'start_end']"
 				: "grid-cols-[auto_minmax(0,1fr)_auto] [grid-template-areas:'start_box_end']",
 			'focus-within:border-line-strong',
-			!disabled && 'hover:border-line-strong',
+			// Without weight, so that a focus style in `boxClass` shows under the pointer too.
+			!disabled && '[:where(&:not(:focus-within))]:hover:border-line-strong',
 			disabled && 'border-dashed bg-chrome',
 			'[:where(&:has(textarea:focus-visible))]:outline-2 [:where(&:has(textarea:focus-visible))]:outline-offset-2 [:where(&:has(textarea:focus-visible))]:outline-focus',
 			invalidWithin,
