@@ -50,7 +50,7 @@ export const docs: Doc[] = [
 		name: 'Button',
 		group: 'Actions',
 		summary:
-			'The standard action, in primary, secondary, ghost, buy, sell, warning, danger and overlay variants. With `href` it is a link with the same look. It has no width or margin of its own; set them with `class`.',
+			'The standard action, in primary, secondary, ghost, buy, sell, warning, danger and overlay variants. With `href` it is a link with the same look, and `buttonClass` gives the look to an element of your own. It has no width or margin of its own; set them with `class`.',
 		components: ['Button'],
 		examples: [
 			{
@@ -2543,6 +2543,23 @@ export const docs: Doc[] = [
 		components: [],
 		api: ['cn'],
 		examples: [{ file: 'Merge', title: 'Merging utilities' }]
+	},
+	{
+		slug: 'button-class',
+		name: 'buttonClass',
+		group: 'Helpers',
+		summary:
+			'The class string of a `Button`, for an element that has to render itself, such as a `<label>` around a file input or a link component of the app.',
+		components: [],
+		api: ['buttonClass'],
+		examples: [
+			{
+				file: 'FilePicker',
+				title: 'A file picker',
+				note: "Hide the input with `sr-only`, not with `hidden`, which takes it from the keyboard. The second is held in focus by `data-show`, which is the site's own."
+			},
+			{ file: 'Links', title: 'On links' }
+		]
 	},
 	{
 		slug: 'icon-button-class',

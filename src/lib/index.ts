@@ -86,6 +86,7 @@ export { default as Toolbar } from './Toolbar.svelte';
 export { default as TooltipProvider } from './TooltipProvider.svelte';
 
 export { createDraft, type Draft } from './draft.svelte.js';
+export { buttonClass } from './button.js';
 export { iconButtonClass } from './iconButton.js';
 export {
 	classifyLoadError,

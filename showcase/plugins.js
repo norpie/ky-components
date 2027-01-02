@@ -418,6 +418,7 @@ const EXPORT_FILES = [
 	'axes.ts',
 	'candles.ts',
 	'cn.ts',
+	'button.ts',
 	'iconButton.ts',
 	'draft.svelte.ts',
 	'theme.svelte.ts',
