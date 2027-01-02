@@ -92,6 +92,11 @@
 		closing = false;
 	}
 
+	// Not a page's `<main>` or a dialog, which take the focus when the text in them is pressed.
+	const keepsFocus = (element: Element) =>
+		(element as HTMLElement).tabIndex >= 0 ||
+		element.matches('a[href], button, input, select, textarea, summary, [contenteditable]');
+
 	// bits-ui closes a moment after a press outside. Until then it takes the focus back from a field that
 	// was pressed, before the browser has put the caret in it. It can't while the content is inert, which
 	// it is only for this event: on the window, this comes before bits-ui's own listener.
@@ -99,14 +104,14 @@
 		const node = content;
 		const target = event.target;
 		if (!pressed || !node || !(target instanceof Element)) return;
-		if (node.contains(target)) return;
+		if (node.contains(target) || !keepsFocus(target)) return;
 		node.inert = true;
 		setTimeout(() => (node.inert = false));
 	}
 
 	function returnFocus(event: Event) {
 		const focused = document.activeElement;
-		if (closing && focused && !content?.contains(focused) && focused !== document.body) {
+		if (closing && focused && !content?.contains(focused) && keepsFocus(focused)) {
 			return event.preventDefault();
 		}
 		// A sheet's trigger never had the focus after a touch.
