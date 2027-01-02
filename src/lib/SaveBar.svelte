@@ -1,6 +1,6 @@
 <script lang="ts">
 	import WarningCircleIcon from 'phosphor-svelte/lib/WarningCircleIcon';
-	import { untrack } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { trackBottomBar, watchDrawn } from './bottomBar.js';
 	import Button from './Button.svelte';
@@ -15,6 +15,14 @@
 		shortText?: string;
 		/** The save is running: Save shows a spinner and Discard is disabled. */
 		busy?: boolean;
+		/**
+		 * Save can't be pressed, and Enter in `form` doesn't submit either, as while a value isn't
+		 * valid. Discard still works. Say why beside the field, such as with `Field`'s `error`, and not
+		 * through `error` here, which is for a save that failed.
+		 */
+		disabled?: boolean;
+		/** Further buttons, drawn before Discard, such as an Undo. The app disables them while busy. */
+		actions?: Snippet;
 		/** Announced while busy. */
 		busyText?: string;
 		/**
@@ -43,6 +51,8 @@
 		text = 'Unsaved changes',
 		shortText = 'Unsaved changes',
 		busy = false,
+		disabled,
+		actions,
 		busyText = 'Saving…',
 		error,
 		onsave,
@@ -101,6 +111,21 @@ On a phone it is fixed to the window's bottom edge. In Chrome before 129, Firefo
 Safari 18.3 and earlier, a container such as `Page` holds it, so it shows at the end of the page.
 -->
 
+{#snippet buttons()}
+	<Button variant="ghost" disabled={busy} onclick={ondiscard}>{discardLabel}</Button>
+	<Button
+		variant="primary"
+		type={form ? 'submit' : 'button'}
+		{form}
+		{busy}
+		{busyText}
+		{disabled}
+		onclick={form ? undefined : onsave}
+	>
+		{error ? retryLabel : saveLabel}
+	</Button>
+{/snippet}
+
 <span role="status" class="sr-only top-0 left-0">{announced}</span>
 {#if shown}
 	<!-- On a phone the bar is docked to the window, and this keeps its height in the page so that
@@ -124,7 +149,10 @@ Safari 18.3 and earlier, a container such as `Page` holds it, so it shows at the
 			{#if error}
 				<p
 					role="alert"
-					class="flex min-w-0 flex-1 gap-1.5 text-sm wrap-anywhere text-red max-md:basis-full"
+					class={cn(
+						'flex min-w-0 flex-1 gap-1.5 text-sm wrap-anywhere text-red max-md:basis-full',
+						actions && 'basis-40'
+					)}
 				>
 					<span class="mt-0.5 shrink-0" aria-hidden="true">
 						<WarningCircleIcon size="1.25em" weight="light" />
@@ -132,23 +160,25 @@ Safari 18.3 and earlier, a container such as `Page` holds it, so it shows at the
 					<span class="min-w-0">{error}</span>
 				</p>
 			{:else}
-				<p class="min-w-0 flex-1 text-sm wrap-anywhere text-ink">
+				<!-- With more buttons, these go under the text before it is squeezed into a column. -->
+				<p class={cn('min-w-0 flex-1 text-sm wrap-anywhere text-ink', actions && 'basis-40')}>
 					<span class="max-md:hidden">{text}</span>
 					<span class="md:hidden">{shortText}</span>
 				</p>
 			{/if}
-			<div class="ml-auto flex shrink-0 items-center gap-2">
-				<Button variant="ghost" disabled={busy} onclick={ondiscard}>{discardLabel}</Button>
-				<Button
-					variant="primary"
-					type={form ? 'submit' : 'button'}
-					{form}
-					{busy}
-					{busyText}
-					onclick={form ? undefined : onsave}
-				>
-					{error ? retryLabel : saveLabel}
-				</Button>
+			<div
+				class={cn(
+					'ml-auto flex shrink-0 items-center gap-2',
+					actions && 'min-w-0 shrink flex-wrap justify-end'
+				)}
+			>
+				{#if actions}
+					{@render actions()}
+					<!-- Discard and Save go to a second line together. -->
+					<div class="flex items-center gap-2">{@render buttons()}</div>
+				{:else}
+					{@render buttons()}
+				{/if}
 			</div>
 		</div>
 	</div>

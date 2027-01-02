@@ -1344,6 +1344,12 @@ export const docs: Doc[] = [
 		examples: [
 			{ file: 'States', fill: true, title: 'Changed, saving and failed' },
 			{
+				file: 'Blocked',
+				fill: true,
+				title: 'A value that can’t be saved, and another button',
+				note: '`disabled` holds Save back and the field says why. `actions` are drawn before Discard.'
+			},
+			{
 				file: 'Profile',
 				fill: true,
 				page: true,
