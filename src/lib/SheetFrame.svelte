@@ -140,19 +140,18 @@
 	<div
 		data-sheet-handle={pull ? '' : undefined}
 		class={cn(
-			'shrink-0',
-			pull ? 'cursor-grab touch-none pt-2 select-none' : 'pt-1 pr-11',
+			'shrink-0 pt-2',
+			pull && 'cursor-grab touch-none select-none',
 			title ? 'border-b border-line pb-3.5' : 'pb-2'
 		)}
 	>
-		{#if pull}
-			<div
-				aria-hidden="true"
-				class="mx-auto h-[0.25rem] w-[2.25rem] rounded-full bg-line-strong"
-			></div>
-		{/if}
+		<!-- The bar's height and the close button's room stay without them: `pull` can change while open. -->
+		<div
+			aria-hidden="true"
+			class={cn('mx-auto h-[0.25rem] w-[2.25rem] rounded-full', pull && 'bg-line-strong')}
+		></div>
 		{#if title}
-			<div class="px-5 pt-3 text-lg font-semibold wrap-anywhere">{@render text(title)}</div>
+			<div class="pt-3 pr-14 pl-5 text-lg font-semibold wrap-anywhere">{@render text(title)}</div>
 		{/if}
 		{#if description}
 			<div class="px-5 text-sm wrap-anywhere text-ink-muted">{@render text(description)}</div>
@@ -194,7 +193,7 @@
 			type="button"
 			aria-label={closeLabel}
 			onclick={() => onclose()}
-			class={cn(iconButtonClass({ size: 'md' }), 'absolute top-2 right-2.5')}
+			class={cn(iconButtonClass({ size: 'md' }), 'absolute top-4 right-2.5')}
 		>
 			<XIcon size="1.25rem" weight="light" aria-hidden="true" />
 		</button>
