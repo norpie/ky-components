@@ -77,7 +77,24 @@
 		history: () => useHistory && trapFocus
 	});
 
+	let content = $state<HTMLElement | null>(null);
+	let pressedOutside = false;
+
+	// bits-ui closes 10 ms after a press outside. Until then it takes the focus back from a field that was
+	// pressed, before the browser has put the caret in it, unless there is nothing here to focus.
+	function letFocusGo(event: MouseEvent) {
+		const node = content;
+		const target = event.target as Element;
+		if (!node || event.button !== 0) return;
+		if (node.contains(target) || target.closest('[data-toaster]')) return;
+		node.inert = true;
+		setTimeout(() => (node.inert = false), 20);
+	}
+
 	function returnFocus(event: Event) {
+		const focused = document.activeElement;
+		const taken = focused !== document.body && !content?.contains(focused);
+		if (pressedOutside && taken) return event.preventDefault();
 		// A sheet's trigger never had the focus after a touch.
 		const node = anchor ?? (overlay.sheet ? triggerNode : null);
 		if (!node) return;
@@ -92,8 +109,14 @@
 	function interactOutside(event: Event) {
 		ignoreToaster(event as PointerEvent);
 		if (keepOpen) event.preventDefault();
+		pressedOutside = !event.defaultPrevented;
 	}
 </script>
+
+<svelte:document
+	onpointerdowncapture={() => (pressedOutside = false)}
+	onmousedowncapture={isOpen && !keepOpen && !overlay.sheet ? letFocusGo : undefined}
+/>
 
 <Popover.Root bind:open={() => isOpen, (next) => (open = next)}>
 	{#if trigger}
@@ -131,6 +154,7 @@
 				</Popover.ContentStatic>
 			{:else}
 				<Popover.Content
+					bind:ref={content}
 					{align}
 					sideOffset={5}
 					{collisionPadding}
