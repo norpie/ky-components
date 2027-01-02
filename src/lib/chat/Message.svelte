@@ -111,6 +111,7 @@
 
 	const inHead = $derived(form === 'document' && !!actions && actionsPlace === 'head');
 	const documentHeader = $derived(named || (!!facts && !foldable));
+	const beside = $derived(inHead && !documentHeader && !editor);
 
 	const uid = $props.id();
 	const key = $derived(id ?? uid);
@@ -207,18 +208,6 @@
 		{/if}
 		{#if facts}<span class="text-xs text-ink-muted">{@render facts()}</span>{/if}
 	</div>
-{/snippet}
-
-{#snippet documentBody()}
-	{@render pictures()}
-	{#if editor}
-		{@render edit()}
-	{:else if children}
-		<div class={cn('min-w-0', own && 'border-l-2 border-line-strong pl-4')}>
-			{@render text(dimmed ? 'text-ink-muted' : undefined)}
-		</div>
-	{/if}
-	{@render noticeLine()}
 {/snippet}
 
 {#snippet foldLine()}
@@ -466,30 +455,41 @@
 			{/if}
 		</div>
 	{:else}
-		<div class={cn('flex min-w-0 flex-col gap-2', foldable && 'mt-1.5')}>
-			{#if documentHeader && inHead}
-				<div class="flex min-w-0 items-center gap-2">
-					{@render documentName('flex-1')}
-					{#if !editor}
-						<div class={cn('-my-(--icon-gap) shrink-0', flushEnd)}>{@render actions?.()}</div>
-					{/if}
+		<!-- The text stays outside every condition on the name's line: rebuilt, it would lose an opened
+		     fold, and an editor what was typed. -->
+		<div
+			class={cn(
+				'flex min-w-0 flex-col gap-2',
+				foldable && 'mt-1.5',
+				beside && 'grid grid-cols-[minmax(0,1fr)_auto] [:where(&>*)]:col-start-1'
+			)}
+		>
+			{#if documentHeader}
+				{#if inHead}
+					<div class="flex min-w-0 items-center gap-2">
+						{@render documentName('flex-1')}
+						{#if !editor}
+							<div class={cn('-my-(--icon-gap) shrink-0', flushEnd)}>{@render actions?.()}</div>
+						{/if}
+					</div>
+				{:else}
+					{@render documentName()}
+				{/if}
+			{/if}
+			{@render pictures()}
+			{#if editor}
+				{@render edit()}
+			{:else if children}
+				<div class={cn('min-w-0', own && 'border-l-2 border-line-strong pl-4')}>
+					{@render text(dimmed ? 'text-ink-muted' : undefined)}
 				</div>
-				{@render documentBody()}
-			{:else if documentHeader}
-				{@render documentName()}
-				{@render documentBody()}
-			{:else if inHead}
-				<div class="flex min-w-0 items-start gap-2">
-					<div class="flex min-w-0 flex-1 flex-col gap-2">{@render documentBody()}</div>
-					{#if !editor}
-						<div class={cn('shrink-0', flushEnd)}>{@render actions?.()}</div>
-					{/if}
-				</div>
-			{:else}
-				{@render documentBody()}
+			{/if}
+			{@render noticeLine()}
+			{#if beside}
+				<div class={cn('col-start-2 row-start-1 self-start', flushEnd)}>{@render actions?.()}</div>
 			{/if}
 			{#if !editor && ((actions && !inHead) || footer || attempts || (dimmed && !foldable))}
-				<div class="flex min-w-0 flex-wrap items-center gap-2">
+				<div class={cn('flex min-w-0 flex-wrap items-center gap-2', beside && 'col-span-full')}>
 					{#if footer}<div class="min-w-0 text-xs text-ink-muted">{@render footer()}</div>{/if}
 					{#if !foldable}{@render hidden()}{/if}
 					{#if actions && !inHead}
