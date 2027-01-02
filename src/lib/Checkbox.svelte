@@ -98,7 +98,7 @@
 		class={cn(
 			choiceLook,
 			choiceHoverBorder,
-			'rounded-control',
+			'rounded-check',
 			hasText ? 'mt-[calc((1lh-var(--spacing)*4.5)/2)]' : loneHitArea,
 			invalidLook
 		)}

@@ -1199,7 +1199,11 @@ export const docs: Doc[] = [
 				title: 'Description and lone boxes',
 				note: 'A press on the `description` toggles the box. On a phone or a touch screen a box with no text is pressed over 44 px, so set such boxes 44 px apart from centre to centre (a gap of about 24 px) for each to have all of it.'
 			},
-			{ file: 'States', title: 'Bound, disabled, invalid, unlabelled' },
+			{
+				file: 'States',
+				title: 'Bound, disabled, invalid, unlabelled',
+				note: 'The box has the control radius, up to 0.375rem. A theme sets another with `--ky-radius-check`.'
+			},
 			{ file: 'InField', title: 'In a required Field with an error' }
 		]
 	},
