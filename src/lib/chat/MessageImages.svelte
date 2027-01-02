@@ -84,7 +84,7 @@
 			// The picture's shape is then the inside's, without the border, which would leave a gap.
 			fit === 'contain' && 'box-content max-w-[calc(100%-2px)]',
 			!shaped && (onopen ? 'size-full' : tile),
-			failed.has(image.src) && ['bg-chrome', shaped && 'min-w-[min(8rem,100%)]']
+			failed.has(image.src) && ['bg-chrome', single && fit === 'cover' && 'min-w-[min(8rem,100%)]']
 		)}
 		style:width={shape?.width}
 		style:aspect-ratio={shape?.ratio}
